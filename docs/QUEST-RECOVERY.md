@@ -1,0 +1,8 @@
+# Quest Studio recovery
+This branch preserves the original database schema and learning routes. It updates the public landing page, shared Aurora palette, dashboard hero, and study navigation. The three existing study hubs are separate external sites; their progress is not synchronized with Lernio.
+## Release checklist
+1. Restore access to the original Vercel project and database; do not create a replacement database or overwrite credentials.
+2. Configure DATABASE_URL, NEXTAUTH_SECRET and NEXTAUTH_URL to the actual production origin, plus GROQ_API_KEY if AI is required.
+3. Back up the existing database, review pending migrations and apply with npm run db:migrate:deploy. Only seed an explicitly verified empty database.
+4. Run npm ci, npm run check, npm run build and production browser smoke tests (signup, login, signout, notes, quiz, tutor, persistence and mobile navigation).
+5. Deploy the validated commit, then verify production HTTP responses and runtime logs. If validation fails, leave main untouched.

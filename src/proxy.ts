@@ -26,12 +26,15 @@ export function proxy(req: NextRequest) {
   const nonce = createNonce()
   const requestHeaders = new Headers(req.headers)
   requestHeaders.set('x-nonce', nonce)
+  // Next.js reads the request CSP to attach the nonce to its hydration scripts.
+  const policy = buildProxyContentSecurityPolicy(nonce)
+  requestHeaders.set('Content-Security-Policy', policy)
   const response = NextResponse.next({
     request: {
       headers: requestHeaders,
     },
   })
-  response.headers.set('Content-Security-Policy', buildProxyContentSecurityPolicy(nonce))
+  response.headers.set('Content-Security-Policy', policy)
   response.headers.set('x-nonce', nonce)
   return response
 }

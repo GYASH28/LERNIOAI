@@ -1,0 +1,68 @@
+/* Quest Studio — shared visual language from Object Quest / Bit Quest.
+   Keep semantic colors and all other saved palettes available. */
+:root[data-palette="aurora"] {
+  --canvas:#f8f1e7; --canvas-subtle:#f2e9da; --surface-1:#fffaf2; --surface-2:#fff5e5;
+  --surface-3:#f5e8d7; --surface-inset:#f0e6d8; --surface-overlay:#fffaf2; --surface-elevated:#fffaf2;
+  --text-strong:#292238; --text-default:#292238; --text-secondary:#65576c; --text-muted:#766a7c;
+  --text-link:#60369f; --border-subtle:#dfd3c8; --border-default:#b9a9ba; --border-strong:#51425c;
+  --brand:#6942ab; --brand-hover:#57328e; --brand-active:#4d2a83; --brand-soft:#e9dcff; --brand-contrast:#fff;
+  --focus-ring:#6942ab; --selection-bg:#ffdf81; --text-inverse:#292238; --secondary-action:#b7356c;
+  --radius-card:0.8rem; --radius-control:0.55rem; --shadow-1:2px 2px 0 #29223820; --shadow-2:3px 4px 0 #292238; --shadow-3:5px 6px 0 #292238;
+  --chart-1:#6942ab; --chart-2:#b7356c; --chart-3:#237b61; --chart-4:#a16a18; --chart-5:#336a9c;
+}
+:root[data-palette="aurora"].dark {
+  --canvas:#211b2a; --canvas-subtle:#282131; --surface-1:#30283c; --surface-2:#392e45;
+  --surface-3:#44384e; --surface-inset:#211b2a; --surface-overlay:#352c42; --surface-elevated:#3d324a;
+  --text-strong:#fff4e4; --text-default:#f9ecdc; --text-secondary:#cfbfd4; --text-muted:#b3a4bf;
+  --text-link:#d7bdff; --border-subtle:#55455f; --border-default:#766481; --border-strong:#bca9cb;
+  --brand:#d4b7fa; --brand-hover:#e2cbff; --brand-active:#f1dfff; --brand-soft:#4b3564; --brand-contrast:#292238;
+  --focus-ring:#ffcf59; --selection-bg:#ffcf59; --text-inverse:#292238; --secondary-action:#ffaccb;
+  --shadow-1:2px 2px 0 #110e17; --shadow-2:3px 4px 0 #110e17; --shadow-3:5px 6px 0 #110e17;
+}
+.quest-sidebar,.quest-mobile-nav{display:none}
+.quest-dashboard-hero{background:#d9c3fa!important;color:#292238!important;border:2px solid #292238!important;box-shadow:4px 4px #292238}
+.quest-dashboard-hero .text-primary,.quest-dashboard-hero .text-muted-foreground{color:#483459}
+.quest-dashboard-hero h1{font-weight:900;letter-spacing:-.055em;font-size:clamp(1.8rem,4vw,3.2rem)}
+.quest-name{text-decoration:underline;text-decoration-color:#ffcf59;text-decoration-thickness:5px;text-underline-offset:4px}
+.quest-topbar{border-bottom:1px solid var(--border-strong);background:var(--canvas)}
+@media(min-width:1100px){
+  .quest-sidebar{position:fixed;inset:0 auto 0 0;width:224px;display:flex;flex-direction:column;overflow:auto;z-index:45;padding:20px 13px;background:#292238;color:#fdf2e7;border-right:2px solid #171020}
+  :where(div,section):has(> .quest-sidebar){padding-left:224px}
+  .quest-horizontal-nav{display:none!important}
+  .quest-sidebar-brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:-.055em;padding:4px 7px 15px}
+  .quest-sidebar-brand small{display:block;font:700 9px/1.5 var(--font-geist-mono),monospace;letter-spacing:.15em;color:#e5c9f8}
+  .quest-nav-group{margin:7px 0 14px}
+  .quest-nav-group p{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c1aacd;margin:0 7px 5px}
+  .quest-nav-group a,.quest-sidebar-settings{display:flex;gap:9px;align-items:center;padding:8px 10px;border-radius:7px;font-size:13px;font-weight:600;color:#f4e6f5}
+  .quest-nav-group a:hover,.quest-sidebar-settings:hover{background:#453650}
+  .quest-nav-group a[aria-current="page"]{background:#ffcf59;color:#292238;font-weight:800}
+  .quest-sidebar-settings{margin-top:auto}
+}
+@media(max-width:767px){
+  .quest-mobile-nav{position:fixed;inset:auto 0 0;z-index:39;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));gap:3px;background:var(--surface-1);border-top:2px solid var(--border-strong)}
+  .quest-mobile-nav a,.quest-mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:46px;font-size:10px;font-weight:700;border-radius:6px}
+  .quest-mobile-nav [aria-current="page"]{background:#ffcf59;color:#292238}
+  :where(div,section):has(> .quest-mobile-nav){padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+}
+.quest-landing{max-width:1200px;margin:auto;padding:36px 24px 64px;width:100%}
+.quest-landing .quest-kicker{font:750 11px/1.5 var(--font-geist-mono),monospace;letter-spacing:.15em;text-transform:uppercase}
+.quest-landing .quest-hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:24px;background:#d8c1f8;color:#292238;border:2px solid #292238;box-shadow:6px 6px #292238;padding:clamp(24px,5vw,58px);border-radius:16px}
+.quest-hero h1{font-size:clamp(3.2rem,7.5vw,6.5rem);font-weight:950;line-height:.93;letter-spacing:-.075em;margin:18px 0}
+.quest-hero h1 em{font-style:normal;text-decoration:underline;text-decoration-color:#ffcf59;text-decoration-thickness:7px;text-underline-offset:5px}
+.quest-hero p{max-width:53ch;line-height:1.65}
+.quest-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.quest-action{display:inline-flex;align-items:center;gap:8px;justify-content:center;border:2px solid #292238;border-radius:8px;box-shadow:3px 3px #292238;background:#ffcf59;color:#292238;font-weight:800;padding:11px 17px;text-decoration:none}
+.quest-action.secondary{background:#fffaf2}
+.quest-action:hover{box-shadow:1px 1px #292238;transform:translate(2px,2px)}
+.quest-mascot{width:100%;max-width:310px;justify-self:center}
+.quest-section{margin-top:48px}
+.quest-section h2{font-size:clamp(1.7rem,3vw,2.6rem);font-weight:850;letter-spacing:-.045em}
+.quest-hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.quest-hub{display:flex;flex-direction:column;overflow:hidden;background:var(--surface-1);border:2px solid var(--border-strong);border-radius:12px;box-shadow:3px 4px var(--border-strong)}
+.quest-hub-banner{display:flex;justify-content:space-between;align-items:center;min-height:105px;padding:18px;color:#292238;border-bottom:2px solid #292238;font:850 28px/1 var(--font-geist-mono),monospace}
+.quest-hub-copy{padding:18px;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.quest-hub-copy h3{font-size:1.25rem;font-weight:850;letter-spacing:-.03em}
+.quest-hub-copy p{color:var(--text-secondary);font-size:.9rem;line-height:1.6}
+.quest-hub-copy a{margin-top:auto}
+@media(max-width:700px){.quest-landing{padding:18px 14px 45px}.quest-landing .quest-hero{grid-template-columns:1fr;padding:22px;gap:16px}.quest-hero h1{font-size:clamp(3rem,11vw,5rem)!important}.quest-mascot{max-width:220px}.quest-hub-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.quest-action:hover{transform:none}}

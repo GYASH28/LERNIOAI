@@ -109,7 +109,7 @@ export function TopBar() {
   const xp = useAppStore((s) => s.xp)
   const streak = useAppStore((s) => s.streak)
   const { pref, setPref } = usePrefs()
-  const isDark = pref.appearance === 'dark'
+  const isDark = pref.appearance === 'dark' || (pref.appearance === 'system' && typeof document !== 'undefined' && document.documentElement.classList.contains('dark'))
 
   const toggleHidden = useCallback(() => setHidden((h) => !h), [])
   const toggleMobile = useCallback(() => setMobileOpen((o) => !o), [])
@@ -133,8 +133,17 @@ export function TopBar() {
 
   return (
     <>
+      <aside className="quest-sidebar" aria-label="Study workspace">
+        <Link className="quest-sidebar-brand" href="/dashboard"><LernioLogoTile className="h-9 w-9" /><span>LERNIO.<small>QUEST STUDIO</small></span></Link>
+        <nav aria-label="Study sections">
+          {[{ title: 'Study', keys: ['dashboard','learn','materials','practice','revision','exams'] }, { title: 'Play & build', keys: ['tutor','labs','coding','planner','analytics'] }, { title: 'Campus', keys: ['community','class','attendance','leaderboard','achievements','notifications','profile'] }].map(group => (
+            <div key={group.title} className="quest-nav-group"><p>{group.title}</p>{NAV_ITEMS.filter(item => group.keys.includes(item.key)).map(item => { const href = routeForView(item.key); const active = isActivePath(pathname, href); return <Link key={item.key} href={href} aria-current={active ? 'page' : undefined} onClick={() => useAppStore.getState().setView(item.key)}><item.icon className="h-4 w-4 shrink-0" />{item.label}</Link> })}</div>
+          ))}
+        </nav>
+        <Link className="quest-sidebar-settings" href="/settings"><Settings className="h-4 w-4" /> Settings</Link>
+      </aside>
       {/* Desktop top bar */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+      <header className="quest-topbar sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
         <div className="flex h-14 items-center gap-3 px-3 sm:px-4">
           {/* Logo + collapse */}
           <Link href="/dashboard" className="flex shrink-0 items-center gap-2">
@@ -143,7 +152,7 @@ export function TopBar() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden flex-1 items-center gap-0.5 md:flex lg:gap-1">
+          <nav className="quest-horizontal-nav hidden flex-1 items-center gap-0.5 md:flex lg:gap-1">
             {primaryItems.map((item) => {
               const href = routeForView(item.key)
               const active = isActivePath(pathname, href)
@@ -285,6 +294,7 @@ export function TopBar() {
         </div>
       </header>
 
+      <nav className="quest-mobile-nav" aria-label="Quick study navigation">{NAV_ITEMS.filter(item => ['dashboard','learn','practice','revision'].includes(item.key)).map(item => { const href = routeForView(item.key); return <Link key={item.key} href={href} aria-current={isActivePath(pathname, href) ? 'page' : undefined} onClick={() => useAppStore.getState().setView(item.key)}><item.icon className="h-5 w-5" />{item.label}</Link> })}<button type="button" aria-expanded={mobileOpen} onClick={toggleMobile}><Menu className="h-5 w-5" />More</button></nav>
       {/* Mobile drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 md:hidden" onClick={() => setMobileOpen(false)}>

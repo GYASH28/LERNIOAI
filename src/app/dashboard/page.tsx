@@ -158,7 +158,7 @@ export default async function DashboardPage() {
         )}
 
         {/* ─── Dynamic Hero with Time-Based Greeting ─── */}
-        <section className={`rounded-xl border border-primary/20 bg-gradient-to-br ${heroGradient} p-5 sm:p-6`}>
+        <section className={`quest-dashboard-hero rounded-xl border border-primary/20 bg-gradient-to-br ${heroGradient} p-5 sm:p-6`}>
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wide text-primary">
@@ -166,7 +166,7 @@ export default async function DashboardPage() {
                 {userDivision && ` · Division ${userDivision}`}
               </p>
               <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-                {greeting}, <span className="gradient-text">{firstName}</span> 👋
+                {greeting}, <span className="quest-name">{firstName}</span>!
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">
                 You have {subjects.length} subjects with {totalResources} curated lectures · ~{Math.round(totalResources * 15 / 60)}h of content
