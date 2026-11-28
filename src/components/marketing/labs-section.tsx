@@ -25,7 +25,7 @@ const LABS = [
   },
 ] as const
 
-export function LabsSection() {
+export function LabsSection({ recovery = false }: { recovery?: boolean } = {}) {
   return (
     <section
       id="labs"
@@ -78,12 +78,12 @@ export function LabsSection() {
         </div>
 
         <div className="mt-6">
-          <Button variant="outline" asChild className="gap-1.5">
+          {!recovery && <Button variant="outline" asChild className="gap-1.5">
             <Link href="/coding">
               Open the Coding Lab
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-          </Button>
+          </Button>}
         </div>
       </div>
     </section>

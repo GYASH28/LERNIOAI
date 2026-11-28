@@ -12,7 +12,7 @@ const FAQS = [
   },
   {
     q: 'Who can create an account?',
-    a: 'Any diploma student with an email address can create an account directly. You do not need an invite code. Academic details such as programme, semester, division and roll number are optional at signup and can be completed later.',
+    a: 'Any diploma student with an email address can create an account directly. You do not need an invite code. Academic details such as programme, semester, division and roll number are required at signup.',
   },
   {
     q: 'How do CRs get access?',

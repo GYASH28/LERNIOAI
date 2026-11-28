@@ -76,7 +76,7 @@ function WorkspacePreview() {
   return (
     <div className="mt-auto w-full max-w-md">
       <div
-        className="rounded-lg border p-4 shadow-sm"
+        className="quest-auth-preview rounded-lg border p-4 shadow-sm"
         style={{
           backgroundColor: 'rgb(30 41 59)',
           borderColor: 'rgb(51 65 85)',
@@ -159,10 +159,10 @@ export function AuthShell({
   className?: string
 }) {
   return (
-    <main className="min-h-dvh bg-background text-foreground">
+    <main className="quest-auth min-h-dvh bg-background text-foreground">
       <div className="grid min-h-dvh xl:grid-cols-[minmax(0,0.92fr)_minmax(380px,560px)]">
         {/* Left brand panel — uses semantic tokens, no hardcoded green/gold */}
-        <aside className="relative hidden overflow-hidden border-r border-border bg-muted/40 p-6 xl:flex xl:flex-col 2xl:p-8">
+        <aside className="quest-auth-art relative hidden overflow-hidden border-r border-border bg-muted/40 p-6 xl:flex xl:flex-col 2xl:p-8">
           <div
             aria-hidden="true"
             className="absolute inset-0 opacity-90"
@@ -194,10 +194,10 @@ export function AuthShell({
 
           <div className="relative z-10 my-10 max-w-xl 2xl:my-14">
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
-              CWIT ready
+              Lernio / Quest Studio
             </p>
             <h2 className="mt-4 text-3xl font-extrabold leading-[1.08] tracking-tight text-foreground 2xl:text-5xl">
-              One account for study, revision, exams, and role access.
+              Your next level starts here.
             </h2>
             <div className="mt-6 grid gap-3 text-sm text-muted-foreground 2xl:mt-8">
               {authHighlights.map(([Icon, text]) => (
@@ -238,7 +238,7 @@ export function AuthShell({
                   {description}
                 </p>
               </div>
-              <div className="rounded-lg border border-border bg-card p-5 shadow-sm sm:p-6">
+              <div className="quest-auth-form rounded-lg border border-border bg-card p-5 shadow-sm sm:p-6">
                 {children}
               </div>
             </div>

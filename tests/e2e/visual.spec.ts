@@ -44,7 +44,7 @@ test('palette switching produces stable, distinct visual output', async ({ page 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/', { waitUntil: 'networkidle' })
   await expect(page.locator('body')).toBeVisible()
-  await expect(page.getByRole('button', { name: /replay intro/i })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /study hard.*play smarter/i })).toBeVisible()
 
   await page.addStyleTag({
     content: `

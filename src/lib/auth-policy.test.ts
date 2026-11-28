@@ -33,6 +33,13 @@ describe('safeCallbackPath', () => {
     expect(safeCallbackPath('https://evil.example/phish')).toBe('/dashboard')
   })
 
+  it('rejects backslash and control-character redirect variants', () => {
+    for (const value of ['/\\evil.example', '/\t/evil.example', '/\n/evil.example']) {
+      expect(safeCallbackPath(value)).toBe('/dashboard')
+      expect(safeAuthRedirect({url:value,baseUrl:'https://lernioai.vercel.app'})).toBe('https://lernioai.vercel.app/dashboard')
+    }
+  })
+
   it('accepts an absolute callback only when it matches the active browser origin', () => {
     expect(
       safeCallbackPath(

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('production login hydrates with strict CSP and shows a real credential error', async ({ page }) => {
+test('production login hydrates with strict CSP and shows a real credential error', async ({ page }, testInfo) => {
   const runtimeErrors: string[] = []
   page.on('pageerror', (error) => runtimeErrors.push(error.message))
   page.on('console', (message) => {
@@ -18,9 +18,13 @@ test('production login hydrates with strict CSP and shows a real credential erro
 
   await expect(page.getByRole('heading', { name: /Sign in to Lernio/ })).toBeVisible()
   await expect(page.locator('html')).not.toHaveClass(/dark/)
-  await page.getByLabel('Email').fill('no-such-student@lernio.invalid')
+  await expect(page.getByRole('button', { name: /^sign in$/i })).toBeEnabled()
+  await page.getByLabel('Email').fill(`no-such-${testInfo.project.name}@lernio.invalid`)
   await page.getByLabel('Password').fill('not-a-real-password')
+  const callback = page.waitForResponse(r => r.url().includes('/api/auth/callback/credentials') && r.request().method() === 'POST')
   await page.getByRole('button', { name: /^sign in$/i }).click()
+  await callback
+  expect(new URL(page.url()).searchParams.has('password')).toBe(false)
 
   // This message is set by the React click handler after NextAuth responds.
   // If inline RSC scripts are blocked or hydration fails, it will never appear.
@@ -36,9 +40,9 @@ test('production landing is navigable without a dark intro takeover or stale ser
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const response = await page.goto('/', { waitUntil: 'domcontentloaded' })
   expect(response?.status()).toBe(200)
-  await expect(page.getByRole('heading', { name: 'One Academic System. Every CWIT Semester.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /study hard.*play smarter/i })).toBeVisible()
   const before = page.url()
-  await page.getByRole('link', { name: /start learning/i }).first().click()
+  await page.locator('#workspace').getByRole('link', { name: /create an account/i }).click()
   await expect(page).toHaveURL(/\/sign-up/)
   expect(before).not.toBe(page.url())
 

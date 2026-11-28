@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import Link from 'next/link'
 import { AlertTriangle, RotateCcw } from 'lucide-react'
 
 /**
@@ -28,7 +29,7 @@ export default function Error({
       <div className="space-y-1.5">
         <h2 className="text-lg font-semibold text-foreground">Something went wrong</h2>
         <p className="text-sm text-muted-foreground max-w-md">
-          An unexpected error occurred. Your progress is safe — try again, or refresh the page
+          An unexpected error occurred. Try again, or refresh the page
           if the problem persists.
         </p>
       </div>
@@ -47,6 +48,7 @@ export default function Error({
           Refresh page
         </button>
       </div>
+      <Link href="/" className="text-sm font-semibold text-primary underline">Return to the study hub</Link>
       {error.digest && (
         <p className="text-xs text-muted-foreground/60 mt-2">Error ID: {error.digest}</p>
       )}

@@ -4,6 +4,7 @@ import { canAttemptDatabase } from '@/lib/db-health'
 import { isDatabaseUnavailableError } from '@/lib/api-error-policy'
 import { isProductionRuntime } from '@/lib/auth-policy'
 import { getCurrentUser } from '@/lib/auth'
+import { isRecoveryMode } from '@/lib/recovery-mode'
 
 /**
  * Readiness probe.
@@ -32,7 +33,7 @@ export async function GET(req: Request) {
   let database: 'ok' | 'unavailable' = 'ok'
 
   try {
-    if (!(await canAttemptDatabase())) {
+    if (!process.env.DATABASE_URL?.trim() || !(await canAttemptDatabase())) {
       database = 'unavailable'
     } else {
       await db.user.findUnique({ where: { id: '__lernio_ready_probe__' }, select: { id: true } })
@@ -55,6 +56,9 @@ export async function GET(req: Request) {
     database === 'unavailable' || productionAuthBroken || productionDemoBroken
       ? 'unavailable'
       : 'ready'
+
+  // In recovery, expose only the minimal dependency readiness result. No sessions or internal configuration details.
+  if (isRecoveryMode()) return NextResponse.json({ ok: overall === 'ready', recovery: true }, { status: overall === 'ready' ? 200 : 503, headers: { 'Cache-Control': 'no-store' } })
 
   // Check auth to see if we should show the detailed report
   let showDetailed = false
