@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('production login hydrates with strict CSP and shows a real credential error', async ({ page }) => {
+test('production login hydrates with strict CSP and shows a real credential error', async ({ page }, testInfo) => {
   const runtimeErrors: string[] = []
   page.on('pageerror', (error) => runtimeErrors.push(error.message))
   page.on('console', (message) => {
@@ -18,9 +18,13 @@ test('production login hydrates with strict CSP and shows a real credential erro
 
   await expect(page.getByRole('heading', { name: /Sign in to Lernio/ })).toBeVisible()
   await expect(page.locator('html')).not.toHaveClass(/dark/)
-  await page.getByLabel('Email').fill('no-such-student@lernio.invalid')
+  await expect(page.getByRole('button', { name: /^sign in$/i })).toBeEnabled()
+  await page.getByLabel('Email').fill(`no-such-${testInfo.project.name}@lernio.invalid`)
   await page.getByLabel('Password').fill('not-a-real-password')
+  const callback = page.waitForResponse(r => r.url().includes('/api/auth/callback/credentials') && r.request().method() === 'POST')
   await page.getByRole('button', { name: /^sign in$/i }).click()
+  await callback
+  expect(new URL(page.url()).searchParams.has('password')).toBe(false)
 
   // This message is set by the React click handler after NextAuth responds.
   // If inline RSC scripts are blocked or hydration fails, it will never appear.

@@ -93,6 +93,7 @@ function isActivePath(pathname: string, href: string) {
 const DOCK_KEYS: ViewKey[] = ['dashboard','learn','materials','practice','revision','exams','tutor','labs','coding','planner']
 const DOCK_TONES = ['#ffcf59','#c6e7ac','#e2c9ff','#ffb9d0','#a9dcf5','#f7dca0','#d9c3fa','#b8e8d5','#ffbd91','#c1d5ff']
 const MOBILE_KEYS: ViewKey[] = ['dashboard','learn','practice','tutor']
+const DESCRIPTIONS: Partial<Record<ViewKey,string>> = {learn:'Explore your curriculum, one unit at a time.',materials:'Your textbooks, notes and curated study resources.',practice:'Train your skills with questions and feedback.',revision:'Recall, repeat and remember.',exams:'Prepare with timed tests and exam practice.',tutor:'Ask questions and work through difficult concepts.',labs:'Experiment, explore and learn by doing.',coding:'Build your programming skills hands-on.',planner:'Organise your next study sessions.',analytics:'See your progress and find your next focus.',class:'Connect with your classroom.',attendance:'Keep track of your attendance.',community:'Learn together.',leaderboard:'Celebrate learning progress.',achievements:'See your milestones.',notifications:'Stay up to date.',profile:'Manage your student profile.'}
 
 export function TopBar() {
   const pathname = usePathname() || '/'
@@ -122,6 +123,7 @@ export function TopBar() {
         </div>
       </div>
     </header>
+    {current && current.key !== "dashboard" && pathname === routeForView(current.key) && <div className="quest-workspace-strip" style={{"--quest-route-tone": DOCK_TONES[Math.max(0, DOCK_KEYS.indexOf(current.key)) % DOCK_TONES.length]} as React.CSSProperties}><span className="quest-workspace-icon"><current.icon /></span><div><p className="quest-strip-kicker">LERNIO / {current.label.toUpperCase()}</p><p className="quest-strip-copy">{DESCRIPTIONS[current.key]}</p></div><button className="quest-strip-apps" onClick={()=>setLauncherOpen(true)}>All apps <Menu className="h-4 w-4"/></button></div>}
     <nav className="quest-dock" aria-label="Lernio application dock">
       {DOCK_KEYS.map((key, i) => {
         const item = NAV_ITEMS.find(n => n.key === key)!

@@ -1,7 +1,10 @@
 'use client'
 
+import { useAuthHydrated } from '@/components/auth/use-auth-hydrated'
+
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
+import { signIn } from 'next-auth/react'
 import type { FormEvent } from 'react'
 import { LockKeyhole, LogIn, Mail } from 'lucide-react'
 import {
@@ -41,6 +44,8 @@ export default function SignInPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [statusMessage, setStatusMessage] = useState('')
+  const hydrated = useAuthHydrated()
+  const pending = useRef(false)
   const [submitting, setSubmitting] = useState(false)
   const [notice, setNotice] = useState<{ status: string | null; error: string | null }>({ status: null, error: null })
 
@@ -56,6 +61,11 @@ export default function SignInPage() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (!hydrated || pending.current) return
+    const fields = new FormData(event.currentTarget)
+    const submittedEmail = String(fields.get('email') ?? '').trim()
+    const submittedPassword = String(fields.get('password') ?? '')
+    pending.current = true
     setSubmitting(true)
     setError(null)
     setStatusMessage('Checking your account...')
@@ -69,10 +79,9 @@ export default function SignInPage() {
       )
       const callbackUrl = new URL(callbackPath, window.location.origin).toString()
 
-      const { signIn } = await import('next-auth/react')
       const result = await signIn('credentials', {
-        email: email.trim(),
-        password,
+        email: submittedEmail,
+        password: submittedPassword,
         redirect: false,
         callbackUrl,
       })
@@ -86,7 +95,7 @@ export default function SignInPage() {
       // Do not trust result.url here. NextAuth builds that absolute URL from
       // NEXTAUTH_URL, and a stale deployment hostname previously sent students
       // to a dead Vercel domain after a successful password check.
-      const verifiedSession = await confirmBrowserSession(email)
+      const verifiedSession = await confirmBrowserSession(submittedEmail)
       if (!verifiedSession) {
         setError('The session could not be confirmed on this browser. Check your connection and try again.')
         return
@@ -102,6 +111,7 @@ export default function SignInPage() {
     } catch {
       setError('Sign in failed. Please try again.')
     } finally {
+      pending.current = false
       setSubmitting(false)
       setStatusMessage('')
     }
@@ -118,7 +128,8 @@ export default function SignInPage() {
       backHref="/"
       backLabel="Intro"
     >
-      <form onSubmit={submit} className="space-y-4">
+      <form method="post" onSubmit={submit} className="space-y-4" aria-busy={!hydrated || submitting}>
+        <fieldset disabled={!hydrated || submitting} className="space-y-4">
         <label className="block">
           <Label htmlFor="email" className="text-sm font-semibold text-foreground">
             Email
@@ -133,6 +144,8 @@ export default function SignInPage() {
               onChange={(event) => setEmail(event.target.value)}
               placeholder="student@lernio.ai"
               autoComplete="email"
+              autoCapitalize="none"
+              spellCheck={false}
               required
               className={`${authInputClass} pl-10`}
             />
@@ -165,21 +178,22 @@ export default function SignInPage() {
         </div>
 
         {visibleError ? (
-          <p className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm font-semibold text-destructive">
+          <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm font-semibold text-destructive">
             {visibleError}
           </p>
         ) : null}
 
         {visibleStatus ? (
-          <p className="rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-sm font-semibold text-primary">
+          <p role="status" className="rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-sm font-semibold text-primary">
             {visibleStatus}
           </p>
         ) : null}
 
-        <Button type="submit" className={`w-full ${authPrimaryButtonClass}`} disabled={submitting}>
+        <Button type="submit" className={`w-full ${authPrimaryButtonClass}`} disabled={!hydrated || submitting}>
           <LogIn className="h-4 w-4" />
           {submitting ? 'Signing in...' : 'Sign in'}
         </Button>
+        </fieldset>
       </form>
 
       <p className="mt-6 text-center text-sm text-muted-foreground">

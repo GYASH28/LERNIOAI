@@ -67,3 +67,39 @@
 .quest-launchpad-grid a span{display:grid;place-items:center;width:52px;height:52px;border:1.5px solid #292238;color:#292238;border-radius:14px;box-shadow:2px 2px #292238}
 @media(max-width:800px){.quest-dock{gap:4px;padding:7px 9px 8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));border-radius:17px}.quest-dock-item:not(.quest-dock-mobile){display:none}.quest-dock-mobile{min-width:46px;min-height:55px}.quest-dock-icon{width:37px;height:37px;border-radius:10px}.quest-dock-icon svg{width:20px;height:20px}.quest-dock-label{display:block}.quest-dock-tooltip{display:none}.quest-menubar{padding:5px 11px}.quest-current{max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.quest-dock-divider{height:32px}.quest-launchpad-grid{gap:6px}}
 @media(prefers-reduced-motion:reduce){.quest-dock-icon,.quest-dock-item:hover .quest-dock-icon{transform:none!important;transition:none}}
+
+/* Shared full-app treatment: actual lesson pages, study tools, accounts and campus modules. */
+:root[data-palette="aurora"] {--topbar-height:58px;--subject-data-structures:#9c6a15;--subject-cpp:#6942ab;--subject-microprocessor:#b7356c}
+:root[data-palette="aurora"].dark {--subject-data-structures:#ffcf59;--subject-cpp:#d9c3fa;--subject-microprocessor:#ffb9d0}
+:root[data-palette="aurora"] :where(main .surface-panel,main .surface-elevated,main .quest-card){border:1px solid var(--border-strong);border-radius:12px;box-shadow:var(--shadow-1)}
+:root[data-palette="aurora"]:not([data-surface="flat"]) :where(main .surface-panel,main .quest-card){box-shadow:2px 3px 0 color-mix(in srgb,var(--border-strong) 50%,transparent)}
+:root[data-palette="aurora"] :where(main [data-slot="card-title"],main h2){letter-spacing:-.025em}
+:root[data-palette="aurora"] :where(main h1){letter-spacing:-.048em;font-weight:850}
+:root[data-palette="aurora"] :where(main [data-slot="button"]):not([data-variant="ghost"]):not([data-variant="link"]){border-radius:8px}
+:root[data-palette="aurora"] :where(main [data-slot="input"],main [data-slot="textarea"],main [data-slot="select-trigger"]){border-color:var(--border-default)}
+.quest-workspace-strip{width:min(calc(100% - 32px),82rem);margin:14px auto 0;display:flex;gap:12px;align-items:center;padding:12px 16px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-1);box-shadow:2px 3px 0 var(--border-default)}
+.quest-workspace-icon{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid #292238;border-radius:11px;background:var(--quest-route-tone,#d9c3fa);color:#292238;flex:none}
+.quest-strip-kicker{font:750 10px/1.4 var(--font-geist-mono),monospace;letter-spacing:.1em;color:var(--text-secondary)}
+.quest-strip-copy{font-weight:700;font-size:clamp(.8rem,1.7vw,1rem);line-height:1.4}
+.quest-strip-apps{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;white-space:nowrap;padding:7px 10px;border:1px solid var(--border-default);border-radius:7px}
+.quest-curriculum-hero{background:var(--brand-soft);border-bottom:1px solid var(--border-strong)}
+.quest-curriculum-hero h1{font-size:clamp(1.8rem,4vw,3.3rem);font-weight:850;letter-spacing:-.06em}
+.quest-subject-tile{border-color:var(--border-strong);box-shadow:2px 3px 0 var(--border-default);transition:transform 150ms,box-shadow 150ms}
+.quest-subject-tile:hover{transform:translateY(-2px);box-shadow:3px 5px 0 var(--border-default)}
+.quest-auth-art>div:first-child{background:#d9c3fa!important;opacity:1}
+.quest-auth-art{color:#292238;border-right:2px solid #292238}
+.quest-auth-art .text-foreground,.quest-auth-art .text-primary,.quest-auth-art .text-muted-foreground{color:#292238}
+.quest-auth-form{border:1.5px solid var(--border-strong);box-shadow:4px 5px 0 var(--border-strong)}
+.quest-auth-preview{box-shadow:4px 5px 0 #292238!important}
+.quest-auth h1{font-weight:900;letter-spacing:-.05em}
+.quest-auth input{font-size:16px;min-height:46px}
+.quest-auth button[type="submit"]{min-height:46px;border:1.5px solid #292238;background:#ffcf59;color:#292238;font-weight:800;box-shadow:2px 3px 0 #292238}
+.quest-auth button[type="submit"]:hover:enabled{background:#ffe19a}
+.quest-auth button[type="submit"]:disabled{opacity:.65}
+.quest-auth fieldset{min-inline-size:0;border:0;padding:0;margin:0}
+.quest-dashboard-hero .bg-background\/80{background:#fff8e6;color:#292238}
+body:has(.quest-dock) button[aria-label="Open LEO copilot"],body:has(.quest-dock) button[aria-label="Open focus timer"]{bottom:calc(94px + env(safe-area-inset-bottom,0px))!important}
+body:has(.quest-dock) .premium-reader__left,body:has(.quest-dock) .premium-reader__right{max-height:calc(100dvh - 175px)}
+:root[data-low-power="true"] .quest-dock{backdrop-filter:none;background:var(--surface-1)}
+@media(max-width:600px){.quest-workspace-strip{margin-top:9px;padding:9px 11px;gap:9px}.quest-workspace-icon{width:37px;height:37px}.quest-strip-apps{padding:6px;font-size:0}.quest-strip-apps svg{width:17px;height:17px}.quest-current{max-width:80px}.quest-menubar{gap:6px}.quest-dock{max-width:calc(100vw - 14px)}.quest-auth-form{box-shadow:2px 3px 0 var(--border-strong)}}
+@media(prefers-reduced-motion:reduce){.quest-subject-tile:hover{transform:none}}

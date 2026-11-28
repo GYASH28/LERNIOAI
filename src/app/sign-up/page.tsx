@@ -1,5 +1,7 @@
 'use client'
 
+import { useAuthHydrated } from '@/components/auth/use-auth-hydrated'
+
 import Link from 'next/link'
 import { useState } from 'react'
 import type { ChangeEvent, FormEvent, ReactNode } from 'react'
@@ -72,6 +74,7 @@ export default function SignUpPage() {
   const [form, setForm] = useState(initialForm)
   const [showAcademic] = useState(true) // Always visible — academic details are mandatory
   const [showInvite, setShowInvite] = useState(false)
+  const hydrated = useAuthHydrated()
   const [submitting, setSubmitting] = useState(false)
   const [statusMessage, setStatusMessage] = useState('')
   const [error, setError] = useState('')
@@ -96,6 +99,7 @@ export default function SignUpPage() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (!hydrated || submitting) return
     const validation = validate()
     if (validation) {
       setError(validation)
@@ -177,7 +181,7 @@ export default function SignUpPage() {
       backLabel="Intro"
       className="max-w-2xl"
     >
-      <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+      <form method="post" onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
         <Field label="Full name" className="sm:col-span-2">
           <Input
             name="name"
@@ -330,7 +334,7 @@ export default function SignUpPage() {
           </p>
         ) : null}
 
-        <Button type="submit" className={`w-full sm:col-span-2 ${authPrimaryButtonClass}`} disabled={submitting}>
+        <Button type="submit" className={`w-full sm:col-span-2 ${authPrimaryButtonClass}`} disabled={!hydrated || submitting}>
           <UserPlus className="h-4 w-4" />
           {submitting ? 'Creating profile...' : 'Create profile'}
         </Button>

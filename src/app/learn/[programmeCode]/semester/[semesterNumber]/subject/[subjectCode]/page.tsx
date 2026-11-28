@@ -60,9 +60,9 @@ export default async function SubjectLearningPage({
     : subject.units.reduce((sum, u) => sum + u.lessons.length, 0)
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="quest-curriculum min-h-screen bg-background text-foreground">
       {/* ─── Hero ─── */}
-      <section className="border-b border-border/70 bg-muted/30">
+      <section className="quest-curriculum-hero border-b border-border/70 bg-muted/30">
         <div className="mx-auto max-w-6xl px-5 py-6 sm:px-6 lg:px-8">
           <Link href={semesterHref} className="inline-flex w-fit items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
             <ArrowLeft className="h-4 w-4" />
