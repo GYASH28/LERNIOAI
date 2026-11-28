@@ -43,6 +43,9 @@ export function safeCallbackPath(
   allowedOrigin?: string,
 ): string {
   if (!value) return fallback
+  // Browsers normalize backslashes and ASCII control characters in URL paths.
+  // Reject them before accepting an apparently relative callback.
+  if (/[\\\u0000-\u001f\u007f]/.test(value)) return fallback
   if (value.startsWith('/') && !value.startsWith('//')) return value
   try {
     const parsed = new URL(value)
@@ -122,6 +125,7 @@ export function safeAuthRedirect(input: {
     if (origin) trustedOrigins.add(origin)
   }
 
+  if (/[\\\u0000-\u001f\u007f]/.test(input.url)) return `${fallbackOrigin}/dashboard`
   if (input.url.startsWith('/') && !input.url.startsWith('//')) {
     return `${fallbackOrigin}${input.url}`
   }

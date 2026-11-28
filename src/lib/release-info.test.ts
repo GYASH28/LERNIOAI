@@ -9,7 +9,11 @@ describe('public deployment metadata', () => {
       .toEqual({ app: 'lernio', revision, stage: 'production' })
   })
 
-  it('fails closed when Vercel system revision is unavailable or invalid', () => {
+  it('reports the Render git revision using the same public response shape', () => {
+    expect(getReleaseInfo({ RENDER: 'true', RENDER_GIT_COMMIT: revision })).toEqual({ app: 'lernio', revision, stage: 'production' })
+  })
+
+  it('fails closed when system revision is unavailable or invalid', () => {
     expect(getReleaseInfo({ NODE_ENV: 'production' }).revision).toBeNull()
     expect(getReleaseInfo({ VERCEL_GIT_COMMIT_SHA: 'bad', VERCEL_ENV: 'preview' }))
       .toEqual({ app: 'lernio', revision: null, stage: 'preview' })
