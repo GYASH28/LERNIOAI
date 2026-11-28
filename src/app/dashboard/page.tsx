@@ -46,6 +46,8 @@ export default async function DashboardPage() {
   } | null = null
   let todaySlots: Array<{ id: string; subjectName: string | null; startTime: string; endTime: string; room: string | null; isBreak: boolean }> = []
   let attendancePct: number | null = null
+  let minutesToday: number | null = null
+  const subjectProgress = new Map<string, { completed: number; total: number }>()
 
   try {
     const dbUser = await db.user.findUnique({
@@ -112,6 +114,22 @@ export default async function DashboardPage() {
   } catch {
     // DB unavailable — use defaults
   }
+
+  // Use real activity rather than presenting resource counts as completed study.
+  try {
+    const todayStart = new Date()
+    todayStart.setHours(0, 0, 0, 0)
+    const time = await db.studySession.aggregate({ where: { userId: user.id, startedAt: { gte: todayStart } }, _sum: { durationMins: true } })
+    minutesToday = time._sum.durationMins ?? 0
+    const catalog = await db.subject.findMany({
+      where: { semester: { number: userSemester || 3 } },
+      select: { code: true, units: { select: { lessons: { select: { id: true, completions: { where: { userId: user.id, completedAt: { not: null } }, select: { id: true }, take: 1 } } } } } },
+    })
+    for (const subject of catalog) {
+      const lessons = subject.units.flatMap(unit => unit.lessons)
+      if (lessons.length) subjectProgress.set(subject.code, { completed: lessons.filter(lesson => lesson.completions.length > 0).length, total: lessons.length })
+    }
+  } catch { /* Leave progress unavailable rather than manufacture completion. */ }
 
   const programmeCode = userDept === 'DCIOT' ? 'DCIOT' : 'DCOMP'
   const semesterNumber = userSemester || 3
@@ -308,9 +326,10 @@ export default async function DashboardPage() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {subjects.slice(0, 6).map((subject) => {
-              const subjectCode = subject.code
+              const subjectCode = programmeCode === 'DCIOT' && subject.alternateCode ? subject.alternateCode : subject.code
               const subjectHref = `/learn/${programmeCode}/semester/${semesterNumber}/subject/${subjectCode}`
-              const progress = Math.min(subject.resources.length * 10, 100)
+              const recorded = subjectProgress.get(subjectCode) ?? subjectProgress.get(subject.code)
+              const progress = recorded ? Math.round(recorded.completed / recorded.total * 100) : null
               const estimatedMins = subject.resources.length * 15
               return (
                 <Link
@@ -322,8 +341,8 @@ export default async function DashboardPage() {
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-semibold uppercase text-muted-foreground">{subjectCode}</span>
                     <div className="flex items-center gap-1">
-                      <span className="text-[10px] font-bold text-muted-foreground">{progress}%</span>
-                      <ProgressRing value={progress} size={36} label="" />
+                      <span className="text-[10px] font-bold text-muted-foreground">{progress === null ? "Not tracked" : `${progress}%`}</span>
+                      {progress !== null && <ProgressRing value={progress} size={36} label="" />}
                     </div>
                   </div>
                   <h3 className="mt-1 truncate text-sm font-semibold">{subject.name}</h3>
@@ -348,9 +367,9 @@ export default async function DashboardPage() {
               <h3 className="text-sm font-semibold">Today&apos;s Goal</h3>
             </div>
             <p className="mt-3 text-3xl font-bold count-up">{dailyMins} min</p>
-            <p className="text-xs text-muted-foreground">Study {dailyMins} minutes today to maintain your streak</p>
+            <p className="text-xs text-muted-foreground">{minutesToday === null ? 'Study time unavailable' : `${minutesToday} of ${dailyMins} minutes recorded today`}</p>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
-              <div className="h-full bg-gradient-to-r from-primary to-violet-500 transition-all duration-500" style={{ width: '0%' }} />
+              <div className="h-full bg-gradient-to-r from-primary to-violet-500 transition-all duration-500" style={{ width: `${minutesToday === null ? 0 : Math.min(100, Math.round(minutesToday / dailyMins * 100))}%` }} />
             </div>
           </div>
         </section>

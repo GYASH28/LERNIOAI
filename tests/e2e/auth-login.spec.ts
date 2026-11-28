@@ -42,6 +42,16 @@ test('new student registration and credential sign-in keep an authenticated sess
   const currentUrl = new URL(page.url())
   expect(currentUrl.pathname).toBe('/materials')
 
+  const dock = page.getByRole('navigation', { name: 'Lernio application dock' })
+  await expect(dock).toBeVisible()
+  await expect(page.locator('.quest-sidebar')).toHaveCount(0)
+  await dock.getByRole('button', { name: 'Open all apps' }).click()
+  const launchpad = page.getByRole('dialog', { name: 'Launchpad' })
+  await expect(launchpad).toBeVisible()
+  await expect(launchpad.getByRole('link', { name: 'Revision' })).toHaveAttribute('href', '/revision')
+  await page.keyboard.press('Escape')
+  await expect(launchpad).not.toBeVisible()
+
   const profile = await page.request.get('/api/user', {
     failOnStatusCode: false,
   })
