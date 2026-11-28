@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { getCurrentUser } from '@/lib/auth'
 import { PublicHeader } from '@/components/marketing/public-header'
 import { PublicFooter } from '@/components/marketing/public-footer'
+import { FAQ } from '@/components/marketing/faq'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { alternates: { canonical: '/' } }
@@ -43,7 +44,8 @@ export default async function LandingPage() {
         <section className="quest-section" id="study-hubs"><div className="quest-kicker">No account required · Separate study sites</div><h2>Choose your next quest.</h2><div className="quest-hub-grid">
           {hubs.map(hub => <article className="quest-hub" key={hub.code}><div className="quest-hub-banner" style={{ background: hub.color }}><span>{hub.code}</span><span aria-hidden="true">↗</span></div><div className="quest-hub-copy"><div className="quest-kicker">{hub.subject}</div><h3>{hub.title}</h3><p>{hub.description}</p><a href={hub.href} className="quest-action secondary">Open study hub →</a></div></article>)}
         </div></section>
-        <section className="quest-section"><div className="quest-kicker">Your personalised workspace</div><h2>Build a study routine that sticks.</h2><p className="mt-3 max-w-2xl text-muted-foreground">Sign in to access your curriculum, personal progress, AI tutor, planner, flashcards, practice tests and campus tools. The standalone study hubs remain separate from your Lernio account.</p><div className="quest-actions"><Link className="quest-action" href={user ? '/dashboard' : '/sign-up'}>{user ? 'Go to dashboard' : 'Create an account'} →</Link></div></section>
+        <section className="quest-section" id="workspace"><div className="quest-kicker">Your personalised workspace</div><h2>Build a study routine that sticks.</h2><p className="mt-3 max-w-2xl text-muted-foreground">Sign in to access your curriculum, personal progress, AI tutor, planner, flashcards, practice tests and campus tools. The standalone study hubs remain separate from your Lernio account.</p><div className="quest-actions"><Link className="quest-action" href={user ? '/dashboard' : '/sign-up'}>{user ? 'Go to dashboard' : 'Create an account'} →</Link></div></section>
+        <FAQ />
       </main>
       <PublicFooter />
     </div>
