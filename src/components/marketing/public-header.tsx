@@ -20,13 +20,14 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
+  { label: 'Lernio features', href: '/#lernio-features' },
   { label: 'Study hubs', href: '/#study-hubs' },
   { label: 'Workspace', href: '/#workspace' },
   { label: 'FAQ', href: '/#faq' },
 ]
 
 const TABLET_NAV_ITEMS = NAV_ITEMS.filter((item) =>
-  ['Study hubs', 'Workspace'].includes(item.label),
+  ['Lernio features', 'Workspace'].includes(item.label),
 )
 
 export function PublicHeader({ isAuthenticated = false, recovery = false }: { isAuthenticated?: boolean; recovery?: boolean }) {
@@ -40,8 +41,8 @@ export function PublicHeader({ isAuthenticated = false, recovery = false }: { is
     }
   }, [mobileOpen])
 
-  const primaryHref = recovery ? '/#study-hubs' : isAuthenticated ? '/dashboard' : '/sign-up'
-  const primaryLabel = recovery ? 'Study hubs' : isAuthenticated ? 'Open dashboard' : 'Start learning'
+  const primaryHref = recovery ? '/#lernio-features' : isAuthenticated ? '/dashboard' : '/sign-up'
+  const primaryLabel = recovery ? 'Explore Lernio' : isAuthenticated ? 'Open dashboard' : 'Start learning'
 
   return (
     <header

@@ -4,6 +4,15 @@ import { getCurrentUser } from '@/lib/auth'
 import { PublicHeader } from '@/components/marketing/public-header'
 import { PublicFooter } from '@/components/marketing/public-footer'
 import { FAQ } from '@/components/marketing/faq'
+import { AcademicIntelligenceOS } from '@/components/marketing/academic-intelligence-os'
+import { LearningPath } from '@/components/marketing/learning-path'
+import { LearningModesDemo } from '@/components/marketing/learning-modes-demo'
+import { TutorDemo } from '@/components/marketing/tutor-demo'
+import { ExamRevisionDemo } from '@/components/marketing/exam-revision-demo'
+import { LabsSection } from '@/components/marketing/labs-section'
+import { CampusSection } from '@/components/marketing/campus-section'
+import { RolesSection } from '@/components/marketing/roles-section'
+import { TrustSection } from '@/components/marketing/trust-section'
 import { isRecoveryMode } from '@/lib/recovery-mode'
 
 export const dynamic = 'force-dynamic'
@@ -22,12 +31,12 @@ export default async function LandingPage() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <PublicHeader isAuthenticated={!!user} recovery={recovery} />
       <main className="quest-landing flex-1">
-        <div className="quest-kicker mb-4">Lernio AI / Diploma engineering / Study arcade</div>
-        {recovery && <p role="status" className="mb-5 rounded-lg border border-border bg-card p-4 text-sm font-semibold">Recovery mode: the free study hubs are available. Personal accounts and AI features are temporarily offline while we reconnect the original database.</p>}
+        <div className="quest-kicker mb-4">Lernio AI / Diploma engineering / Learning OS</div>
+        {recovery && <p role="status" className="mb-5 rounded-lg border border-border bg-card p-4 text-sm font-semibold">Lernio account access is temporarily offline while we reconnect the existing database. The product demonstrations below are examples, not live account data. Additional study websites remain available.</p>}
         <section className="quest-hero">
           <div><span className="quest-kicker">Issue 01 · Your next level</span><h1>Study hard.<br /><em>Play smarter.</em></h1>
             <p>One workspace for learning, practice, exams and revision. Understand the difficult stuff, build real skills and make your study sessions count.</p>
-            <div className="quest-actions">{!recovery && <Link className="quest-action" href={user ? '/dashboard' : '/sign-in'}>{user ? 'Open my dashboard' : 'Sign in to Lernio'} →</Link>}<a className="quest-action secondary" href="#study-hubs">Explore free study hubs</a></div>
+            <div className="quest-actions">{!recovery && <Link className="quest-action" href={user ? '/dashboard' : '/sign-in'}>{user ? 'Open my dashboard' : 'Sign in to Lernio'} →</Link>}<a className="quest-action secondary" href="#lernio-features">Explore Lernio</a></div>
           </div>
           <svg className="quest-mascot" viewBox="0 0 320 280" role="img" aria-label="A cheerful illustrated study robot holding a pencil">
             <path d="M20 226h280M66 249h184" stroke="#292238" strokeWidth="3" strokeLinecap="round" opacity=".3"/>
@@ -44,7 +53,19 @@ export default async function LandingPage() {
             <path d="M30 100h31v27H30z" fill="#ffb9d0" stroke="#292238" strokeWidth="3" transform="rotate(-10 45 114)"/><path d="M38 108l7 8 10-14" fill="none" stroke="#292238" strokeWidth="3"/>
           </svg>
         </section>
-        <section className="quest-section" id="study-hubs"><div className="quest-kicker">No account required · Separate study sites</div><h2>Choose your next quest.</h2><div className="quest-hub-grid">
+        <div id="lernio-features" className="quest-original-features">
+          {recovery && <p className="quest-kicker pt-8">Original Lernio product overview · illustrative demonstrations</p>}
+          <AcademicIntelligenceOS />
+          <LearningPath />
+          <LearningModesDemo />
+          <TutorDemo />
+          <ExamRevisionDemo />
+          <LabsSection recovery={recovery} />
+          <CampusSection />
+          <RolesSection />
+          <TrustSection />
+        </div>
+        <section className="quest-section" id="study-hubs"><div className="quest-kicker">Optional external resources · No account required</div><h2>Extra study playgrounds.</h2><div className="quest-hub-grid">
           {hubs.map(hub => <article className="quest-hub" key={hub.code}><div className="quest-hub-banner" style={{ background: hub.color }}><span>{hub.code}</span><span aria-hidden="true">↗</span></div><div className="quest-hub-copy"><div className="quest-kicker">{hub.subject}</div><h3>{hub.title}</h3><p>{hub.description}</p><a href={hub.href} className="quest-action secondary">Open study hub →</a></div></article>)}
         </div></section>
         <section className="quest-section" id="workspace"><div className="quest-kicker">Your personalised workspace</div><h2>Build a study routine that sticks.</h2><p className="mt-3 max-w-2xl text-muted-foreground">Sign in to access your curriculum, personal progress, AI tutor, planner, flashcards, practice tests and campus tools. The standalone study hubs remain separate from your Lernio account.</p><div className="quest-actions">{recovery ? <p className="text-sm text-muted-foreground">Account access will return after the database connection is restored.</p> : <Link className="quest-action" href={user ? '/dashboard' : '/sign-up'}>{user ? 'Go to dashboard' : 'Create an account'} →</Link>}</div></section>

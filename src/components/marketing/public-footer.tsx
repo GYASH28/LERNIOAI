@@ -87,7 +87,7 @@ export function PublicFooter({ recovery = false }: { recovery?: boolean } = {}) 
             </a>
           </div>
 
-          {recovery ? <><FooterNav label="Study" links={[{ label: 'Free study hubs', href: '/#study-hubs' }]} /><FooterNav label="Workspace" links={[{ label: 'Recovery status', href: '/#workspace' }]} /><FooterNav label="Information" links={ACCOUNT_LINKS.filter(link => ['/privacy', '/terms'].includes(link.href))} /></> : <><FooterNav label="Study" links={STUDY_LINKS} /><FooterNav label="Workspace" links={WORKSPACE_LINKS} /><FooterNav label="Account" links={ACCOUNT_LINKS} /></>}
+          {recovery ? <><FooterNav label="Study" links={[{ label: 'Lernio features', href: '/#lernio-features' }, { label: 'Extra study hubs', href: '/#study-hubs' }]} /><FooterNav label="Workspace" links={[{ label: 'Recovery status', href: '/#workspace' }]} /><FooterNav label="Information" links={ACCOUNT_LINKS.filter(link => ['/privacy', '/terms'].includes(link.href))} /></> : <><FooterNav label="Study" links={STUDY_LINKS} /><FooterNav label="Workspace" links={WORKSPACE_LINKS} /><FooterNav label="Account" links={ACCOUNT_LINKS} /></>}
         </div>
 
         <div className="mt-10 border-t border-border pt-6">

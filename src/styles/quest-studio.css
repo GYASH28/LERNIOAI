@@ -103,3 +103,11 @@ body:has(.quest-dock) .premium-reader__left,body:has(.quest-dock) .premium-reade
 :root[data-low-power="true"] .quest-dock{backdrop-filter:none;background:var(--surface-1)}
 @media(max-width:600px){.quest-workspace-strip{margin-top:9px;padding:9px 11px;gap:9px}.quest-workspace-icon{width:37px;height:37px}.quest-strip-apps{padding:6px;font-size:0}.quest-strip-apps svg{width:17px;height:17px}.quest-current{max-width:80px}.quest-menubar{gap:6px}.quest-dock{max-width:calc(100vw - 14px)}.quest-auth-form{box-shadow:2px 3px 0 var(--border-strong)}}
 @media(prefers-reduced-motion:reduce){.quest-subject-tile:hover{transform:none}}
+
+/* Keep the original product demonstrations, in the updated paper-and-ink system. */
+.quest-original-features .marketing-section{padding:clamp(30px,5vw,62px) 0;border-bottom:1px solid var(--border-default)}
+.quest-original-features .marketing-container{max-width:100%;padding-inline:0}
+.quest-original-features .marketing-h2{font-weight:850;letter-spacing:-.05em}
+.quest-original-features .marketing-eyebrow{font-weight:800;letter-spacing:.1em;color:var(--text-secondary)}
+.quest-original-features :where(.surface-panel,.surface-elevated,[data-slot="card"]){border:1px solid var(--border-strong);box-shadow:2px 3px 0 var(--border-default)}
+.quest-original-features [id],#workspace,#study-hubs,#faq{scroll-margin-top:80px}

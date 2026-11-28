@@ -10,7 +10,8 @@ describe('Render recovery boundary', () => {
   it('only allows exact read-only liveness and release probes', () => {
     expect(isRecoveryProbe('/api/health','GET')).toBe(true)
     expect(isRecoveryProbe('/api/release','HEAD')).toBe(true)
-    for (const path of ['/api/ready','/api/user','/api/auth/session','/api/release/private']) expect(isRecoveryProbe(path,'GET')).toBe(false)
+    expect(isRecoveryProbe('/api/ready','GET')).toBe(true)
+    for (const path of ['/api/user','/api/auth/session','/api/release/private']) expect(isRecoveryProbe(path,'GET')).toBe(false)
     expect(isRecoveryProbe('/api/health','POST')).toBe(false)
   })
 })

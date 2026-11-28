@@ -6,5 +6,5 @@ export function isRecoveryMode(env: { LERNIO_RECOVERY_MODE?: string; RENDER?: st
 
 /** Only these read-only probes are intentionally exposed during recovery. */
 export function isRecoveryProbe(path: string, method: string): boolean {
-  return (method === 'GET' || method === 'HEAD') && (path === '/api/health' || path === '/api/release')
+  return (method === 'GET' || method === 'HEAD') && (path === '/api/health' || path === '/api/release' || path === '/api/ready')
 }
