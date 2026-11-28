@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import Link from 'next/link'
 import { AlertTriangle, RotateCcw } from 'lucide-react'
 
 /**
@@ -47,7 +48,7 @@ export default function Error({
           Refresh page
         </button>
       </div>
-      <a href="/" className="text-sm font-semibold text-primary underline">Return to the study hub</a>
+      <Link href="/" className="text-sm font-semibold text-primary underline">Return to the study hub</Link>
       {error.digest && (
         <p className="text-xs text-muted-foreground/60 mt-2">Error ID: {error.digest}</p>
       )}

@@ -6,3 +6,6 @@ This branch preserves the original database schema and learning routes. It updat
 3. Back up the existing database, review pending migrations and apply with npm run db:migrate:deploy. Only seed an explicitly verified empty database.
 4. Run npm ci, npm run check, npm run build and production browser smoke tests (signup, login, signout, notes, quiz, tutor, persistence and mobile navigation).
 5. Deploy the validated commit, then verify production HTTP responses and runtime logs. If validation fails, leave main untouched.
+
+## Render recovery deployment
+Run as a Node web service, not a static export. Build: npm ci && npm run build. Start: npx next start -H 0.0.0.0 -p "$PORT". Set LERNIO_RECOVERY_MODE=true and LERNIO_DEMO_MODE=false while account infrastructure is unavailable. Set NEXTAUTH_URL and LERNIO_APP_URL to the assigned Render origin. After adding the original database connection and a strong NEXTAUTH_SECRET securely in the Render dashboard, verify the database and review migrations, then set LERNIO_RECOVERY_MODE=false. The application also automatically fails closed on Render if either required credential is missing. GROQ_API_KEY is needed for AI. Desktop navigation now uses a floating macOS-inspired dock and accessible all-apps launchpad instead of a sidebar.
