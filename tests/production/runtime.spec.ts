@@ -36,9 +36,9 @@ test('production landing is navigable without a dark intro takeover or stale ser
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const response = await page.goto('/', { waitUntil: 'domcontentloaded' })
   expect(response?.status()).toBe(200)
-  await expect(page.getByRole('heading', { name: 'One Academic System. Every CWIT Semester.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /study hard.*play smarter/i })).toBeVisible()
   const before = page.url()
-  await page.getByRole('link', { name: /start learning/i }).first().click()
+  await page.getByRole('link', { name: 'Create an account', exact: true }).click()
   await expect(page).toHaveURL(/\/sign-up/)
   expect(before).not.toBe(page.url())
 
