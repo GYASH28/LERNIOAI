@@ -31,7 +31,6 @@ export function QuestOpening() {
     return () => { window.clearTimeout(timer); if (element.open) element.close() }
   }, [playing, run, finish])
   const replay = () => {
-    if (pref.motion !== 'full' || pref.lowPower || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     setRun(n => n + 1)
     setPlaying(true)
   }
