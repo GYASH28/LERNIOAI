@@ -154,3 +154,11 @@
 @media(max-width:1000px){.quest-auth{grid-template-columns:1fr}.quest-auth__illustration{display:none}.quest-auth__form{max-width:720px;width:100%;margin:auto}.quest-auth__center{padding:38px 0 20px;}}
 @media(max-width:390px){.quest-auth__nav{gap:2px}.quest-auth__nav a{font-size:12px}.quest-auth__form-inner h1{font-size:32px!important;}}
 @media(max-height:760px) and (min-width:1001px){.quest-auth__illustration{padding:24px;gap:12px}.quest-auth__copy h2{font-size:clamp(36px,4vw,52px)}.quest-auth__notebook strong{font-size:29px;margin:10px 0}.quest-auth__desk{margin:0 auto}}
+
+.quest-recovery-screen {min-height:65dvh;padding:clamp(16px,5vw,70px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;text-align:center;background:var(--background);color:var(--foreground);}
+.quest-recovery-screen h1,.quest-recovery-screen h2 {font-weight:850;font-size:clamp(22px,3.4vw,40px);letter-spacing:-.05em;line-height:1.1;}
+.quest-loading-mark {width:72px;height:72px;display:grid;place-items:center;border:1.5px solid #252320;border-radius:18px;background:#ded1fa;color:#252320;box-shadow:3px 4px 0 #252320;animation:quest-load-pulse 1.4s ease-in-out infinite alternate;}
+@keyframes quest-load-pulse {from {transform:translateY(0) rotate(-4deg)}to {transform:translateY(-6px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.quest-loading-mark{animation:none}}
+:root:is([data-motion="none"],[data-motion="reduced"],[data-low-power="true"]) .quest-loading-mark {animation:none}
+.quest-app-footer,.quest-public-footer {border-color:var(--border-strong);}
