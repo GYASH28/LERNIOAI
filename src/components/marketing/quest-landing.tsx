@@ -8,10 +8,10 @@ import { PublicHeader } from './public-header'
 import { PublicFooter } from './public-footer'
 
 const chapters = [
-  { title: 'Object Quest', subtitle: 'Object-oriented programming', tag: '01 / CODE', symbol: 'C++', tone: 'lilac', description: 'Understand classes, objects and inheritance through examples, code and active recall.', icon: Braces },
-  { title: 'BIT Quest', subtitle: 'Digital techniques & microcontrollers', tag: '02 / BUILD', symbol: '01', tone: 'mint', description: 'Explore gates, multiplexers, registers and digital circuits in an interactive workbench.', icon: CircuitBoard },
-  { title: 'Data Structures', subtitle: 'Algorithms & logical thinking', tag: '03 / EXPLORE', symbol: '[ ]', tone: 'butter', description: 'See how searching, sorting, stacks, queues and linked structures actually work.', icon: Layers },
-  { title: 'IoT Studio', subtitle: 'Internet of Things', tag: '04 / CONNECT', symbol: 'IoT', tone: 'peach', description: 'Study connected devices, Raspberry Pi, communication protocols and applications.', icon: FlaskConical },
+  { href: '/materials/lesson/R23CP6404/oop-concepts', title: 'Object Quest', subtitle: 'Object-oriented programming', tag: '01 / CODE', symbol: 'C++', tone: 'lilac', description: 'Understand classes, objects and inheritance through examples, code and active recall.', icon: Braces },
+  { href: '/materials/lesson/R23CI2603/logic-gates-boolean-algebra-and-logic-families', title: 'BIT Quest', subtitle: 'Digital techniques & microcontrollers', tag: '02 / BUILD', symbol: '01', tone: 'mint', description: 'Explore gates, multiplexers, registers and digital circuits in an interactive workbench.', icon: CircuitBoard },
+  { href: '/materials/lesson/R23CP2402/introduction-to-data-structures', title: 'Data Structures', subtitle: 'Algorithms & logical thinking', tag: '03 / EXPLORE', symbol: '[ ]', tone: 'butter', description: 'See how searching, sorting, stacks, queues and linked structures actually work.', icon: Layers },
+  { href: '/materials/lesson/R23CI2604/iot-fundamentals-architecture-and-data-flow', title: 'IoT Studio', subtitle: 'Internet of Things', tag: '04 / CONNECT', symbol: 'IoT', tone: 'peach', description: 'Study connected devices, Raspberry Pi, communication protocols and applications.', icon: FlaskConical },
 ] as const
 
 const modes = [
@@ -91,7 +91,7 @@ export function QuestLanding({isAuthenticated}:{isAuthenticated:boolean}) {
       <div className="ql-strip" aria-label="Learning modes"><span>LEARN <i>✳</i></span><span>BUILD <i>✳</i></span><span>RECALL <i>✳</i></span><span>REPEAT <i>✳</i></span></div>
       <section className="ql-section" id="subjects">
         <div className="ql-section-head"><div><p className="ql-kicker">01 / Choose your world</p><h2>Different subjects.<br/>One adventure.</h2></div><p>Each world has its own way of making the difficult stuff click. Start with your semester, or explore the library.</p></div>
-        <div className="ql-worlds">{chapters.map(chapter=><Link href={isAuthenticated?'/learn':'/sign-up'} key={chapter.title} className="ql-world" data-tone={chapter.tone}><div className="ql-world-art"><span className="ql-kicker">{chapter.tag}</span><span className="ql-world-symbol">{chapter.symbol}</span><chapter.icon size={30}/></div><div className="ql-world-copy"><h3>{chapter.title}</h3><p className="ql-world-sub">{chapter.subtitle}</p><p>{chapter.description}</p><span className="ql-world-link">Explore the studio <ArrowRight size={18}/></span></div></Link>)}</div>
+        <div className="ql-worlds">{chapters.map(chapter=><Link href={isAuthenticated?chapter.href:'/sign-up'} key={chapter.title} className="ql-world" data-tone={chapter.tone}><div className="ql-world-art"><span className="ql-kicker">{chapter.tag}</span><span className="ql-world-symbol">{chapter.symbol}</span><chapter.icon size={30}/></div><div className="ql-world-copy"><h3>{chapter.title}</h3><p className="ql-world-sub">{chapter.subtitle}</p><p>{chapter.description}</p><span className="ql-world-link">Explore the studio <ArrowRight size={18}/></span></div></Link>)}</div>
       </section>
       <section className="ql-section ql-demo-section" id="try"><div className="ql-section-head"><div><p className="ql-kicker">02 / Less theory, more doing</p><h2>Don't just read it.<br/>Make it work.</h2></div><p>This is a real mini circuit simulator. Change the controls and see the output update instantly. No account needed.</p></div><DemoBench/></section>
       <section className="ql-section" id="how-it-works"><div className="ql-section-head"><div><p className="ql-kicker">03 / A better study loop</p><h2>Learn it.<br/>Keep it.</h2></div><p>Open one lesson, switch between formats, practise what you remember, and return when it is time to revise.</p></div>
