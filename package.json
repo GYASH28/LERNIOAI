@@ -101,7 +101,7 @@
     "input-otp": "^1.4.2",
     "jsonwebtoken": "^9.0.3",
     "lucide-react": "^0.525.0",
-    "next": "^16.1.1",
+    "next": "^16.5.2",
     "next-auth": "^4.24.14",
     "pdf-lib": "^1.17.1",
     "prisma": "^6.11.1",
@@ -122,7 +122,7 @@
     "tailwindcss-animate": "^1.0.7",
     "uuid": "11.1.1",
     "vaul": "^1.1.2",
-    "zod": "^4.0.2",
+    "zod": "^4.6.7",
     "zustand": "^5.0.6"
   },
   "devDependencies": {
@@ -150,6 +150,8 @@
   "overrides": {
     "cookie": "0.7.2",
     "uuid": "11.1.1",
-    "deepmerge-ts": "^8.0.0"
+    "deepmerge-ts": "^8.0.0",
+    "effect": "^3.22.1",
+    "semver@7": "^7.8.6"
   }
 }
