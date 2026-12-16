@@ -140,7 +140,7 @@ type ExamPhase = 'setup' | 'exam' | 'results'
 export function ExamsView() {
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-3">
+      <div className="quest-module-banner quest-module-banner--butter">
         <Mascot mascot="leo" state="explaining" size={48} />
         <div>
           <h2 className="text-lg font-bold">Exam Preparation</h2>
