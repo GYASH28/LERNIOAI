@@ -95,9 +95,9 @@ function ManifestSemesterView({
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="quest-curriculum min-h-screen bg-background text-foreground">
       {/* ─── Hero ─── */}
-      <section className="border-b border-border/70 bg-muted/30">
+      <section className="quest-curriculum-hero border-b border-border/70 bg-muted/30">
         <div className="mx-auto max-w-6xl px-5 py-6 sm:px-6 lg:px-8">
           <Link href="/learn" className="inline-flex w-fit items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
             <ArrowLeft className="h-4 w-4" />
@@ -139,7 +139,7 @@ function ManifestSemesterView({
                 <Link
                   key={subjectCode}
                   href={`/learn/${programmeCode}/semester/${semesterNumber}/subject/${subjectCode}`}
-                  className="grid gap-3 rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-accent/5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
+                  className="quest-subject-tile grid gap-3 rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-accent/5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">

@@ -20,21 +20,17 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Product', href: '/#product' },
-  { label: 'Academic OS', href: '/#academic-os' },
-  { label: 'How it works', href: '/#how-it-works' },
-  { label: 'Subjects', href: '/#subjects' },
-  { label: 'AI Tutor', href: '/#ai-tutor' },
-  { label: 'Exam preparation', href: '/#exam-revision' },
-  { label: 'For CWIT', href: '/#campus' },
+  { label: 'Lernio features', href: '/#lernio-features' },
+  { label: 'Study hubs', href: '/#study-hubs' },
+  { label: 'Workspace', href: '/#workspace' },
   { label: 'FAQ', href: '/#faq' },
 ]
 
 const TABLET_NAV_ITEMS = NAV_ITEMS.filter((item) =>
-  ['Product', 'Academic OS', 'AI Tutor'].includes(item.label),
+  ['Lernio features', 'Workspace'].includes(item.label),
 )
 
-export function PublicHeader({ isAuthenticated = false }: { isAuthenticated?: boolean }) {
+export function PublicHeader({ isAuthenticated = false, recovery = false }: { isAuthenticated?: boolean; recovery?: boolean }) {
   const [mobileOpen, setMobileOpen] = React.useState(false)
 
   React.useEffect(() => {
@@ -45,8 +41,8 @@ export function PublicHeader({ isAuthenticated = false }: { isAuthenticated?: bo
     }
   }, [mobileOpen])
 
-  const primaryHref = isAuthenticated ? '/dashboard' : '/sign-up'
-  const primaryLabel = isAuthenticated ? 'Open dashboard' : 'Start learning'
+  const primaryHref = recovery ? '/#lernio-features' : isAuthenticated ? '/dashboard' : '/sign-up'
+  const primaryLabel = recovery ? 'Explore Lernio' : isAuthenticated ? 'Open dashboard' : 'Start learning'
 
   return (
     <header
@@ -87,7 +83,7 @@ export function PublicHeader({ isAuthenticated = false }: { isAuthenticated?: bo
         </nav>
 
         <div className="hidden items-center justify-end gap-2 lg:flex">
-          {!isAuthenticated ? (
+          {!isAuthenticated && !recovery ? (
             <Button
               variant="ghost"
               size="sm"
@@ -108,7 +104,7 @@ export function PublicHeader({ isAuthenticated = false }: { isAuthenticated?: bo
         <div className="flex items-center justify-end gap-2 lg:hidden">
           <Button size="sm" asChild className="h-10 min-h-10 gap-1.5 px-3">
             <Link href={primaryHref}>
-              {isAuthenticated ? 'Dashboard' : 'Start'}
+              {recovery ? 'Study' : isAuthenticated ? 'Dashboard' : 'Start'}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>
@@ -148,7 +144,7 @@ export function PublicHeader({ isAuthenticated = false }: { isAuthenticated?: bo
                   </SheetClose>
                 ))}
                 <div className="my-2 h-px bg-border" />
-                {!isAuthenticated ? (
+                {!isAuthenticated && !recovery ? (
                   <SheetClose asChild>
                     <Link
                       href="/sign-in"

@@ -1,5 +1,7 @@
 'use client'
 
+import { useAuthHydrated } from '@/components/auth/use-auth-hydrated'
+
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Suspense, useState } from 'react'
@@ -40,6 +42,7 @@ function ResetPasswordForm() {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [statusMessage, setStatusMessage] = useState('')
+  const hydrated = useAuthHydrated()
   const [submitting, setSubmitting] = useState(false)
 
   const hasLength = password.length >= 8
@@ -53,6 +56,7 @@ function ResetPasswordForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (!hydrated || submitting) return
     if (!token) {
       setError('The reset link is missing its token.')
       return
@@ -115,7 +119,7 @@ function ResetPasswordForm() {
           </Button>
         </div>
       ) : (
-        <form onSubmit={submit} className="space-y-4">
+        <form method="post" onSubmit={submit} className="space-y-4">
           <div>
             <Label htmlFor="password" className="text-sm font-semibold text-foreground">
               New password
@@ -193,7 +197,7 @@ function ResetPasswordForm() {
             </p>
           ) : null}
 
-          <Button type="submit" className={`w-full ${authPrimaryButtonClass}`} disabled={submitting || !isMatch || !passesPolicy}>
+          <Button type="submit" className={`w-full ${authPrimaryButtonClass}`} disabled={!hydrated || submitting || !isMatch || !passesPolicy}>
             {submitting ? 'Resetting...' : 'Reset password'}
           </Button>
         </form>

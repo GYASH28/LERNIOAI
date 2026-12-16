@@ -1,11 +1,10 @@
 'use client'
 
-import { useState, useCallback, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { signOut } from 'next-auth/react'
 import { useAppStore } from '@/store/app-store'
-import { cn } from '@/lib/utils'
 import { LernioLogoTile } from '@/components/brand/lernio-logo'
 import {
   LayoutDashboard,
@@ -21,7 +20,6 @@ import {
   BarChart3,
   User,
   Menu,
-  X,
   Flame,
   Zap,
   Settings,
@@ -32,9 +30,7 @@ import {
   Sun,
   Moon,
   ChevronDown,
-  ChevronUp,
   Trophy,
-  GraduationCap,
   HelpCircle,
   Award,
   Bell,
@@ -45,6 +41,7 @@ import type { ViewKey } from '@/lib/types'
 import { routeForView } from '@/lib/routes'
 import { usePrefs } from '@/components/theme-provider'
 import { NotificationBell } from '@/components/navbar/notification-bell'
+import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog'
 
 // NOTE: NAV_ITEMS is defined here AND in sidebar.tsx. The canonical route
 // registry is in src/lib/routes.ts (ROUTES array). These local arrays exist
@@ -93,301 +90,64 @@ function isActivePath(pathname: string, href: string) {
   return false
 }
 
-/**
- * Collapsible TopBar — replaces the sidebar.
- * Can be hidden/shown with a toggle button.
- * On mobile, collapses into a hamburger menu drawer.
- */
+const DOCK_KEYS: ViewKey[] = ['dashboard','learn','materials','practice','revision','exams','tutor','labs','coding','planner']
+const DOCK_TONES = ['#ffcf59','#c6e7ac','#e2c9ff','#ffb9d0','#a9dcf5','#f7dca0','#d9c3fa','#b8e8d5','#ffbd91','#c1d5ff']
+const MOBILE_KEYS: ViewKey[] = ['dashboard','learn','practice','tutor']
+const DESCRIPTIONS: Partial<Record<ViewKey,string>> = {learn:'Explore your curriculum, one unit at a time.',materials:'Your textbooks, notes and curated study resources.',practice:'Train your skills with questions and feedback.',revision:'Recall, repeat and remember.',exams:'Prepare with timed tests and exam practice.',tutor:'Ask questions and work through difficult concepts.',labs:'Experiment, explore and learn by doing.',coding:'Build your programming skills hands-on.',planner:'Organise your next study sessions.',analytics:'See your progress and find your next focus.',class:'Connect with your classroom.',attendance:'Keep track of your attendance.',community:'Learn together.',leaderboard:'Celebrate learning progress.',achievements:'See your milestones.',notifications:'Stay up to date.',profile:'Manage your student profile.'}
+
 export function TopBar() {
   const pathname = usePathname() || '/'
-  const [hidden, setHidden] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const [mobileMoreOpen, setMobileMoreOpen] = useState(false)
-  const [moreOpen, setMoreOpen] = useState(false)
-
-  const user = useAppStore((s) => s.user)
-  const xp = useAppStore((s) => s.xp)
-  const streak = useAppStore((s) => s.streak)
+  const [launcherOpen, setLauncherOpen] = useState(false)
+  const user = useAppStore(s => s.user)
+  const xp = useAppStore(s => s.xp)
+  const streak = useAppStore(s => s.streak)
   const { pref, setPref } = usePrefs()
   const isDark = pref.appearance === 'dark'
-
-  const toggleHidden = useCallback(() => setHidden((h) => !h), [])
-  const toggleMobile = useCallback(() => setMobileOpen((o) => !o), [])
-
-  // Primary nav items shown on desktop
-  const primaryItems = NAV_ITEMS.slice(0, 7)
-  const moreItems = NAV_ITEMS.slice(7)
-
-  if (hidden) {
-    return (
-      <button
-        onClick={toggleHidden}
-        className="fixed top-2 left-1/2 z-50 -translate-x-1/2 rounded-full border border-border bg-background/95 px-3 py-1.5 text-xs text-muted-foreground shadow-md backdrop-blur transition-colors hover:bg-accent"
-        aria-label="Show top bar"
-      >
-        <ChevronDown className="h-3 w-3 inline mr-1" />
-        Show menu
-      </button>
-    )
+  const current = NAV_ITEMS.find(item => isActivePath(pathname, routeForView(item.key)))
+  const openSearch = () => {
+    const isMac = navigator.platform.includes('Mac')
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: isMac, ctrlKey: !isMac }))
   }
-
-  return (
-    <>
-      {/* Desktop top bar */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-        <div className="flex h-14 items-center gap-3 px-3 sm:px-4">
-          {/* Logo + collapse */}
-          <Link href="/dashboard" className="flex shrink-0 items-center gap-2">
-            <LernioLogoTile className="h-7 w-7" />
-            <span className="hidden text-sm font-bold sm:inline">Lernio AI</span>
-          </Link>
-
-          {/* Desktop nav */}
-          <nav className="hidden flex-1 items-center gap-0.5 md:flex lg:gap-1">
-            {primaryItems.map((item) => {
-              const href = routeForView(item.key)
-              const active = isActivePath(pathname, href)
-              return (
-                <Link
-                  key={item.key}
-                  href={href}
-                  prefetch={true}
-                  onClick={() => useAppStore.getState().setView(item.key)}
-                  className={cn(
-                    'flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors',
-                    active
-                      ? 'bg-primary/10 text-primary'
-                      : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-                  )}
-                  aria-current={active ? 'page' : undefined}
-                >
-                  <item.icon className="h-4 w-4" />
-                  <span className="hidden lg:inline">{item.label}</span>
-                </Link>
-              )
-            })}
-
-            {/* More dropdown for secondary items — click + keyboard accessible */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setMoreOpen((v) => !v)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Escape') setMoreOpen(false)
-                }}
-                onBlur={(e) => {
-                  // Close when focus leaves the dropdown container
-                  if (!e.currentTarget.parentElement?.contains(e.relatedTarget as Node)) {
-                    setMoreOpen(false)
-                  }
-                }}
-                aria-expanded={moreOpen}
-                aria-haspopup="true"
-                className={cn(
-                  'flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors',
-                  moreOpen ? 'bg-accent text-foreground' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-                )}
-              >
-                <span className="hidden lg:inline">More</span>
-                <ChevronDown className={cn('h-3 w-3 transition-transform', moreOpen && 'rotate-180')} />
-              </button>
-              {moreOpen && (
-                <div
-                  className="absolute right-0 top-full z-50 min-w-[180px] rounded-lg border border-border bg-popover py-1 shadow-lg"
-                  onMouseLeave={() => setMoreOpen(false)}
-                >
-                  {moreItems.map((item) => {
-                    const href = routeForView(item.key)
-                    const active = isActivePath(pathname, href)
-                    return (
-                      <Link
-                        key={item.key}
-                        href={href}
-                        prefetch={true}
-                        onClick={() => {
-                          useAppStore.getState().setView(item.key)
-                          setMoreOpen(false)
-                        }}
-                        className={cn(
-                          'flex items-center gap-2 px-3 py-2 text-sm transition-colors',
-                          active ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-                        )}
-                      >
-                        <item.icon className="h-4 w-4" />
-                        {item.label}
-                      </Link>
-                    )
-                  })}
-                </div>
-              )}
-            </div>
-          </nav>
-
-          {/* Search + actions */}
-          <div className="flex flex-1 items-center justify-end gap-1.5 md:flex-none">
-            <button
-              onClick={() => {
-                const isMac = navigator.platform.includes('Mac')
-                window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: isMac, ctrlKey: !isMac }))
-              }}
-              className="hidden items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent sm:flex"
-              aria-label="Quick search"
-            >
-              <Search className="h-3.5 w-3.5" />
-              <span className="hidden lg:inline">Search</span>
-              <kbd className="hidden rounded border border-border px-1 font-mono text-[10px] lg:inline">{typeof navigator !== 'undefined' && navigator.platform.includes('Mac') ? '⌘K' : 'Ctrl K'}</kbd>
-            </button>
-
-            <NotificationBell />
-
-            {/* XP + Streak */}
-            <div className="hidden items-center gap-2 sm:flex">
-              <div className="flex items-center gap-1 rounded-md bg-orange-500/10 px-2 py-1 text-xs font-medium text-orange-600">
-                <Flame className="h-3.5 w-3.5" />
-                {streak}
-              </div>
-              <div className="flex items-center gap-1 rounded-md bg-amber-500/10 px-2 py-1 text-xs font-medium text-amber-600">
-                <Zap className="h-3.5 w-3.5" />
-                {xp} XP
-              </div>
-            </div>
-
-            {/* Dark mode toggle */}
-            <button
-              onClick={() => setPref({ appearance: isDark ? 'light' : 'dark' })}
-              className="flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            >
-              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
-
-            {/* User avatar with dropdown (desktop) */}
-            <UserMenu user={user} isDark={isDark} setPref={setPref} />
-
-            {/* Hide bar button */}
-            <button
-              onClick={toggleHidden}
-              className="hidden h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground lg:flex"
-              aria-label="Hide top bar"
-            >
-              <ChevronUp className="h-4 w-4" />
-            </button>
-
-            {/* Mobile menu button */}
-            <button
-              onClick={toggleMobile}
-              className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground md:hidden"
-              aria-label="Open menu"
-            >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
+  return <>
+    <header className="quest-topbar sticky top-0 z-40 border-b border-border bg-background">
+      <div className="quest-menubar">
+        <Link href="/dashboard" className="flex shrink-0 items-center gap-2 font-bold"><LernioLogoTile className="h-8 w-8" /><span className="hidden sm:inline">Lernio.</span></Link>
+        <span className="quest-current">{current?.label || 'Workspace'}</span>
+        <div className="ml-auto flex items-center gap-2">
+          <button onClick={openSearch} className="quest-menu-button" aria-label="Quick search"><Search className="h-4 w-4"/><span className="hidden sm:inline">Search</span></button>
+          <span className="hidden sm:flex items-center gap-1 text-xs font-semibold"><Flame className="h-4 w-4 text-orange-500"/>{streak}</span>
+          <span className="hidden sm:flex items-center gap-1 text-xs font-semibold"><Zap className="h-4 w-4 text-amber-500"/>{xp} XP</span>
+          <NotificationBell />
+          <button className="quest-menu-button" aria-label="Toggle appearance" onClick={() => setPref({ appearance: (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) ? 'light' : 'dark' })}>{isDark ? <Sun className="h-4 w-4"/> : <Moon className="h-4 w-4"/>}</button>
+          <UserMenu user={user} isDark={isDark} setPref={setPref} />
         </div>
-      </header>
-
-      {/* Mobile drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 md:hidden" onClick={() => setMobileOpen(false)}>
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
-          <div
-            className="absolute right-0 top-0 h-full w-72 max-w-[85vw] overflow-y-auto border-l border-border bg-background p-4 shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* User card */}
-            {user && (
-              <div className="mb-4 rounded-lg border border-border bg-card p-3">
-                <p className="text-sm font-semibold">{user.name}</p>
-                <p className="text-xs text-muted-foreground">{user.email}</p>
-                <div className="mt-2 flex gap-2">
-                  <span className="rounded bg-orange-500/10 px-1.5 py-0.5 text-[10px] font-medium text-orange-600">
-                    🔥 {streak} day streak
-                  </span>
-                  <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-600">
-                    ⚡ {xp} XP
-                  </span>
-                </div>
-              </div>
-            )}
-
-            {/* All nav items */}
-            <nav className="space-y-0.5">
-              {NAV_ITEMS.map((item) => {
-                const href = routeForView(item.key)
-                const active = isActivePath(pathname, href)
-                return (
-                  <Link
-                    key={item.key}
-                    href={href}
-                    prefetch={true}
-                    onClick={() => {
-                      useAppStore.getState().setView(item.key)
-                      setMobileOpen(false)
-                    }}
-                    className={cn(
-                      'flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                      active ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-                    )}
-                  >
-                    <item.icon className="h-4 w-4" />
-                    {item.label}
-                  </Link>
-                )
-              })}
-            </nav>
-
-            {/* Divider */}
-            <div className="my-3 border-t border-border" />
-
-            {/* Extra links */}
-            <div className="space-y-0.5">
-              {EXTRA_LINKS.map((link) => (
-                <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground">
-                  <link.icon className="h-4 w-4" />
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-
-            {/* Quick actions */}
-            <div className="space-y-0.5">
-              <Link
-                href="/settings"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
-              >
-                <Settings className="h-4 w-4" />
-                Settings
-              </Link>
-              <Link
-                href="/feedback"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
-              >
-                <MessageSquare className="h-4 w-4" />
-                Send feedback
-              </Link>
-              <button
-                onClick={() => setPref({ appearance: isDark ? 'light' : 'dark' })}
-                className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
-              >
-                {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-                {isDark ? 'Light mode' : 'Dark mode'}
-              </button>
-              {user && (
-                <button
-                  onClick={() => { void signOutOnCurrentHost() }}
-                  className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
-                >
-                  <LogOut className="h-4 w-4" />
-                  Sign out
-                </button>
-              )}
-            </div>
+      </div>
+    </header>
+    {current && current.key !== "dashboard" && pathname === routeForView(current.key) && <div className="quest-workspace-strip" style={{"--quest-route-tone": DOCK_TONES[Math.max(0, DOCK_KEYS.indexOf(current.key)) % DOCK_TONES.length]} as React.CSSProperties}><span className="quest-workspace-icon"><current.icon /></span><div><p className="quest-strip-kicker">LERNIO / {current.label.toUpperCase()}</p><p className="quest-strip-copy">{DESCRIPTIONS[current.key]}</p></div><button className="quest-strip-apps" onClick={()=>setLauncherOpen(true)}>All apps <Menu className="h-4 w-4"/></button></div>}
+    <nav className="quest-dock" aria-label="Lernio application dock">
+      {DOCK_KEYS.map((key, i) => {
+        const item = NAV_ITEMS.find(n => n.key === key)!
+        const href = routeForView(key)
+        return <Link key={key} href={href} aria-label={item.label} aria-current={isActivePath(pathname,href) ? 'page' : undefined} className={'quest-dock-item'+(MOBILE_KEYS.includes(key)?' quest-dock-mobile':'')} onClick={() => useAppStore.getState().setView(key)}>
+          <span className="quest-dock-tooltip" aria-hidden="true">{item.label}</span>
+          <span className="quest-dock-icon" style={{background:DOCK_TONES[i]}}><item.icon strokeWidth={2.1} /></span>
+          <span className="quest-dock-label" aria-hidden="true">{item.label}</span>
+        </Link>
+      })}
+      <span className="quest-dock-divider" aria-hidden="true"/>
+      <Dialog open={launcherOpen} onOpenChange={setLauncherOpen}>
+        <DialogTrigger asChild><button className="quest-dock-item quest-dock-mobile" aria-label="Open all apps"><span className="quest-dock-tooltip" aria-hidden="true">All apps</span><span className="quest-dock-icon" style={{background:'#fff4dc'}}><Menu strokeWidth={2.1}/></span><span className="quest-dock-label" aria-hidden="true">Apps</span></button></DialogTrigger>
+        <DialogContent className="quest-launchpad max-h-[80dvh] overflow-auto sm:max-w-2xl">
+          <DialogTitle>Launchpad</DialogTitle><DialogDescription>Pick your next study quest.</DialogDescription>
+          <div className="quest-launchpad-grid">
+            {NAV_ITEMS.map((item,i) => <Link href={routeForView(item.key)} key={item.key} aria-current={isActivePath(pathname,routeForView(item.key))?'page':undefined} onClick={()=>{useAppStore.getState().setView(item.key);setLauncherOpen(false)}}><span style={{background:DOCK_TONES[i%DOCK_TONES.length]}}><item.icon/></span>{item.label}</Link>)}
+            {EXTRA_LINKS.map(item=><Link key={item.href} href={item.href} onClick={()=>setLauncherOpen(false)}><span style={{background:'#fff4dc'}}><item.icon/></span>{item.label}</Link>)}
+            <Link href="/settings" onClick={()=>setLauncherOpen(false)}><span style={{background:'#fff4dc'}}><Settings/></span>Settings</Link>
           </div>
-        </div>
-      )}
-    </>
-  )
+        </DialogContent>
+      </Dialog>
+    </nav>
+  </>
 }
 
 // ─── User Menu (desktop dropdown with profile, settings, logout) ─────────────

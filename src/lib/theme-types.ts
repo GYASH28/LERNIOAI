@@ -104,13 +104,13 @@ export interface PaletteMeta {
 export const PALETTES: readonly PaletteMeta[] = [
   {
     id: 'aurora',
-    name: 'Aurora Scholar',
-    description: 'Intelligent, optimistic, modern violet identity',
+    name: 'Quest Studio',
+    description: 'Cream paper, bold ink, lavender and comic yellow',
     swatches: {
-      canvas: 'oklch(0.985 0.006 285)',
-      surface: 'oklch(1 0 0)',
-      brand: 'oklch(0.53 0.22 292)',
-      accent: 'oklch(0.62 0.15 225)',
+      canvas: '#f8f1e7',
+      surface: '#fffaf1',
+      brand: '#6942ab',
+      accent: '#ffcf59',
     },
   },
   {

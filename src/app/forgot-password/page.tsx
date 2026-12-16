@@ -1,5 +1,7 @@
 'use client'
 
+import { useAuthHydrated } from '@/components/auth/use-auth-hydrated'
+
 import Link from 'next/link'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
@@ -24,10 +26,12 @@ export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [statusMessage, setStatusMessage] = useState('')
+  const hydrated = useAuthHydrated()
   const [submitting, setSubmitting] = useState(false)
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (!hydrated || submitting) return
     setSubmitting(true)
     setError(null)
     setStatusMessage('Sending reset link...')
@@ -62,8 +66,8 @@ export default function ForgotPasswordPage() {
       backHref="/sign-in"
       backLabel="Sign in"
     >
-      <form onSubmit={submit} className="space-y-4">
-        <label className="block">
+      <form method="post" onSubmit={submit} className="space-y-4">
+        <div className="block">
           <Label htmlFor="email" className="text-sm font-semibold text-foreground">
             Email
           </Label>
@@ -81,7 +85,7 @@ export default function ForgotPasswordPage() {
               className={`${authInputClass} pl-10`}
             />
           </span>
-        </label>
+        </div>
 
         {error ? (
           <p className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm font-semibold text-destructive">
@@ -95,7 +99,7 @@ export default function ForgotPasswordPage() {
           </p>
         ) : null}
 
-        <Button type="submit" className={`w-full ${authPrimaryButtonClass}`} disabled={submitting}>
+        <Button type="submit" className={`w-full ${authPrimaryButtonClass}`} disabled={!hydrated || submitting}>
           {submitting ? 'Sending...' : 'Send reset link'}
         </Button>
       </form>

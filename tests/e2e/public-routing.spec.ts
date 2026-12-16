@@ -23,3 +23,14 @@ test('manifest and sitemap stay public', async ({ request }) => {
   const sitemap = await request.get('/sitemap.xml')
   expect(sitemap.status()).toBeLessThan(400)
 })
+
+
+test('Quest landing offers independent study hubs and functional section links', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: /study hard.*play smarter/i })).toBeVisible()
+  for (const [name, href] of [['Stack Attack!', 'https://stackds.onrender.com'], ['Object Quest', 'https://oopquest.onrender.com'], ['Bit Quest', 'https://dtmquest.onrender.com']]) {
+    const card = page.locator('article').filter({ has: page.getByRole('heading', { name, exact: true }) })
+    await expect(card.getByRole('link', { name: /open study hub/i })).toHaveAttribute('href', href)
+  }
+  for (const id of ['study-hubs', 'workspace', 'faq']) await expect(page.locator('#' + id)).toHaveCount(1)
+})

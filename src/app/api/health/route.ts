@@ -21,6 +21,6 @@ export function GET() {
       service: 'lernio-ai',
       time: new Date().toISOString(),
     },
-    { status: 200 },
+    { status: 200, headers: { 'Cache-Control': 'no-store' } },
   )
 }
