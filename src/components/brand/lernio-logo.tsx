@@ -13,18 +13,6 @@ const tileSize: Record<LogoSize, { className: string; pixels: number }> = {
   lg: { className: 'rounded-2xl', pixels: 64 },
 }
 
-const nameSize: Record<LogoSize, string> = {
-  sm: 'text-base',
-  md: 'text-base',
-  lg: 'text-xl',
-}
-
-const subtitleSize: Record<LogoSize, string> = {
-  sm: 'text-[0.6875rem]',
-  md: 'text-xs',
-  lg: 'text-sm',
-}
-
 export function LernioLogoTile({
   className,
   markClassName,

@@ -31,6 +31,7 @@ export function QuestOpening() {
     return () => { window.clearTimeout(timer); if (element.open) element.close() }
   }, [playing, run, finish])
   const replay = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || pref.motion !== 'full' || pref.lowPower) return
     setRun(n => n + 1)
     setPlaying(true)
   }
@@ -40,8 +41,8 @@ export function QuestOpening() {
       {playing && <div className="quest-opening__scene" key={run}>
         <div className="quest-opening__sheet quest-opening__sheet--back" aria-hidden="true"/>
         <div className="quest-opening__sheet quest-opening__sheet--front" aria-hidden="true"/>
-        <div className="quest-opening__mark" aria-hidden="true"><BookOpen size={58} strokeWidth={2.1}/><Sparkles className="quest-opening__spark" size={30}/></div>
-        <div className="quest-opening__words"><p className="quest-eyebrow">The learning adventure begins</p><strong>lernio<span>.</span></strong><p>Study differently.</p></div>
+        <div className="quest-opening__mark" aria-hidden="true"><img src="/brand/lernio-app-icon.svg" alt="" width="100" height="100"/><Sparkles className="quest-opening__spark" size={30}/></div>
+        <div className="quest-opening__words"><p className="quest-eyebrow">The learning adventure begins</p><strong><img src="/brand/lernio-wordmark.svg" alt="Lernio" width="222" height="92"/></strong><p>Study differently.</p></div>
         <button autoFocus type="button" onClick={finish} className="quest-opening__skip"><SkipForward size={16}/> Skip intro <ArrowRight size={16}/></button>
       </div>}
     </dialog>

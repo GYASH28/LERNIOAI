@@ -8,22 +8,22 @@ export default function manifest(): MetadataRoute.Manifest {
       'An adaptive learning workspace for diploma engineering students. Learn, practise, revise and prepare for exams.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#5b3df5',
+    background_color: '#fff8ea',
+    theme_color: '#7950d4',
     // Make sure the app feels native on mobile — full screen, no selection UI
     orientation: 'portrait-primary',
     icons: [
       {
-        src: '/brand/lernio-logo-symbol.png',
-        sizes: '192x192',
-        type: 'image/png',
+        src: '/brand/lernio-app-icon.svg',
+        sizes: 'any',
+        type: 'image/svg+xml',
         purpose: 'any',
       },
       {
-        src: '/brand/lernio-logo-symbol.png',
-        sizes: '512x512',
-        type: 'image/png',
-        purpose: 'maskable',
+        src: '/brand/lernio-app-icon.svg',
+        sizes: 'any',
+        type: 'image/svg+xml',
+        purpose: 'any',
       },
     ],
     categories: ['education', 'productivity'],
@@ -31,17 +31,17 @@ export default function manifest(): MetadataRoute.Manifest {
       {
         name: 'Learn',
         url: '/learn',
-        icons: [{ src: '/brand/lernio-logo-symbol.png', sizes: '96x96' }],
+        icons: [{ src: '/brand/lernio-app-icon.svg', sizes: 'any' }],
       },
       {
         name: 'Dashboard',
         url: '/dashboard',
-        icons: [{ src: '/brand/lernio-logo-symbol.png', sizes: '96x96' }],
+        icons: [{ src: '/brand/lernio-app-icon.svg', sizes: 'any' }],
       },
       {
         name: 'AI Tutor',
         url: '/tutor',
-        icons: [{ src: '/brand/lernio-logo-symbol.png', sizes: '96x96' }],
+        icons: [{ src: '/brand/lernio-app-icon.svg', sizes: 'any' }],
       },
     ],
   }
