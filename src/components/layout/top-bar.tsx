@@ -31,11 +31,11 @@ export function TopBar() {
       <header className="quest-menubar">
         <Link href="/dashboard" className="quest-menubar__brand" aria-label="Lernio home">
           <LernioLogoTile size="sm" />
-          <span>Lernio<span className="quest-menubar__edition"> / Quest</span></span>
+          <span>Lernio<span className="quest-menubar__edition"> / Studio</span></span>
         </Link>
         <span className="quest-menubar__location"><span aria-hidden="true">/</span> {current}</span>
         <div className="quest-menubar__actions">
-          <button type="button" className="quest-menubar__search" onClick={search} aria-label="Search Lernio"><Search size={17}/><span>Find anything</span><kbd>Ctrl K</kbd></button>
+          <button type="button" className="quest-menubar__search" onClick={search} aria-label="Search Lernio"><Search size={17}/><span>Search lessons and tools</span><kbd>Ctrl K</kbd></button>
           <NotificationBell />
           <button type="button" className="quest-menubar__icon" aria-label={pref.appearance === 'system' ? 'Toggle appearance' : dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleAppearance}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button>
           <Link href="/profile" className="quest-menubar__icon" aria-label="Profile"><UserRound size={18}/></Link>

@@ -87,7 +87,7 @@ export default async function DashboardPage() {
       }).catch(() => null)
       if (cls) {
         classInfo = cls
-        const today = new Date().getDay()
+        const today = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',weekday:'short'}).format(new Date()))
         todaySlots = await db.classTimetable.findMany({
           where: { classId: cls.id, dayOfWeek: today, isActive: true },
           orderBy: { periodIndex: 'asc' },
@@ -131,7 +131,7 @@ export default async function DashboardPage() {
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <TopBar />
       <main className="flex-1 page-wipe">
-      <div className="quest-workspace">
+      <div className="quest-workspace studio-dashboard">
         {/* ─── Profile completion prompt ─── */}
         {needsClassSetup && (
           <section className="mb-5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4">
@@ -153,11 +153,11 @@ export default async function DashboardPage() {
         <section className="quest-hero" aria-labelledby="quest-greeting">
           <div>
             <p className="quest-eyebrow">{programmeCode} / R23 / SEM {semesterNumber}{userDivision && ' / DIV ' + userDivision}</p>
-            <h1 id="quest-greeting" className="quest-hero__title">{greeting}, {firstName}.<br/>Ready to level up?</h1>
-            <p className="quest-hero__copy">Your personal study universe. {subjects.length} subjects, notes, practice and LEO — all in one place.</p>
+            <h1 id="quest-greeting" className="quest-hero__title">{greeting}, {firstName}.</h1>
+            <p className="quest-hero__copy">Your next study session starts here. {subjects.length} subjects in your current semester.</p>
             <div className="quest-hero__actions">
-              <Link href="/learn" className="quest-hero__button">Open study studio <ArrowRight size={17}/></Link>
-              <Link href="/practice" className="quest-hero__button quest-hero__button--secondary">Quick practice <Zap size={16}/></Link>
+              <Link href="/learn" className="quest-hero__button">Continue studying <ArrowRight size={17}/></Link>
+              <Link href="/practice" className="quest-hero__button quest-hero__button--secondary">Practice questions <Zap size={16}/></Link>
             </div>
           </div>
           <div className="quest-hero__side">
@@ -167,6 +167,17 @@ export default async function DashboardPage() {
               <div className="quest-hero__stat"><strong>{xp}</strong>XP · Level {level}</div>
             </div>
           </div>
+        </section>
+
+        {/* ─── Continue Where You Left Off ─── */}
+        <section className="mt-5">
+          <ContinueLearningCard />
+        </section>
+
+        {/* ─── Streak Heatmap + Exam Countdown ─── */}
+        <section className="mt-5 grid gap-4 lg:grid-cols-2">
+          <StreakHeatmap />
+          <ExamCountdown examDate={examDate} />
         </section>
 
         {/* ─── My Class + Attendance strip ─── */}
@@ -232,21 +243,10 @@ export default async function DashboardPage() {
           </section>
         )}
 
-        {/* ─── Continue Where You Left Off ─── */}
-        <section className="mt-5">
-          <ContinueLearningCard />
-        </section>
-
-        {/* ─── Streak Heatmap + Exam Countdown ─── */}
-        <section className="mt-5 grid gap-4 lg:grid-cols-2">
-          <StreakHeatmap />
-          <ExamCountdown examDate={examDate} />
-        </section>
-
         {/* ─── Quick Actions as Game Menu ─── */}
         <section className="mt-5">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Quick Actions</h2>
+            <h2 className="text-lg font-semibold">Study tools</h2>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
             {[
@@ -268,7 +268,7 @@ export default async function DashboardPage() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  prefetch={true}
+                  prefetch={false}
                   className="quest-card flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card p-3 text-center sm:p-4"
                 >
                   <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${item.color} subject-badge`}>
@@ -283,7 +283,7 @@ export default async function DashboardPage() {
 
         <section className="mt-8">
           <div className="quest-section-title">
-            <div><p className="quest-eyebrow text-muted-foreground">02 / COURSE SELECT</p><h2>Your subject worlds</h2></div>
+            <div><p className="quest-eyebrow text-muted-foreground">YOUR CURRICULUM</p><h2>Your subjects</h2></div>
             <Link href="/learn" className="text-sm font-semibold hover:text-primary">View all <ArrowRight size={15} className="inline"/></Link>
           </div>
           <div className="quest-subject-grid">
@@ -293,13 +293,13 @@ export default async function DashboardPage() {
               const symbol = /data structure/i.test(subject.name) ? 'DS' : /object oriented/i.test(subject.name) ? 'C++' : /digital|microcontroller|microprocessor/i.test(subject.name) ? '01' : /internet of things/i.test(subject.name) ? 'IoT' : /animation/i.test(subject.name) ? '▶' : /interface|web/i.test(subject.name) ? '</>' : String(i + 1).padStart(2, '0')
               return <Link key={subject.code} href={`/learn/${programmeCode}/semester/${semesterNumber}/subject/${subject.code}`} className="quest-subject">
                 <div className="quest-subject__art">
-                  <div><p className="quest-eyebrow">WORLD {String(i + 1).padStart(2,'0')}</p><p className="mt-2 text-xs font-semibold">{subject.code}</p></div>
+                  <div><p className="quest-eyebrow">SUBJECT {String(i + 1).padStart(2,'0')}</p><p className="mt-2 text-xs font-semibold">{subject.code}</p></div>
                   <span className="quest-subject__symbol" aria-hidden="true">{symbol}</span>
                 </div>
                 <div className="quest-subject__body">
                   <h3>{subject.name}</h3>
                   <div className="quest-subject__meta"><span><BookOpen size={14}/>{lessonCount} notes</span><span><GraduationCap size={14}/>{subject.credits} credits</span><span><PlayCircle size={14}/>{subject.resources.length} resources</span></div>
-                  <span className="quest-subject__cta">Enter subject <ArrowRight size={17}/></span>
+                  <span className="quest-subject__cta">Open subject <ArrowRight size={17}/></span>
                 </div>
               </Link>
             })}
@@ -314,7 +314,7 @@ export default async function DashboardPage() {
               <h3 className="text-sm font-semibold">Today&apos;s Goal</h3>
             </div>
             <p className="mt-3 text-3xl font-bold count-up">{dailyMins} min</p>
-            <p className="text-xs text-muted-foreground">Study {dailyMins} minutes today to maintain your streak</p>
+            <p className="text-xs text-muted-foreground">Your configured daily study target</p>
             <Link href="/planner" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary">Open your study plan <ArrowRight size={16}/></Link>
           </div>
         </section>

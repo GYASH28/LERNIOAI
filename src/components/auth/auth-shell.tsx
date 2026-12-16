@@ -44,10 +44,10 @@ export function AuthShell({ eyebrow, title, description, backHref='/', backLabel
   return <main className="quest-auth">
     <section className="quest-auth__illustration" aria-label="Your Lernio study studio">
       <LernioBrandLockup href="/" size="md" subtitle="Study studio"/>
-      <div className="quest-auth__copy"><p className="ql-kicker">FIELD GUIDE / STUDENT EDITION</p><h2>Every great idea starts with <em>a question.</em></h2><p>A small step into a bigger world of learning.</p></div>
+      <div className="quest-auth__copy"><p className="ql-kicker">LERNIO STUDIO / STUDENT ACCESS</p><h2>Make room for <em>understanding.</em></h2><p>Your classes, notes and study tools. One place.</p></div>
       <div className="quest-auth__desk">
         <div className="quest-auth__paper quest-auth__paper--one" aria-hidden="true"/><div className="quest-auth__paper quest-auth__paper--two" aria-hidden="true"/>
-        <div className="quest-auth__notebook"><span className="ql-kicker">YOUR WORKSPACE / 01</span><strong>Ready.<br/>Set. Learn.</strong><div className="quest-auth__tiles">{[{name:'Read',icon:BookOpen},{name:'Recall',icon:Brain},{name:'Build',icon:CircuitBoard},{name:'Ask LEO',icon:Sparkles}].map(({name,icon:Icon})=><div key={name}><Icon size={24}/><span>{name}</span></div>)}</div></div>
+        <div className="quest-auth__notebook"><span className="ql-kicker">YOUR WORKSPACE / 01</span><strong>A space to<br/>think clearly.</strong><div className="quest-auth__tiles">{[{name:'Read',icon:BookOpen},{name:'Recall',icon:Brain},{name:'Build',icon:CircuitBoard},{name:'Ask LEO',icon:Sparkles}].map(({name,icon:Icon})=><div key={name}><Icon size={24}/><span>{name}</span></div>)}</div></div>
       </div>
       <p className="ql-kicker">CWIT / R23 / COMP &amp; CIoT</p>
     </section>

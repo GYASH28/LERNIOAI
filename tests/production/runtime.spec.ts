@@ -36,7 +36,7 @@ test('production landing is navigable without a dark intro takeover or stale ser
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const response = await page.goto('/', { waitUntil: 'domcontentloaded' })
   expect(response?.status()).toBe(200)
-  await expect(page.getByRole('heading', { name: /Study outside the lines/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Understand.*Then master/ })).toBeVisible()
   await page.getByRole('button', { name: 'OR', exact: true }).click()
   await expect(page.getByRole('status').filter({hasText:'Output'})).toContainText('1')
   await page.getByRole('button', { name: 'AND', exact: true }).click()
