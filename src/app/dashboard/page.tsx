@@ -131,7 +131,7 @@ export default async function DashboardPage() {
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <TopBar />
       <main className="flex-1 page-wipe">
-      <div className="quest-workspace studio-dashboard">
+      <div className="quest-workspace">
         {/* ─── Profile completion prompt ─── */}
         {needsClassSetup && (
           <section className="mb-5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4">
@@ -153,11 +153,11 @@ export default async function DashboardPage() {
         <section className="quest-hero" aria-labelledby="quest-greeting">
           <div>
             <p className="quest-eyebrow">{programmeCode} / R23 / SEM {semesterNumber}{userDivision && ' / DIV ' + userDivision}</p>
-            <h1 id="quest-greeting" className="quest-hero__title">{greeting}, {firstName}.</h1>
-            <p className="quest-hero__copy">Your next study session starts here. {subjects.length} subjects in your current semester.</p>
+            <h1 id="quest-greeting" className="quest-hero__title">{greeting}, {firstName}.<br/>Ready to level up?</h1>
+            <p className="quest-hero__copy">Your personal study universe. {subjects.length} subjects, notes, practice and LEO — all in one place.</p>
             <div className="quest-hero__actions">
-              <Link href="/learn" className="quest-hero__button">Continue studying <ArrowRight size={17}/></Link>
-              <Link href="/practice" className="quest-hero__button quest-hero__button--secondary">Practice questions <Zap size={16}/></Link>
+              <Link href="/learn" className="quest-hero__button">Open study studio <ArrowRight size={17}/></Link>
+              <Link href="/practice" className="quest-hero__button quest-hero__button--secondary">Quick practice <Zap size={16}/></Link>
             </div>
           </div>
           <div className="quest-hero__side">
@@ -246,7 +246,7 @@ export default async function DashboardPage() {
         {/* ─── Quick Actions as Game Menu ─── */}
         <section className="mt-5">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Study tools</h2>
+            <h2 className="text-lg font-semibold">Quick Actions</h2>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
             {[
@@ -283,7 +283,7 @@ export default async function DashboardPage() {
 
         <section className="mt-8">
           <div className="quest-section-title">
-            <div><p className="quest-eyebrow text-muted-foreground">YOUR CURRICULUM</p><h2>Your subjects</h2></div>
+            <div><p className="quest-eyebrow text-muted-foreground">02 / COURSE SELECT</p><h2>Your subject worlds</h2></div>
             <Link href="/learn" className="text-sm font-semibold hover:text-primary">View all <ArrowRight size={15} className="inline"/></Link>
           </div>
           <div className="quest-subject-grid">
@@ -293,13 +293,13 @@ export default async function DashboardPage() {
               const symbol = /data structure/i.test(subject.name) ? 'DS' : /object oriented/i.test(subject.name) ? 'C++' : /digital|microcontroller|microprocessor/i.test(subject.name) ? '01' : /internet of things/i.test(subject.name) ? 'IoT' : /animation/i.test(subject.name) ? '▶' : /interface|web/i.test(subject.name) ? '</>' : String(i + 1).padStart(2, '0')
               return <Link key={subject.code} href={`/learn/${programmeCode}/semester/${semesterNumber}/subject/${subject.code}`} className="quest-subject">
                 <div className="quest-subject__art">
-                  <div><p className="quest-eyebrow">SUBJECT {String(i + 1).padStart(2,'0')}</p><p className="mt-2 text-xs font-semibold">{subject.code}</p></div>
+                  <div><p className="quest-eyebrow">WORLD {String(i + 1).padStart(2,'0')}</p><p className="mt-2 text-xs font-semibold">{subject.code}</p></div>
                   <span className="quest-subject__symbol" aria-hidden="true">{symbol}</span>
                 </div>
                 <div className="quest-subject__body">
                   <h3>{subject.name}</h3>
                   <div className="quest-subject__meta"><span><BookOpen size={14}/>{lessonCount} notes</span><span><GraduationCap size={14}/>{subject.credits} credits</span><span><PlayCircle size={14}/>{subject.resources.length} resources</span></div>
-                  <span className="quest-subject__cta">Open subject <ArrowRight size={17}/></span>
+                  <span className="quest-subject__cta">Enter subject <ArrowRight size={17}/></span>
                 </div>
               </Link>
             })}

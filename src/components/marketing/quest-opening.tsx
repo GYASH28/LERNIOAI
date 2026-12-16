@@ -27,7 +27,7 @@ export function QuestOpening() {
     const element = dialog.current
     if (!playing || !element) return
     try { if (!element.open) element.showModal() } catch { finish(); return }
-    const timer = window.setTimeout(finish, 1750)
+    const timer = window.setTimeout(finish, 2450)
     return () => { window.clearTimeout(timer); if (element.open) element.close() }
   }, [playing, run, finish])
   const replay = () => {
@@ -41,7 +41,7 @@ export function QuestOpening() {
         <div className="quest-opening__sheet quest-opening__sheet--back" aria-hidden="true"/>
         <div className="quest-opening__sheet quest-opening__sheet--front" aria-hidden="true"/>
         <div className="quest-opening__mark" aria-hidden="true"><BookOpen size={58} strokeWidth={2.1}/><Sparkles className="quest-opening__spark" size={30}/></div>
-        <div className="quest-opening__words"><p className="quest-eyebrow">A clearer way to learn</p><strong>lernio<span>.</span></strong><p>Learn with intention.</p></div>
+        <div className="quest-opening__words"><p className="quest-eyebrow">The learning adventure begins</p><strong>lernio<span>.</span></strong><p>Study differently.</p></div>
         <button autoFocus type="button" onClick={finish} className="quest-opening__skip"><SkipForward size={16}/> Skip intro <ArrowRight size={16}/></button>
       </div>}
     </dialog>

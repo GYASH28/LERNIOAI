@@ -43,9 +43,9 @@ export function QuestDock() {
   useEffect(() => { setOpen(false); setQuery('') }, [pathname])
   return (
     <>
-      <nav className="quest-dock" aria-label="Learning workspace"><div className="studio-nav-heading"><span>WORKSPACE</span><span>R23</span></div>
-        {apps.slice(0, 11).map((app, i) => (
-          <Link className="quest-dock__item" data-secondary={i >= 5 ? 'true' : undefined} data-desktop-only={i >= 7 ? 'true' : undefined} href={app.href} key={app.href} aria-current={active(app.href) ? 'page' : undefined}>
+      <nav className="quest-dock" aria-label="Learning workspace">
+        {apps.slice(0, 7).map((app, i) => (
+          <Link className="quest-dock__item" data-secondary={i >= 5 ? 'true' : undefined} href={app.href} key={app.href} aria-current={active(app.href) ? 'page' : undefined}>
             <span className="quest-dock__tile" data-tone={app.tone}><app.icon aria-hidden="true" size={23}/></span>
             <span className="quest-dock__label">{app.name}</span>
           </Link>
@@ -55,7 +55,7 @@ export function QuestDock() {
           <span className="quest-dock__tile" data-tone="ink"><Grid2X2 size={23} aria-hidden="true"/></span>
           <span className="quest-dock__label">All apps</span>
         </button>
-      <div className="studio-nav-bottom"><span>Learn at your pace.</span><Link href="/settings">Workspace settings</Link></div></nav>
+      </nav>
       <dialog ref={dialog} className="quest-launchpad" aria-labelledby="quest-launchpad-title" onClose={() => { setOpen(false); trigger.current?.focus() }} onClick={event => { if (event.target === event.currentTarget) setOpen(false) }}>
         <div className="quest-launchpad__body">
           <div className="quest-launchpad__head">
