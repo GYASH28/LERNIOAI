@@ -41,7 +41,7 @@ test('production landing is navigable without a dark intro takeover or stale ser
   await expect(page.getByRole('status').filter({hasText:'Output'})).toContainText('1')
   await page.getByRole('button', { name: 'AND', exact: true }).click()
   await expect(page.getByRole('status').filter({hasText:'Output'})).toContainText('0')
-  await page.getByRole('button', {name:'A Encapsulation'}).click()
+  await page.getByRole('button', {name:'Encapsulation', exact:true}).click()
   await page.getByRole('button', {name:'Check answer'}).click()
   await expect(page.getByRole('status').filter({hasText:'Correct!'})).toBeVisible()
   await page.getByRole('button', {name:'Next question'}).click()
