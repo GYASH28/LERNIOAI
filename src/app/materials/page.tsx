@@ -21,17 +21,17 @@ export default async function MaterialsPage() {
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <TopBar />
       <main className="flex-1 page-wipe bg-background text-foreground">
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+      <div className="quest-workspace">
         <Link href="/dashboard" className="mb-5 inline-flex min-h-9 items-center gap-2 text-sm font-medium text-muted-foreground transition hover:text-foreground">
           <ArrowLeft className="h-4 w-4" /> Back to dashboard
         </Link>
 
-        <header className="relative overflow-hidden rounded-3xl border border-border/75 bg-gradient-to-br from-primary/10 via-card to-card p-5 sm:p-8 lg:p-10">
+        <header className="quest-library-banner relative overflow-hidden">
           <div className="relative z-10 max-w-3xl">
             <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em] text-primary">
               <BookOpen className="h-4 w-4" /> Lernio study library
             </p>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Learn it. Understand it. Remember it.</h1>
+            <h1 className="quest-course-title">The study library.</h1>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
               All available semester resources in one place. Open a subject for
               structured unit lessons, switch between in-depth reading and exam
