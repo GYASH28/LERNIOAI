@@ -20,19 +20,13 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Product', href: '/#product' },
-  { label: 'Academic OS', href: '/#academic-os' },
+  { label: 'Worlds', href: '/#subjects' },
+  { label: 'Live demo', href: '/#try' },
   { label: 'How it works', href: '/#how-it-works' },
-  { label: 'Subjects', href: '/#subjects' },
-  { label: 'AI Tutor', href: '/#ai-tutor' },
-  { label: 'Exam preparation', href: '/#exam-revision' },
-  { label: 'For CWIT', href: '/#campus' },
+  { label: 'Meet LEO', href: '/#ai-tutor' },
   { label: 'FAQ', href: '/#faq' },
 ]
-
-const TABLET_NAV_ITEMS = NAV_ITEMS.filter((item) =>
-  ['Product', 'Academic OS', 'AI Tutor'].includes(item.label),
-)
+const TABLET_NAV_ITEMS = NAV_ITEMS.slice(0,3)
 
 export function PublicHeader({ isAuthenticated = false }: { isAuthenticated?: boolean }) {
   const [mobileOpen, setMobileOpen] = React.useState(false)
@@ -50,11 +44,11 @@ export function PublicHeader({ isAuthenticated = false }: { isAuthenticated?: bo
 
   return (
     <header
-      className="sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur-md"
+      className="quest-public-header sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur-md"
       role="banner"
     >
       <div className="marketing-container grid h-16 grid-cols-[minmax(0,auto)_1fr_auto] items-center gap-3">
-        <LernioBrandLockup href="/" size="sm" />
+        <LernioBrandLockup href="/" size="sm" subtitle="Study studio" />
 
         <nav
           className="hidden min-w-0 items-center justify-center gap-1 lg:flex xl:hidden"
