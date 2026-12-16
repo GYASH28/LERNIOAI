@@ -17,6 +17,7 @@ import {
 import { getCurrentUser } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { getManifestSubjectsForSemester, type ManifestSubject } from '@/lib/curriculum/manifest-data'
+import { getSubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
 
 
 export default async function SemesterLearningPage({
@@ -97,8 +98,8 @@ function ManifestSemesterView({
   return (
     <main className="min-h-screen bg-background text-foreground">
       {/* ─── Hero ─── */}
-      <section className="border-b border-border/70 bg-muted/30">
-        <div className="mx-auto max-w-6xl px-5 py-6 sm:px-6 lg:px-8">
+      <section className="quest-course-banner">
+        <div className="quest-workspace">
           <Link href="/learn" className="inline-flex w-fit items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
             <ArrowLeft className="h-4 w-4" />
             <span className="hidden sm:inline">Learn</span>
@@ -109,7 +110,7 @@ function ManifestSemesterView({
               <p className="text-sm font-semibold uppercase tracking-wide text-primary">
                 {programmeCode} / R23
               </p>
-              <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+              <h1 className="quest-course-title">
                 Semester {semesterNumber}
               </h1>
               <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
@@ -118,54 +119,29 @@ function ManifestSemesterView({
             </div>
             <div className="grid grid-cols-3 gap-2 sm:gap-3 sm:min-w-[400px]">
               <Metric icon={BookOpen} label="Subjects" value={subjects.length} />
-              <Metric icon={Video} label="Videos" value={totalResources} />
+              <Metric icon={Video} label="Resources" value={totalResources} />
               <Metric icon={Target} label="Credits" value={totalCredits} />
             </div>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-5 py-6 sm:px-6 lg:px-8 space-y-8">
+      <div className="quest-workspace space-y-8">
         {/* ─── My Subjects ─── */}
         <section>
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg font-semibold">My Subjects</h2>
-            <span className="text-xs text-muted-foreground hidden sm:inline">{subjects.length} subjects · {totalResources} curated lectures</span>
+            <span className="text-xs text-muted-foreground hidden sm:inline">{subjects.length} subjects · {totalResources} learning resources</span>
           </div>
-          <div className="grid gap-3">
-            {subjects.map((subject) => {
-              const subjectCode = programmeCode === 'DCIOT' && subject.alternateCode ? subject.alternateCode : subject.code
-              return (
-                <Link
-                  key={subjectCode}
-                  href={`/learn/${programmeCode}/semester/${semesterNumber}/subject/${subjectCode}`}
-                  className="grid gap-3 rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-accent/5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
-                >
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="h-2.5 w-2.5 rounded-full bg-primary" aria-hidden="true" />
-                      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                        {subjectCode}{subject.category ? ` / ${subject.category}` : ''}
-                      </p>
-                      {subject.priority === 'critical' && (
-                        <span className="rounded bg-red-600/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-red-600">Critical</span>
-                      )}
-                      {subject.programmeRestriction && (
-                        <span className="rounded bg-blue-600/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-blue-600">{subject.programmeRestriction}</span>
-                      )}
-                    </div>
-                    <h3 className="mt-1 truncate text-base font-semibold tracking-normal sm:text-lg">{subject.name}</h3>
-                    <p className="mt-1 line-clamp-1 text-sm text-muted-foreground">{subject.coverageFocus}</p>
-                  </div>
-                  <div className="grid grid-cols-3 gap-2 text-center sm:min-w-[200px]">
-                    <SubjectMetric label="Credits" value={subject.credits} />
-                    <SubjectMetric label="Videos" value={subject.resources.length} />
-                    <div className="flex items-center justify-center rounded-md bg-primary/10 px-2 py-2">
-                      <PlayCircle className="h-4 w-4 text-primary" />
-                    </div>
-                  </div>
-                </Link>
-              )
+          <div className="quest-subject-grid">
+            {subjects.map((subject, i) => {
+              const notes = getSubjectNotes(subject.code)
+              const lessons = notes?.units.reduce((sum, unit) => sum + unit.lessons.length, 0) ?? 0
+              const symbol = /data structure/i.test(subject.name) ? 'DS' : /object oriented/i.test(subject.name) ? 'C++' : /digital|microcontroller|microprocessor/i.test(subject.name) ? '01' : /internet of things/i.test(subject.name) ? 'IoT' : /interface|web/i.test(subject.name) ? '</>' : String(i+1).padStart(2,'0')
+              return <Link key={subject.code} href={`/learn/${programmeCode}/semester/${semesterNumber}/subject/${subject.code}`} className="quest-subject">
+                <div className="quest-subject__art"><div><p className="quest-eyebrow">WORLD {String(i+1).padStart(2,'0')}</p><p className="mt-2 text-xs font-semibold">{subject.code}</p></div><span className="quest-subject__symbol" aria-hidden="true">{symbol}</span></div>
+                <div className="quest-subject__body"><h3>{subject.name}</h3><p className="line-clamp-2 text-xs text-muted-foreground">{subject.coverageFocus}</p><div className="quest-subject__meta"><span><BookOpen size={14}/>{lessons} notes</span><span>{subject.credits} credits</span><span><Video size={14}/>{subject.resources.length} resources</span></div><span className="quest-subject__cta">Enter study world <PlayCircle size={17}/></span></div>
+              </Link>
             })}
           </div>
         </section>
