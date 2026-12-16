@@ -459,7 +459,7 @@ export function TutorView() {
           : ''
 
   return (
-    <div className="mx-auto grid h-[calc(100dvh-8rem)] w-full max-w-[1500px] gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
+    <div className="quest-tutor mx-auto grid w-full max-w-[1500px] gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
       <Card
         className={cn(
           'fixed inset-y-0 left-0 z-50 w-[min(310px,86vw)] overflow-hidden rounded-none border-y-0 p-3 shadow-2xl transition-transform lg:static lg:z-auto lg:h-full lg:w-auto lg:translate-x-0 lg:rounded-xl lg:border-y',
@@ -475,7 +475,7 @@ export function TutorView() {
             type="button"
             variant="ghost"
             size="icon"
-            className="xl:hidden"
+            className="lg:hidden"
             onClick={() => setSessionsOpen(false)}
             aria-label="Close conversations"
           >
@@ -483,7 +483,7 @@ export function TutorView() {
           </Button>
         </div>
 
-        <div className="mt-3 space-y-1 overflow-y-auto pb-6 xl:max-h-[690px]">
+        <div className="mt-3 space-y-1 overflow-y-auto pb-6 lg:max-h-[calc(100%-4rem)]">
           {sessions.length === 0 ? (
             <div className="rounded-xl border border-dashed p-4 text-center text-xs text-muted-foreground">
               Your conversations will appear here after the first message is sent.
@@ -526,21 +526,21 @@ export function TutorView() {
       {sessionsOpen ? (
         <button
           type="button"
-          className="fixed inset-0 z-40 bg-black/40 xl:hidden"
+          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
           onClick={() => setSessionsOpen(false)}
           aria-label="Close conversations"
         />
       ) : null}
 
       <Card className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden border-primary/10 shadow-lg">
-        <div className="relative overflow-hidden border-b bg-gradient-to-br from-primary/12 via-background to-violet-500/10 p-4 sm:p-5">
+        <div className="quest-chat-header relative overflow-hidden border-b p-4 sm:p-5">
           <div className="absolute -right-16 -top-20 h-52 w-52 rounded-full bg-primary/10 blur-3xl" />
           <div className="relative flex flex-wrap items-center gap-3">
             <Button
               type="button"
               variant="outline"
               size="icon"
-              className="h-10 w-10 xl:hidden"
+              className="h-10 w-10 lg:hidden"
               onClick={() => setSessionsOpen(true)}
               aria-label="Open conversations"
             >
