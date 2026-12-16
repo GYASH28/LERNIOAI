@@ -21,16 +21,16 @@ export function Footer() {
 
   return (
     <>
-      <footer className="mt-auto border-t border-border bg-card/50">
+      <footer className="quest-app-footer mt-auto border-t border-border bg-card/50">
         <div className="app-footer-inner py-4">
           <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
             <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
               <LernioLogoTile size="sm" />
               <span className="text-sm font-semibold text-foreground">
-                Lernio AI 2.0
+                Lernio Quest OS
               </span>
               <span className="text-xs text-muted-foreground">
-                CWIT - G Scheme 2023
+                CWIT · R23
               </span>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground sm:justify-end">
