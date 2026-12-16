@@ -7,7 +7,6 @@ const KEY = 'lernio-cinematic-intro-v4'
 export function QuestOpening() {
   const { pref } = usePrefs()
   const dialog = useRef<HTMLDialogElement>(null)
-  const replayButton = useRef<HTMLButtonElement>(null)
   const [playing, setPlaying] = useState(false)
   const [run, setRun] = useState(0)
   const finish = useCallback(() => {
@@ -19,7 +18,7 @@ export function QuestOpening() {
     try {
       if (sessionStorage.getItem(KEY) === 'complete' || localStorage.getItem(KEY) === 'complete') return
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || pref.motion !== 'full' || pref.lowPower) return
-      const timer = window.setTimeout(() => setPlaying(true), 50)
+      const timer = window.setTimeout(() => { if (!document.hidden) setPlaying(true) }, 50)
       return () => window.clearTimeout(timer)
     } catch {}
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -27,7 +26,7 @@ export function QuestOpening() {
   useEffect(() => {
     const element = dialog.current
     if (!playing || !element) return
-    if (!element.open) element.showModal()
+    try { if (!element.open) element.showModal() } catch { finish(); return }
     const timer = window.setTimeout(finish, 2450)
     return () => { window.clearTimeout(timer); if (element.open) element.close() }
   }, [playing, run, finish])
@@ -37,7 +36,7 @@ export function QuestOpening() {
     setPlaying(true)
   }
   return <>
-    <button ref={replayButton} type="button" onClick={replay} className="quest-replay" aria-label="Replay intro"><RotateCcw size={14} aria-hidden="true"/> Replay intro</button>
+    <button type="button" onClick={replay} className="quest-replay" aria-label="Replay intro"><RotateCcw size={14} aria-hidden="true"/> Replay intro</button>
     <dialog className="quest-opening" ref={dialog} aria-label="Welcome to Lernio" onCancel={e => { e.preventDefault(); finish() }}>
       {playing && <div className="quest-opening__scene" key={run}>
         <div className="quest-opening__sheet quest-opening__sheet--back" aria-hidden="true"/>
