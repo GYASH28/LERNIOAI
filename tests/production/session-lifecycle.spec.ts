@@ -7,7 +7,7 @@ import { expect, test } from '@playwright/test'
  * NEVER point this test at the public Lernio deployment: it creates accounts.
  */
 test('student can register, maintain a session, log out, and log back in in production mode', async ({ page }) => {
-  test.setTimeout(120_000)
+  test.setTimeout(180_000)
 
   const email = `prod-auth-${randomUUID()}@example.com`
   const password = 'LernioTest2026!Stable'
@@ -52,6 +52,33 @@ test('student can register, maintain a session, log out, and log back in in prod
   await expect(page).toHaveURL(/\/dashboard(?:\?|$)/)
   await expect(page.locator('main h1').first()).toContainText('CI')
   expect((await session()).user?.email?.toLowerCase()).toBe(email)
+
+  // Exercise real authenticated Quest OS routes, not a static mock.
+  const viewport = page.viewportSize()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(page.getByRole('navigation', { name: 'Learning workspace' })).toBeVisible()
+  await page.getByRole('button', { name: 'All apps' }).click()
+  const launcher = page.getByRole('dialog', { name: 'Your study universe.' })
+  await expect(launcher).toBeVisible()
+  await expect(launcher.getByRole('link', { name: 'Labs', exact: true })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(launcher).not.toBeVisible()
+  const dock = await page.getByRole('navigation', { name: 'Learning workspace' }).boundingBox()
+  expect(dock?.x).toBeGreaterThanOrEqual(0)
+  expect((dock?.x ?? 0) + (dock?.width ?? 0)).toBeLessThanOrEqual(391)
+
+  await page.goto('/materials/lesson/R23CI2603/logic-gates-boolean-algebra-and-logic-families')
+  await page.getByRole('tab', { name: 'Recall', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Close the book. Test yourself.' })).toBeVisible()
+  await page.getByRole('tab', { name: 'Notebook', exact: true }).click()
+  await page.getByLabel('Your notes').fill('Verify my personal truth table notes.')
+  await page.getByRole('button', { name: 'Save notebook' }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'Saved on this device.' })).toBeVisible()
+  await page.reload()
+  await page.getByRole('tab', { name: 'Notebook', exact: true }).click()
+  await expect(page.getByLabel('Your notes')).toHaveValue('Verify my personal truth table notes.')
+  if (viewport) await page.setViewportSize(viewport)
+  await page.goto('/dashboard')
 
   // Logout through the same-origin NextAuth endpoint using its CSRF token.
   // Browser-context requests share cookies with the open Playwright page.
