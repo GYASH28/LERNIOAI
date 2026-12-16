@@ -1,6 +1,6 @@
 /* QUEST OS — paper study studio, ink outlines and a restrained arcade palette.
    Uses existing semantic tokens, preserving alternate palettes, contrast and motion preferences. */
-:root[data-palette="aurora"]:has(.quest-menubar):not(.dark) {
+:root[data-palette="aurora"]:not([data-contrast="high"]):has(.quest-menubar):not(.dark) {
   --canvas: #f6f3e9; --canvas-subtle: #eee9db; --surface-1: #fffcf5;
   --surface-2: #f6f1e7; --surface-3: #eae5d8; --surface-elevated: #fffdf7;
   --surface-overlay: #fffdf8; --surface-inset: #eee9dd;
@@ -11,7 +11,7 @@
   --brand-soft: #e9e0fc; --brand-contrast: #fff; --focus-ring: #6044bd;
   --selection-bg: #dfd2fc;
 }
-:root[data-palette="aurora"].dark:has(.quest-menubar) {
+:root[data-palette="aurora"]:not([data-contrast="high"]).dark:has(.quest-menubar) {
   --canvas: #191a1e; --canvas-subtle: #202126; --surface-1: #25262b;
   --surface-2: #2c2d33; --surface-3: #36373e; --surface-elevated: #303137;
   --surface-overlay: #28292f; --surface-inset: #17181c;
@@ -211,3 +211,19 @@ body:has(.quest-dock) .quest-copilot-trigger { bottom:calc(102px + env(safe-area
 .quest-circuit__table :is(td,th) { padding:10px 6px; border-bottom:1px solid var(--border-default); }
 .quest-circuit__table tr[data-active="true"] { background:var(--quest-lilac); color:var(--quest-ink); font-weight:750; }
 @media(max-width:640px) { .quest-circuit__modes {grid-template-columns:repeat(2,minmax(0,1fr))} .quest-circuit__bench{grid-template-columns:1fr} }
+
+.quest-module-banner { display:flex; align-items:center; flex-wrap:wrap; gap:16px; padding:clamp(20px,3vw,32px); border:1.5px solid var(--quest-ink); border-radius:18px; color:var(--quest-ink); background:var(--quest-lilac); box-shadow:3px 4px 0 var(--quest-ink); }
+.quest-module-banner--rose {background:var(--quest-rose)}
+.quest-module-banner--mint {background:var(--quest-mint)}
+.quest-module-banner--blue {background:var(--quest-blue)}
+.quest-module-banner--butter {background:var(--quest-butter)}
+.quest-module-banner h2 {font-size:clamp(24px,3vw,38px);font-weight:800;letter-spacing:-.05em;line-height:1.1}
+.quest-module-banner p {color:#49443f}
+.quest-tutor {height:clamp(480px,calc(100dvh - 180px),1100px);min-height:0;}
+.quest-tutor > [data-slot="card"] {border-color:var(--border-strong);box-shadow:2px 3px 0 color-mix(in srgb,var(--text-strong) 15%,transparent)}
+.quest-chat-header {background:var(--surface-2);border-color:var(--border-strong)}
+.quest-chat-header h1 {letter-spacing:-.04em}
+.quest-coding {min-width:0}
+@media(max-width:1023px){.quest-tutor{height:clamp(400px,calc(100dvh - 172px),1000px)}}
+@media(max-width:640px){.quest-module-banner h2{font-size:24px!important}.quest-module-banner{padding:17px;gap:10px}.quest-tutor{height:clamp(410px,calc(100dvh - 155px),1000px)}}
+:root[data-low-power="true"] :is(.quest-menubar,.quest-dock,.quest-launchpad::backdrop){backdrop-filter:none}
