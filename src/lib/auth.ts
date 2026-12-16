@@ -106,6 +106,7 @@ const providers: NextAuthOptions['providers'] = [
         limit: MAX_LOGIN_ATTEMPTS,
         windowMs: LOGIN_WINDOW_MS,
       })
+      if (attempt.unavailable) throw new Error(AUTH_SERVICE_UNAVAILABLE)
       if (!attempt.allowed) return null
 
       // Account provisioning is an explicit operator action, never a side
