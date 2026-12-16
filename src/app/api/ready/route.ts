@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { canAttemptDatabase } from '@/lib/db-health'
-import { isDatabaseUnavailableError } from '@/lib/api-error-policy'
 import { isProductionRuntime } from '@/lib/auth-policy'
 import { getCurrentUser } from '@/lib/auth'
 
@@ -31,17 +29,26 @@ function emailProviderState(): ProviderState {
 export async function GET(req: Request) {
   let database: 'ok' | 'unavailable' = 'ok'
 
+  let curriculum: 'available' | 'empty' | 'unknown' = 'unknown'
+
   try {
-    if (!(await canAttemptDatabase())) {
-      database = 'unavailable'
-    } else {
-      await db.user.findUnique({ where: { id: '__lernio_ready_probe__' }, select: { id: true } })
-    }
-  } catch (err) {
+    // A TCP socket or SELECT 1 alone cannot detect stale schemas.
+    // Probe columns required by authentication, rate limiting and tutor history.
+    await Promise.all([
+      db.user.findFirst({ select: { id: true, authorityVersion: true, sessionsRevokedAt: true } }),
+      db.rateLimitBucket.findFirst({ select: { key: true, resetAt: true } }),
+      db.tutorMessage.findFirst({ select: { id: true, clientMessageId: true } }),
+    ])
+    const published = await db.lesson.findFirst({
+      where: { status: { in: ['published', 'verified'] }, archivedAt: null },
+      select: { id: true },
+    })
+    curriculum = published ? 'available' : 'empty'
+  } catch {
     database = 'unavailable'
   }
 
-  const auth: ProviderState = providerState(process.env.NEXTAUTH_SECRET)
+  const auth: ProviderState = providerState((process.env.NEXTAUTH_SECRET?.trim().length ?? 0) >= 16 ? 'configured' : undefined)
   const ai: ProviderState = providerState(process.env.GROQ_API_KEY)
   const email = emailProviderState()
   const production = isProductionRuntime({
@@ -76,7 +83,7 @@ export async function GET(req: Request) {
     const detailedOverall =
       database === 'unavailable' || productionAuthBroken || productionDemoBroken
         ? 'unavailable'
-        : auth === 'unconfigured' || ai === 'unconfigured' || email === 'unconfigured'
+        : auth === 'unconfigured' || ai === 'unconfigured' || email === 'unconfigured' || curriculum !== 'available'
           ? 'degraded'
           : 'ready'
 
@@ -86,17 +93,19 @@ export async function GET(req: Request) {
       time: new Date().toISOString(),
       checks: {
         database,
+        curriculum,
         auth,
         ai,
         email,
       },
     }, {
       status: detailedOverall === 'unavailable' ? 503 : 200,
+      headers: { 'Cache-Control': 'no-store' },
     })
   }
 
   return NextResponse.json(
     { ok: overall === 'ready' },
-    { status: overall === 'unavailable' ? 503 : 200 }
+    { status: overall === 'unavailable' ? 503 : 200, headers: { 'Cache-Control': 'no-store' } }
   )
 }
