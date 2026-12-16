@@ -16,6 +16,7 @@ export interface RateLimitResult {
   resetAt: Date
   retryAfterSec: number
   backend: 'database' | 'memory'
+  unavailable?: boolean
 }
 
 type MemoryBucket = { count: number; resetAt: number }
@@ -75,18 +76,19 @@ export async function checkRateLimit(input: RateLimitInput): Promise<RateLimitRe
     }
   } catch (error) {
     const isProduction = process.env.NODE_ENV === 'production'
-    const isSensitive = ['register', 'signup', 'login', 'signin', 'forgot-password', 'reset-password', 'verify-email', 'ai-chat', 'chat', 'tutor'].some(keyword => 
+    const isSensitive = ['register', 'registration', 'signup', 'login', 'signin', 'forgot-password', 'reset-password', 'verify-email', 'ai-chat', 'chat', 'tutor'].some(keyword => 
       input.action.toLowerCase().includes(keyword)
     )
 
     if (isProduction && isSensitive) {
-      console.error('[rate-limit] Database rate limiter failed. Failing closed in production for sensitive action:', input.action, error)
+      console.error('[rate-limit] Database rate limiter unavailable for sensitive action:', input.action)
       return {
         allowed: false,
         remaining: 0,
         resetAt: new Date(now.getTime() + 60 * 1000), // Block for 60 seconds
         retryAfterSec: 60,
         backend: 'database',
+        unavailable: true,
       }
     }
 
