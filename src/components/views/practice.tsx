@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState, useCallback, useRef } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useAppStore } from '@/store/app-store'
@@ -384,18 +385,17 @@ export function PracticeView() {
 
   if (phase === 'setup') {
     return (
-      <div className="space-y-6">
-        <div className="flex items-center gap-3">
-          <Mascot mascot="leo" state="greeting" size={48} />
+      <div className="space-y-6 editorial-practice">
+        <div className="editorial-feature-banner"><img src="/brand/study-companion.svg" width="620" height="410" alt="" loading="lazy"/>
           <div>
-            <h2 className="text-lg font-bold">Practice Arena</h2>
+            <p className="quest-eyebrow">THE STUDY WORKBENCH</p><h1>Practice &amp; Labs</h1>
             <p className="text-sm text-muted-foreground">
-              Server-scored practice with instant feedback and adaptive difficulty.
+              Make the difficult stuff click. Answer exam-style questions and experiment with real interactive models.
             </p>
           </div>
         </div>
 
-        <Tabs value={mode} onValueChange={(v) => setMode(v as Mode)}>
+        <div className="editorial-practice-grid"><div className="min-w-0"><Tabs value={mode} onValueChange={(v) => setMode(v as Mode)}>
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="quick" className="gap-1.5"><Zap className="h-3.5 w-3.5" /> Quick</TabsTrigger>
             <TabsTrigger value="adaptive" className="gap-1.5"><Brain className="h-3.5 w-3.5" /> Adaptive</TabsTrigger>
@@ -510,7 +510,7 @@ export function PracticeView() {
               </Card>
             </TabsContent>
           ))}
-        </Tabs>
+        </Tabs></div><aside className="editorial-practice-aside"><section className="editorial-widget editorial-lab-preview"><span className="quest-eyebrow">OOP / INTERACTIVE</span><h2>From class to object.</h2><div className="editorial-class-diagram"><div><b>Account</b><span>balance</span><span>deposit()</span><span>withdraw()</span></div><span>→</span><div><b>Instances</b><span>Savings #1</span><span>Current #2</span></div></div><p>Construct objects, call methods and observe private state.</p><Link href="/labs?lab=oop" className="editorial-solid-link">Open OOP lab →</Link></section><section className="editorial-widget editorial-lab-preview"><span className="quest-eyebrow">8051 / INTERACTIVE</span><h2>Meet the accumulator.</h2><pre className="editorial-code-preview">MOV A,#250{"\n"}ADD A,#10{"\n"}MOV R0,A</pre><p>Step through 8-bit instructions and inspect registers, carry and overflow.</p><Link href="/labs?lab=mp8051" className="editorial-solid-link">Open 8051 lab →</Link></section><section className="editorial-widget"><h2>Quick revision</h2><p>Review key concepts before your next practice session.</p><Link className="editorial-inline-link" href="/revision">Open revision →</Link><Link className="editorial-inline-link" href="/labs">Explore all labs →</Link></section></aside></div>
       </div>
     )
   }

@@ -66,10 +66,9 @@ export const metadata: Metadata = {
   creator: "Lernio AI",
   icons: {
     icon: [
-      { url: "/brand/lernio-logo-transparent.svg", type: "image/svg+xml" },
-      { url: "/brand/lernio-logo-symbol.png", sizes: "512x512", type: "image/png" },
+      { url: "/brand/lernio-app-icon.svg", type: "image/svg+xml", sizes: "any" },
     ],
-    apple: "/brand/lernio-logo-symbol.png",
+    apple: "/brand/lernio-app-icon.svg",
   },
   manifest: "/manifest.webmanifest",
   openGraph: {

@@ -4,8 +4,8 @@ import { cn } from '@/lib/utils'
 
 type LogoSize = 'sm' | 'md' | 'lg'
 
-export const LERNIO_LOGO_SYMBOL_SRC = '/brand/lernio-logo-symbol.webp'
-export const LERNIO_LOGO_FULL_SRC = '/brand/lernio-logo-transparent.webp'
+export const LERNIO_LOGO_SYMBOL_SRC = '/brand/lernio-app-icon.svg'
+export const LERNIO_LOGO_FULL_SRC = '/brand/lernio-wordmark.svg'
 
 const tileSize: Record<LogoSize, { className: string; pixels: number }> = {
   sm: { className: 'rounded-lg', pixels: 32 },
@@ -38,7 +38,7 @@ export function LernioLogoTile({
     <span
       aria-hidden="true"
       className={cn(
-        'relative grid shrink-0 place-items-center overflow-hidden bg-[#10131c] shadow-[0_12px_30px_rgba(226,52,151,0.20)] ring-1 ring-border',
+        'relative grid shrink-0 place-items-center overflow-hidden bg-[#7950d4]',
         tileSize[size].className,
         className,
       )}
@@ -47,7 +47,7 @@ export function LernioLogoTile({
       <img
         src={LERNIO_LOGO_SYMBOL_SRC}
         alt=""
-        className={cn('block h-[88%] w-[88%] object-contain drop-shadow-[0_8px_18px_rgba(226,52,151,0.28)]', markClassName)}
+        className={cn('block h-full w-full object-contain', markClassName)}
         draggable={false}
       />
     </span>
@@ -65,19 +65,7 @@ export function LernioBrandLockup({
   subtitle?: string
   className?: string
 }) {
-  const content = (
-    <>
-      <LernioLogoTile size={size} />
-      <span className="min-w-0">
-        <span className={cn('block font-extrabold leading-none tracking-tight text-foreground', nameSize[size])}>
-          Lernio
-        </span>
-        <span className={cn('mt-1 block font-semibold uppercase tracking-wider text-muted-foreground', subtitleSize[size])}>
-          {subtitle}
-        </span>
-      </span>
-    </>
-  )
+  const content = <span className="editorial-brand-lockup"><LernioWordmark className={size==='lg'?'editorial-wordmark-lg':size==='sm'?'editorial-wordmark-sm':''}/>{subtitle&&<span className="editorial-brand-subtitle">{subtitle}</span>}</span>
 
   const classes = cn('inline-flex min-w-0 items-center gap-2.5 rounded-md', className)
 
@@ -115,3 +103,5 @@ export function LernioFullLogoImage({
     />
   )
 }
+
+export function LernioWordmark({className}:{className?:string}) {return <span className={cn('editorial-wordmark',className)}><img className="editorial-wordmark-light" src="/brand/lernio-wordmark.svg" alt="Lernio" width="222" height="92" draggable={false}/><img className="editorial-wordmark-dark" src="/brand/lernio-wordmark-dark.svg" alt="Lernio" width="222" height="92" draggable={false}/></span>}

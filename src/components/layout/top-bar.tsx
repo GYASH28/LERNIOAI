@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { signOut } from 'next-auth/react'
 import { Search, Sun, Moon, LogOut, Settings, UserRound } from 'lucide-react'
-import { LernioLogoTile } from '@/components/brand/lernio-logo'
+import { LernioWordmark } from '@/components/brand/lernio-logo'
 import { NotificationBell } from '@/components/navbar/notification-bell'
 import { usePrefs } from '@/components/theme-provider'
 import { routeByPath } from '@/lib/routes'
@@ -30,12 +30,11 @@ export function TopBar() {
     <>
       <header className="quest-menubar">
         <Link href="/dashboard" className="quest-menubar__brand" aria-label="Lernio home">
-          <LernioLogoTile size="sm" />
-          <span>Lernio<span className="quest-menubar__edition"> / Quest</span></span>
+          <LernioWordmark/>
         </Link>
         <span className="quest-menubar__location"><span aria-hidden="true">/</span> {current}</span>
         <div className="quest-menubar__actions">
-          <button type="button" className="quest-menubar__search" onClick={search} aria-label="Search Lernio"><Search size={17}/><span>Find anything</span><kbd>Ctrl K</kbd></button>
+          <button type="button" className="quest-menubar__search" onClick={search} aria-label="Search Lernio"><Search size={17}/><span>Search subjects, notes, practice…</span><kbd>Ctrl K</kbd></button>
           <NotificationBell />
           <button type="button" className="quest-menubar__icon" aria-label={pref.appearance === 'system' ? 'Toggle appearance' : dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleAppearance}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button>
           <Link href="/profile" className="quest-menubar__icon" aria-label="Profile"><UserRound size={18}/></Link>

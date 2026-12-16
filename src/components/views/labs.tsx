@@ -224,13 +224,13 @@ function LabsHub({
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="quest-library-banner relative overflow-hidden"
+        className="quest-library-banner editorial-feature-banner relative overflow-hidden"
       >
         <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
         <div className="relative flex items-start gap-4">
-          <Mascot mascot="leo" state="explaining" size={56} />
+          <img className="editorial-lab-hero-art" src="/brand/study-companion.svg" alt="" width="620" height="410" loading="lazy"/>
           <div className="flex-1 min-w-0">
-            <h1 className="text-xl md:text-2xl font-bold">Interactive Labs</h1>
+            <p className="quest-eyebrow">THE HANDS-ON STUDIO</p><h1>Interactive Labs</h1>
             <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
               Learn by doing. Six simulations cover digital logic, OOP, Data Structures, 8051, 8086, and Data Communication — all running live in your browser, no install required.
             </p>
