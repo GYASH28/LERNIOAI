@@ -11,7 +11,9 @@ import { DataStructuresLab } from '@/components/views/labs/data-structures-lab'
 import { MicroprocessorLab } from '@/components/views/labs/microprocessor-lab'
 import { DataCommunicationLab } from '@/components/views/labs/data-communication-lab'
 
-type LabKey = 'ds' | 'mp8086' | 'dc' | null
+import { DigitalLogicLab } from '@/components/views/labs/digital-logic-lab'
+
+type LabKey = 'ds' | 'mp8086' | 'dc' | 'dtm' | null
 
 interface LabMeta {
   key: Exclude<LabKey, null>
@@ -54,6 +56,7 @@ interface OfficialLabsState {
 }
 
 const LABS: LabMeta[] = [
+  { key: 'dtm', title: 'BIT Quest · Digital Logic', subtitle: 'Circuit playground', description: 'Toggle inputs, examine real truth tables, route a 4:1 multiplexer, clock a JK flip-flop and step a four-bit counter.', mascot: 'pico', accent: '#7052b9', topics: ['Logic gates','MUX','JK flip-flop','Counters'], duration: '10–20 min', icon: Cpu },
   {
     key: 'ds',
     title: 'Data Structures Visualizer',
@@ -191,6 +194,7 @@ export function LabsView() {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2 }}
           >
+            {activeLab === 'dtm' && <DigitalLogicLab />}
             {activeLab === 'ds' && <DataStructuresLab />}
             {activeLab === 'mp8086' && <MicroprocessorLab />}
             {activeLab === 'dc' && <DataCommunicationLab />}
@@ -215,7 +219,7 @@ function LabsHub({
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/10 via-cyan-500/5 to-pink-500/10 p-5 md:p-6"
+        className="quest-library-banner relative overflow-hidden"
       >
         <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
         <div className="relative flex items-start gap-4">
@@ -223,7 +227,7 @@ function LabsHub({
           <div className="flex-1 min-w-0">
             <h1 className="text-xl md:text-2xl font-bold">Interactive Labs</h1>
             <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
-              Learn by doing. Three simulators cover Data Structures, the 8086 microprocessor, and Data Communication — all running live in your browser, no install required.
+              Learn by doing. Four simulations cover digital logic, Data Structures, the 8086 microprocessor, and Data Communication — all running live in your browser, no install required.
             </p>
           </div>
         </div>
