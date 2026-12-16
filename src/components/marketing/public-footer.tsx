@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { Github } from 'lucide-react'
-import { LernioLogoTile } from '@/components/brand/lernio-logo'
+import { LernioWordmark } from '@/components/brand/lernio-logo'
 
 const STUDY_LINKS = [
   { label: 'Learn', href: '/learn' },
@@ -68,10 +68,7 @@ export function PublicFooter() {
               className="flex items-center gap-2.5"
               aria-label="Lernio home"
             >
-              <LernioLogoTile size="sm" />
-              <span className="text-base font-extrabold tracking-tight text-foreground">
-                Lernio
-              </span>
+              <LernioWordmark/>
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-6 text-muted-foreground">
               The study studio for curious engineering students. Built for CWIT Pune.

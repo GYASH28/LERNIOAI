@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
+import { guestPreviewEnabled } from "@/lib/guest-preview";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { LernioMotionProvider } from "@/components/motion";
@@ -65,10 +66,9 @@ export const metadata: Metadata = {
   creator: "Lernio AI",
   icons: {
     icon: [
-      { url: "/brand/lernio-logo-transparent.svg", type: "image/svg+xml" },
-      { url: "/brand/lernio-logo-symbol.png", sizes: "512x512", type: "image/png" },
+      { url: "/brand/lernio-app-icon.svg", type: "image/svg+xml", sizes: "any" },
     ],
-    apple: "/brand/lernio-logo-symbol.png",
+    apple: "/brand/lernio-app-icon.svg",
   },
   manifest: "/manifest.webmanifest",
   openGraph: {
@@ -127,6 +127,7 @@ export default async function RootLayout({
   // is why forms submit via GET, buttons don't fire onClick, and the page
   // feels "stuck" / unscrollable on the deployed site.
   const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const guest = guestPreviewEnabled();
 
   return (
     <html
@@ -140,6 +141,7 @@ export default async function RootLayout({
       data-subject-tint="subtle"
       data-motion="full"
       data-low-power="false"
+      data-guest-preview={guest?"true":undefined}
     >
       <head>
         {/* Inline theme-no-flash script — runs synchronously before paint.
@@ -156,6 +158,7 @@ export default async function RootLayout({
         <ThemeProvider>
           <LernioMotionProvider>
             <RouteLoadingBar />
+            {guest && <div className="guest-preview-notice" role="note"><strong>Guest preview</strong><span>Explore without logging in. Demo data only — do not enter private information.</span><a href="/dashboard">Open workspace →</a></div>}
             {children}
             <GlobalExperienceRuntime />
             <CommandPalette />

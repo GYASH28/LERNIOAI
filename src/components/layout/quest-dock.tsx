@@ -5,17 +5,17 @@ import { usePathname } from 'next/navigation'
 import { LayoutDashboard, BookOpen, PenTool, Bot, RotateCw, Library, CalendarCheck, FlaskConical, Code2, FileText, BarChart3, Users, Trophy, Award, Bell, ClipboardList, User, Settings, HelpCircle, MessageSquare, Grid2X2, X, Search } from 'lucide-react'
 
 const apps = [
-  { href: '/dashboard', name: 'Home', icon: LayoutDashboard, tone: 'butter' },
-  { href: '/learn', name: 'Learn', icon: BookOpen, tone: 'mint' },
+  { href: '/dashboard', name: 'Dashboard', icon: LayoutDashboard, tone: 'butter' },
+  { href: '/learn', name: 'Subjects', icon: BookOpen, tone: 'mint' },
   { href: '/practice', name: 'Practice', icon: PenTool, tone: 'peach' },
-  { href: '/tutor', name: 'LEO', icon: Bot, tone: 'lilac' },
-  { href: '/revision', name: 'Revise', icon: RotateCw, tone: 'rose' },
-  { href: '/materials', name: 'Library', icon: Library, tone: 'blue' },
+  { href: '/tutor', name: 'AI Tutor (LEO)', icon: Bot, tone: 'lilac' },
+  { href: '/revision', name: 'Revision', icon: RotateCw, tone: 'rose' },
+  { href: '/materials', name: 'Resources', icon: Library, tone: 'blue' },
   { href: '/planner', name: 'Planner', icon: CalendarCheck, tone: 'butter' },
   { href: '/labs', name: 'Labs', icon: FlaskConical, tone: 'mint' },
   { href: '/coding', name: 'Coding lab', icon: Code2, tone: 'blue' },
   { href: '/exams', name: 'Exams', icon: FileText, tone: 'peach' },
-  { href: '/analytics', name: 'Analytics', icon: BarChart3, tone: 'lilac' },
+  { href: '/analytics', name: 'Progress', icon: BarChart3, tone: 'lilac' },
   { href: '/community', name: 'Community', icon: Users, tone: 'mint' },
   { href: '/leaderboard', name: 'Leaderboard', icon: Trophy, tone: 'butter' },
   { href: '/achievements', name: 'Achievements', icon: Award, tone: 'rose' },
@@ -43,9 +43,9 @@ export function QuestDock() {
   useEffect(() => { setOpen(false); setQuery('') }, [pathname])
   return (
     <>
-      <nav className="quest-dock" aria-label="Learning workspace">
-        {apps.slice(0, 7).map((app, i) => (
-          <Link className="quest-dock__item" data-secondary={i >= 5 ? 'true' : undefined} href={app.href} key={app.href} aria-current={active(app.href) ? 'page' : undefined}>
+      <nav className="quest-dock" aria-label="Learning workspace"><div className="editorial-nav-caption">YOUR STUDY DESK</div>
+        {[...apps.slice(0,7),apps[7],apps[9],apps[10],apps[18]].map((app, i) => (
+          <Link className="quest-dock__item" data-secondary={i >= 5 ? 'true' : undefined} data-extra={i>=7?"true":undefined} href={app.href} key={app.href} aria-current={active(app.href) ? 'page' : undefined}>
             <span className="quest-dock__tile" data-tone={app.tone}><app.icon aria-hidden="true" size={23}/></span>
             <span className="quest-dock__label">{app.name}</span>
           </Link>
@@ -55,7 +55,7 @@ export function QuestDock() {
           <span className="quest-dock__tile" data-tone="ink"><Grid2X2 size={23} aria-hidden="true"/></span>
           <span className="quest-dock__label">All apps</span>
         </button>
-      </nav>
+      <div className="editorial-nav-foot" aria-hidden="true"><span>✳</span><strong>Little steps.<br/>Big things.</strong><small>YOU’VE GOT THIS.</small><img src="/brand/study-companion.svg" alt="" width="620" height="410" loading="lazy"/></div></nav>
       <dialog ref={dialog} className="quest-launchpad" aria-labelledby="quest-launchpad-title" onClose={() => { setOpen(false); trigger.current?.focus() }} onClick={event => { if (event.target === event.currentTarget) setOpen(false) }}>
         <div className="quest-launchpad__body">
           <div className="quest-launchpad__head">

@@ -28,6 +28,8 @@
 @import "../styles/quest-os.css";
 @import "../styles/quest-public.css";
 @import "../styles/studio-v2.css";
+@import "../styles/editorial-v3.css";
+@import "../styles/editorial-spread.css";
 
 @custom-variant dark (&:is(.dark *));
 

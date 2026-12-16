@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: lernio-studio
+    runtime: node
+    plan: free
+    region: singapore
+    branch: preview/guest-quest-studio
+    autoDeployTrigger: off
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: export NEXTAUTH_URL="$RENDER_EXTERNAL_URL" LERNIO_APP_URL="$RENDER_EXTERNAL_URL"; npm exec -- tsx scripts/guest-preview-prepare.ts && exec ./node_modules/.bin/next start -H 0.0.0.0 -p "$PORT"
+    healthCheckPath: /api/release
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: LERNIO_DEMO_MODE
+        value: "false"
+      - key: LERNIO_GUEST_PREVIEW
+        value: "true"
+      - key: NEXTAUTH_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lernio-guest-demo-db
+          property: connectionString
+databases:
+  - name: lernio-guest-demo-db
+    plan: free
+    region: singapore
+    databaseName: lernio_guest_demo_db
+    user: lernio_guest_demo_db_user
+    postgresMajorVersion: "16"
+    ipAllowList: []

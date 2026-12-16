@@ -20,9 +20,9 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Worlds', href: '/#subjects' },
-  { label: 'Live demo', href: '/#try' },
-  { label: 'How it works', href: '/#how-it-works' },
+  { label: 'Subjects', href: '/#subjects' },
+  { label: 'Practice', href: '/#try' },
+  { label: 'Features', href: '/#how-it-works' },
   { label: 'Meet LEO', href: '/#ai-tutor' },
   { label: 'FAQ', href: '/#faq' },
 ]
@@ -48,7 +48,7 @@ export function PublicHeader({ isAuthenticated = false }: { isAuthenticated?: bo
       role="banner"
     >
       <div className="marketing-container grid h-16 grid-cols-[minmax(0,auto)_1fr_auto] items-center gap-3">
-        <LernioBrandLockup href="/" size="sm" subtitle="Study studio" />
+        <LernioBrandLockup href="/" size="sm" subtitle="" />
 
         <nav
           className="hidden min-w-0 items-center justify-center gap-1 lg:flex xl:hidden"

@@ -25,6 +25,8 @@ import {
   resolveRuntimeAuthUrl,
   safeAuthRedirect,
 } from '@/lib/auth-policy'
+import { cookies } from 'next/headers'
+import { guestPreviewEnabled, GUEST_COOKIE, verifyGuest } from '@/lib/guest-preview'
 import { DEMO_AUTH_USER } from '@/lib/demo-fixtures'
 import { isActiveSessionIdentity } from '@/lib/auth-session-validity'
 import { checkRateLimit } from '@/lib/rate-limit'
@@ -409,6 +411,14 @@ export const authOptions: NextAuthOptions = {
  * administrator signs in with a real database account.
  */
 async function resolveUserFromSession(): Promise<AuthUser | null> {
+  if (guestPreviewEnabled()) {
+    const id=verifyGuest((await cookies()).get(GUEST_COOKIE)?.value,process.env.NEXTAUTH_SECRET!)
+    if(!id)return null
+    const uid='guest-'+id
+    const user=await db.user.upsert({where:{id:uid},update:{},create:{id:uid,email:uid+'@preview.invalid',name:'Guest Student',role:'student',status:'active',profileComplete:true,onboarded:true,departmentCode:'CIOT',departmentName:'Computer Engineering & IoT',branch:'Diploma in Computer Engineering & IoT',semesterNumber:3,division:'A',dailyMins:90,provider:'guest-preview'},select:{id:true,email:true,name:true,role:true,status:true,profileComplete:true,authorityVersion:true}})
+    if(user.role!=='student'||user.status!=='active')return null
+    return {...user,role:'student'}
+  }
   try {
     const session = await getServerSession(authOptions)
 

@@ -123,15 +123,15 @@ export default async function DashboardPage() {
 
   // Time-based greeting
   const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', hourCycle: 'h23' }).format(new Date()))
-  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : hour < 21 ? 'Good evening' : 'Burning the midnight oil'
-  const firstName = user.name.split(' ')[0]
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : hour < 21 ? 'Good evening' : 'Good evening'
+  const firstName = user.name.trim().split(/\s+/)[0] || 'Student'
 
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <TopBar />
       <main className="flex-1 page-wipe">
-      <div className="quest-workspace">
+      <div className="quest-workspace editorial-dashboard">
         {/* ─── Profile completion prompt ─── */}
         {needsClassSetup && (
           <section className="mb-5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4">
@@ -150,19 +150,19 @@ export default async function DashboardPage() {
           </section>
         )}
 
-        <section className="quest-hero" aria-labelledby="quest-greeting">
+<div className="spread-dashboard-heading"><div><p className="quest-eyebrow">YOUR LEARNING SPACE</p><p className="spread-dashboard-title">The study desk<span>.</span></p></div><span>{new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",day:"numeric",month:"short"}).format(new Date())}</span></div><div className="editorial-dashboard-grid"><div className="editorial-dashboard-center">        <section className="quest-hero editorial-welcome" aria-labelledby="quest-greeting">
           <div>
             <p className="quest-eyebrow">{programmeCode} / R23 / SEM {semesterNumber}{userDivision && ' / DIV ' + userDivision}</p>
-            <h1 id="quest-greeting" className="quest-hero__title">{greeting}, {firstName}.<br/>Ready to level up?</h1>
-            <p className="quest-hero__copy">Your personal study universe. {subjects.length} subjects, notes, practice and LEO — all in one place.</p>
+            <h1 id="quest-greeting" className="quest-hero__title">{greeting},<br/><em>{firstName}!</em></h1>
+            <p className="quest-hero__copy">Your study desk is ready. A little progress today goes a long way.</p>
             <div className="quest-hero__actions">
               <Link href="/learn" className="quest-hero__button">Open study studio <ArrowRight size={17}/></Link>
               <Link href="/practice" className="quest-hero__button quest-hero__button--secondary">Quick practice <Zap size={16}/></Link>
             </div>
           </div>
           <div className="quest-hero__side">
-            <div className="quest-hero__sticker"><Mascot mascot="leo" state="greeting" size={92}/></div>
-            <div className="quest-hero__stats">
+            <img className="editorial-welcome-art" src="/brand/study-companion.svg" width="620" height="410" alt="" fetchPriority="high"/>
+            <div className="quest-hero__stats editorial-hero-stats">
               <div className="quest-hero__stat"><strong>{streak}</strong>Day streak</div>
               <div className="quest-hero__stat"><strong>{xp}</strong>XP · Level {level}</div>
             </div>
@@ -170,17 +170,36 @@ export default async function DashboardPage() {
         </section>
 
         {/* ─── Continue Where You Left Off ─── */}
-        <section className="mt-5">
+        <section className="editorial-resume">
           <ContinueLearningCard />
         </section>
 
-        {/* ─── Streak Heatmap + Exam Countdown ─── */}
-        <section className="mt-5 grid gap-4 lg:grid-cols-2">
-          <StreakHeatmap />
-          <ExamCountdown examDate={examDate} />
+        <section className="editorial-subject-section">
+          <div className="quest-section-title">
+            <div><p className="quest-eyebrow text-muted-foreground">YOUR CURRICULUM</p><h2>Your subjects</h2></div>
+            <Link href="/learn" className="text-sm font-semibold hover:text-primary">View all <ArrowRight size={15} className="inline"/></Link>
+          </div>
+          <div className="quest-subject-grid">
+            {subjects.map((subject, i) => {
+              const notes = getSubjectNotes(subject.code)
+              const lessonCount = notes?.units.reduce((sum, unit) => sum + unit.lessons.length, 0) ?? 0
+              const symbol = /data structure/i.test(subject.name) ? 'DS' : /object.oriented/i.test(subject.name) ? 'C++' : /digital|microcontroller|microprocessor/i.test(subject.name) ? '01' : /internet of things/i.test(subject.name) ? 'IoT' : /animation/i.test(subject.name) ? '▶' : /interface|web/i.test(subject.name) ? '</>' : String(i + 1).padStart(2, '0')
+              return <Link key={subject.code} href={`/learn/${programmeCode}/semester/${semesterNumber}/subject/${subject.code}`} className="quest-subject" data-subject={symbol}>
+                <div className="quest-subject__art">
+                  <div><p className="quest-eyebrow">{subject.code}</p></div>
+                  <span className="quest-subject__symbol" aria-hidden="true">{symbol}</span>
+                </div>
+                <div className="quest-subject__body">
+                  <h3>{subject.name}</h3>
+                  <div className="quest-subject__meta"><span><BookOpen size={14}/>{lessonCount} notes</span><span><GraduationCap size={14}/>{subject.credits} credits</span></div>
+                  <span className="quest-subject__cta">Open subject <ArrowRight size={17}/></span>
+                </div>
+              </Link>
+            })}
+          </div>
         </section>
 
-        {/* ─── My Class + Attendance strip ─── */}
+<div className="editorial-dashboard-bottom"><section className="editorial-widget"><div className="editorial-widget-heading"><BarChart3 size={21}/><h2>Your progress</h2></div><div className="editorial-stat-pair"><div><strong>{xp}</strong><span>XP earned</span></div><div><strong>{level}</strong><span>Current level</span></div></div><Link className="editorial-inline-link" href="/analytics">View learning analytics <ArrowRight size={15}/></Link></section><section className="editorial-widget"><div className="editorial-widget-heading"><Clock size={21}/><h2>Recent activity</h2></div>{recentlyViewed.length?recentlyViewed.map(item=><Link key={item.href} className="editorial-activity-row" href={item.href}><BookOpen size={17}/><span>{item.title}</span><ArrowRight size={15}/></Link>):<p>No recent lessons yet. Open a subject to begin.</p>}</section></div>        {/* ─── My Class + Attendance strip ─── */}
         {classInfo && (
           <section className="mt-5 grid gap-3 sm:grid-cols-2">
             <Link
@@ -244,11 +263,11 @@ export default async function DashboardPage() {
         )}
 
         {/* ─── Quick Actions as Game Menu ─── */}
-        <section className="mt-5">
+        <section className="spread-quick-actions">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Quick Actions</h2>
+            <h2 className="text-lg font-semibold">More study tools</h2>
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="spread-tool-grid">
             {[
               { href: '/learn', icon: BookOpen, label: 'Learn', color: 'bg-blue-500/10 text-blue-500' },
               { href: '/class', icon: Users, label: 'My Class', color: 'bg-amber-500/10 text-amber-500' },
@@ -269,44 +288,19 @@ export default async function DashboardPage() {
                   key={item.label}
                   href={item.href}
                   prefetch={false}
-                  className="quest-card flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card p-3 text-center sm:p-4"
+                  className="spread-tool-link"
                 >
                   <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${item.color} subject-badge`}>
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="text-xs font-medium sm:text-sm">{item.label}</span>
+                  <span className="text-xs font-semibold">{item.label}</span>
                 </Link>
               )
             })}
           </div>
         </section>
 
-        <section className="mt-8">
-          <div className="quest-section-title">
-            <div><p className="quest-eyebrow text-muted-foreground">02 / COURSE SELECT</p><h2>Your subject worlds</h2></div>
-            <Link href="/learn" className="text-sm font-semibold hover:text-primary">View all <ArrowRight size={15} className="inline"/></Link>
-          </div>
-          <div className="quest-subject-grid">
-            {subjects.map((subject, i) => {
-              const notes = getSubjectNotes(subject.code)
-              const lessonCount = notes?.units.reduce((sum, unit) => sum + unit.lessons.length, 0) ?? 0
-              const symbol = /data structure/i.test(subject.name) ? 'DS' : /object oriented/i.test(subject.name) ? 'C++' : /digital|microcontroller|microprocessor/i.test(subject.name) ? '01' : /internet of things/i.test(subject.name) ? 'IoT' : /animation/i.test(subject.name) ? '▶' : /interface|web/i.test(subject.name) ? '</>' : String(i + 1).padStart(2, '0')
-              return <Link key={subject.code} href={`/learn/${programmeCode}/semester/${semesterNumber}/subject/${subject.code}`} className="quest-subject">
-                <div className="quest-subject__art">
-                  <div><p className="quest-eyebrow">WORLD {String(i + 1).padStart(2,'0')}</p><p className="mt-2 text-xs font-semibold">{subject.code}</p></div>
-                  <span className="quest-subject__symbol" aria-hidden="true">{symbol}</span>
-                </div>
-                <div className="quest-subject__body">
-                  <h3>{subject.name}</h3>
-                  <div className="quest-subject__meta"><span><BookOpen size={14}/>{lessonCount} notes</span><span><GraduationCap size={14}/>{subject.credits} credits</span><span><PlayCircle size={14}/>{subject.resources.length} resources</span></div>
-                  <span className="quest-subject__cta">Enter subject <ArrowRight size={17}/></span>
-                </div>
-              </Link>
-            })}
-          </div>
-        </section>
-
-        {/* ─── Today's Goal ─── */}
+</div><aside className="editorial-dashboard-aside"><section className="editorial-widget editorial-streak"><div className="editorial-widget-heading"><Flame size={22}/><h2>{streak}-day streak</h2></div><p>{streak ? 'Keep your momentum going.' : 'Start a study session to build your streak.'}</p><StreakHeatmap/></section><section className="editorial-widget editorial-exam"><ExamCountdown examDate={examDate}/><Link href="/planner" className="editorial-inline-link">Open study plan <ArrowRight size={15}/></Link></section><section className="editorial-widget editorial-tutor"><div className="editorial-widget-heading"><h2>Meet <mark>LEO.</mark></h2></div><div className="editorial-leo-speech"><p>Stuck on a concept? Let’s untangle it.</p><Mascot mascot="leo" state="greeting" size={86}/></div><div className="editorial-tutor-options">{['Explain a concept','Give me practice','Help me plan','Revise a topic'].map((q,i)=><Link href={i===1?'/practice':i===2?'/planner':i===3?'/revision':'/tutor'} key={q}>{q}</Link>)}</div><Link className="editorial-tutor-input" href="/tutor">Ask LEO anything… <ArrowRight size={18}/></Link></section>        {/* ─── Today's Goal ─── */}
         <section className="mt-5">
           <div className="quest-card rounded-xl border border-border bg-card p-5">
             <div className="flex items-center gap-2">
@@ -318,6 +312,7 @@ export default async function DashboardPage() {
             <Link href="/planner" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary">Open your study plan <ArrowRight size={16}/></Link>
           </div>
         </section>
+</aside></div>
       </div>
       </main>
       <Footer />

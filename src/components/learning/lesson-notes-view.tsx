@@ -15,7 +15,7 @@ import { PracticeQuiz } from '@/components/learning/practice-quiz'
 type ViewMode = 'read' | 'slides' | 'quick' | 'videos' | 'recall' | 'notebook'
 
 const STUDY_MODES = [
-  { id: 'read' as const, label: 'Read', icon: BookOpen, detail: 'Complete notes' },
+  { id: 'read' as const, label: 'Concept', icon: BookOpen, detail: 'Complete notes' },
   { id: 'slides' as const, label: 'Slides', icon: Presentation, detail: 'One concept at a time' },
   { id: 'quick' as const, label: 'Revise', icon: Zap, detail: 'Exam essentials' },
   { id: 'videos' as const, label: 'Videos', icon: Play, detail: 'Watch or find a lesson' },
@@ -115,7 +115,7 @@ export function LessonNotesView({
   return (
     <div data-studio-focus={focusMode?'true':undefined} className={cn('quest-reader mx-auto w-full', focusMode ? 'max-w-4xl' : 'max-w-[1440px]')}>
       <div className="quest-reader__header mb-5 overflow-hidden rounded-2xl border border-border/80 bg-card">
-        <div className="p-4 sm:p-6">
+        <div className="editorial-reader-banner p-4 sm:p-6"><div className="spread-reader-note" aria-hidden="true"><BookOpen size={24}/><span>One concept<br/>at a time.</span><span>✦</span></div>
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-primary">
             <BookOpen className="h-4 w-4" />
             {subject.subjectName}
@@ -142,7 +142,7 @@ export function LessonNotesView({
             </div>
           </div>
           <div className="mt-4 flex items-center justify-between gap-4 text-xs text-muted-foreground">
-            <span>Position in the textbook</span>
+            <span>Chapter position</span>
             <span>{percentage}% · {lessonCount - currentNumber} lessons after this</span>
           </div>
           <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
@@ -190,13 +190,13 @@ export function LessonNotesView({
         </div>
       )}
 
-      <div className={cn('grid items-start gap-6', !focusMode && 'lg:grid-cols-[250px_minmax(0,1fr)]')}>
+      <div className={cn('grid items-start gap-6', !focusMode && 'lg:grid-cols-[minmax(0,1fr)_260px]')}>
         {!focusMode && (
-          <aside className="quest-reader__outline sticky top-20 hidden max-h-[calc(100vh-12rem)] overflow-y-auto rounded-2xl border border-border/70 bg-card p-4 lg:block">
+          <aside className="quest-reader__outline lg:order-2 sticky top-20 hidden max-h-[calc(100vh-12rem)] overflow-y-auto rounded-2xl border border-border/70 bg-card p-4 lg:block">
             <div className="mb-4 flex items-center gap-2 border-b border-border pb-3 text-sm font-semibold">
-              <ListTree className="h-4 w-4 text-primary" /> Course outline
+              <ListTree className="h-4 w-4 text-primary" /> Lesson outline
             </div>
-            {outline}
+            {outline}<div className="editorial-reader-tools"><h3>Study tools</h3>{STUDY_MODES.filter(m=>["quick","recall","notebook","slides"].includes(m.id)).map(m=><button key={m.id} onClick={()=>setMode(m.id)} type="button"><m.icon size={17}/>{m.label}</button>)}</div>
           </aside>
         )}
 
