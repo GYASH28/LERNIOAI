@@ -40,9 +40,8 @@ export default async function PracticePage() {
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <TopBar />
       <main className="flex-1 page-wipe bg-background text-foreground">
-      <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
-        <h1 className="text-2xl font-bold">Practice</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Quick practice quizzes with instant feedback. Choose a subject to start.</p>
+      <div className="quest-workspace">
+        <header className="quest-practice-banner"><p className="quest-eyebrow">Practice arena / R23</p><h1>Train your brain.</h1><p className="text-sm">Pick a subject and your challenge length. Real lesson questions, instant explanations, no filler.</p></header>
         <div className="mt-6">
           <PracticeClient subjects={subjectsWithQuizCount} />
         </div>
