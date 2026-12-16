@@ -127,3 +127,30 @@
 @media(max-width:390px){.ql-worlds{grid-template-columns:1fr}.ql-hero h1{font-size:62px}.ql-hero .ql-asterisk{margin-left:6px}.ql-notebook{padding:12px}.ql-notebook-main{padding:20px 0}.ql-notebook-tabs button{font-size:10px}.ql-notebook-tabs button svg{width:17px}.ql-notebook-note{gap:6px;padding:10px}.ql-note-number{font-size:20px}.ql-strip{padding-inline:9px}.ql-strip i{margin-left:2px}.ql-world-copy{padding:15px}}
 @media(prefers-reduced-motion:reduce){.quest-opening__scene,.quest-opening__sheet,.quest-opening__mark,.quest-opening__words{animation:none!important}.ql-world,.ql-button{transition:none!important;transform:none!important}}
 :root:is([data-motion="none"],[data-motion="reduced"],[data-low-power="true"]) :is(.ql-world,.ql-button){transition:none!important;transform:none!important;}
+
+/* Auth: preserve real credential flows; no animation or overlay can intercept inputs. */
+.quest-auth {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100dvh;background:var(--background);color:var(--foreground);}
+.quest-auth__illustration {position:sticky;top:0;min-width:0;height:100dvh;min-height:640px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;overflow:hidden;padding:clamp(24px,4vw,64px);background:#ded1fa;color:#252320;border-right:1.5px solid #252320;}
+.quest-auth__illustration :is(.text-foreground,.text-muted-foreground){color:#252320!important;}
+.quest-auth__copy h2 {font-size:clamp(38px,4.5vw,70px);font-weight:850;letter-spacing:-.075em;line-height:.96;margin:14px 0;}
+.quest-auth__copy h2 em {font-style:normal;color:#5f42a7;}
+.quest-auth__copy p:last-child{font-size:15px;color:#584a71;line-height:1.6;}
+.quest-auth__desk {position:relative;isolation:isolate;width:min(100%,480px);margin:10px auto 20px;}
+.quest-auth__paper {position:absolute;inset:4%;border:1.5px solid #252320;border-radius:13px;z-index:-1;pointer-events:none;}
+.quest-auth__paper--one{background:#bfe4d4;transform:rotate(5deg) translate(10px,0);}.quest-auth__paper--two{background:#f5d985;transform:rotate(-5deg) translate(-6px,0);}
+.quest-auth__notebook {padding:clamp(16px,2.5vw,27px);border:1.5px solid #252320;background:#fffcf4;border-radius:14px;box-shadow:4px 5px 0 #252320;}
+.quest-auth__notebook strong {display:block;font-size:clamp(29px,3vw,43px);font-weight:850;line-height:.95;letter-spacing:-.055em;margin:16px 0 22px;}
+.quest-auth__tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;}
+.quest-auth__tiles div{border:1px solid #252320;border-radius:7px;display:grid;justify-items:center;gap:6px;padding:10px 3px;font-size:10px;font-weight:700;background:#ded1fa;}
+.quest-auth__tiles div:nth-child(2){background:#bfe4d4}.quest-auth__tiles div:nth-child(3){background:#f5d985}.quest-auth__tiles div:nth-child(4){background:#f5c2a9}
+.quest-auth__form {min-width:0;display:flex;flex-direction:column;min-height:100dvh;padding:clamp(16px,3vw,46px);}
+.quest-auth__nav {display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.quest-auth__center {display:flex;flex:1;justify-content:center;align-items:center;padding:32px 0;}
+.quest-auth__form-inner {width:100%;max-width:520px;min-width:0;}
+.quest-auth__form-inner h1 {font-size:clamp(32px,3.5vw,51px);font-weight:850;letter-spacing:-.06em;line-height:1.03;margin:12px 0;}
+.quest-auth__description {color:var(--muted-foreground);font-size:14px;line-height:1.6;max-width:42ch;margin-bottom:22px;}
+.quest-auth__card {background:var(--card);border:1.5px solid var(--border-strong);border-radius:15px;box-shadow:3px 4px 0 color-mix(in srgb,var(--foreground) 18%,transparent);padding:clamp(14px,2.5vw,27px);}
+.quest-auth__footer{font-size:11px;color:var(--muted-foreground);line-height:1.7;margin-top:20px;text-align:center;}.quest-auth__footer a{text-decoration:underline;text-underline-offset:3px;}
+@media(max-width:1000px){.quest-auth{grid-template-columns:1fr}.quest-auth__illustration{display:none}.quest-auth__form{max-width:720px;width:100%;margin:auto}.quest-auth__center{padding:38px 0 20px;}}
+@media(max-width:390px){.quest-auth__nav{gap:2px}.quest-auth__nav a{font-size:12px}.quest-auth__form-inner h1{font-size:32px!important;}}
+@media(max-height:760px) and (min-width:1001px){.quest-auth__illustration{padding:24px;gap:12px}.quest-auth__copy h2{font-size:clamp(36px,4vw,52px)}.quest-auth__notebook strong{font-size:29px;margin:10px 0}.quest-auth__desk{margin:0 auto}}
