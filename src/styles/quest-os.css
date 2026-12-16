@@ -155,3 +155,10 @@ body:has(.quest-dock) :is(a, button, [tabindex]):focus-visible { outline: 2px so
 }
 @media (prefers-reduced-motion: reduce) { .quest-dock__tile, .quest-subject { transition: none; } .quest-dock__item:hover .quest-dock__tile, .quest-subject:hover { transform: none; } }
 :root:is([data-motion="none"],[data-motion="reduced"],[data-low-power="true"]) .quest-dock__tile, :root:is([data-motion="none"],[data-motion="reduced"],[data-low-power="true"]) .quest-subject { transition: none; transform: none; }
+
+.quest-course-banner { background: var(--surface-2); border-bottom: 1px solid var(--border-strong); }
+.quest-course-title { font-size: clamp(32px,4.2vw,61px); line-height: 1.04; letter-spacing: -.06em; font-weight: 800; margin-top: 14px; overflow-wrap: anywhere; }
+.quest-unit-card { border: 1px solid var(--border-strong); border-radius: 15px; box-shadow: 2px 3px 0 color-mix(in srgb,var(--text-strong) 14%,transparent); padding: 20px; }
+.quest-lesson-link { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; min-height: 42px; padding: 8px 12px; border: 1px solid var(--border-default); background: var(--surface-2); border-radius: 9px; font-size: 12px; font-weight: 600; }
+.quest-lesson-link:hover { background: var(--brand-soft); border-color: var(--brand); }
+@media (max-width:640px) { .quest-course-title { font-size: clamp(30px, 8vw, 45px)!important; } .quest-unit-card { padding: 14px; } }
