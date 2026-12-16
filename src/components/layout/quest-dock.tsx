@@ -36,7 +36,7 @@ export function QuestDock() {
   useEffect(() => {
     const el = dialog.current
     if (!el) return
-    if (open && !el.open) el.showModal()
+    try { if (open && !el.open) el.showModal() } catch { setOpen(false) }
     if (!open && el.open) el.close()
   }, [open])
   useEffect(() => { setOpen(false) }, [pathname])
