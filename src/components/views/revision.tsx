@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useAppStore } from '@/store/app-store'
 import { Mascot } from '@/components/mascots/mascot'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -62,33 +62,67 @@ export function RevisionView() {
   const [showFront, setShowFront] = useState(true)
   const [mode, setMode] = useState<'classic' | 'flashcards'>('classic')
   const { pushMascotToast } = useAppStore()
+  const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState<string | null>(null)
+  const [reviewError, setReviewError] = useState<string | null>(null)
+  const [saving, setSaving] = useState(false)
+  const savingRef = useRef(false)
+  const xpRef = useRef(0)
 
-  const load = () => {
-    fetch('/api/revision/due').then(r => r.json()).then(d => setData(d.data))
-  }
-  useEffect(() => { load() }, [])
+  const load = useCallback(async () => {
+    setLoading(true)
+    setLoadError(null)
+    try {
+      const response = await fetch('/api/revision/due', { cache: 'no-store' })
+      const payload = await response.json()
+      if (!response.ok || !payload.ok || !payload.data) throw new Error('Could not load your revision schedule.')
+      setData(payload.data)
+    } catch {
+      setLoadError('Your revision schedule could not be loaded. Please retry.')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+  useEffect(() => { void load() }, [load])
 
   const startSession = (items: RevisionScheduleItem[]) => {
     if (items.length === 0) return
+    xpRef.current = 0
+    setReviewError(null)
     setSession({ items, idx: 0, phase: 'study' })
     setShowFront(true)
   }
 
   const rate = async (quality: number) => {
-    if (!session) return
-    const item = session.items[session.idx]
-    await fetch('/api/revision/due', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ scheduleId: item.id, quality, topicId: item.topicId }),
-    })
-    if (session.idx + 1 >= session.items.length) {
-      pushMascotToast({ mascot: 'leo', state: 'achievement', message: `Revision complete! You reviewed ${session.items.length} topics. +${session.items.length * 8} XP` })
-      setSession(null)
-      load()
-    } else {
-      setSession({ ...session, idx: session.idx + 1, phase: 'study' })
-      setShowFront(true)
+    if (!session || savingRef.current) return
+    savingRef.current = true
+    setSaving(true)
+    setReviewError(null)
+    try {
+      const item = session.items[session.idx]
+      const response = await fetch('/api/revision/due', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ scheduleId: item.id, quality, topicId: item.topicId }),
+      })
+      const payload = await response.json()
+      if (!response.ok || !payload.ok) {
+        throw new Error(payload.error?.message || 'Could not save your review. Please try again.')
+      }
+      xpRef.current += Number(payload.data?.xpGain ?? 0) || 0
+      if (session.idx + 1 >= session.items.length) {
+        pushMascotToast({ mascot: 'leo', state: 'achievement', message: `Revision complete! You reviewed ${session.items.length} topics. +${xpRef.current} XP` })
+        setSession(null)
+        void load()
+      } else {
+        setSession({ ...session, idx: session.idx + 1, phase: 'study' })
+        setShowFront(true)
+      }
+    } catch (error) {
+      setReviewError(error instanceof Error ? error.message : 'Unable to save your review.')
+    } finally {
+      savingRef.current = false
+      setSaving(false)
     }
   }
 
@@ -97,6 +131,9 @@ export function RevisionView() {
   const upcoming = data?.upcoming || []
   const mastered = (data?.all || []).filter(r => r.state === 'mastered').length
   const total = (data?.all || []).length
+
+  if (!session && loading) return <div role="status" className="p-8 text-center text-muted-foreground">Loading your revision schedule…</div>
+  if (!session && loadError) return <div role="alert" className="space-y-3 rounded-lg border p-6"><p>{loadError}</p><Button onClick={() => void load()}>Retry</Button></div>
 
   if (session) {
     const item = session.items[session.idx]
@@ -107,7 +144,7 @@ export function RevisionView() {
       <div className="max-w-2xl mx-auto space-y-4">
         <div className="flex items-center justify-between">
           <Badge variant="secondary">{session.idx + 1} of {session.items.length}</Badge>
-          <Button variant="ghost" size="sm" onClick={() => { setSession(null); load() }}>Exit Session</Button>
+          <Button variant="ghost" size="sm" disabled={saving} onClick={() => { setSession(null); void load() }}>Exit Session</Button>
         </div>
         <Progress value={((session.idx + 1) / session.items.length) * 100} className="h-1.5" />
 
@@ -171,12 +208,14 @@ export function RevisionView() {
                       { q: 4, label: 'Easy', desc: 'Knew it well', color: 'border-emerald-500 text-emerald-600 hover:bg-emerald-500/10' },
                       { q: 5, label: 'Perfect', desc: 'Instant recall', color: 'border-green-500 text-green-600 hover:bg-green-500/10' },
                     ].map((r) => (
-                      <button key={r.q} onClick={() => rate(r.q)} className={cn('p-3 rounded-lg border-2 text-center transition-all', r.color)}>
+                      <button key={r.q} disabled={saving} onClick={() => rate(r.q)} className={cn('p-3 rounded-lg border-2 text-center transition-all', r.color)}>
                         <p className="font-medium text-sm">{r.label}</p>
                         <p className="text-meta opacity-70">{r.desc}</p>
                       </button>
                     ))}
                   </div>
+                  {reviewError && <p role="alert" className="mt-3 text-sm text-destructive">{reviewError}</p>}
+                  {saving && <p role="status" className="mt-3 text-sm text-muted-foreground">Saving review…</p>}
                   <p className="text-meta text-muted-foreground text-center mt-3 italic">
                     One wrong answer won't destroy your long-term mastery score.
                   </p>
@@ -262,11 +301,18 @@ export function RevisionView() {
               <p className="text-sm font-medium mt-3">
                 <span className="text-gradient">All caught up!</span>
               </p>
-              <p className="text-xs text-muted-foreground mt-1">No revisions due today. Great job staying on track.</p>
+              <p className="text-xs text-muted-foreground mt-1">No reviews scheduled for today. Check overdue reviews below, or study a lesson to build your schedule.</p>
             </div>
           )}
         </CardContent>
       </Card>
+
+      {overdue.length > 0 && (
+        <Card>
+          <CardHeader><div className="flex flex-wrap items-center justify-between gap-2"><CardTitle className="text-base">Overdue reviews</CardTitle><Button size="sm" onClick={() => startSession(overdue)}>Review overdue</Button></div></CardHeader>
+          <CardContent className="space-y-2">{overdue.map(item => <RevisionItem key={item.id} item={item} />)}</CardContent>
+        </Card>
+      )}
 
       {/* Upcoming */}
       {upcoming.length > 0 && (
