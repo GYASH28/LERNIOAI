@@ -19,7 +19,9 @@ test('production login hydrates with strict CSP and shows a real credential erro
   await expect(page.getByRole('heading', { name: /Sign in to Lernio/ })).toBeVisible()
   await expect(page.locator('html')).not.toHaveClass(/dark/)
   await expect(page.getByRole('button', { name: /^sign in$/i })).toBeEnabled()
-  await page.getByLabel('Email').fill(`no-such-${testInfo.project.name}@lernio.invalid`)
+  await expect(page.getByLabel('Email', { exact: true })).toHaveCount(1)
+  await expect(page.getByLabel('Password', { exact: true })).toHaveCount(1)
+  await page.getByLabel('Email', { exact: true }).fill(`no-such-${testInfo.project.name}@lernio.invalid`)
   await page.getByLabel('Password').fill('not-a-real-password')
   const callback = page.waitForResponse(r => r.url().includes('/api/auth/callback/credentials') && r.request().method() === 'POST')
   await page.getByRole('button', { name: /^sign in$/i }).click()
@@ -74,4 +76,14 @@ test('NextAuth providers publish current canonical sign-in/callback URLs even wi
   expect(providers.credentials.signinUrl).toBe('http://127.0.0.1:3001/api/auth/signin/credentials')
   expect(providers.credentials.callbackUrl).toBe('http://127.0.0.1:3001/api/auth/callback/credentials')
   expect(Object.keys(providers)).toEqual(['credentials'])
+})
+
+
+test('registration and password recovery controls have one accessible label each', async ({ page }) => {
+  await page.goto('/sign-up')
+  for (const label of ['Full name', 'Email', 'Password', 'Confirm password', 'Roll number *', 'Department / programme *', 'Semester *', 'Division *']) {
+    await expect(page.getByLabel(label, { exact: true })).toHaveCount(1)
+  }
+  await page.goto('/forgot-password')
+  await expect(page.getByLabel('Email', { exact: true })).toHaveCount(1)
 })

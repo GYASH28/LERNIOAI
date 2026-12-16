@@ -33,18 +33,20 @@ const initialForm = {
 
 function Field({
   label,
+  name,
   children,
   className = '',
 }: {
   label: string
+  name: string
   children: ReactNode
   className?: string
 }) {
   return (
-    <label className={`block ${className}`}>
-      <Label className="text-sm font-semibold text-foreground">{label}</Label>
-      <span className="mt-2 block">{children}</span>
-    </label>
+    <div className={`block ${className}`}>
+      <Label htmlFor={`signup-${name}`} className="text-sm font-semibold text-foreground">{label}</Label>
+      <div className="mt-2 block">{children}</div>
+    </div>
   )
 }
 
@@ -182,9 +184,9 @@ export default function SignUpPage() {
       className="max-w-2xl"
     >
       <form method="post" onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
-        <Field label="Full name" className="sm:col-span-2">
+        <Field label="Full name" name="name" className="sm:col-span-2">
           <Input
-            name="name"
+            id="signup-name" name="name"
             value={form.name}
             onChange={handleChange}
             placeholder="Your name"
@@ -194,12 +196,12 @@ export default function SignUpPage() {
           />
         </Field>
 
-        <Field label="Email" className="sm:col-span-2">
+        <Field label="Email" name="email" className="sm:col-span-2">
           <span className="relative block">
             <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="email"
-              name="email"
+              id="signup-email" name="email"
               value={form.email}
               onChange={handleChange}
               placeholder="you@example.com"
@@ -210,10 +212,10 @@ export default function SignUpPage() {
           </span>
         </Field>
 
-        <Field label="Password">
+        <Field label="Password" name="password">
           <Input
             type="password"
-            name="password"
+            id="signup-password" name="password"
             value={form.password}
             onChange={handleChange}
             placeholder="At least 8 characters"
@@ -245,10 +247,10 @@ export default function SignUpPage() {
           )}
         </Field>
 
-        <Field label="Confirm password">
+        <Field label="Confirm password" name="confirmPassword">
           <Input
             type="password"
-            name="confirmPassword"
+            id="signup-confirmPassword" name="confirmPassword"
             value={form.confirmPassword}
             onChange={handleChange}
             placeholder="Repeat password"
@@ -266,9 +268,9 @@ export default function SignUpPage() {
 
         {/* Academic details — always visible, mandatory */}
         <div className="grid gap-4 rounded-lg border border-border bg-muted/20 p-4 sm:col-span-2 sm:grid-cols-2">
-            <Field label="Roll number *">
+            <Field label="Roll number *" name="rollNumber">
               <Input
-                name="rollNumber"
+                id="signup-rollNumber" name="rollNumber"
                 value={form.rollNumber}
                 onChange={handleChange}
                 placeholder="e.g. 255044 (6 digits)"
@@ -280,8 +282,8 @@ export default function SignUpPage() {
               />
               <p className="mt-1 text-[10px] text-muted-foreground">Enter your official 6-digit roll number.</p>
             </Field>
-            <Field label="Department / programme *">
-              <select name="departmentCode" value={form.departmentCode} onChange={handleChange} className={authSelectClass} required>
+            <Field label="Department / programme *" name="departmentCode">
+              <select id="signup-departmentCode" name="departmentCode" value={form.departmentCode} onChange={handleChange} className={authSelectClass} required>
                 <option value="">Select department</option>
                 {CWIT_PROGRAMMES.map((programme) => (
                   <option key={programme.programmeCode} value={programme.departmentCode}>
@@ -290,8 +292,8 @@ export default function SignUpPage() {
                 ))}
               </select>
             </Field>
-            <Field label="Semester *">
-              <select name="semesterNumber" value={form.semesterNumber} onChange={handleChange} className={authSelectClass} required>
+            <Field label="Semester *" name="semesterNumber">
+              <select id="signup-semesterNumber" name="semesterNumber" value={form.semesterNumber} onChange={handleChange} className={authSelectClass} required>
                 <option value="">Select semester</option>
                 {CAMPUS_SEMESTERS.map((semester) => (
                   <option key={semester} value={semester}>
@@ -300,8 +302,8 @@ export default function SignUpPage() {
                 ))}
               </select>
             </Field>
-            <Field label="Division *">
-              <select name="division" value={form.division} onChange={handleChange} className={authSelectClass} required>
+            <Field label="Division *" name="division">
+              <select id="signup-division" name="division" value={form.division} onChange={handleChange} className={authSelectClass} required>
                 <option value="">Select division</option>
                 <option value="A">Division A</option>
                 <option value="B">Division B</option>
@@ -311,9 +313,9 @@ export default function SignUpPage() {
           </div>
 
         {showInvite ? (
-          <Field label="Invite code" className="sm:col-span-2">
+          <Field label="Invite code" name="inviteCode" className="sm:col-span-2">
             <Input
-              name="inviteCode"
+              id="signup-inviteCode" name="inviteCode"
               value={form.inviteCode}
               onChange={(event) => setForm((current) => ({ ...current, inviteCode: event.target.value.toUpperCase() }))}
               placeholder="LM-TEA-123456"
@@ -323,13 +325,13 @@ export default function SignUpPage() {
         ) : null}
 
         {error ? (
-          <p className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm font-semibold text-destructive sm:col-span-2">
+          <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm font-semibold text-destructive sm:col-span-2">
             {error}
           </p>
         ) : null}
 
         {statusMessage ? (
-          <p className="rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-sm font-semibold text-primary sm:col-span-2">
+          <p role="status" className="rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-sm font-semibold text-primary sm:col-span-2">
             {statusMessage}
           </p>
         ) : null}

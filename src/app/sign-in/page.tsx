@@ -130,7 +130,7 @@ export default function SignInPage() {
     >
       <form method="post" onSubmit={submit} className="space-y-4" aria-busy={!hydrated || submitting}>
         <fieldset disabled={!hydrated || submitting} className="space-y-4">
-        <label className="block">
+        <div className="block">
           <Label htmlFor="email" className="text-sm font-semibold text-foreground">
             Email
           </Label>
@@ -150,7 +150,7 @@ export default function SignInPage() {
               className={`${authInputClass} pl-10`}
             />
           </span>
-        </label>
+        </div>
 
         <div>
           <div className="flex items-center justify-between gap-3">

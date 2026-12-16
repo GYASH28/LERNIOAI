@@ -67,7 +67,7 @@ export default function ForgotPasswordPage() {
       backLabel="Sign in"
     >
       <form method="post" onSubmit={submit} className="space-y-4">
-        <label className="block">
+        <div className="block">
           <Label htmlFor="email" className="text-sm font-semibold text-foreground">
             Email
           </Label>
@@ -85,7 +85,7 @@ export default function ForgotPasswordPage() {
               className={`${authInputClass} pl-10`}
             />
           </span>
-        </label>
+        </div>
 
         {error ? (
           <p className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm font-semibold text-destructive">
