@@ -123,8 +123,8 @@ export default async function DashboardPage() {
 
   // Time-based greeting
   const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', hourCycle: 'h23' }).format(new Date()))
-  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : hour < 21 ? 'Good evening' : 'Burning the midnight oil'
-  const firstName = user.name.split(' ')[0]
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : hour < 21 ? 'Good evening' : 'Good evening'
+  const firstName = user.name.trim().split(/\s+/)[0] || 'Student'
 
 
   return (
@@ -150,7 +150,7 @@ export default async function DashboardPage() {
           </section>
         )}
 
-<div className="editorial-dashboard-grid"><div className="editorial-dashboard-center">        <section className="quest-hero editorial-welcome" aria-labelledby="quest-greeting">
+<div className="spread-dashboard-heading"><div><p className="quest-eyebrow">YOUR LEARNING SPACE</p><p className="spread-dashboard-title">The study desk<span>.</span></p></div><span>{new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",day:"numeric",month:"short"}).format(new Date())}</span></div><div className="editorial-dashboard-grid"><div className="editorial-dashboard-center">        <section className="quest-hero editorial-welcome" aria-labelledby="quest-greeting">
           <div>
             <p className="quest-eyebrow">{programmeCode} / R23 / SEM {semesterNumber}{userDivision && ' / DIV ' + userDivision}</p>
             <h1 id="quest-greeting" className="quest-hero__title">{greeting},<br/><em>{firstName}!</em></h1>
@@ -184,14 +184,14 @@ export default async function DashboardPage() {
               const notes = getSubjectNotes(subject.code)
               const lessonCount = notes?.units.reduce((sum, unit) => sum + unit.lessons.length, 0) ?? 0
               const symbol = /data structure/i.test(subject.name) ? 'DS' : /object.oriented/i.test(subject.name) ? 'C++' : /digital|microcontroller|microprocessor/i.test(subject.name) ? '01' : /internet of things/i.test(subject.name) ? 'IoT' : /animation/i.test(subject.name) ? '▶' : /interface|web/i.test(subject.name) ? '</>' : String(i + 1).padStart(2, '0')
-              return <Link key={subject.code} href={`/learn/${programmeCode}/semester/${semesterNumber}/subject/${subject.code}`} className="quest-subject">
+              return <Link key={subject.code} href={`/learn/${programmeCode}/semester/${semesterNumber}/subject/${subject.code}`} className="quest-subject" data-subject={symbol}>
                 <div className="quest-subject__art">
-                  <div><p className="quest-eyebrow">WORLD {String(i + 1).padStart(2,'0')}</p><p className="mt-2 text-xs font-semibold">{subject.code}</p></div>
+                  <div><p className="quest-eyebrow">{subject.code}</p></div>
                   <span className="quest-subject__symbol" aria-hidden="true">{symbol}</span>
                 </div>
                 <div className="quest-subject__body">
                   <h3>{subject.name}</h3>
-                  <div className="quest-subject__meta"><span><BookOpen size={14}/>{lessonCount} notes</span><span><GraduationCap size={14}/>{subject.credits} credits</span><span><PlayCircle size={14}/>{subject.resources.length} resources</span></div>
+                  <div className="quest-subject__meta"><span><BookOpen size={14}/>{lessonCount} notes</span><span><GraduationCap size={14}/>{subject.credits} credits</span></div>
                   <span className="quest-subject__cta">Open subject <ArrowRight size={17}/></span>
                 </div>
               </Link>
@@ -263,11 +263,11 @@ export default async function DashboardPage() {
         )}
 
         {/* ─── Quick Actions as Game Menu ─── */}
-        <section className="mt-5">
+        <section className="spread-quick-actions">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Quick Actions</h2>
+            <h2 className="text-lg font-semibold">More study tools</h2>
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="spread-tool-grid">
             {[
               { href: '/learn', icon: BookOpen, label: 'Learn', color: 'bg-blue-500/10 text-blue-500' },
               { href: '/class', icon: Users, label: 'My Class', color: 'bg-amber-500/10 text-amber-500' },
@@ -288,12 +288,12 @@ export default async function DashboardPage() {
                   key={item.label}
                   href={item.href}
                   prefetch={false}
-                  className="quest-card flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card p-3 text-center sm:p-4"
+                  className="spread-tool-link"
                 >
                   <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${item.color} subject-badge`}>
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="text-xs font-medium sm:text-sm">{item.label}</span>
+                  <span className="text-xs font-semibold">{item.label}</span>
                 </Link>
               )
             })}

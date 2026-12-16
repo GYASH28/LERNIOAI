@@ -115,7 +115,7 @@ export function LessonNotesView({
   return (
     <div data-studio-focus={focusMode?'true':undefined} className={cn('quest-reader mx-auto w-full', focusMode ? 'max-w-4xl' : 'max-w-[1440px]')}>
       <div className="quest-reader__header mb-5 overflow-hidden rounded-2xl border border-border/80 bg-card">
-        <div className="editorial-reader-banner p-4 sm:p-6"><img className="editorial-reader-art" src="/brand/study-companion.svg" alt="" width="620" height="410" loading="lazy"/>
+        <div className="editorial-reader-banner p-4 sm:p-6"><div className="spread-reader-note" aria-hidden="true"><BookOpen size={24}/><span>One concept<br/>at a time.</span><span>✦</span></div>
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-primary">
             <BookOpen className="h-4 w-4" />
             {subject.subjectName}
@@ -142,7 +142,7 @@ export function LessonNotesView({
             </div>
           </div>
           <div className="mt-4 flex items-center justify-between gap-4 text-xs text-muted-foreground">
-            <span>Position in the textbook</span>
+            <span>Chapter position</span>
             <span>{percentage}% · {lessonCount - currentNumber} lessons after this</span>
           </div>
           <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">

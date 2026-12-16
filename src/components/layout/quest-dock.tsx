@@ -55,7 +55,7 @@ export function QuestDock() {
           <span className="quest-dock__tile" data-tone="ink"><Grid2X2 size={23} aria-hidden="true"/></span>
           <span className="quest-dock__label">All apps</span>
         </button>
-      <div className="editorial-nav-foot" aria-hidden="true"><span>✳</span><strong>Little steps.<br/>Big things.</strong><small>YOU’VE GOT THIS.</small></div></nav>
+      <div className="editorial-nav-foot" aria-hidden="true"><span>✳</span><strong>Little steps.<br/>Big things.</strong><small>YOU’VE GOT THIS.</small><img src="/brand/study-companion.svg" alt="" width="620" height="410" loading="lazy"/></div></nav>
       <dialog ref={dialog} className="quest-launchpad" aria-labelledby="quest-launchpad-title" onClose={() => { setOpen(false); trigger.current?.focus() }} onClick={event => { if (event.target === event.currentTarget) setOpen(false) }}>
         <div className="quest-launchpad__body">
           <div className="quest-launchpad__head">

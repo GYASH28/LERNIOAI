@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useState } from 'react'
-import { ArrowDown, ArrowRight, BookOpen, Brain, Braces, CircuitBoard, Code2, Compass, FlaskConical, Layers, Play, RotateCcw, Sparkles, Timer, Zap } from 'lucide-react'
+import { ArrowDown, ArrowRight, BookOpen, Brain, Braces, CircuitBoard, Code2, Compass, FlaskConical, Layers, Play, RotateCcw, Sparkles, Timer, Zap, GraduationCap, CheckCircle2, BarChart3 } from 'lucide-react'
 import { evaluateGate, type Bit } from '@/lib/digital-logic'
 import { QuestOpening } from './quest-opening'
 import { PublicHeader } from './public-header'
@@ -51,6 +51,15 @@ function DemoBench() {
     </div>
   </div>
 }
+function MiniPractice(){
+ const questions=[{q:'Which of these is a key feature of OOP?',options:['Encapsulation','Compilation','Linear execution','High-level syntax'],answer:0,why:'Encapsulation groups data and behavior, controlling access to an object’s internal state.'},{q:'Which structure follows last-in, first-out?',options:['Queue','Stack','Tree','Graph'],answer:1,why:'A stack removes the most recently added item first.'},{q:'When is the output of an AND gate high?',options:['Either input is 1','Both inputs are 0','Both inputs are 1','The inputs differ'],answer:2,why:'For a two-input AND gate, the output is 1 only when both inputs are 1.'}]
+ const [index,setIndex]=useState(0),[answer,setAnswer]=useState<number|null>(null),[checked,setChecked]=useState(false),[score,setScore]=useState(0),[complete,setComplete]=useState(false)
+ const item=questions[index]
+ function next(){if(index===questions.length-1){setComplete(true);return}setIndex(index+1);setAnswer(null);setChecked(false)}
+ function restart(){setIndex(0);setAnswer(null);setChecked(false);setScore(0);setComplete(false)}
+ return <div className="spread-quiz"><div className="spread-quiz-top"><span>QUICK PRACTICE</span><span>{complete?'Complete':(index+1)+' / '+questions.length}</span></div>{complete?<div className="spread-quiz-result"><CheckCircle2 size={32}/><h3>{score} out of {questions.length} correct</h3><p>Nice work. Keep exploring your subjects.</p><button type="button" onClick={restart}>Try again <RotateCcw size={15}/></button></div>:<><div className="spread-quiz-progress"><span style={{width:((index+1)/questions.length*100)+'%'}}/></div><h3>{item.q}</h3><div role="group" aria-label="Choose an answer" className="spread-quiz-options">{item.options.map((o,i)=><button key={o} type="button" aria-pressed={answer===i} disabled={checked} data-result={checked?(i===item.answer?'correct':i===answer?'incorrect':undefined):undefined} onClick={()=>setAnswer(i)}><span aria-hidden="true">{String.fromCharCode(65+i)}</span>{o}</button>)}</div>{checked&&<p className="spread-quiz-explanation" role="status">{answer===item.answer?'Correct! ':'Not quite. '}{item.why}</p>}<div className="spread-quiz-actions"><button type="button" onClick={restart} className="spread-quiz-reset">Reset</button>{checked?<button type="button" onClick={next}>{index===questions.length-1?'See results':'Next question'} <ArrowRight size={16}/></button>:<button type="button" disabled={answer===null} onClick={()=>{if(answer===null||checked)return;setChecked(true);if(answer===item.answer)setScore(s=>s+1)}}>Check answer <ArrowRight size={16}/></button>}</div></>}</div>
+}
+
 export function QuestLanding({isAuthenticated}:{isAuthenticated:boolean}) {
   const enter=isAuthenticated?'/dashboard':'/sign-up'
   const [mode,setMode]=useState(0)
@@ -63,40 +72,17 @@ export function QuestLanding({isAuthenticated}:{isAuthenticated:boolean}) {
           <h1>Study smarter.<br/>Make it <em>stick.</em></h1>
           <p className="ql-lede">Your diploma subjects, finally making sense. Clear concepts, interactive labs and exam-ready practice — all in one place.</p>
           <div className="ql-actions"><Link href={enter} className="ql-button">{isAuthenticated?'Open dashboard':'Start learning'} <ArrowRight size={20}/></Link><a href="#try" className="ql-text-link"><Play size={17}/> Try a live demo</a></div>
-          <div className="ql-hero-foot"><span>Built for CWIT</span><span>R23 curriculum</span><span>COMP & CIoT</span></div>
+          <div className="spread-benefit-row"><span><GraduationCap size={23}/>Diploma<br/>focused</span><span><Zap size={23}/>Practice &<br/>revision</span><span><BarChart3 size={23}/>Exam<br/>ready</span></div>
         </div>
-        <div className="ql-hero-art"><img className="editorial-hero-student" src="/brand/study-companion.svg" alt="" width="620" height="410" fetchPriority="high"/>
-          <span className="ql-art-label">A PEEK INSIDE YOUR WORKSPACE</span>
-          <div className="ql-paper ql-paper-back" aria-hidden="true"/>
-          <div className="ql-paper ql-paper-middle" aria-hidden="true"/>
-          <div className="ql-notebook">
-            <div className="ql-notebook-top"><span className="ql-kicker">Your study desk</span><span className="ql-chip">DAY ONE</span></div>
-            <div className="ql-notebook-main"><div className="ql-notebook-title">Small steps.<br/>Big ideas<span>.</span></div>
-              <svg className="ql-mascot" viewBox="0 0 140 140" role="img" aria-label="LEO study companion">
-                <path d="M70 19V8" stroke="#292522" strokeWidth="4" strokeLinecap="round"/><circle cx="70" cy="8" r="5" fill="#f7cc6c" stroke="#292522" strokeWidth="2"/>
-                <rect x="15" y="30" width="110" height="84" rx="32" fill="#d5c4f6" stroke="#292522" strokeWidth="3"/><rect x="29" y="44" width="82" height="56" rx="22" fill="#292522"/>
-                <path d="M43 66 Q50 56 57 66 M83 66 Q90 56 97 66" stroke="#fff6df" fill="none" strokeWidth="4" strokeLinecap="round"/>
-                <path d="M60 80 Q70 88 80 80" stroke="#fff6df" fill="none" strokeWidth="3" strokeLinecap="round"/>
-                <path d="M35 114 L30 130 H52 L55 114 M85 114 L88 130 H110 L105 114" stroke="#292522" strokeWidth="2.5" fill="#f7cc6c" strokeLinejoin="round"/>
-              </svg>
-            </div>
-            <div className="ql-notebook-tabs">{modes.map(({name,icon:Icon},i)=><button type="button" key={name} aria-pressed={mode===i} onClick={()=>setMode(i)}><Icon size={20}/><span>{name}</span></button>)}</div>
-            <div className="ql-notebook-note"><span className="ql-note-number">0{mode+1}</span><div><strong>{modes[mode].name}</strong><p>{modes[mode].desc}</p></div><ArrowRight size={20}/></div>
-          </div>
-          
-          <span className="ql-art-caption">Try the study modes above.</span>
+        <div className="spread-illustration"><span className="spread-art-tag">THE STUDY CLUB</span><img src="/brand/study-companion.svg" alt="" width="620" height="410" fetchPriority="high"/><span className="spread-art-caption">A little progress goes a long way.</span></div>
+        <div className="spread-preview" aria-label="Interactive study workspace preview">
+          <div className="spread-preview-toolbar"><span aria-hidden="true"><i/><i/><i/></span><span>YOUR STUDY DESK</span><BookOpen size={14}/></div>
+          <div className="spread-preview-inner"><aside aria-hidden="true"><img src="/brand/lernio-wordmark-dark.svg" width="98" height="41" alt=""/><span><Compass size={14}/> Home</span><span className="spread-preview-active"><BookOpen size={14}/> Learn</span><span><Brain size={14}/> Practice</span><span><BarChart3 size={14}/> Progress</span></aside><div className="spread-preview-content"><p className="spread-preview-breadcrumb">OOP / UNIT 01</p><h2>{['What is OOP?','Check your recall','Build something','Ask a better question'][mode]}</h2><p>{['Object-oriented programming groups related data and behavior into objects.','A class is a blueprint; an object is an instance of that blueprint.','Create an instance, call a method and watch its state change.','Break a difficult concept into smaller questions.'][mode]}</p><div className="spread-concept-diagram" aria-hidden="true"><div><strong>{mode===2?'Account':'Class'}</strong><span>Attributes</span><span>Methods</span></div><span>→</span><div><strong>{mode===2?'Savings':'Object'}</strong><span>Instance</span><span>Own state</span></div></div><div className="spread-preview-tabs" aria-label="Preview study modes">{modes.map(({name,icon:Icon},i)=><button key={name} type="button" aria-pressed={mode===i} onClick={()=>setMode(i)}><Icon size={15}/>{name}</button>)}</div></div></div>
+          <Link className="spread-preview-link" href={isAuthenticated?'/materials/lesson/R23CP6404/oop-concepts':'/sign-up'}>Explore a real lesson <ArrowRight size={15}/></Link>
         </div>
-        <a className="ql-scroll" href="#subjects" aria-label="Explore the subject worlds"><ArrowDown size={17}/> Explore the worlds</a>
       </section>
-      <div className="ql-strip" aria-label="Learning modes"><span>LEARN <i>✳</i></span><span>BUILD <i>✳</i></span><span>RECALL <i>✳</i></span><span>REPEAT <i>✳</i></span></div>
-      <section className="ql-section" id="subjects">
-        <div className="ql-section-head"><div><p className="ql-kicker">01 / Choose your world</p><h2>Explore your<br/>subjects.</h2></div><p>Each world has its own way of making the difficult stuff click. Start with your semester, or explore the library.</p></div>
-        <div className="ql-worlds">{chapters.map(chapter=><Link href={isAuthenticated?chapter.href:'/sign-up'} key={chapter.title} className="ql-world" data-tone={chapter.tone}><div className="ql-world-art"><span className="ql-kicker">{chapter.tag}</span><span className="ql-world-symbol">{chapter.symbol}</span><chapter.icon size={30}/></div><div className="ql-world-copy"><h3>{chapter.title}</h3><p className="ql-world-sub">{chapter.subtitle}</p><p>{chapter.description}</p><span className="ql-world-link">Explore the studio <ArrowRight size={18}/></span></div></Link>)}</div>
-      </section>
-      <section className="ql-section ql-demo-section" id="try"><div className="ql-section-head"><div><p className="ql-kicker">02 / Less theory, more doing</p><h2>Try a quick demo.</h2></div><p>This is a real mini circuit simulator. Change the controls and see the output update instantly. No account needed.</p></div><DemoBench/></section>
-      <section className="ql-section" id="how-it-works"><div className="ql-section-head"><div><p className="ql-kicker">03 / A better study loop</p><h2>Why Lernio?</h2></div><p>Open one lesson, switch between formats, practise what you remember, and return when it is time to revise.</p></div>
-        <div className="ql-process">{[{icon:Compass,title:'Find your chapter',body:'Your department and semester guide your subject selection.'},{icon:BookOpen,title:'Make sense of it',body:'Read explanations, work through examples and experiment in the labs.'},{icon:Timer,title:'Remember it later',body:'Use flashcards, practice questions, notebooks and revision schedules.'}].map((step,i)=><article key={step.title}><span className="ql-kicker">STEP 0{i+1}</span><step.icon size={36} strokeWidth={1.7}/><h3>{step.title}</h3><p>{step.body}</p></article>)}</div>
-      </section>
+      <section className="spread-subjects" id="subjects"><div className="spread-subject-title"><p className="ql-kicker">01 / LEARN</p><h2>Explore<br/>subjects<span>.</span></h2></div><div className="spread-subject-grid">{chapters.map(chapter=><Link href={isAuthenticated?chapter.href:'/sign-up'} key={chapter.title} className="spread-subject" data-tone={chapter.tone}><chapter.icon aria-hidden="true" size={32} strokeWidth={1.8}/><div><h3>{chapter.title}</h3><p>{chapter.subtitle}</p></div><ArrowRight size={18} aria-hidden="true"/></Link>)}</div></section>
+      <div className="spread-lower"><section id="try" className="spread-demo"><div className="spread-section-heading"><p className="ql-kicker">02 / TRY IT</p><h2><Play size={25}/> Try a quick demo.</h2><p>Explore a real question or experiment with a logic gate. No account needed.</p></div><MiniPractice/><details className="spread-circuit" open><summary>Digital logic playground</summary><DemoBench/></details></section><section id="how-it-works" className="spread-why"><div className="spread-section-heading"><p className="ql-kicker">03 / THE STUDY LOOP</p><h2>Why Lernio?</h2></div>{[{icon:GraduationCap,title:'Built for diploma students',body:'Find curriculum-aligned explanations, examples and resources for your semester.'},{icon:Zap,title:'Learn by doing',body:'Go beyond reading with real questions and interactive engineering labs.'},{icon:BarChart3,title:'Track your progress',body:'Return to lessons, build your revision routine and see your study activity.'}].map((item,i)=><article className="spread-benefit" key={item.title} data-tone={['rose','butter','mint'][i]}><span><item.icon size={27}/></span><div><h3>{item.title}</h3><p>{item.body}</p></div></article>)}<div className="spread-note"><span aria-hidden="true">✳</span><h3>Your diploma<br/>study companion.</h3><p>Less confusion. More understanding.</p><Link href={enter}>Start your next chapter <ArrowRight size={16}/></Link></div></section></div>
       <section className="ql-final" id="ai-tutor"><div><p className="ql-kicker">04 / The next chapter</p><h2>Meet your<br/>study companion.</h2><p>LEO helps you break down hard concepts, while your workspace brings lessons, exams, planning and revision together.</p><Link href={enter} className="ql-button">{isAuthenticated?'Open your workspace':'Create your student profile'} <ArrowRight size={20}/></Link></div><div className="ql-final-art" aria-hidden="true"><Code2 size={80} strokeWidth={1.4}/><Zap size={42}/><span>Good<br/>things<br/>take practice.</span></div></section>
       <section className="ql-section ql-faq" id="faq"><p className="ql-kicker">05 / Before you begin</p><h2>Good to know.</h2>{[{q:'Who is Lernio for?',a:'Lernio is designed for CWIT diploma students in Computer Engineering and Computer Engineering & IoT.'},{q:'Can I use it on my phone?',a:'Yes. The website is designed for desktop and mobile browsers.'},{q:'Do I need a new account?',a:'Existing students can sign in using their original account. New students can create a profile.'},{q:'Are all lessons and videos reviewed?',a:'Coverage varies by subject. Unreviewed study notes and external video suggestions are distinguished from reviewed curriculum material.'}].map(item=><details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}</section>
     </main>
