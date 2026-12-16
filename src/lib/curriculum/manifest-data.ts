@@ -43,6 +43,8 @@ export interface ManifestSubject {
   coverageFocus: string
   programmeRestriction?: string
   resources: ManifestResource[]
+  officialUnits?: Array<{ number: number; title: string }>
+  officialTotalMarks?: number
 }
 
 export interface ManifestSemester {
@@ -94,19 +96,58 @@ function loadManifests(): Manifest[] {
 
 // ─── Public API ─────────────────────────────────────────────────────────────
 
+type OfficialSemester = {
+  programmeCode: string
+  semesterNumber: number
+  subjects: Array<{
+    officialSubjectCode: string
+    name: string
+    category: string
+    credits: number
+    assessment?: { totalMarks?: number }
+    units?: Array<{ order: number; title: string }>
+  }>
+}
+
+const officialCache = new Map<string, ManifestSemester>()
+
 export function getManifestSemester(
   programmeCode: string,
   semesterNumber: number,
 ): ManifestSemester | null {
-  const manifests = loadManifests()
-  for (const manifest of manifests) {
-    for (const sem of manifest.semesters) {
-      if (sem.number === semesterNumber) {
-        return sem
-      }
-    }
+  const directory = programmeCode === 'DCOMP' ? 'comp' : programmeCode === 'DCIOT' ? 'ciot' : null
+  if (!directory || !Number.isInteger(semesterNumber) || semesterNumber < 1 || semesterNumber > 6) return null
+  const key = programmeCode + ':' + semesterNumber
+  const cached = officialCache.get(key)
+  if (cached) return cached
+  const candidates = loadManifests().flatMap(manifest => manifest.semesters ?? [])
+    .filter(semester => semester.number === semesterNumber)
+    .flatMap(semester => semester.subjects)
+    .filter(subject => !subject.programmeRestriction || subject.programmeRestriction === programmeCode)
+  const official = JSON.parse(readFileSync(join(MANIFEST_DIR, directory, 'semester-' + semesterNumber + '.json'), 'utf-8')) as OfficialSemester
+  if (official.programmeCode !== programmeCode || official.semesterNumber !== semesterNumber || !Array.isArray(official.subjects)) {
+    throw new Error('Invalid official semester manifest: ' + key)
   }
-  return null
+  const subjects = official.subjects.map(row => {
+    const candidate = candidates.find(item => item.code === row.officialSubjectCode || item.alternateCode === row.officialSubjectCode)
+    const officialUnits = (row.units ?? []).map(unit => ({ number: unit.order, title: unit.title }))
+    return {
+      code: row.officialSubjectCode,
+      alternateCode: null,
+      name: row.name,
+      category: row.category,
+      priority: candidate?.priority ?? 'normal',
+      credits: row.credits,
+      description: candidate?.description ?? 'Subject listed in the official CWIT R23 curriculum.',
+      coverageFocus: officialUnits.map(unit => unit.title).join(', ') || candidate?.coverageFocus || 'Detailed unit coverage is pending review.',
+      resources: candidate?.resources ?? [],
+      officialUnits,
+      officialTotalMarks: row.assessment?.totalMarks,
+    }
+  })
+  const semester = { number: semesterNumber, name: 'Semester ' + semesterNumber, description: 'Official CWIT R23 subject catalog', subjects }
+  officialCache.set(key, semester)
+  return semester
 }
 
 export function getManifestSubject(
@@ -114,28 +155,14 @@ export function getManifestSubject(
   semesterNumber: number,
   subjectCode: string,
 ): ManifestSubject | null {
-  const sem = getManifestSemester(programmeCode, semesterNumber)
-  if (!sem) return null
-  return (
-    sem.subjects.find(
-      (s) =>
-        s.code === subjectCode ||
-        s.alternateCode === subjectCode ||
-        (programmeCode === 'DCIOT' && s.alternateCode === subjectCode),
-    ) ?? null
-  )
+  return getManifestSemester(programmeCode, semesterNumber)?.subjects.find(subject => subject.code === subjectCode) ?? null
 }
 
 export function getManifestSubjectsForSemester(
   programmeCode: string,
   semesterNumber: number,
 ): ManifestSubject[] {
-  const sem = getManifestSemester(programmeCode, semesterNumber)
-  if (!sem) return []
-  return sem.subjects.filter((s) => {
-    if (s.programmeRestriction && s.programmeRestriction !== programmeCode) return false
-    return true
-  })
+  return getManifestSemester(programmeCode, semesterNumber)?.subjects ?? []
 }
 
 export function getManifestLessonSlug(subject: ManifestSubject): string {
