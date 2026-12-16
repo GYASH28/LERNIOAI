@@ -162,3 +162,7 @@
 @media(prefers-reduced-motion:reduce){.quest-loading-mark{animation:none}}
 :root:is([data-motion="none"],[data-motion="reduced"],[data-low-power="true"]) .quest-loading-mark {animation:none}
 .quest-app-footer,.quest-public-footer {border-color:var(--border-strong);}
+
+:root:is([data-motion="none"],[data-motion="reduced"],[data-low-power="true"]) :is(.quest-opening__scene,.quest-opening__sheet,.quest-opening__mark,.quest-opening__words){animation:none!important;}
+@media(prefers-reduced-motion:reduce){.quest-opening__sheet{transform:translate(-50%,var(--ql-y)) rotate(var(--ql-angle));}}
+:root:is([data-motion="none"],[data-motion="reduced"],[data-low-power="true"]) .quest-opening__sheet{transform:translate(-50%,var(--ql-y)) rotate(var(--ql-angle));}
