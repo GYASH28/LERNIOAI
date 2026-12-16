@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { BookOpen, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, EyeOff, Focus, ListTree, Play, Presentation, Type, Zap } from 'lucide-react'
+import { BookOpen, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, EyeOff, Focus, ListTree, Play, Presentation, Type, Zap, Brain, NotebookPen, BookmarkPlus } from 'lucide-react'
 import type { Lesson, SubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
 import { MaterialsLessonRenderer } from '@/components/learning/materials-lesson-renderer'
 import { PresentationDeck } from '@/components/learning/presentation-deck'
@@ -10,14 +10,17 @@ import { MarkdownRenderer } from '@/components/learning/markdown-renderer'
 import { MiniFlashcardGrid } from '@/components/learning/mini-flashcard'
 import { LessonVideos } from '@/components/learning/lesson-videos'
 import { cn } from '@/lib/utils'
+import { PracticeQuiz } from '@/components/learning/practice-quiz'
 
-type ViewMode = 'read' | 'slides' | 'quick' | 'videos'
+type ViewMode = 'read' | 'slides' | 'quick' | 'videos' | 'recall' | 'notebook'
 
 const STUDY_MODES = [
   { id: 'read' as const, label: 'Read', icon: BookOpen, detail: 'Complete notes' },
   { id: 'slides' as const, label: 'Slides', icon: Presentation, detail: 'One concept at a time' },
   { id: 'quick' as const, label: 'Revise', icon: Zap, detail: 'Exam essentials' },
   { id: 'videos' as const, label: 'Videos', icon: Play, detail: 'Watch or find a lesson' },
+  { id: 'recall' as const, label: 'Recall', icon: Brain, detail: 'Test your memory' },
+  { id: 'notebook' as const, label: 'Notebook', icon: NotebookPen, detail: 'Personal notes' },
 ]
 
 export function LessonNotesView({
@@ -27,6 +30,7 @@ export function LessonNotesView({
   nextHref,
   prevTitle,
   nextTitle,
+  storageScope,
 }: {
   lesson: Lesson
   subject: SubjectNotes
@@ -34,6 +38,7 @@ export function LessonNotesView({
   nextHref?: string | null
   prevTitle?: string | null
   nextTitle?: string | null
+  storageScope?: string
 }) {
   const [mode, setMode] = useState<ViewMode>('read')
   const [focusMode, setFocusMode] = useState(false)
@@ -71,6 +76,7 @@ export function LessonNotesView({
   }
 
   const shared = { lesson, subject, prevHref, nextHref, prevTitle, nextTitle }
+  const storageKey = storageScope ? 'lernio:quest:reader:' + storageScope + ':' + subject.subjectCode + ':' + lesson.slug : null
 
   const outline = (
     <nav aria-label="Subject lesson outline" className="space-y-4">
@@ -107,8 +113,8 @@ export function LessonNotesView({
   )
 
   return (
-    <div className={cn('mx-auto w-full', focusMode ? 'max-w-4xl' : 'max-w-[1440px]')}>
-      <div className="mb-5 overflow-hidden rounded-2xl border border-border/80 bg-card">
+    <div className={cn('quest-reader mx-auto w-full', focusMode ? 'max-w-4xl' : 'max-w-[1440px]')}>
+      <div className="quest-reader__header mb-5 overflow-hidden rounded-2xl border border-border/80 bg-card">
         <div className="p-4 sm:p-6">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-primary">
             <BookOpen className="h-4 w-4" />
@@ -117,7 +123,7 @@ export function LessonNotesView({
             Lesson {currentNumber} / {lessonCount}
           </div>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-            <h1 className="max-w-3xl text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-3xl">
+            <h1 className="quest-reader__title max-w-3xl">
               {lesson.title}
             </h1>
             <div className="flex items-center gap-2">
@@ -136,14 +142,14 @@ export function LessonNotesView({
             </div>
           </div>
           <div className="mt-4 flex items-center justify-between gap-4 text-xs text-muted-foreground">
-            <span>Study path progress</span>
+            <span>Position in the textbook</span>
             <span>{percentage}% · {lessonCount - currentNumber} lessons after this</span>
           </div>
           <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
             <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${percentage}%` }} />
           </div>
         </div>
-        <div className="grid grid-cols-4 gap-1 border-t border-border p-1.5 sm:gap-2 sm:p-2" role="tablist" aria-label="Study format">
+        <div className="quest-reader__modes" role="tablist" aria-label="Study format">
           {STUDY_MODES.map((item) => (
             <button
               key={item.id}
@@ -186,7 +192,7 @@ export function LessonNotesView({
 
       <div className={cn('grid items-start gap-6', !focusMode && 'lg:grid-cols-[250px_minmax(0,1fr)]')}>
         {!focusMode && (
-          <aside className="sticky top-20 hidden max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-border/70 bg-card p-4 lg:block">
+          <aside className="quest-reader__outline sticky top-20 hidden max-h-[calc(100vh-12rem)] overflow-y-auto rounded-2xl border border-border/70 bg-card p-4 lg:block">
             <div className="mb-4 flex items-center gap-2 border-b border-border pb-3 text-sm font-semibold">
               <ListTree className="h-4 w-4 text-primary" /> Course outline
             </div>
@@ -210,6 +216,10 @@ export function LessonNotesView({
               <PresentationDeck {...shared} />
             ) : mode === 'quick' ? (
               <QuickRevision lesson={lesson} />
+            ) : mode === 'recall' ? (
+              <section className="space-y-5"><div><p className="quest-eyebrow text-primary">Active recall</p><h2 className="mt-2 text-xl font-bold">Close the book. Test yourself.</h2><p className="mt-2 text-sm text-muted-foreground">Try the flashcards before revealing the answers, then check your understanding with the lesson quiz.</p></div>{lesson.flashcards?.length ? <MiniFlashcardGrid cards={lesson.flashcards}/> : <p className="text-sm text-muted-foreground">No flashcards for this lesson yet.</p>}{lesson.practiceQuestions?.length ? <PracticeQuiz key={lesson.slug} questions={lesson.practiceQuestions}/> : <p className="text-sm text-muted-foreground">No practice questions for this lesson yet.</p>}</section>
+            ) : mode === 'notebook' ? (
+              <QuestNotebook key={lesson.slug} storageKey={storageKey} />
             ) : (
               <LessonVideos lesson={lesson} subject={subject} />
             )}
@@ -224,6 +234,25 @@ export function LessonNotesView({
       </div>
     </div>
   )
+}
+
+function QuestNotebook({ storageKey }: { storageKey: string | null }) {
+  const [note, setNote] = useState('')
+  const [status, setStatus] = useState('')
+  useEffect(() => {
+    if (!storageKey) return
+    try { setNote(localStorage.getItem(storageKey + ':note') ?? '') } catch { setStatus('Browser storage is unavailable.') }
+  }, [storageKey])
+  function save() {
+    if (!storageKey) { setStatus('Sign in to save this notebook on this device.'); return }
+    try { localStorage.setItem(storageKey + ':note', note); setStatus('Saved on this device.') } catch { setStatus('Could not save. Copy your note before leaving.') }
+  }
+  return <section className="space-y-4">
+    <div><p className="quest-eyebrow text-primary">Personal notebook</p><h2 className="mt-2 text-xl font-bold">Make this lesson yours.</h2><p className="mt-2 text-sm text-muted-foreground">Write your own examples, doubts and revision cues. These notes are stored locally on this browser, not synced to the cloud.</p></div>
+    <label htmlFor="quest-note" className="text-sm font-semibold">Your notes</label>
+    <textarea id="quest-note" value={note} maxLength={16000} onChange={e => { setNote(e.target.value); setStatus('Unsaved changes') }} placeholder="What do you want to remember?" className="quest-notebook__field"/>
+    <div className="flex flex-wrap items-center gap-3"><button type="button" onClick={save} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground"><BookmarkPlus size={16}/> Save notebook</button><span role="status" className="text-xs text-muted-foreground">{status}</span></div>
+  </section>
 }
 
 function QuickRevision({ lesson }: { lesson: Lesson }) {
