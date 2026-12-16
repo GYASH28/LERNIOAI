@@ -37,9 +37,11 @@ export async function GET() {
       sourceLesson: firstLessonReferenceForTopic(scope, schedule.topicId),
     }))
 
-    const dueToday = all.filter((r) => r.nextDueDate <= endOfDay)
+    const startOfDay = new Date(now)
+    startOfDay.setHours(0, 0, 0, 0)
+    const dueToday = all.filter((r) => r.nextDueDate >= startOfDay && r.nextDueDate <= endOfDay)
     const overdue = all.filter(
-      (r) => r.nextDueDate < now && r.nextDueDate.toDateString() !== now.toDateString(),
+      (r) => r.nextDueDate < startOfDay,
     )
     const upcoming = all.filter((r) => r.nextDueDate > endOfDay).slice(0, 10)
 
@@ -96,32 +98,33 @@ export async function POST(req: NextRequest) {
     const newState =
       q >= 4 ? 'mastered' : q >= 3 ? 'proficient' : q >= 2 ? 'revising' : 'weak'
 
-    const updated = await db.revisionSchedule.update({
-      where: { id: schedule.id },
-      data: { intervalDays, easeFactor, nextDueDate: nextDue, state: newState },
-    })
-
-    const revisionAttempt = await db.revisionAttempt.create({
-      data: {
-        userId: user.id,
-        scheduleId: schedule.id,
-        activityType: body.activityType ?? schedule.activityType,
-        correct: q >= 3,
-        quality: q,
-      },
-    })
-
-    // Update mastery.
-    const topicId = schedule.topicId
-    const mastery = await db.userTopicMastery.findUnique({
-      where: { userId_topicId: { userId: user.id, topicId } },
-    })
-    if (mastery) {
-      await db.userTopicMastery.update({
-        where: { id: mastery.id },
+    const { updated, revisionAttempt } = await db.$transaction(async tx => {
+      const endOfDay = new Date()
+      endOfDay.setHours(23, 59, 59, 999)
+      const changed = await tx.revisionSchedule.updateMany({
+        where: {
+          id: schedule.id, userId: user.id,
+          AND: [{ nextDueDate: schedule.nextDueDate }, { nextDueDate: { lte: endOfDay } }],
+        },
+        data: { intervalDays, easeFactor, nextDueDate: nextDue, state: newState },
+      })
+      if (changed.count !== 1) {
+        throw new ApiError('CONFLICT', 'This revision has already been recorded or is not due.', 409, false)
+      }
+      const updated = await tx.revisionSchedule.findUniqueOrThrow({ where: { id: schedule.id } })
+      const revisionAttempt = await tx.revisionAttempt.create({
+        data: {
+          userId: user.id, scheduleId: schedule.id,
+          activityType: body.activityType ?? schedule.activityType,
+          correct: q >= 3, quality: q,
+        },
+      })
+      await tx.userTopicMastery.updateMany({
+        where: { userId: user.id, topicId: schedule.topicId },
         data: { state: newState, nextRevision: nextDue, lastPractised: new Date() },
       })
-    }
+      return { updated, revisionAttempt }
+    })
 
     // Award XP via the idempotent ledger (keyed per revision attempt).
     const xpAmount = q >= 3 ? 8 : 3
