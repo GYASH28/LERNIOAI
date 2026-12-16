@@ -1,22 +1,7 @@
 import type { Metadata } from 'next'
 import { getCurrentUser } from '@/lib/auth'
 import { resolveRuntimeAuthUrl } from '@/lib/auth-policy'
-import { CinematicIntro } from '@/components/marketing/cinematic-intro'
-import { LandingMotionController } from '@/components/marketing/landing-motion-controller'
-import { PublicHeader } from '@/components/marketing/public-header'
-import { Hero } from '@/components/marketing/hero'
-import { AcademicIntelligenceOS } from '@/components/marketing/academic-intelligence-os'
-import { LearningPath } from '@/components/marketing/learning-path'
-import { LearningModesDemo } from '@/components/marketing/learning-modes-demo'
-import { TutorDemo } from '@/components/marketing/tutor-demo'
-import { ExamRevisionDemo } from '@/components/marketing/exam-revision-demo'
-import { LabsSection } from '@/components/marketing/labs-section'
-import { CampusSection } from '@/components/marketing/campus-section'
-import { RolesSection } from '@/components/marketing/roles-section'
-import { TrustSection } from '@/components/marketing/trust-section'
-import { FAQ } from '@/components/marketing/faq'
-import { FinalCTA } from '@/components/marketing/final-cta'
-import { PublicFooter } from '@/components/marketing/public-footer'
+import { QuestLanding } from '@/components/marketing/quest-landing'
 
 const SITE_URL =
   resolveRuntimeAuthUrl({
@@ -59,37 +44,9 @@ const softwareApplicationLd = {
 }
 
 export default async function LandingPage() {
-  // Check if user is authenticated to show personalized CTA
   const authUser = await getCurrentUser().catch(() => null)
-  const isAuthenticated = !!authUser
-
-  return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationLd) }}
-      />
-
-      <CinematicIntro />
-      <LandingMotionController />
-      <PublicHeader isAuthenticated={isAuthenticated} />
-
-      <main className="flex-1">
-        <Hero isAuthenticated={isAuthenticated} />
-        <AcademicIntelligenceOS />
-        <LearningPath />
-        <LearningModesDemo />
-        <TutorDemo />
-        <ExamRevisionDemo />
-        <LabsSection />
-        <CampusSection />
-        <RolesSection />
-        <TrustSection />
-        <FAQ />
-        <FinalCTA isAuthenticated={isAuthenticated} />
-      </main>
-
-      <PublicFooter />
-    </div>
-  )
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationLd).replace(/</g, '\\u003c') }} />
+    <QuestLanding isAuthenticated={Boolean(authUser)}/>
+  </>
 }

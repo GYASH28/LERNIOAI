@@ -11,7 +11,10 @@ import { DataStructuresLab } from '@/components/views/labs/data-structures-lab'
 import { MicroprocessorLab } from '@/components/views/labs/microprocessor-lab'
 import { DataCommunicationLab } from '@/components/views/labs/data-communication-lab'
 
-type LabKey = 'ds' | 'mp8086' | 'dc' | null
+import { Cpu8051Lab, ObjectQuestLab } from '@/components/views/labs/studio-labs'
+import { DigitalLogicLab } from '@/components/views/labs/digital-logic-lab'
+
+type LabKey = 'ds' | 'mp8086' | 'dc' | 'dtm' | 'oop' | 'mp8051' | null
 
 interface LabMeta {
   key: Exclude<LabKey, null>
@@ -54,6 +57,9 @@ interface OfficialLabsState {
 }
 
 const LABS: LabMeta[] = [
+  {key:'oop',title:'Object Quest · C++',subtitle:'Classes & objects',description:'Construct instances, call methods and observe independent private state.',mascot:'byte',accent:'#257259',topics:['Classes','Encapsulation','Inheritance'],duration:'10–15 min',icon:FlaskConical},
+  {key:'mp8051',title:'8051 Microcontroller Studio',subtitle:'8-bit assembly subset',description:'Step through register and accumulator instructions and inspect arithmetic flags.',mascot:'pico',accent:'#596caa',topics:['Registers','Accumulator','Carry','Overflow'],duration:'10–20 min',icon:Cpu},
+  { key: 'dtm', title: 'BIT Quest · Digital Logic', subtitle: 'Circuit playground', description: 'Toggle inputs, examine real truth tables, route a 4:1 multiplexer, clock a JK flip-flop and step a four-bit counter.', mascot: 'pico', accent: '#7052b9', topics: ['Logic gates','MUX','JK flip-flop','Counters'], duration: '10–20 min', icon: Cpu },
   {
     key: 'ds',
     title: 'Data Structures Visualizer',
@@ -89,8 +95,8 @@ const LABS: LabMeta[] = [
   },
 ]
 
-export function LabsView() {
-  const [activeLab, setActiveLab] = useState<LabKey>(null)
+export function LabsView({initialLab}:{initialLab?:string} = {}) {
+  const [activeLab, setActiveLab] = useState<LabKey>(()=>LABS.find(l=>l.key===initialLab)?.key??null)
   const [officialLabs, setOfficialLabs] = useState<OfficialLabsState>({
     status: 'loading',
     experiments: [],
@@ -191,6 +197,9 @@ export function LabsView() {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2 }}
           >
+            {activeLab === 'dtm' && <DigitalLogicLab />}
+            {activeLab === 'oop' && <ObjectQuestLab />}
+            {activeLab === 'mp8051' && <Cpu8051Lab />}
             {activeLab === 'ds' && <DataStructuresLab />}
             {activeLab === 'mp8086' && <MicroprocessorLab />}
             {activeLab === 'dc' && <DataCommunicationLab />}
@@ -215,7 +224,7 @@ function LabsHub({
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/10 via-cyan-500/5 to-pink-500/10 p-5 md:p-6"
+        className="quest-library-banner relative overflow-hidden"
       >
         <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none" />
         <div className="relative flex items-start gap-4">
@@ -223,7 +232,7 @@ function LabsHub({
           <div className="flex-1 min-w-0">
             <h1 className="text-xl md:text-2xl font-bold">Interactive Labs</h1>
             <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
-              Learn by doing. Three simulators cover Data Structures, the 8086 microprocessor, and Data Communication — all running live in your browser, no install required.
+              Learn by doing. Six simulations cover digital logic, OOP, Data Structures, 8051, 8086, and Data Communication — all running live in your browser, no install required.
             </p>
           </div>
         </div>

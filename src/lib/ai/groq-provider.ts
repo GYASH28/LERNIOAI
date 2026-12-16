@@ -294,7 +294,7 @@ export class GroqProvider implements AiProvider {
         if (response.ok) return response
 
         const error = await this.httpError(response)
-        if (attempt === 0 && (response.status === 408 || response.status === 409 || response.status === 429 || response.status >= 500)) {
+        if (attempt === 0 && !signal?.aborted && (response.status === 408 || response.status === 409 || response.status === 429 || response.status >= 500)) {
           await sleep(650)
           lastError = error
           continue
@@ -321,6 +321,7 @@ export class GroqProvider implements AiProvider {
     const timer = setTimeout(() => controller.abort('timeout'), this.timeoutMs)
     const abort = () => controller.abort('external_abort')
     externalSignal?.addEventListener('abort', abort, { once: true })
+    if (externalSignal?.aborted) abort()
 
     try {
       return await fetch(url, { ...init, signal: controller.signal, cache: 'no-store' })
@@ -378,11 +379,11 @@ export function mapCitationsToAnswer(
 
   const validNumbers = new Set(citations.map((_, index) => index + 1))
   const usedNumbers: number[] = []
-  const cleaned = content.replace(/\[(\d{1,3})\]/g, (match, value: string) => {
+  const cleaned = content.replace(/\[(\d{1,3})\]/g, (_match, value: string) => {
     const citationNumber = Number(value)
     if (!validNumbers.has(citationNumber)) return ''
     if (!usedNumbers.includes(citationNumber)) usedNumbers.push(citationNumber)
-    return match
+    return `[${usedNumbers.indexOf(citationNumber) + 1}]`
   })
 
   if (!usedNumbers.length) {

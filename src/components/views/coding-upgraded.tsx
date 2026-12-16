@@ -437,7 +437,7 @@ export function CodingView() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="quest-coding space-y-4">
       <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3" role="note">
         <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
         <p className="text-xs leading-5 text-amber-900 dark:text-amber-100">

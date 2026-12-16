@@ -20,6 +20,14 @@ function contentSecurityPolicy() {
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Quiz API reads curriculum JSON dynamically; include it in serverless bundles.
+  outputFileTracingIncludes: {
+    '/api/quiz/generate': ['./content/lesson-notes/**/*.json'],
+    '/practice': ['./content/lesson-notes/**/*.json', './content/curriculum/**/*.json'],
+    '/materials': ['./content/lesson-notes/**/*.json'],
+    '/materials/**/*': ['./content/lesson-notes/**/*.json'],
+    '/learn/**/*': ['./content/lesson-notes/**/*.json', './content/curriculum/**/*.json'],
+  },
   allowedDevOrigins: ['127.0.0.1'],
   experimental: {
     // Audit fix #24 (CVSS 2.5): expanded from 4 libs to cover all heavy barrel-import

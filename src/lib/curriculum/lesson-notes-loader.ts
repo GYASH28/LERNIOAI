@@ -5,6 +5,7 @@
 import 'server-only'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
+import { validQuestion } from '@/lib/quiz-question-pool'
 
 const NOTES_DIR = join(process.cwd(), 'content', 'lesson-notes')
 
@@ -180,22 +181,41 @@ export interface SubjectNotes {
 
 function loadAllNotes(): Map<string, SubjectNotes> {
   if (cache) return cache
-  cache = new Map()
+  const loaded = new Map<string, SubjectNotes>()
 
-  if (!existsSync(NOTES_DIR)) return cache
+  if (!existsSync(NOTES_DIR)) throw new Error('Lesson notes catalog is missing from the deployment.')
 
   const files = readdirSync(NOTES_DIR).filter((f) => f.endsWith('.json'))
   for (const file of files) {
     try {
       const raw = readFileSync(join(NOTES_DIR, file), 'utf-8')
       const notes = JSON.parse(raw) as SubjectNotes
-      // Index by subject code (both COMP and CIOT variants)
-      cache.set(notes.subjectCode, notes)
+      if (typeof notes.subjectCode !== 'string' || !Array.isArray(notes.units)) {
+        throw new Error('Invalid notes catalog entry')
+      }
+      const units = notes.units.filter(unit => unit && Number.isInteger(unit.number) && Array.isArray(unit.lessons)).map(unit => ({
+        ...unit,
+        lessons: unit.lessons.filter(lesson => lesson && typeof lesson.slug === 'string' && typeof lesson.title === 'string').map(lesson => ({
+          ...lesson,
+          overview: typeof lesson.overview === 'string' ? lesson.overview : '',
+          keyConcepts: Array.isArray(lesson.keyConcepts) ? lesson.keyConcepts : [],
+          formulas: Array.isArray(lesson.formulas) ? lesson.formulas : [],
+          tables: Array.isArray(lesson.tables) ? lesson.tables : [],
+          diagrams: Array.isArray(lesson.diagrams) ? lesson.diagrams : [],
+          codeExamples: Array.isArray(lesson.codeExamples) ? lesson.codeExamples : [],
+          commonMistakes: Array.isArray(lesson.commonMistakes) ? lesson.commonMistakes : [],
+          examTips: Array.isArray(lesson.examTips) ? lesson.examTips : [],
+          practiceQuestions: Array.isArray(lesson.practiceQuestions) ? lesson.practiceQuestions.filter(validQuestion) : [],
+        })),
+      }))
+      loaded.set(notes.subjectCode.trim().toUpperCase(), { ...notes, units })
     } catch {
-      // skip corrupt files
+      console.warn('[lesson-notes] Skipping invalid catalog entry:', file)
     }
   }
 
+  if (!loaded.size) throw new Error('No valid lesson notes were loaded.')
+  cache = loaded
   return cache
 }
 
@@ -204,6 +224,7 @@ function loadAllNotes(): Map<string, SubjectNotes> {
  */
 export function getSubjectNotes(subjectCode: string): SubjectNotes | null {
   const notes = loadAllNotes()
+  subjectCode = subjectCode.trim().toUpperCase()
   const direct = notes.get(subjectCode)
   if (direct) return direct
 

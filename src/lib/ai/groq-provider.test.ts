@@ -40,6 +40,12 @@ describe('mapCitationsToAnswer', () => {
     expect(result.citations).toEqual([])
   })
 
+  it('renumbers sources in order of first use, including repeated references', () => {
+    const result = mapCitationsToAnswer('Lists [2]. Arrays [1]. Lists again [2].', citations)
+    expect(result.content).toBe('Lists [1]. Arrays [2]. Lists again [1].')
+    expect(result.citations).toEqual([citations[1], citations[0]])
+  })
+
   it('keeps only valid citations used by the answer', () => {
     const result = mapCitationsToAnswer('Arrays are contiguous [1]. Invalid source [9].', citations)
     expect(result.content).toBe('Arrays are contiguous [1]. Invalid source .')

@@ -30,6 +30,7 @@ import { getManifestSubject, type ManifestSubject } from '@/lib/curriculum/manif
 import { generateLessonNotes } from '@/lib/curriculum/lesson-notes/notes-generator'
 import { getSubjectNotes, findLessonBySlug, getAdjacentLessons } from '@/lib/curriculum/lesson-notes-loader'
 import { LessonNotesRenderer } from '@/components/learning/lesson-notes-renderer'
+import { getNotesPdf } from '@/lib/curriculum/notes-pdf-catalog'
 import { InteractiveNotesRenderer } from '@/components/learning/interactive-notes-renderer'
 import { YouTubePlayer } from '@/components/learning/youtube-player-lazy'
 import { BookmarkButton } from '@/components/learning/bookmark-button'
@@ -53,7 +54,7 @@ export default async function LessonStudioPage({
     redirect(`/sign-in?callbackUrl=/learn/${programmeCode}/semester/${semesterNumber}/subject/${subjectCode}/lesson/${lessonSlug}`)
   }
 
-  const semester = Number.parseInt(semesterNumber, 10)
+  const semester = Number(semesterNumber)
   if (!Number.isInteger(semester)) notFound()
 
   let studio = null
@@ -421,14 +422,15 @@ export default async function LessonStudioPage({
                 <FileText className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
                 <p className="text-sm font-medium">Download the PDF summary</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Comprehensive study notes are available as a downloadable PDF for this subject. for this subject.
+                  Download supplemental notes if they are available.
                 </p>
                 {/* PDF fallback — link to the subject's PDF if it exists */}
                 {(() => {
-                  const pdfUrl = `/lesson-notes/${studio.subject.code.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${studio.subject.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.pdf`
+                  const pdfUrl = getNotesPdf(studio.subject.code)
+                  if (!pdfUrl) return <p className="mt-3 text-xs text-muted-foreground">No PDF is available for this subject yet.</p>
                   return (
                     <a
-                      href={`/lesson-notes/${studio.subject.code.toLowerCase()}-${studio.subject.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.pdf`}
+                      href={pdfUrl}
                       className="mt-3 inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium hover:bg-accent/50"
                     >
                       <FileText className="h-3.5 w-3.5" /> Download PDF Summary
@@ -758,9 +760,7 @@ function ManifestLessonView({
   // ─── V3 Interactive Notes lookup ─────────────────────────────────────────
   // Try to find rich notes for this subject. The subject code in the URL may
   // be the DCIOT variant — resolve to the COMP alternate code if applicable.
-  const resolvedSubjectCode = programmeCode === 'DCIOT' && subject.alternateCode
-    ? subject.alternateCode
-    : subjectCode
+  const resolvedSubjectCode = subject.code
   const subjectNotes = getSubjectNotes(resolvedSubjectCode)
   // Try to find the SPECIFIC lesson by slug — if found, render that lesson's
   // premium interactive notes; else fall back to the whole-subject accordion.
@@ -810,7 +810,7 @@ function ManifestLessonView({
               <div>
                 <div className="mb-3 flex items-center gap-2">
                   <PlayCircle className="h-5 w-5 text-primary" aria-hidden="true" />
-                  <h2 className="text-lg font-semibold">Primary Lecture</h2>
+                  <h2 className="text-lg font-semibold">Suggested lecture</h2>
                 </div>
                 <YouTubePlayer
                   url={primaryVideos[0]!.url}
@@ -827,7 +827,7 @@ function ManifestLessonView({
               <div>
                 <div className="mb-3 flex items-center gap-2">
                   <Video className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
-                  <h2 className="text-lg font-semibold">Alternate Lectures</h2>
+                  <h2 className="text-lg font-semibold">More suggested resources</h2>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {alternateVideos.map((resource, i) => (

@@ -57,7 +57,7 @@ export function PublicFooter() {
 
   return (
     <footer
-      className="mt-auto border-t border-border bg-muted/30"
+      className="quest-public-footer mt-auto border-t border-border bg-muted/30"
       role="contentinfo"
     >
       <div className="marketing-container py-12">
@@ -74,8 +74,7 @@ export function PublicFooter() {
               </span>
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-6 text-muted-foreground">
-              An adaptive learning workspace for diploma engineering students.
-              Built for CWIT Pune.
+              The study studio for curious engineering students. Built for CWIT Pune.
             </p>
             <a
               href="https://github.com/GYASH28/LERNIOAI"
@@ -94,8 +93,7 @@ export function PublicFooter() {
 
         <div className="mt-10 border-t border-border pt-6">
           <p className="text-xs leading-5 text-muted-foreground">
-            (c) {year} Lernio AI - Cusrow Wadia Institute of Technology
-            (CWIT), Pune - G Scheme 2023
+            © {year} Lernio · An independent study workspace for CWIT students · R23
           </p>
         </div>
       </div>

@@ -21,15 +21,14 @@ export default function Error({
   }, [error])
 
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 p-8 text-center">
+    <div className="quest-recovery-screen">
       <div className="flex h-14 w-14 items-center justify-center rounded-full bg-destructive/10">
         <AlertTriangle className="h-7 w-7 text-destructive" aria-hidden="true" />
       </div>
       <div className="space-y-1.5">
-        <h2 className="text-lg font-semibold text-foreground">Something went wrong</h2>
+        <h2 className="text-lg font-semibold text-foreground">We hit a small detour.</h2>
         <p className="text-sm text-muted-foreground max-w-md">
-          An unexpected error occurred. Your progress is safe — try again, or refresh the page
-          if the problem persists.
+          An unexpected error occurred. Try again or reload the page. Any unsaved changes may be lost.
         </p>
       </div>
       <div className="flex gap-2">

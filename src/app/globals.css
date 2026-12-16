@@ -25,6 +25,9 @@
 
 @import "../styles/app-layout.css";
 @import "../styles/interactive-notes.css";
+@import "../styles/quest-os.css";
+@import "../styles/quest-public.css";
+@import "../styles/studio-v2.css";
 
 @custom-variant dark (&:is(.dark *));
 

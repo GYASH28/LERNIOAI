@@ -54,6 +54,7 @@ export async function* streamGroqChat(input: {
   const timeout = setTimeout(() => controller.abort('timeout'), timeoutMs)
   const abortFromCaller = () => controller.abort('external_abort')
   input.signal?.addEventListener('abort', abortFromCaller, { once: true })
+  if (input.signal?.aborted) abortFromCaller()
 
   try {
     const response = await fetch(API_URL, {
@@ -95,31 +96,57 @@ export async function* streamGroqChat(input: {
     const reader = response.body.getReader()
     const decoder = new TextDecoder()
     let buffer = ''
+    let terminal = false
+    let finishedReading = false
 
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) break
-      buffer += decoder.decode(value, { stream: true })
+    function parseLine(rawLine: string): string | undefined {
+      const line = rawLine.trim()
+      if (!line.startsWith('data:')) return
+      const data = line.slice(5).trim()
+      if (data === '[DONE]') {
+        terminal = true
+        return
+      }
+      if (!data) return
+      let event: { choices?: Array<{ delta?: { content?: string | null } }>; error?: unknown }
+      try {
+        event = JSON.parse(data)
+      } catch {
+        throw new GroqStreamError('INVALID_AI_STREAM', 502, true, 'LEO received an invalid response. Please retry.')
+      }
+      if (event.error) {
+        throw new GroqStreamError('AI_STREAM_ERROR', 502, true, 'LEO could not finish the response. Please retry.')
+      }
+      return event.choices?.[0]?.delta?.content ?? undefined
+    }
 
-      const lines = buffer.split('\n')
-      buffer = lines.pop() ?? ''
-
-      for (const rawLine of lines) {
-        const line = rawLine.trim()
-        if (!line.startsWith('data:')) continue
-        const data = line.slice(5).trim()
-        if (!data || data === '[DONE]') continue
-
-        try {
-          const event = JSON.parse(data) as {
-            choices?: Array<{ delta?: { content?: string | null } }>
+    try {
+      while (!terminal) {
+        const { done, value } = await reader.read()
+        if (done) {
+          finishedReading = true
+          buffer += decoder.decode()
+          if (buffer.trim()) {
+            const token = parseLine(buffer)
+            if (token) yield token
           }
-          const token = event.choices?.[0]?.delta?.content
+          break
+        }
+        buffer += decoder.decode(value, { stream: true })
+        const lines = buffer.split('\n')
+        buffer = lines.pop() ?? ''
+        for (const line of lines) {
+          const token = parseLine(line)
           if (token) yield token
-        } catch {
-          // Ignore malformed provider keep-alive/event fragments; valid deltas continue.
+          if (terminal) break
         }
       }
+      if (!terminal) {
+        throw new GroqStreamError('INCOMPLETE_AI_STREAM', 502, true, 'LEO was interrupted before finishing. Please retry.')
+      }
+    } finally {
+      if (!finishedReading) await reader.cancel().catch(() => {})
+      reader.releaseLock()
     }
   } catch (error) {
     if (error instanceof GroqStreamError) throw error

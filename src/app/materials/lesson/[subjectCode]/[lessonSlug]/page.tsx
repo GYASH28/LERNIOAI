@@ -24,11 +24,7 @@ export default async function MaterialsLessonPage({
   if (!subjectNotes) notFound()
 
   const match = findLessonBySlug(subjectCode, lessonSlug)
-  if (!match) {
-    const firstLesson = subjectNotes.units[0]?.lessons[0]
-    if (!firstLesson) notFound()
-    redirect(`/materials/lesson/${subjectCode}/${firstLesson.slug}`)
-  }
+  if (!match) notFound()
 
   const { lesson, unit, subject } = match
   const { prev, next } = getAdjacentLessons(subjectCode, lessonSlug)
@@ -64,7 +60,7 @@ export default async function MaterialsLessonPage({
 
         {/* Lesson header */}
         <section className="border-b border-border/70 bg-gradient-to-br from-primary/5 to-transparent">
-          <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+          <div className="quest-workspace">
             <p className="text-xs font-semibold uppercase tracking-wide text-primary">
               {subject.subjectCode} · Unit {unit.number}: {unit.title}
             </p>
@@ -81,6 +77,7 @@ export default async function MaterialsLessonPage({
         {/* Presentation Deck */}
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
           <LessonNotesView
+            key={subjectCode+':'+lesson.slug} storageScope={user.id}
             lesson={lesson}
             subject={subjectNotes}
             prevHref={prev ? `/materials/lesson/${subjectCode}/${prev.slug}` : null}

@@ -1,0 +1,33 @@
+name: Quest dependency repair
+on:
+  push:
+    branches: [repair/lernio-recovery-2026-12-16]
+    paths: ['.github/workflows/quest-dependency-repair.yml']
+permissions:
+  contents: write
+jobs:
+  repair:
+    if: github.ref == 'refs/heads/repair/lernio-recovery-2026-12-16'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: repair/lernio-recovery-2026-12-16
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Resolve patched runtime dependencies without installing or running package scripts
+        run: |
+          npm pkg set 'overrides.effect=^3.22.1' 'overrides.semver@7=^7.8.6'
+          npm install --package-lock-only --ignore-scripts --no-fund 'next@^16.4.5' 'zod@^4.6.6'
+          npm audit fix --package-lock-only --ignore-scripts --no-fund || true
+          npm audit --omit=dev --audit-level=high
+      - name: Commit only audited dependency manifests to the recovery branch
+        run: |
+          git add -- package.json package-lock.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "fix(security): resolve audited runtime dependencies"
+          git push origin HEAD:refs/heads/repair/lernio-recovery-2026-12-16

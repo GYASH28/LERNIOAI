@@ -15,7 +15,9 @@ import { getManifestSubjectsForSemester } from '@/lib/curriculum/manifest-data'
 import { ContinueLearningCard } from '@/components/dashboard/continue-learning-card'
 import { StreakHeatmap } from '@/components/dashboard/streak-heatmap'
 import { ExamCountdown } from '@/components/dashboard/exam-countdown'
-import { ProgressRing } from '@/components/learning/progress-ring'
+import { getSubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
+import { Mascot } from '@/components/mascots/mascot'
+import { getProgrammeByDepartmentCode } from '@/lib/campus-auth'
 import { ClassAvatar } from '@/components/class/class-avatar'
 
 export const dynamic = 'force-dynamic'
@@ -85,7 +87,7 @@ export default async function DashboardPage() {
       }).catch(() => null)
       if (cls) {
         classInfo = cls
-        const today = new Date().getDay()
+        const today = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',weekday:'short'}).format(new Date()))
         todaySlots = await db.classTimetable.findMany({
           where: { classId: cls.id, dayOfWeek: today, isActive: true },
           orderBy: { periodIndex: 'asc' },
@@ -113,32 +115,23 @@ export default async function DashboardPage() {
     // DB unavailable — use defaults
   }
 
-  const programmeCode = userDept === 'DCIOT' ? 'DCIOT' : 'DCOMP'
-  const semesterNumber = userSemester || 3
+  const programmeCode = userDept === 'DCIOT' ? 'DCIOT' : getProgrammeByDepartmentCode(userDept)?.programmeCode ?? 'DCOMP'
+  const semesterNumber = userSemester && userSemester >= 1 && userSemester <= 6 ? userSemester : 1
   const subjects = getManifestSubjectsForSemester(programmeCode, semesterNumber)
-  const totalResources = subjects.reduce((sum, s) => sum + s.resources.length, 0)
   const alias = classInfo?.alias?.trim()
   const needsClassSetup = !userDept || !userSemester || !userDivision
 
   // Time-based greeting
-  const hour = new Date().getHours()
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', hourCycle: 'h23' }).format(new Date()))
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : hour < 21 ? 'Good evening' : 'Burning the midnight oil'
   const firstName = user.name.split(' ')[0]
 
-  // Time-based hero gradient
-  const heroGradient = hour < 12
-    ? 'from-orange-500/10 via-yellow-500/5 to-transparent'
-    : hour < 17
-    ? 'from-blue-500/10 via-cyan-500/5 to-transparent'
-    : hour < 21
-    ? 'from-purple-500/10 via-orange-500/5 to-transparent'
-    : 'from-indigo-500/10 via-blue-900/5 to-transparent'
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <TopBar />
       <main className="flex-1 page-wipe">
-      <div className="mx-auto max-w-6xl px-5 py-6 sm:px-6 lg:px-8">
+      <div className="quest-workspace">
         {/* ─── Profile completion prompt ─── */}
         {needsClassSetup && (
           <section className="mb-5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4">
@@ -157,35 +150,34 @@ export default async function DashboardPage() {
           </section>
         )}
 
-        {/* ─── Dynamic Hero with Time-Based Greeting ─── */}
-        <section className={`rounded-xl border border-primary/20 bg-gradient-to-br ${heroGradient} p-5 sm:p-6`}>
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-                {programmeCode} / R23 / Semester {semesterNumber}
-                {userDivision && ` · Division ${userDivision}`}
-              </p>
-              <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-                {greeting}, <span className="gradient-text">{firstName}</span> 👋
-              </h1>
-              <p className="mt-1 text-sm text-muted-foreground">
-                You have {subjects.length} subjects with {totalResources} curated lectures · ~{Math.round(totalResources * 15 / 60)}h of content
-              </p>
-            </div>
-            {/* Stats with flame flicker */}
-            <div className="flex gap-3">
-              <div className="rounded-lg border border-border bg-background/80 px-4 py-2 text-center backdrop-blur">
-                <Flame className={`mx-auto h-5 w-5 text-orange-500 ${streak > 0 ? 'flame-flicker' : ''}`} />
-                <p className="mt-1 text-xl font-bold count-up">{streak}</p>
-                <p className="text-[10px] text-muted-foreground">Day streak</p>
-              </div>
-              <div className="rounded-lg border border-border bg-background/80 px-4 py-2 text-center backdrop-blur">
-                <Zap className="mx-auto h-5 w-5 text-amber-500" />
-                <p className="mt-1 text-xl font-bold count-up">{xp}</p>
-                <p className="text-[10px] text-muted-foreground">XP · L{level}</p>
-              </div>
+        <section className="quest-hero" aria-labelledby="quest-greeting">
+          <div>
+            <p className="quest-eyebrow">{programmeCode} / R23 / SEM {semesterNumber}{userDivision && ' / DIV ' + userDivision}</p>
+            <h1 id="quest-greeting" className="quest-hero__title">{greeting}, {firstName}.<br/>Ready to level up?</h1>
+            <p className="quest-hero__copy">Your personal study universe. {subjects.length} subjects, notes, practice and LEO — all in one place.</p>
+            <div className="quest-hero__actions">
+              <Link href="/learn" className="quest-hero__button">Open study studio <ArrowRight size={17}/></Link>
+              <Link href="/practice" className="quest-hero__button quest-hero__button--secondary">Quick practice <Zap size={16}/></Link>
             </div>
           </div>
+          <div className="quest-hero__side">
+            <div className="quest-hero__sticker"><Mascot mascot="leo" state="greeting" size={92}/></div>
+            <div className="quest-hero__stats">
+              <div className="quest-hero__stat"><strong>{streak}</strong>Day streak</div>
+              <div className="quest-hero__stat"><strong>{xp}</strong>XP · Level {level}</div>
+            </div>
+          </div>
+        </section>
+
+        {/* ─── Continue Where You Left Off ─── */}
+        <section className="mt-5">
+          <ContinueLearningCard />
+        </section>
+
+        {/* ─── Streak Heatmap + Exam Countdown ─── */}
+        <section className="mt-5 grid gap-4 lg:grid-cols-2">
+          <StreakHeatmap />
+          <ExamCountdown examDate={examDate} />
         </section>
 
         {/* ─── My Class + Attendance strip ─── */}
@@ -251,17 +243,6 @@ export default async function DashboardPage() {
           </section>
         )}
 
-        {/* ─── Continue Where You Left Off ─── */}
-        <section className="mt-5">
-          <ContinueLearningCard />
-        </section>
-
-        {/* ─── Streak Heatmap + Exam Countdown ─── */}
-        <section className="mt-5 grid gap-4 lg:grid-cols-2">
-          <StreakHeatmap />
-          <ExamCountdown examDate={examDate} />
-        </section>
-
         {/* ─── Quick Actions as Game Menu ─── */}
         <section className="mt-5">
           <div className="mb-3 flex items-center justify-between">
@@ -287,7 +268,7 @@ export default async function DashboardPage() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  prefetch={true}
+                  prefetch={false}
                   className="quest-card flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card p-3 text-center sm:p-4"
                 >
                   <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${item.color} subject-badge`}>
@@ -300,42 +281,27 @@ export default async function DashboardPage() {
           </div>
         </section>
 
-        {/* ─── My Subjects as Quest Cards ─── */}
-        <section className="mt-5">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">My Subjects</h2>
-            <Link href="/learn" className="text-xs text-muted-foreground hover:text-primary">View all →</Link>
+        <section className="mt-8">
+          <div className="quest-section-title">
+            <div><p className="quest-eyebrow text-muted-foreground">02 / COURSE SELECT</p><h2>Your subject worlds</h2></div>
+            <Link href="/learn" className="text-sm font-semibold hover:text-primary">View all <ArrowRight size={15} className="inline"/></Link>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {subjects.slice(0, 6).map((subject) => {
-              const subjectCode = subject.code
-              const subjectHref = `/learn/${programmeCode}/semester/${semesterNumber}/subject/${subjectCode}`
-              const progress = Math.min(subject.resources.length * 10, 100)
-              const estimatedMins = subject.resources.length * 15
-              return (
-                <Link
-                  key={subjectCode}
-                  href={subjectHref}
-                  prefetch={true}
-                  className="quest-card group rounded-xl border border-border bg-card p-4"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-semibold uppercase text-muted-foreground">{subjectCode}</span>
-                    <div className="flex items-center gap-1">
-                      <span className="text-[10px] font-bold text-muted-foreground">{progress}%</span>
-                      <ProgressRing value={progress} size={36} label="" />
-                    </div>
-                  </div>
-                  <h3 className="mt-1 truncate text-sm font-semibold">{subject.name}</h3>
-                  <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground">
-                    <span className="flex items-center gap-1"><PlayCircle className="h-3 w-3" />{subject.resources.length} videos</span>
-                    <span className="flex items-center gap-1">💎 {subject.credits}</span>
-                    {estimatedMins > 0 && (
-                      <span className="flex items-center gap-1"><Clock className="h-3 w-3" />~{Math.round(estimatedMins / 60)}h {estimatedMins % 60}m</span>
-                    )}
-                  </div>
-                </Link>
-              )
+          <div className="quest-subject-grid">
+            {subjects.map((subject, i) => {
+              const notes = getSubjectNotes(subject.code)
+              const lessonCount = notes?.units.reduce((sum, unit) => sum + unit.lessons.length, 0) ?? 0
+              const symbol = /data structure/i.test(subject.name) ? 'DS' : /object oriented/i.test(subject.name) ? 'C++' : /digital|microcontroller|microprocessor/i.test(subject.name) ? '01' : /internet of things/i.test(subject.name) ? 'IoT' : /animation/i.test(subject.name) ? '▶' : /interface|web/i.test(subject.name) ? '</>' : String(i + 1).padStart(2, '0')
+              return <Link key={subject.code} href={`/learn/${programmeCode}/semester/${semesterNumber}/subject/${subject.code}`} className="quest-subject">
+                <div className="quest-subject__art">
+                  <div><p className="quest-eyebrow">WORLD {String(i + 1).padStart(2,'0')}</p><p className="mt-2 text-xs font-semibold">{subject.code}</p></div>
+                  <span className="quest-subject__symbol" aria-hidden="true">{symbol}</span>
+                </div>
+                <div className="quest-subject__body">
+                  <h3>{subject.name}</h3>
+                  <div className="quest-subject__meta"><span><BookOpen size={14}/>{lessonCount} notes</span><span><GraduationCap size={14}/>{subject.credits} credits</span><span><PlayCircle size={14}/>{subject.resources.length} resources</span></div>
+                  <span className="quest-subject__cta">Enter subject <ArrowRight size={17}/></span>
+                </div>
+              </Link>
             })}
           </div>
         </section>
@@ -348,10 +314,8 @@ export default async function DashboardPage() {
               <h3 className="text-sm font-semibold">Today&apos;s Goal</h3>
             </div>
             <p className="mt-3 text-3xl font-bold count-up">{dailyMins} min</p>
-            <p className="text-xs text-muted-foreground">Study {dailyMins} minutes today to maintain your streak</p>
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
-              <div className="h-full bg-gradient-to-r from-primary to-violet-500 transition-all duration-500" style={{ width: '0%' }} />
-            </div>
+            <p className="text-xs text-muted-foreground">Your configured daily study target</p>
+            <Link href="/planner" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary">Open your study plan <ArrowRight size={16}/></Link>
           </div>
         </section>
       </div>

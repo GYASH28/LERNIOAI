@@ -85,8 +85,9 @@ function countMarked(n: SubjectNotes, key: 'interviewQuestions' | 'vivaQuestions
 }
 
 export function QuickRevisionHub({ notes }: { notes: SubjectNotes }) {
-  const [active, setActive] = useState<Tab>('revision')
   const visibleTabs = TABS.filter((t) => t.count(notes) > 0)
+  const [selectedTab, setActive] = useState<Tab>('revision')
+  const active = visibleTabs.some(t => t.id === selectedTab) ? selectedTab : visibleTabs[0]?.id ?? 'ai'
 
   const totalFormulas = countAll(notes, 'formulas')
   const totalConcepts = countAll(notes, 'keyConcepts')
@@ -146,6 +147,7 @@ export function QuickRevisionHub({ notes }: { notes: SubjectNotes }) {
               <button
                 key={tab.id}
                 role="tab"
+                aria-selected={active === tab.id}
                 data-active={active === tab.id ? 'true' : undefined}
                 onClick={() => setActive(tab.id)}
                 className="notes-hub__tab"
@@ -279,6 +281,13 @@ export function QuickRevisionHub({ notes }: { notes: SubjectNotes }) {
                   </div>
                 </div>
               )}
+              {notes.units.flatMap(unit => unit.lessons.filter(lesson => (lesson.interviewQuestions?.length ?? 0) > 0).map(lesson => (
+                <div key={unit.number + ':' + lesson.slug} className="unit-group">
+                  <div className="unit-group__header"><h3 className="unit-group__title">{lesson.title}</h3></div>
+                  <div className="unit-group__body"><MarkedQuestionList questions={lesson.interviewQuestions!} /></div>
+                </div>
+              )))}
+
             </div>
           )}
 
@@ -297,6 +306,13 @@ export function QuickRevisionHub({ notes }: { notes: SubjectNotes }) {
                   </div>
                 </div>
               )}
+              {notes.units.flatMap(unit => unit.lessons.filter(lesson => (lesson.vivaQuestions?.length ?? 0) > 0).map(lesson => (
+                <div key={unit.number + ':' + lesson.slug} className="unit-group">
+                  <div className="unit-group__header"><h3 className="unit-group__title">{lesson.title}</h3></div>
+                  <div className="unit-group__body"><MarkedQuestionList questions={lesson.vivaQuestions!} /></div>
+                </div>
+              )))}
+
             </div>
           )}
 

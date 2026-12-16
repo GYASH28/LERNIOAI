@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { CheckCircle2, XCircle, ChevronRight, RotateCcw, GraduationCap } from 'lucide-react'
 import type { PracticeQuestion } from '@/lib/curriculum/lesson-notes-loader'
 
@@ -10,19 +10,26 @@ export function PracticeQuiz({ questions }: { questions: PracticeQuestion[] }) {
   const [showResult, setShowResult] = useState(false)
   const [answers, setAnswers] = useState<number[]>([])
   const [completed, setCompleted] = useState(false)
+  const answerLock=useRef(false)
+  const nextLock=useRef(false)
 
   if (questions.length === 0) return null
   const question = questions[currentQ]
   if (!question) return null
 
   const handleSelect = (index: number) => {
-    if (showResult) return
+    if (showResult || answerLock.current || index<0 || index>=question.options.length) return
+    answerLock.current=true
+    nextLock.current=false
     setSelectedAnswer(index)
     setShowResult(true)
     setAnswers((a) => [...a, index])
   }
 
   const handleNext = () => {
+    if (!showResult || nextLock.current) return
+    nextLock.current=true
+    answerLock.current=false
     if (currentQ + 1 >= questions.length) {
       setCompleted(true)
     } else {
@@ -33,6 +40,8 @@ export function PracticeQuiz({ questions }: { questions: PracticeQuestion[] }) {
   }
 
   const handleRestart = () => {
+    answerLock.current=false
+    nextLock.current=false
     setCurrentQ(0)
     setSelectedAnswer(null)
     setShowResult(false)
@@ -42,7 +51,7 @@ export function PracticeQuiz({ questions }: { questions: PracticeQuestion[] }) {
 
   if (completed) {
     const score = answers.reduce(
-      (s, a, i) => (a === questions[i].answer ? s + 1 : s),
+      (s, a, i) => (a === questions[i]?.answer ? s + 1 : s),
       0,
     )
     const pct = Math.round((score / questions.length) * 100)

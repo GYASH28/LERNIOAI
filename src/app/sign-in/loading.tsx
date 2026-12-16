@@ -1,15 +1,2 @@
-import { Skeleton } from '@/components/ui/skeleton'
-
-export default function Loading() {
-  return (
-    <div className="min-h-screen bg-background p-4 sm:p-6 space-y-4">
-      <Skeleton variant="text" width={200} height={24} />
-      <Skeleton variant="rect" height={120} />
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <Skeleton variant="card" />
-        <Skeleton variant="card" />
-        <Skeleton variant="card" />
-      </div>
-    </div>
-  )
-}
+import { BookOpen } from 'lucide-react'
+export default function Loading() { return <div className="quest-recovery-screen" role="status"><span className="quest-loading-mark"><BookOpen size={34}/></span><p className="text-lg font-semibold">Opening sign in…</p></div> }

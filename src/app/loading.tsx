@@ -1,11 +1,2 @@
-import { PageSkeleton } from '@/components/ui/skeleton'
-
-/**
- * Global loading state.
- * Shows during server component fetches and route transitions,
- * replacing the blank white screen with a skeleton that matches
- * the content layout.
- */
-export default function Loading() {
-  return <PageSkeleton />
-}
+import { BookOpen } from 'lucide-react'
+export default function Loading() { return <div className="quest-recovery-screen" role="status"><span className="quest-loading-mark"><BookOpen size={34}/></span><p className="text-lg font-semibold">Opening your workspace…</p><p className="text-sm text-muted-foreground">Getting your study materials ready.</p></div> }
