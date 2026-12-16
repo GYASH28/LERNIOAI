@@ -1,7 +1,7 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
 export const GUEST_COOKIE='lernio_preview_guest'
 export const GUEST_DATABASE='lernio_guest_demo_db'
-export function guestPreviewEnabled(env:NodeJS.ProcessEnv=process.env):boolean {
+export function guestPreviewEnabled(env:Record<string,string|undefined>=process.env):boolean {
  if(env.LERNIO_GUEST_PREVIEW!=='true')return false
  // Fail closed: this code must never authenticate a visitor against a real database.
  if(env.RENDER!=='true'||env.RENDER_GIT_BRANCH!=='preview/guest-quest-studio'||!env.DATABASE_URL||!env.NEXTAUTH_SECRET||env.NEXTAUTH_SECRET.length<32)throw Error('Guest preview requires isolated Render configuration.')
