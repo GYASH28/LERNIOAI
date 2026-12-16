@@ -21,6 +21,7 @@ import { getManifestSubject, type ManifestSubject } from '@/lib/curriculum/manif
 import { enhanceSubject } from '@/lib/curriculum/enhanced-manifest'
 import { getSubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
 import { YouTubePlayer } from '@/components/learning/youtube-player-lazy'
+import { getNotesPdf } from '@/lib/curriculum/notes-pdf-catalog'
 import { QuickRevisionHub } from '@/components/learning/quick-revision-hub'
 
 
@@ -35,14 +36,15 @@ export default async function SubjectLearningPage({
     redirect(`/sign-in?callbackUrl=/learn/${programmeCode}/semester/${semesterNumber}/subject/${subjectCode}`)
   }
 
-  const semester = Number.parseInt(semesterNumber, 10)
+  const semester = Number(semesterNumber)
   if (!Number.isInteger(semester)) notFound()
 
   const manifestSubject = getManifestSubject(programmeCode, semester, subjectCode)
   if (!manifestSubject) notFound()
 
   const subject = enhanceSubject(manifestSubject)
-  const subjectCodeResolved = programmeCode === 'DCIOT' && subject.alternateCode ? subject.alternateCode : subject.code
+  const subjectCodeResolved = subject.code
+  const pdfUrl = getNotesPdf(subjectCodeResolved)
   const semesterHref = `/learn/${programmeCode}/semester/${semesterNumber}`
   const lessonSlug = subject.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80)
   const lessonHref = `/learn/${programmeCode}/semester/${semesterNumber}/subject/${subjectCodeResolved}/lesson/${lessonSlug}`
@@ -85,7 +87,7 @@ export default async function SubjectLearningPage({
             </div>
             <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:min-w-[320px]">
               <Metric icon={BookOpen} label="Credits" value={subject.credits} />
-              <Metric icon={Layers} label="Units" value={subjectNotes?.units.length ?? subject.units.length} />
+              <Metric icon={Layers} label="Units" value={subject.units.length} />
               <Metric icon={Video} label="Resources" value={subject.resources.length} />
             </div>
           </div>
@@ -111,15 +113,7 @@ export default async function SubjectLearningPage({
 
         {/* ─── Download Notes PDF ─── */}
         {(() => {
-          // Compute PDF URL dynamically — matches the Python script's naming
-          const safeName = subject.name
-            .toLowerCase()
-            .replace(/&/g, 'and')
-            .replace(/\//g, '-')
-            .replace(/[^a-z0-9-]/g, '-')
-            .replace(/-+/g, '-')
-            .replace(/^-+|-+$/g, '')
-          const pdfUrl = `/lesson-notes/${subjectCodeResolved.toLowerCase()}-${safeName}.pdf`
+          if (!pdfUrl) return null
           return (
             <section>
               <a
@@ -164,8 +158,10 @@ export default async function SubjectLearningPage({
           <div className="mb-4 flex items-center gap-2">
             <Layers className="h-5 w-5 text-primary" aria-hidden="true" />
             <h2 className="text-lg font-semibold">Study chapters</h2>
-            <span className="text-xs text-muted-foreground">{totalLessons} lessons</span>
+            <span className="text-xs text-muted-foreground">{totalLessons} supplemental lessons</span>
           </div>
+          <div className="rounded-lg border border-border bg-card p-4"><h3 className="font-semibold text-sm">Official syllabus units</h3><ol className="mt-3 grid gap-2 text-sm">{subject.units.map(unit=><li key={unit.number}><span className="font-semibold text-primary mr-2">{unit.number}.</span>{unit.title}</li>)}</ol></div>
+          {subjectNotes && <p className="mt-4 text-xs text-muted-foreground">Supplemental study notes below may be grouped differently from the official syllabus.</p>}
           <div className="grid gap-3">
             {/* Use V3 notes units when available; else fall back to enhanced-manifest units */}
             {(subjectNotes ? subjectNotes.units : subject.units).map((unit) => {
@@ -181,7 +177,7 @@ export default async function SubjectLearningPage({
                 <div key={u.number} className="rounded-lg border border-border bg-card p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Unit {u.number}</p>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{subjectNotes ? "Study chapter" : "Unit"} {u.number}</p>
                       <h3 className="mt-1 text-sm font-semibold sm:text-base">{u.title}</h3>
                       {u.description && (
                         <p className="mt-1 text-xs text-muted-foreground">{u.description}</p>
@@ -236,13 +232,12 @@ export default async function SubjectLearningPage({
               </div>
               <div className="rounded-lg border border-dashed border-border bg-card p-6 text-center">
                 <FileText className="h-10 w-10 mx-auto mb-3 text-muted-foreground" />
-                <p className="text-sm font-semibold">Download the PDF summary for this subject</p>
+                <p className="text-sm font-semibold">Revision materials</p>
                 <p className="mt-1 text-xs text-muted-foreground max-w-md mx-auto">
-                  Concise revision material is available with formulas, key concepts, viva &amp; interview questions, and PYQs.
+                  Use the study notes and resources currently available for this subject.
                 </p>
                 {(() => {
-                  const safeName = subject.name.toLowerCase().replace(/&/g, 'and').replace(/\//g, '-').replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').replace(/^-+|-+$/g, '')
-                  const pdfUrl = `/lesson-notes/${subjectCodeResolved.toLowerCase()}-${safeName}.pdf`
+                  if (!pdfUrl) return <p className="mt-4 text-xs text-muted-foreground">A PDF summary is not available for this subject yet.</p>
                   return (
                     <a
                       href={pdfUrl}
@@ -264,8 +259,8 @@ export default async function SubjectLearningPage({
           <section>
             <div className="mb-4 flex items-center gap-2">
               <PlayCircle className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h2 className="text-lg font-semibold">Primary Lecture{primaryVideos.length > 1 ? 's' : ''}</h2>
-              <span className="hidden text-xs text-muted-foreground sm:inline">Start here</span>
+              <h2 className="text-lg font-semibold">Suggested lecture{primaryVideos.length > 1 ? 's' : ''}</h2>
+              <span className="hidden text-xs text-muted-foreground sm:inline">Review source and topic coverage</span>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               {primaryVideos.map((resource, i) => (
@@ -288,7 +283,7 @@ export default async function SubjectLearningPage({
           <section>
             <div className="mb-4 flex items-center gap-2">
               <Video className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
-              <h2 className="text-lg font-semibold">Alternate Lectures</h2>
+              <h2 className="text-lg font-semibold">More suggested resources</h2>
               <span className="hidden text-xs text-muted-foreground sm:inline">For deeper understanding</span>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
@@ -322,6 +317,7 @@ export default async function SubjectLearningPage({
           </Link>
         </section>
 
+        {(/object.oriented/i.test(subject.name)||/digital techniques|microcontroller/i.test(subject.name))&&<section className="quest-unit-card p-5"><h2 className="text-lg font-semibold">Learn by doing</h2><p className="text-sm text-muted-foreground mt-1">Explore the interactive lab alongside your notes.</p><div className="mt-3 flex flex-wrap gap-2">{/object.oriented/i.test(subject.name)?<Link className="quest-lesson-link" href="/labs?lab=oop">Object Quest →</Link>:<><Link className="quest-lesson-link" href="/labs?lab=dtm">Digital circuits →</Link><Link className="quest-lesson-link" href="/labs?lab=mp8051">8051 simulator →</Link></>}</div></section>}
         {/* ─── Study Tools ─── */}
         <section>
           <div className="mb-4 flex items-center gap-2">
