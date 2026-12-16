@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
   // Quiz API reads curriculum JSON dynamically; include it in serverless bundles.
   outputFileTracingIncludes: {
     '/api/quiz/generate': ['./content/lesson-notes/**/*.json'],
+    '/materials': ['./content/lesson-notes/**/*.json'],
+    '/materials/**/*': ['./content/lesson-notes/**/*.json'],
+    '/learn/**/*': ['./content/lesson-notes/**/*.json', './content/curriculum/**/*.json'],
   },
   allowedDevOrigins: ['127.0.0.1'],
   experimental: {
