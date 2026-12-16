@@ -3,6 +3,8 @@ import { TopBar } from "@/components/layout/top-bar"
 import { Footer } from "@/components/layout/footer"
 import { getCurrentUser } from '@/lib/auth'
 import { db } from '@/lib/db'
+import { getProgrammeByDepartmentCode } from '@/lib/campus-auth'
+import { uniqueQuestions } from '@/lib/quiz-question-pool'
 import { getManifestSubjectsForSemester } from '@/lib/curriculum/manifest-data'
 import { getSubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
 import { PracticeClient } from './practice-client'
@@ -22,14 +24,15 @@ export default async function PracticePage() {
       select: { semesterNumber: true, departmentCode: true },
     })
     if (dbUser) {
-      programmeCode = dbUser.departmentCode === 'DCIOT' ? 'DCIOT' : 'DCOMP'
-      semesterNumber = dbUser.semesterNumber || 3
+      const department = dbUser.departmentCode?.trim().toUpperCase()
+      programmeCode = department === 'DCIOT' ? 'DCIOT' : getProgrammeByDepartmentCode(department)?.programmeCode ?? 'DCOMP'
+      semesterNumber = dbUser.semesterNumber && dbUser.semesterNumber >= 1 && dbUser.semesterNumber <= 6 ? dbUser.semesterNumber : 1
     }
   } catch {}
   const subjects = getManifestSubjectsForSemester(programmeCode, semesterNumber)
   const subjectsWithQuizCount = subjects.map(s => {
     const notes = getSubjectNotes(s.code)
-    const quizCount = notes ? notes.units.reduce((sum, u) => sum + u.lessons.reduce((s2, l) => s2 + (l.practiceQuestions?.length ?? 0), 0), 0) : 0
+    const quizCount = notes ? uniqueQuestions(notes.units.flatMap(u => u.lessons.flatMap(l => l.practiceQuestions ?? []))).length : 0
     return { code: s.code, name: s.name, quizCount, coverageFocus: s.coverageFocus }
   })
 
