@@ -204,6 +204,7 @@ export const authOptions: NextAuthOptions = {
         token.sessionRevoked = false
         token.authorityCheckedAt = Date.now()
       } else if (
+        token.sessionRevoked !== true &&
         token.email &&
         (
           !token.id ||
@@ -243,7 +244,7 @@ export const authOptions: NextAuthOptions = {
             authIssuedAt > 0 &&
             authIssuedAt <= fresh.sessionsRevokedAt!.getTime()
           const revokedByAuthorityVersion = tokenAuthorityVersion !== fresh.authorityVersion
-          const inactive = fresh.status === 'disabled'
+          const inactive = fresh.status === 'disabled' || fresh.id !== token.id && Boolean(token.id)
 
           if (inactive || revokedByTimestamp || revokedByAuthorityVersion) {
             token.id = fresh.id
