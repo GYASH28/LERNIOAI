@@ -1,35 +1,9 @@
 import { NextRequest } from 'next/server'
-import { readFileSync, readdirSync } from 'node:fs'
-import { join } from 'node:path'
+import { getSubjectNotes, type SubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
 import { parseQuizCount, selectQuestions, uniqueQuestions, validQuestion } from '@/lib/quiz-question-pool'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
-
-interface SubjectNotes {
-  subjectCode: string
-  subjectName: string
-  units: { lessons: { title: string; practiceQuestions?: unknown[] }[] }[]
-}
-
-const NOTES_DIR = join(process.cwd(), 'content', 'lesson-notes')
-let notesCache: Map<string, SubjectNotes> | undefined
-
-function loadAllNotes(): Map<string, SubjectNotes> {
-  if (notesCache) return notesCache
-  const result = new Map<string, SubjectNotes>()
-  for (const file of readdirSync(NOTES_DIR).filter(f => f.endsWith('.json'))) {
-    try {
-      const notes = JSON.parse(readFileSync(join(NOTES_DIR, file), 'utf-8')) as SubjectNotes
-      if (typeof notes.subjectCode !== 'string' || !Array.isArray(notes.units)) continue
-      result.set(notes.subjectCode.toUpperCase(), notes)
-    } catch {
-      console.warn('[quiz] Skipping invalid notes file:', file)
-    }
-  }
-  notesCache = result
-  return result
-}
 
 const PRESETS: Record<string, number> = {
   quick: 5, short: 10, medium: 20, long: 35, full: 50, marathon: 70,
@@ -47,9 +21,9 @@ export async function GET(request: NextRequest) {
     return Response.json({ error: 'Choose a valid subject.' }, { status: 400 })
   }
 
-  let notes: SubjectNotes | undefined
+  let notes: SubjectNotes | null
   try {
-    notes = loadAllNotes().get(subjectCode)
+    notes = getSubjectNotes(subjectCode)
   } catch {
     return Response.json({ error: 'The quiz content catalog is temporarily unavailable.' }, { status: 503 })
   }
