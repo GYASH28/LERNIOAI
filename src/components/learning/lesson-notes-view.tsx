@@ -113,7 +113,7 @@ export function LessonNotesView({
   )
 
   return (
-    <div className={cn('quest-reader mx-auto w-full', focusMode ? 'max-w-4xl' : 'max-w-[1440px]')}>
+    <div data-studio-focus={focusMode?'true':undefined} className={cn('quest-reader mx-auto w-full', focusMode ? 'max-w-4xl' : 'max-w-[1440px]')}>
       <div className="quest-reader__header mb-5 overflow-hidden rounded-2xl border border-border/80 bg-card">
         <div className="p-4 sm:p-6">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-primary">
@@ -219,7 +219,7 @@ export function LessonNotesView({
             ) : mode === 'recall' ? (
               <section className="space-y-5"><div><p className="quest-eyebrow text-primary">Active recall</p><h2 className="mt-2 text-xl font-bold">Close the book. Test yourself.</h2><p className="mt-2 text-sm text-muted-foreground">Try the flashcards before revealing the answers, then check your understanding with the lesson quiz.</p></div>{lesson.flashcards?.length ? <MiniFlashcardGrid cards={lesson.flashcards}/> : <p className="text-sm text-muted-foreground">No flashcards for this lesson yet.</p>}{lesson.practiceQuestions?.length ? <PracticeQuiz key={lesson.slug} questions={lesson.practiceQuestions}/> : <p className="text-sm text-muted-foreground">No practice questions for this lesson yet.</p>}</section>
             ) : mode === 'notebook' ? (
-              <QuestNotebook key={lesson.slug} storageKey={storageKey} />
+              <QuestNotebook key={storageKey??lesson.slug} storageKey={storageKey} />
             ) : (
               <LessonVideos lesson={lesson} subject={subject} />
             )}
