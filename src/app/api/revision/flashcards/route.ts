@@ -65,8 +65,7 @@ export async function GET(req: Request) {
 
     // Pull all schedules due today or earlier, optionally filtered by subject.
     // We include the topic + unit + subject to enrich the card back side.
-    const schedules = await db.revisionSchedule.findMany({
-      where: {
+    const dueWhere = {
         userId: user.id,
         nextDueDate: { lte: endOfDay },
         topic: {
@@ -78,7 +77,11 @@ export async function GET(req: Request) {
             subjectId: subjectId ?? { in: scopedSubjectIds },
           },
         },
-      },
+      } as const
+    const [totalDue, schedules] = await Promise.all([
+      db.revisionSchedule.count({ where: dueWhere }),
+      db.revisionSchedule.findMany({
+      where: dueWhere,
       include: {
         topic: {
           include: {
@@ -93,7 +96,8 @@ export async function GET(req: Request) {
       },
       orderBy: { nextDueDate: 'asc' },
       take: limit,
-    })
+      }),
+    ])
 
     // Pre-fetch attempt counts per schedule (in one query, not N+1).
     const scheduleIds = schedules.map((s) => s.id)
@@ -145,7 +149,7 @@ export async function GET(req: Request) {
       }
     })
 
-    return okResponse({ cards, totalDue: cards.length })
+    return okResponse({ cards, totalDue })
   })
 }
 
@@ -205,26 +209,34 @@ export async function POST(req: Request) {
     const nextDue = new Date()
     nextDue.setDate(nextDue.getDate() + newInterval)
 
-    const updated = await db.revisionSchedule.update({
-      where: { id: scheduleId },
-      data: {
-        intervalDays: newInterval,
-        easeFactor: newEase,
-        nextDueDate: nextDue,
-        state: newState,
-        activityType: 'flashcard',
-      },
-    })
-
-    // Record the attempt.
-    const attempt = await db.revisionAttempt.create({
-      data: {
-        userId: user.id,
-        scheduleId,
-        activityType: 'flashcard',
-        correct: q >= 3,
-        quality: q,
-      },
+    const { updated, attempt } = await db.$transaction(async tx => {
+      const endOfDay = new Date()
+      endOfDay.setHours(23, 59, 59, 999)
+      const changed = await tx.revisionSchedule.updateMany({
+        where: {
+          id: scheduleId, userId: user.id,
+          AND: [{ nextDueDate: schedule.nextDueDate }, { nextDueDate: { lte: endOfDay } }],
+        },
+        data: {
+          intervalDays: newInterval,
+          easeFactor: newEase,
+          nextDueDate: nextDue,
+          state: newState,
+          activityType: 'flashcard',
+        },
+      })
+      if (changed.count !== 1) {
+        throw new ApiError('CONFLICT', 'This card has already been reviewed or is not due.', 409, false)
+      }
+      const updated = await tx.revisionSchedule.findUniqueOrThrow({ where: { id: scheduleId } })
+      const attempt = await tx.revisionAttempt.create({
+        data: { userId: user.id, scheduleId, activityType: 'flashcard', correct: q >= 3, quality: q },
+      })
+      await tx.userTopicMastery.updateMany({
+        where: { userId: user.id, topicId: schedule.topicId },
+        data: { state: newState, nextRevision: nextDue, lastPractised: new Date() },
+      })
+      return { updated, attempt }
     })
 
     // Award XP (idempotent per attempt).
@@ -239,7 +251,7 @@ export async function POST(req: Request) {
     const newlyUnlocked = await evaluateAchievements({
       userId: user.id,
       trigger: 'revision',
-    })
+    }).catch(() => [])
 
     return okResponse({
       recorded: true,
