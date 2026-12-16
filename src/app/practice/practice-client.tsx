@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { validQuestion, type PracticeQuestion } from '@/lib/quiz-question-pool'
 import Link from 'next/link'
 import { PlayCircle, CheckCircle2, XCircle, RotateCw, ChevronRight, Zap, ArrowLeft, BookOpen } from 'lucide-react'
 
@@ -17,7 +18,7 @@ const PRESETS = [
 
 export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
   const [selected, setSelected] = useState<string | null>(null)
-  const [questions, setQuestions] = useState<any[]>([])
+  const [questions, setQuestions] = useState<PracticeQuestion[]>([])
   const [current, setCurrent] = useState(0)
   const [selectedAns, setSelectedAns] = useState<number | null>(null)
   const [showAnswer, setShowAnswer] = useState(false)
@@ -27,22 +28,29 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
   const [done, setDone] = useState(false)
   const [error, setError] = useState('')
   const [presetCount, setPresetCount] = useState(5)
+  const [notice, setNotice] = useState('')
+  const pending = useRef(false)
+  const answered = useRef(false)
 
   const start = async (code: string) => {
-    setLoading(true); setLoadingCode(code); setError('')
+    if (pending.current) return
+    pending.current = true
+    setLoading(true); setLoadingCode(code); setError(''); setNotice('')
     try {
-      const subject = subjects.find(s => s.code === code)
-      const res = await fetch(`/api/quiz/generate?subject=${code}&count=${presetCount}&name=${encodeURIComponent(subject?.name ?? code)}&coverage=${encodeURIComponent(subject?.coverageFocus ?? '')}`)
+      const res = await fetch(`/api/quiz/generate?subject=${encodeURIComponent(code)}&count=${presetCount}`, { cache: 'no-store' })
       const data = await res.json()
-      const qs = data?.data?.questions ?? data?.questions ?? []
-      if (!res.ok || qs.length === 0) { setError(data?.error ?? 'No questions available.'); setLoading(false); setLoadingCode(null); return }
+      const raw: unknown = data?.data?.questions ?? data?.questions
+      const qs = Array.isArray(raw) ? raw.filter(validQuestion) : []
+      if (!res.ok || qs.length === 0) { setError(typeof data?.error === 'string' ? data.error : 'No questions available.'); return }
+      answered.current = false
+      setNotice(typeof data.notice === 'string' ? data.notice : '')
       setQuestions(qs); setSelected(code); setCurrent(0); setSelectedAns(null); setShowAnswer(false); setScore(0); setDone(false)
-    } catch { setError('Failed to load.') }
-    setLoading(false); setLoadingCode(null)
+    } catch { setError('Failed to load. Please retry.') }
+    finally { pending.current = false; setLoading(false); setLoadingCode(null) }
   }
 
-  const answer = (i: number) => { if (showAnswer) return; setSelectedAns(i); setShowAnswer(true); if (i === questions[current].answer) setScore(score + 1) }
-  const next = () => { if (current + 1 >= questions.length) { setDone(true) } else { setCurrent(current + 1); setSelectedAns(null); setShowAnswer(false) } }
+  const answer = (i: number) => { if (answered.current || !questions[current]) return; answered.current = true; setSelectedAns(i); setShowAnswer(true); if (i === questions[current].answer) setScore(s => s + 1) }
+  const next = () => { if (!answered.current) return; answered.current = false; if (current + 1 >= questions.length) { setDone(true) } else { setCurrent(current + 1); setSelectedAns(null); setShowAnswer(false) } }
   const reset = () => { setSelected(null); setQuestions([]); setScore(0); setDone(false); setError('') }
 
   if (done) return (
@@ -53,7 +61,7 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
       <p className="text-sm text-muted-foreground">{Math.round((score / questions.length) * 100)}% correct</p>
       <div className="mt-4 flex justify-center gap-2">
         <button onClick={reset} className="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-accent">Back to Subjects</button>
-        <button onClick={() => { reset(); setTimeout(() => start(selected!), 100) }} className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Try Again</button>
+        <button onClick={() => { reset(); if (selected) void start(selected) }} className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Try Again</button>
       </div>
     </div>
   )
@@ -62,6 +70,7 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
     const q = questions[current]
     return (
       <div className="rounded-lg border border-border bg-card p-4 sm:p-6">
+        {notice && <p role="status" className="mb-3 rounded-md border bg-muted/40 p-3 text-sm text-muted-foreground">{notice}</p>}
         {/* Exit button */}
         <div className="mb-3 flex items-center justify-between">
           <button
@@ -123,7 +132,7 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
         ))}
       </div>
 
-      {error && <div className="mb-4 rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-700">{error}</div>}
+      {error && <div role="alert" className="mb-4 rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-700">{error}</div>}
 
       {/* Subject list */}
       <h2 className="mb-3 text-sm font-semibold uppercase text-muted-foreground">Select a Subject ({presetCount} questions)</h2>
@@ -138,11 +147,11 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
           {subjects.map(s => {
             const isLoadingThis = loading && loadingCode === s.code
             return (
-              <button key={s.code} onClick={() => start(s.code)} disabled={loading} className="flex items-center justify-between rounded-lg border border-border bg-card p-4 text-left transition-colors hover:border-primary/40 hover:bg-accent/5 disabled:opacity-50">
+              <button key={s.code} onClick={() => start(s.code)} disabled={loading || s.quizCount === 0} className="flex items-center justify-between rounded-lg border border-border bg-card p-4 text-left transition-colors hover:border-primary/40 hover:bg-accent/5 disabled:opacity-50">
                 <div className="min-w-0">
                   <p className="text-[10px] font-semibold uppercase text-muted-foreground">{s.code}</p>
                   <h3 className="mt-1 text-sm font-medium">{s.name}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">{s.quizCount > 0 ? `${s.quizCount} practice questions` : `${presetCount} AI-generated questions`}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{s.quizCount > 0 ? `${s.quizCount} practice questions` : 'Question bank not yet available'}</p>
                 </div>
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10">
                   {isLoadingThis ? <RotateCw className="h-4 w-4 animate-spin text-primary" /> : <PlayCircle className="h-4 w-4 text-primary" />}
