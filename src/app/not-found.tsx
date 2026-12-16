@@ -8,10 +8,10 @@ import { Home, Search, BookOpen } from 'lucide-react'
  */
 export default function NotFound() {
   return (
-    <div className="flex min-h-[70vh] flex-col items-center justify-center gap-6 p-8 text-center">
+    <div className="quest-recovery-screen">
       <div className="space-y-2">
         <p className="text-6xl font-bold text-primary">404</p>
-        <h1 className="text-xl font-semibold text-foreground">Page not found</h1>
+        <h1 className="text-xl font-semibold text-foreground">This page took a wrong turn.</h1>
         <p className="text-sm text-muted-foreground max-w-md">
           The page you're looking for doesn't exist or has been moved. Try one of these
           instead:
