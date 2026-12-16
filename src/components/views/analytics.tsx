@@ -86,13 +86,13 @@ export function AnalyticsView() {
   return (
     <div className="space-y-6">
       {/* Header — gradient hero */}
-      <div className="flex items-center gap-3 p-4 rounded-2xl bg-gradient-to-br from-primary/10 via-violet-500/5 to-transparent border border-primary/15 shadow-soft">
+      <div className="quest-module-banner quest-module-banner--blue">
         <div className="h-12 w-12 rounded-xl bg-card/60 backdrop-blur flex items-center justify-center shrink-0">
           <Mascot mascot="leo" state="explaining" size={40} />
         </div>
         <div className="flex-1">
           <h2 className="text-lg font-bold">
-            <span className="text-gradient">Learning Analytics</span>
+            Learning analytics
           </h2>
           <p className="text-sm text-muted-foreground">Your learning journey at a glance.</p>
         </div>
