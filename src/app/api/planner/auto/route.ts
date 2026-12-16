@@ -156,7 +156,7 @@ export async function POST(req: NextRequest) {
       }>
     >()
     for (const rev of dueRevisions) {
-      const dStr = localDateStr(rev.nextDueDate)
+      const dStr = [localDateStr(rev.nextDueDate), todayStr].sort()[1]
       const bucket = revisionByDate.get(dStr) ?? []
       const lesson = firstLessonReferenceForTopic(scope, rev.topicId)
       bucket.push({
@@ -167,6 +167,16 @@ export async function POST(req: NextRequest) {
       })
       revisionByDate.set(dStr, bucket)
     }
+
+    // Only regenerate tasks created by this engine, never manual tasks.
+    const autoReasons = [
+      'Due revision schedule for ',
+      'Weak topic recovery for ',
+      'Scheduled as the every-',
+      'Inserted after six consecutive planned study days.',
+    ]
+    const isAutoTask = (reason: string | null) =>
+      !!reason && autoReasons.some(prefix => reason.startsWith(prefix))
 
     // ---- Existing tasks for dedup (next 14 days) -----------------------------
     const existingTasks = await db.studyTask.findMany({
@@ -179,7 +189,7 @@ export async function POST(req: NextRequest) {
           { AND: [{ subjectId: null }, { topicId: null }] },
         ],
       },
-      select: { scheduledDate: true, title: true, completedAt: true },
+      select: { scheduledDate: true, title: true, completedAt: true, sourceReason: true },
     })
 
     // In regenerate mode, uncompleted future tasks will be deleted inside the
@@ -187,7 +197,7 @@ export async function POST(req: NextRequest) {
     // In non-regenerate mode, we dedup against all existing future tasks.
     const dedupKeys = new Set<string>()
     for (const t of existingTasks) {
-      if (body.regenerate && t.completedAt === null) continue
+      if (body.regenerate && t.completedAt === null && isAutoTask(t.sourceReason)) continue
       dedupKeys.add(`${t.scheduledDate}|${t.title}`)
     }
 
@@ -287,8 +297,8 @@ export async function POST(req: NextRequest) {
       if (i > 0 && i % 3 === 0) {
         const isMock = i % 6 === 0
         const blockMins = isMock ? 90 : 45
-        // Allow slight overflow for high-value exam blocks.
-        if (usedMins + blockMins <= dailyMins + 30) {
+        // Never exceed the student's configured daily study budget.
+        if (usedMins + blockMins <= dailyMins) {
           dayDrafts.push({
             title: isMock ? 'Mock Exam — Full Length' : 'Practice Set',
             type: isMock ? 'mock_exam' : 'practice',
@@ -317,7 +327,12 @@ export async function POST(req: NextRequest) {
     }
 
     // ---- Apply dedup ---------------------------------------------------------
-    const toCreate = drafts.filter((d) => !dedupKeys.has(`${d.scheduledDate}|${d.title}`))
+    const toCreate = drafts.filter((d) => {
+      const key = `${d.scheduledDate}|${d.title}`
+      if (dedupKeys.has(key)) return false
+      dedupKeys.add(key)
+      return true
+    })
     const skipped = drafts.length - toCreate.length
 
     // ---- Transactional delete (regenerate) + bulk insert --------------------
@@ -327,7 +342,8 @@ export async function POST(req: NextRequest) {
           where: {
             userId: user.id,
             completedAt: null,
-            scheduledDate: { gte: todayStr },
+            scheduledDate: { gte: todayStr, lte: localDateStr(endDate) },
+            AND: [{ OR: autoReasons.map(prefix => ({ sourceReason: { startsWith: prefix } })) }],
             OR: [
               { subjectId: { in: scopedSubjectIds } },
               { topicId: { in: scopedTopicIds } },
