@@ -20,7 +20,7 @@ export interface ManifestUnit {
   number: number
   title: string
   description: string
-  weightage: number // exam weightage %
+  weightage?: number // exam weightage %, when documented
   lessons: ManifestLesson[]
 }
 
@@ -58,32 +58,6 @@ export interface ManifestResource {
  * Generate standard units for a subject based on its name and coverage focus.
  * This provides a scaffold until official CWIT unit-level syllabus data is imported.
  */
-function generateUnits(subjectName: string, coverageFocus: string): ManifestUnit[] {
-  // Parse coverage focus into topics
-  const topics = coverageFocus.split(/[,.]/).map((t) => t.trim()).filter((t) => t.length > 3).slice(0, 5)
-
-  return topics.map((topic, i) => ({
-    number: i + 1,
-    title: topic.charAt(0).toUpperCase() + topic.slice(1),
-    description: `Unit ${i + 1} covers ${topic.toLowerCase()}.`,
-    weightage: Math.floor(100 / Math.max(topics.length, 1)),
-    lessons: [
-      {
-        slug: topic.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60),
-        title: `Introduction to ${topic}`,
-        description: `Learn the fundamentals of ${topic.toLowerCase()} in the context of ${subjectName}.`,
-        durationMin: 15,
-        difficulty: 'easy' as const,
-        outcomes: [
-          `Understand the key concepts of ${topic.toLowerCase()}`,
-          `Apply ${topic.toLowerCase()} in practical scenarios`,
-          `Solve basic problems related to ${topic.toLowerCase()}`,
-        ],
-      },
-    ],
-  }))
-}
-
 /**
  * Generate standard course outcomes based on subject category.
  */
@@ -112,19 +86,6 @@ function generateOutcomes(subjectName: string, category: string): string[] {
 }
 
 /**
- * Generate assessment pattern based on credits.
- */
-function generateAssessment(credits: number): string {
-  if (credits >= 5) {
-    return 'Theory: 60 marks (3hr) + Practical: 25 marks + Term Work: 25 marks = 110 marks total'
-  }
-  if (credits >= 4) {
-    return 'Theory: 60 marks (3hr) + Term Work: 40 marks = 100 marks total'
-  }
-  return 'Theory: 40 marks + Term Work: 60 marks = 100 marks total'
-}
-
-/**
  * Enhance a basic manifest subject with units, outcomes, and assessment.
  */
 export function enhanceSubject(
@@ -134,7 +95,7 @@ export function enhanceSubject(
     ...subject,
     outcomes: generateOutcomes(subject.name, subject.category),
     prerequisites: [],
-    assessmentPattern: generateAssessment(subject.credits),
-    units: generateUnits(subject.name, subject.coverageFocus),
+    assessmentPattern: typeof subject.officialTotalMarks === 'number' ? `Official total assessment: ${subject.officialTotalMarks} marks. See the published curriculum for the component breakdown.` : 'Assessment breakdown is not yet verified. Consult the official curriculum.',
+    units: (subject.officialUnits ?? []).map(unit => ({ number: unit.number, title: unit.title, description: 'Official curriculum unit; detailed lessons are added as study material becomes available.', lessons: [] })),
   }
 }
