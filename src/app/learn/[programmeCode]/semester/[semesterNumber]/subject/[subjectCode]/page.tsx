@@ -62,8 +62,8 @@ export default async function SubjectLearningPage({
   return (
     <main className="min-h-screen bg-background text-foreground">
       {/* ─── Hero ─── */}
-      <section className="border-b border-border/70 bg-muted/30">
-        <div className="mx-auto max-w-6xl px-5 py-6 sm:px-6 lg:px-8">
+      <section className="quest-course-banner">
+        <div className="quest-workspace">
           <Link href={semesterHref} className="inline-flex w-fit items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
             <ArrowLeft className="h-4 w-4" />
             <span className="hidden sm:inline">Semester {semesterNumber}</span>
@@ -80,24 +80,24 @@ export default async function SubjectLearningPage({
                   <span className="rounded bg-red-600/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-red-600">Critical</span>
                 )}
               </div>
-              <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{subject.name}</h1>
+              <h1 className="quest-course-title">{subject.name}</h1>
               <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{subject.description}</p>
             </div>
             <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:min-w-[320px]">
               <Metric icon={BookOpen} label="Credits" value={subject.credits} />
-              <Metric icon={Layers} label="Units" value={subject.units.length} />
-              <Metric icon={Video} label="Videos" value={subject.resources.length} />
+              <Metric icon={Layers} label="Units" value={subjectNotes?.units.length ?? subject.units.length} />
+              <Metric icon={Video} label="Resources" value={subject.resources.length} />
             </div>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-5 py-6 sm:px-6 lg:px-8 space-y-8">
+      <div className="quest-workspace space-y-8">
         {/* ─── Course Outcomes ─── */}
         <section>
           <div className="mb-4 flex items-center gap-2">
             <GraduationCap className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h2 className="text-lg font-semibold">Course Outcomes</h2>
+            <h2 className="text-lg font-semibold">Suggested learning objectives</h2>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
             {subject.outcomes.map((outcome, i) => (
@@ -154,7 +154,7 @@ export default async function SubjectLearningPage({
             <Target className="h-5 w-5 text-primary" aria-hidden="true" />
             <h2 className="text-lg font-semibold">Assessment Pattern</h2>
           </div>
-          <div className="rounded-lg border border-border bg-card p-4">
+          <div className="quest-unit-card rounded-lg border border-border bg-card p-4">
             <p className="text-sm text-muted-foreground">{subject.assessmentPattern}</p>
           </div>
         </section>
@@ -163,7 +163,7 @@ export default async function SubjectLearningPage({
         <section>
           <div className="mb-4 flex items-center gap-2">
             <Layers className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h2 className="text-lg font-semibold">Unit Map</h2>
+            <h2 className="text-lg font-semibold">Study chapters</h2>
             <span className="text-xs text-muted-foreground">{totalLessons} lessons</span>
           </div>
           <div className="grid gap-3">
@@ -206,7 +206,7 @@ export default async function SubjectLearningPage({
                           <Link
                             key={lesson.slug}
                             href={href}
-                            className="rounded-md bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                            className="quest-lesson-link"
                           >
                             {lesson.title}
                             {lesson.durationMin && (
