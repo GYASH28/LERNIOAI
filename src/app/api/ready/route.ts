@@ -39,11 +39,14 @@ export async function GET(req: Request) {
       db.rateLimitBucket.findFirst({ select: { key: true, resetAt: true } }),
       db.tutorMessage.findFirst({ select: { id: true, clientMessageId: true } }),
     ])
-    const published = await db.lesson.findFirst({
-      where: { status: { in: ['published', 'verified'] }, archivedAt: null },
-      select: { id: true },
-    })
-    curriculum = published ? 'available' : 'empty'
+    const programmes = await Promise.all(['DCOMP', 'DCIOT'].map(code => {
+      const subject = { scheme: { code: 'R23', status: 'published', programme: { code } } }
+      return db.lesson.findFirst({
+        where: { status: { in: ['published', 'verified'] }, archivedAt: null, OR: [{ unit: { subject } }, { topic: { unit: { subject } } }] },
+        select: { id: true },
+      })
+    }))
+    curriculum = programmes.every(Boolean) ? 'available' : 'empty'
   } catch {
     database = 'unavailable'
   }
