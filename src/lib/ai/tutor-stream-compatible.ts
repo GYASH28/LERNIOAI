@@ -26,6 +26,7 @@ import {
 import { encodeTutorStreamEvent, type TutorStreamEvent } from '@/lib/ai/stream-protocol'
 import { DEMO_TUTOR_SESSIONS, isDemoMode } from '@/lib/demo-fixtures'
 import type { TutorMessage, TutorSession } from '@/lib/types'
+import { getStudentLearningScope, subjectIdsForLearningScope, isSubjectIdInLearningScope, findScopedTopic, findScopedUnit } from '@/features/learning/server/get-student-learning-scope'
 
 interface ChatBody {
   sessionId: string
@@ -89,6 +90,15 @@ export async function handleTutorStream(req: NextRequest) {
       throw new ApiError('NOT_FOUND', 'Tutor session not found.', 404, false)
     }
 
+    const scope = demo ? null : await getStudentLearningScope(user.id)
+    if (!demo && (
+      (session.subjectId && !isSubjectIdInLearningScope(scope, session.subjectId)) ||
+      (session.unitNumber && (!scope || !session.subjectId || !(await findScopedUnit(scope, { subjectId: session.subjectId, unitNumber: session.unitNumber })))) ||
+      (session.topicId && (!scope || !(await findScopedTopic(scope, { topicId: session.topicId, subjectId: session.subjectId ?? null, unitNumber: session.unitNumber ?? null }))))
+    )) {
+      throw new ApiError('NOT_FOUND', 'Tutor session not found in your current learning scope.', 404, false)
+    }
+
     let idempotencySupported = !demo
 
     if (!demo) {
@@ -148,6 +158,7 @@ export async function handleTutorStream(req: NextRequest) {
       limit: 45,
       windowMs: 60 * 60 * 1000,
     })
+    if (limiter.unavailable) throw new ApiError('SERVICE_UNAVAILABLE', 'The learning service is temporarily unavailable.', 503, true)
     if (!limiter.allowed) {
       throw new ApiError(
         'RATE_LIMITED',
@@ -158,7 +169,7 @@ export async function handleTutorStream(req: NextRequest) {
     }
 
     let userMessageId: string | null = null
-    let persistenceAvailable = !demo
+    const persistenceAvailable = !demo
 
     if (!demo) {
       try {
@@ -180,8 +191,10 @@ export async function handleTutorStream(req: NextRequest) {
             includeClientMessageId: false,
           })
         } else {
-          persistenceAvailable = false
-          console.error('[tutor/stream] user message persistence unavailable; continuing ephemerally', error)
+          if (error && typeof error === 'object' && 'code' in error && error.code === 'P2002') {
+            throw new ApiError('REQUEST_IN_PROGRESS', 'This tutor request is already being processed.', 409, true)
+          }
+          throw error
         }
       }
     }
@@ -195,6 +208,7 @@ export async function handleTutorStream(req: NextRequest) {
         subjectName: session.subjectId ? undefined : body.subjectName,
         unitTitle: session.unitNumber ? undefined : body.unitTitle,
         topicTitle: session.topicId ? undefined : body.topicTitle,
+        allowedSubjectIds: demo ? [] : subjectIdsForLearningScope(scope),
       })
     } catch (error) {
       console.error('[tutor/stream] course retrieval unavailable; continuing with general knowledge', error)
