@@ -14,7 +14,7 @@ export function TopBar() {
   const pathname = usePathname() || '/dashboard'
   const { pref, setPref } = usePrefs()
   const current = routeByPath('/' + pathname.split('/')[1])?.label ?? 'Workspace'
-  const dark = pref.appearance === 'dark'
+  const dark = pref.appearance === 'dark' || (pref.appearance === 'system' && typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches)
   const search = () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }))
   async function logout() {
     try {
@@ -29,7 +29,7 @@ export function TopBar() {
     <>
       <header className="quest-menubar">
         <Link href="/dashboard" className="quest-menubar__brand" aria-label="Lernio home">
-          <LernioLogoTile className="h-8 w-8" />
+          <LernioLogoTile size="sm" />
           <span>Lernio<span className="quest-menubar__edition"> / Quest</span></span>
         </Link>
         <span className="quest-menubar__location"><span aria-hidden="true">/</span> {current}</span>
