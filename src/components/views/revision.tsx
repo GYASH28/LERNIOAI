@@ -231,13 +231,13 @@ export function RevisionView() {
   return (
     <div className="space-y-6">
       {/* Header — premium hero */}
-      <div className="flex items-center gap-3 p-4 rounded-2xl bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent border border-amber-500/15 shadow-soft">
+      <div className="quest-module-banner quest-module-banner--rose">
         <div className="h-12 w-12 rounded-xl bg-card/60 backdrop-blur flex items-center justify-center shrink-0">
           <Mascot mascot="leo" state="hinting" size={40} />
         </div>
         <div className="flex-1">
           <h2 className="text-lg font-bold">
-            <span className="text-gradient-warm">Smart Revision</span>
+            Recall room
           </h2>
           <p className="text-sm text-muted-foreground">Spaced repetition that adapts to your memory.</p>
         </div>
