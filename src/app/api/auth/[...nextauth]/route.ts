@@ -1,4 +1,5 @@
 import type { NextRequest } from 'next/server'
+import { guestPreviewEnabled } from '@/lib/guest-preview'
 import { resolveRuntimeAuthUrl } from '@/lib/auth-policy'
 
 // Do not import next-auth or @/lib/auth statically here. NextAuth v4 may
@@ -10,6 +11,12 @@ export const dynamic = 'force-dynamic'
 type AuthRouteContext = { params: Promise<{ nextauth: string[] }> }
 
 async function authHandler(request: NextRequest, context: AuthRouteContext) {
+  if(guestPreviewEnabled()){
+    if(request.nextUrl.pathname.endsWith('/session')){
+      const {getCurrentUser}=await import('@/lib/auth');const user=await getCurrentUser();return Response.json(user?{user,expires:new Date(Date.now()+86400000).toISOString()}:null,{headers:{'Cache-Control':'private, no-store'}})
+    }
+    return Response.json({},{headers:{'Cache-Control':'private, no-store'}})
+  }
   const canonicalOrigin = resolveRuntimeAuthUrl({
     configuredUrl: process.env.NEXTAUTH_URL,
     appUrl: process.env.LERNIO_APP_URL,
