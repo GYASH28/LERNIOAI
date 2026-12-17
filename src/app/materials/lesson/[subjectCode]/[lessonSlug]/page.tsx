@@ -6,6 +6,7 @@ import { TopBar } from '@/components/layout/top-bar'
 import { Footer } from '@/components/layout/footer'
 import { getSubjectNotes, findLessonBySlug, getAdjacentLessons } from '@/lib/curriculum/lesson-notes-loader'
 import { findMaterialVideo } from '@/features/learning/server/material-video'
+import { workedExampleFor } from '@/components/learning/worked-examples'
 import { LessonNotesView } from '@/components/learning/lesson-notes-view'
 
 export const dynamic = 'force-dynamic'
@@ -49,7 +50,9 @@ export default async function MaterialsLessonPage({
         {/* Presentation Deck */}
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
           <LessonNotesView
-            key={lesson.slug}
+            key={subjectCode + ':' + lesson.slug}
+            studentId={user.id}
+            example={workedExampleFor(subjectNotes.subjectCode, lesson.slug)}
             reviewedVideo={reviewedVideo}
             lesson={lesson}
             subject={subjectNotes}

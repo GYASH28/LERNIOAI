@@ -1,3 +1,4 @@
+import { workedExampleFor } from '@/components/learning/worked-examples'
 import { ALL_PDFS } from '@/lib/curriculum/guides'
 import { redirect } from 'next/navigation'
 import { getCurrentUser } from '@/lib/auth'
@@ -54,6 +55,7 @@ function buildMaterialsCatalog(): MaterialSubject[] {
       lessons: notes.units.flatMap((unit) =>
         unit.lessons.map((lesson) => ({
           slug: lesson.slug,
+          video: workedExampleFor(notes.subjectCode, lesson.slug)?.title,
           title: lesson.title,
           unitNumber: unit.number,
           unitTitle: unit.title,

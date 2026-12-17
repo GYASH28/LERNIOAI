@@ -20,7 +20,7 @@ const LABS = [
   },
   {
     title: 'Coding Lab',
-    desc: 'A C++ syntax playground with real challenge prompts. Local syntax checks only — no fake runs.',
+    desc: 'A C++ syntax playground with real challenge prompts. Check your syntax locally.',
     Icon: Code2,
   },
 ] as const
@@ -36,7 +36,7 @@ export function LabsSection() {
         <div className="max-w-2xl">
           <p className="marketing-eyebrow">Interactive labs &amp; coding</p>
           <h2 id="labs-heading" className="marketing-h2 mt-3">
-            See it work, not just read about it.
+            Inside the labs.
           </h2>
           <p className="marketing-lede mt-4">
             Three visual labs and a C++ coding playground — built for the exact

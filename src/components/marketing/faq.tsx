@@ -20,11 +20,11 @@ const FAQS = [
   },
   {
     q: 'Which subjects are available today?',
-    a: 'The production seed currently covers the Computer Engineering Semester 3 pilot: Data Structures, OOP with C++, Microprocessors and Programming, and Data Communication. The CWIT Academic Intelligence OS blueprint expands this into a verified branch-semester catalogue as sources are approved.',
+    a: 'Search the study directory by course, topic or code. Materials lists the notes, PDF guides and video examples available for each semester.',
   },
   {
     q: 'Does the AI Tutor use Lernio material?',
-    a: 'Yes. The AI Tutor retrieves approved Lernio lessons from the database, expands them into citable chunks, and injects them into the prompt. Grounded answers reference real lesson rows instead of guessing.',
+    a: 'When a provider and lesson sources are available, the tutor can use course materials. Check the links it provides against your notes.',
   },
   {
     q: 'Does the Coding Lab execute code?',

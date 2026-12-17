@@ -14,7 +14,7 @@ import { MarketingSectionHeader } from './marketing-section'
 export function AcademicIntelligenceOS() {
   return (
     <section
-      id="academic-os"
+      id="academic-os-content"
       className="marketing-section academic-os-section border-b border-border"
       aria-labelledby="academic-os-heading"
     >

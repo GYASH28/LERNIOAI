@@ -6,7 +6,18 @@
       "A queue serves A first. A printer uses this rule to respect arrival order.",
       "A stack removes C first. Undo needs the most recent edit, not the earliest.",
       "Undo once more and B goes next. Choose a structure by the operation you need."
-    ]
+    ],
+    "subject": "R23CP2402",
+    "check": {
+      "prompt": "You type X, Y, then Z. Which edit should Undo reverse first?",
+      "options": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "answer": 2,
+      "explanation": "Undo uses a stack, so the most recent edit comes off first."
+    }
   },
   "asymptotic-notation": {
     "title": "How fast does work grow?",
@@ -15,7 +26,18 @@
       "Double the entries and the worst case doubles. This scan takes linear time, O(n).",
       "For direct array access we already know the index. Reading index 4 takes one lookup.",
       "The shorter array also needs one lookup. Direct access takes constant time, O(1)."
-    ]
+    ],
+    "subject": "R23CP2402",
+    "check": {
+      "prompt": "How many comparisons might a linear scan need to find an absent key among 12 values?",
+      "options": [
+        "1",
+        "12",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "Any position could hold the key. You must rule out all twelve."
+    }
   },
   "arrays": {
     "title": "Find the address",
@@ -24,7 +46,18 @@
       "Index 1 is one slot away. Its address is 100 + 4 = 104.",
       "To read 25, jump straight to index 2. Its address is 100 + 2 × 4 = 108.",
       "Index 3 holds 31 at address 112. The rule is base + index × size."
-    ]
+    ],
+    "subject": "R23CP2402",
+    "check": {
+      "prompt": "An array starts at address 200 with 8-byte elements. Where is index 3?",
+      "options": [
+        "224",
+        "216",
+        "232"
+      ],
+      "answer": 0,
+      "explanation": "Skip three elements, or 24 bytes. Index zero starts at 200."
+    }
   },
   "linked-lists": {
     "title": "Insert without shifting",
@@ -33,7 +66,18 @@
       "Keep a reference to C before changing the link from A.",
       "Create node B. Set B.next to C. The list still starts at A.",
       "Set A.next to B. Following the links now visits A, B, C without moving C."
-    ]
+    ],
+    "subject": "R23CP2402",
+    "check": {
+      "prompt": "To insert X after A, what should X.next point to?",
+      "options": [
+        "A",
+        "The old A.next",
+        "X"
+      ],
+      "answer": 1,
+      "explanation": "Preserve the rest of the list before setting A.next to X."
+    }
   },
   "stacks": {
     "title": "Trace an undo stack",
@@ -42,7 +86,18 @@
       "Type B. Push B above A. A peek now returns B without removing it.",
       "Push C. Undo pops the top edit, so C is removed first.",
       "B is back on top. A second undo removes B. The last edit in is the first out."
-    ]
+    ],
+    "subject": "R23CP2402",
+    "check": {
+      "prompt": "Push 4, push 7, then pop once. What is on top?",
+      "options": [
+        "7",
+        "Empty",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "Popping removes 7. The earlier value 4 remains."
+    }
   },
   "queues": {
     "title": "A printer queue",
@@ -51,7 +106,18 @@
       "Enqueue B at the rear. A still waits at the front.",
       "C arrives. The printer is ready, so dequeue A from the front.",
       "B gets the next turn. Jobs leave in the order they arrived."
-    ]
+    ],
+    "subject": "R23CP2402",
+    "check": {
+      "prompt": "Jobs arrive P, Q, R. Which two leave first in a FIFO queue?",
+      "options": [
+        "P then Q",
+        "R then Q",
+        "P then R"
+      ],
+      "answer": 0,
+      "explanation": "FIFO preserves arrival order."
+    }
   },
   "searching-algorithms": {
     "title": "Binary search for 23",
@@ -60,7 +126,18 @@
       "23 is larger. Discard indices 0 through 3. The new low index is 4.",
       "Indices 4 through 6 remain. The midpoint is (4 + 6) ÷ 2 = 5.",
       "Index 5 holds 23. Two comparisons found the target. Each miss halves the remaining range."
-    ]
+    ],
+    "subject": "R23CP2402",
+    "check": {
+      "prompt": "Search for 9 in [2, 5, 7, 9, 12]. After comparing with 7, which values remain candidates?",
+      "options": [
+        "2 and 5",
+        "9 and 12",
+        "5 and 9"
+      ],
+      "answer": 1,
+      "explanation": "The sorted order rules out the middle value and everything smaller."
+    }
   },
   "sorting-algorithms": {
     "title": "Bubble sort in two passes",
@@ -69,7 +146,18 @@
       "Move one place right. Compare 5 and 4, then swap again.",
       "The largest value is at the end. Leave it in place for the next pass.",
       "Compare 2 and 4. This pass makes no swaps, so the list is sorted."
-    ]
+    ],
+    "subject": "R23CP2402",
+    "check": {
+      "prompt": "After one left-to-right ascending bubble pass over [6, 1, 3], which value is last?",
+      "options": [
+        "1",
+        "3",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "Six swaps with one and then three, moving to the end."
+    }
   },
   "binary-trees": {
     "title": "Search a binary search tree",
@@ -78,6 +166,357 @@
       "10 is larger than 8. Follow the right branch to 12.",
       "10 is smaller than 12. Follow the left branch to 10.",
       "The keys match. We visited three nodes and skipped the entire left subtree."
-    ]
+    ],
+    "subject": "R23CP2402",
+    "check": {
+      "prompt": "In a binary search tree rooted at 8, where do you look next for 5?",
+      "options": [
+        "Left subtree",
+        "Right subtree",
+        "Both subtrees"
+      ],
+      "answer": 0,
+      "explanation": "Five is less than eight, so only the left subtree can contain it."
+    }
+  },
+  "c-program-structure": {
+    "title": "From source to output",
+    "subject": "R23CP1401",
+    "steps": [
+      "Bring in the declaration of printf so the compiler can check the call.",
+      "A hosted C program starts running at main. Here it takes no arguments.",
+      "Multiply before printing. The %d placeholder displays the integer 42.",
+      "The console shows 42. Returning zero signals success to the host."
+    ],
+    "check": {
+      "prompt": "What does printf(\"%d\", 3 * 9) print?",
+      "options": [
+        "3 * 9",
+        "27",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "The multiplication runs before printf receives its integer argument."
+    }
+  },
+  "data-types-and-operators": {
+    "title": "Where did the fraction go?",
+    "subject": "R23CP1401",
+    "steps": [
+      "Both variables store integers. Predict the result of dividing a by b.",
+      "Integer division drops the fractional part. The result is three.",
+      "Converting after division cannot recover the missing half.",
+      "Convert one operand first. The division now uses floating point."
+    ],
+    "check": {
+      "prompt": "With integer operands, what does 9 / 4 evaluate to in C?",
+      "options": [
+        "2",
+        "2.25",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "Integer division truncates toward zero. Cast before dividing to keep the fraction."
+    }
+  },
+  "if-else-and-switch": {
+    "title": "Trace a boundary case",
+    "subject": "R23CP1401",
+    "steps": [
+      "The distinction threshold is 75. Does the boundary itself count?",
+      "A strict greater-than test excludes 75. This condition misses the boundary.",
+      "Include equality to award distinction at exactly 75.",
+      "This branch only runs if the first test fails. A score of 74 reaches it."
+    ],
+    "check": {
+      "prompt": "Which test accepts both 75 and 76 but rejects 74?",
+      "options": [
+        "score > 75",
+        "score == 75",
+        "score >= 75"
+      ],
+      "answer": 2,
+      "explanation": "Greater than or equal includes the boundary and all higher scores."
+    }
+  },
+  "loops": {
+    "title": "Accumulate three numbers",
+    "subject": "R23CP1401",
+    "steps": [
+      "Start with zero. Add i for each integer from 1 through 3.",
+      "The first pass adds one. Store that result for the next pass.",
+      "The second pass starts with one and finishes with three.",
+      "The sum reaches six. After incrementing to 4, the test i <= 3 fails."
+    ],
+    "check": {
+      "prompt": "Start at zero and add i for i = 1 through 4 inclusive. What is the result?",
+      "options": [
+        "6",
+        "10",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "The running totals are 1, 3, 6 and 10."
+    }
+  },
+  "functions": {
+    "title": "See what a function changes",
+    "subject": "R23CP1401",
+    "steps": [
+      "The function receives a copy of its integer argument.",
+      "It doubles the local copy and returns the new value.",
+      "The caller stores four in n. Predict n after the call.",
+      "The return value sets y to eight. The original n still holds four."
+    ],
+    "check": {
+      "prompt": "If n is 5 and you call twice(n) without storing the return value, what is n afterward?",
+      "options": [
+        "5",
+        "10",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "The function changes a copy. It never writes to the caller’s n."
+    }
+  },
+  "os-introduction": {
+    "title": "Follow a file read",
+    "subject": "R23CP2406",
+    "steps": [
+      "A program requests four bytes using a file descriptor it already opened.",
+      "The kernel checks that this descriptor permits reading.",
+      "Assume the bytes are absent from memory. The kernel requests storage I/O.",
+      "If all four bytes arrive, the call returns 4. A shorter read is also possible."
+    ],
+    "check": {
+      "prompt": "What does a successful read of exactly three bytes return?",
+      "options": [
+        "The file size",
+        "A pointer",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "The return value counts the bytes transferred by that call."
+    }
+  },
+  "process-management": {
+    "title": "Round robin with two jobs",
+    "subject": "R23CP2406",
+    "steps": [
+      "Both jobs arrive at time zero. A runs first. Give each turn two milliseconds.",
+      "A uses its whole turn. One millisecond remains, so A rejoins the queue.",
+      "B finishes at time four. Assume no time is lost switching jobs.",
+      "A finishes at five. Its waiting time is five minus three, or two milliseconds."
+    ],
+    "check": {
+      "prompt": "A needs 5 ms. B needs 1 ms. A starts with a 2 ms quantum. When does B finish with no switching cost?",
+      "options": [
+        "1 ms",
+        "3 ms",
+        "6 ms"
+      ],
+      "answer": 1,
+      "explanation": "A gets two milliseconds. B needs only one of its two milliseconds."
+    }
+  },
+  "memory-management": {
+    "title": "Translate a page address",
+    "subject": "R23CP2406",
+    "steps": [
+      "Page size is 1024 bytes. Find the page number and offset.",
+      "Pages start at zero. Address 2500 is 452 bytes into page two.",
+      "Look up the page table. It maps page two to physical frame seven.",
+      "Only the frame changes. Add the original offset to get physical address 7620."
+    ],
+    "check": {
+      "prompt": "With 1024-byte pages, what is the offset of logical address 2050?",
+      "options": [
+        "2",
+        "1024",
+        "2050"
+      ],
+      "answer": 0,
+      "explanation": "Subtract two full pages of 1024 bytes from 2050."
+    }
+  },
+  "introduction-to-dbms": {
+    "title": "Identify the right row",
+    "subject": "R23CP2407",
+    "steps": [
+      "A class register holds roll number, name and division.",
+      "Another student has the same name. A name alone cannot identify one row.",
+      "A filter on the name returns both rows, even if we intended only one.",
+      "Use a unique key within this register. This selects Mira in division B."
+    ],
+    "check": {
+      "prompt": "Two students share a name. Which field uniquely identifies each within a register?",
+      "options": [
+        "Name",
+        "Division",
+        "Unique roll number"
+      ],
+      "answer": 2,
+      "explanation": "The register guarantees that each roll number appears once."
+    }
+  },
+  "dbms-architecture": {
+    "title": "Three views of one grade",
+    "subject": "R23CP2407",
+    "steps": [
+      "A student should see their own results. This is an external view.",
+      "The conceptual schema describes all grades and their relationships.",
+      "The internal level describes how records are stored and located.",
+      "Changing the access path can speed up lookup without changing the student view."
+    ],
+    "check": {
+      "prompt": "Which level changes when a database adds a storage index?",
+      "options": [
+        "External",
+        "Internal",
+        "Conceptual"
+      ],
+      "answer": 1,
+      "explanation": "An index is a physical access path. The records and student views stay the same."
+    }
+  },
+  "er-model": {
+    "title": "Model course enrolment",
+    "subject": "R23CP2407",
+    "steps": [
+      "One student can take several courses. Draw a link for each enrolment.",
+      "One course can also have several students. The relationship is many-to-many.",
+      "Introduce a linking entity. Each row links one student to one course.",
+      "Store the mark on the link. Use both IDs as a key if each pair occurs once."
+    ],
+    "check": {
+      "prompt": "Many students take many courses. Where does an individual course mark belong?",
+      "options": [
+        "On the enrolment",
+        "On the course alone",
+        "On the student alone"
+      ],
+      "answer": 0,
+      "explanation": "The mark depends on which student took which course."
+    }
+  },
+  "normalization": {
+    "title": "Remove a repeated course name",
+    "subject": "R23CP2407",
+    "steps": [
+      "Each student and course pair has one mark. The pair is the key.",
+      "The course name repeats because it depends only on the course ID.",
+      "Move that partial dependency to a course table keyed by course ID.",
+      "Keep the mark with the full key. Renaming Algebra now needs one edit."
+    ],
+    "check": {
+      "prompt": "What belongs with the course ID in the Courses table?",
+      "options": [
+        "A particular student's mark",
+        "The course name",
+        "The student's address"
+      ],
+      "answer": 1,
+      "explanation": "Each course ID determines one name regardless of who enrolled."
+    }
+  },
+  "sql-basics": {
+    "title": "Filter before taking the mean",
+    "subject": "R23CP2407",
+    "steps": [
+      "Division A has marks of 60 and 80. We want its average only.",
+      "The table also contains division B. Averaging every row would mix groups.",
+      "The WHERE clause keeps just the two rows for A.",
+      "AVG uses the filtered rows. The result is (60 + 80) divided by two, or 70."
+    ],
+    "check": {
+      "prompt": "Division A has marks 50 and 90. Division B has 40. What is AVG(score) after filtering to A?",
+      "options": [
+        "60",
+        "90",
+        "70"
+      ],
+      "answer": 2,
+      "explanation": "Filter first. The average of 50 and 90 is 70."
+    }
+  },
+  "transactions-acid": {
+    "title": "Keep a transfer balanced",
+    "subject": "R23CP2407",
+    "steps": [
+      "Move 100 from A to B in one transaction. The total should remain 700.",
+      "Debit A. Suppose an error prevents crediting B. Do not commit this state.",
+      "Undo the debit. Atomicity means both changes succeed or neither takes effect.",
+      "Retry both updates successfully, then commit. The total is still 700."
+    ],
+    "check": {
+      "prompt": "A transfer fails after a debit. Which operation restores the original balances before commit?",
+      "options": [
+        "ROLLBACK",
+        "COMMIT",
+        "SELECT"
+      ],
+      "answer": 0,
+      "explanation": "Rollback discards the transaction’s uncommitted changes."
+    }
+  },
+  "network-introduction": {
+    "title": "Choose the next hop",
+    "subject": "R23CP2408",
+    "steps": [
+      "The host uses a 24-bit network prefix. Its local network is 192.168.1.0.",
+      "This address shares the prefix. A local frame can go straight to the peer.",
+      "This destination has a different prefix. Assume only a default route matches.",
+      "The first frame targets the gateway. The IP destination is still the server."
+    ],
+    "check": {
+      "prompt": "A host at 192.168.1.8/24 sends to 192.168.3.1 through its default route. What is the first hop?",
+      "options": [
+        "The destination server",
+        "The default gateway",
+        "The DNS server"
+      ],
+      "answer": 1,
+      "explanation": "The destination lies outside the local prefix, so the frame goes to the gateway."
+    }
+  },
+  "osi-model": {
+    "title": "Unwrap a message",
+    "subject": "R23CP2408",
+    "steps": [
+      "Start with a web request. Follow the headers added on its way down the stack.",
+      "At layer four, TCP adds ports so the receiver can identify the service.",
+      "At layer three, IP adds addresses so routers can forward the packet.",
+      "Layer two frames the packet for one link. Layer one sends the bits as signals."
+    ],
+    "check": {
+      "prompt": "Which layer uses TCP port numbers?",
+      "options": [
+        "Network",
+        "Physical",
+        "Transport"
+      ],
+      "answer": 2,
+      "explanation": "Transport ports distinguish services on a host."
+    }
+  },
+  "ip-addressing": {
+    "title": "Split a network into quarters",
+    "subject": "R23CP2408",
+    "steps": [
+      "The last eight bits vary. That gives 256 addresses in this block.",
+      "Two more prefix bits make four equal subnets. Each has six host bits.",
+      "Each block holds 64 addresses. These are the four starting last octets.",
+      "In the second block, .64 is the network and .127 the broadcast. That leaves 62 hosts."
+    ],
+    "check": {
+      "prompt": "How many addresses, including network and broadcast, are in one IPv4 /26 subnet?",
+      "options": [
+        "64",
+        "62",
+        "128"
+      ],
+      "answer": 0,
+      "explanation": "Six host bits give 2 to the power of 6, or 64 addresses. Usually 62 are usable by hosts."
+    }
   }
 }

@@ -20,9 +20,9 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Try the lab', href: '/#product' },
+  { label: 'Subjects', href: '/#directory' },
   { label: 'How it works', href: '/#how-it-works' },
-  { label: 'Subjects', href: '/#subjects' },
+  { label: 'Try the lab', href: '/#product' },
   { label: 'AI Tutor', href: '/#ai-tutor' },
   { label: 'FAQ', href: '/#faq' },
 ]
@@ -47,11 +47,11 @@ export function PublicHeader({ isAuthenticated = false }: { isAuthenticated?: bo
 
   return (
     <header
-      className="sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur-md"
+      className="campus-mast sticky top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur-md"
       role="banner"
     >
       <div className="marketing-container grid h-16 grid-cols-[minmax(0,auto)_1fr_auto] items-center gap-3">
-        <LernioBrandLockup href="/" size="sm" />
+        <LernioBrandLockup href="/" size="md" subtitle="" />
 
         <nav
           className="hidden min-w-0 items-center justify-center gap-1 lg:flex xl:hidden"
@@ -127,7 +127,7 @@ export function PublicHeader({ isAuthenticated = false }: { isAuthenticated?: bo
             >
               <SheetHeader className="border-b border-border p-4 text-left">
                 <SheetTitle className="text-left">
-                  <LernioBrandLockup href="/" size="sm" />
+                  <LernioBrandLockup href="/" size="md" subtitle="" />
                 </SheetTitle>
               </SheetHeader>
               <nav

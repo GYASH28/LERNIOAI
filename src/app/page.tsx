@@ -4,12 +4,11 @@ import { resolveRuntimeAuthUrl } from '@/lib/auth-policy'
 import { CinematicIntro } from '@/components/marketing/cinematic-intro'
 import { LandingMotionController } from '@/components/marketing/landing-motion-controller'
 import { PublicHeader } from '@/components/marketing/public-header'
+import { getAvailableSubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
 import { Hero } from '@/components/marketing/hero'
 import { AcademicIntelligenceOS } from '@/components/marketing/academic-intelligence-os'
 import { LearningPath } from '@/components/marketing/learning-path'
-import { LearningModesDemo } from '@/components/marketing/learning-modes-demo'
 import { TutorDemo } from '@/components/marketing/tutor-demo'
-import { ExamRevisionDemo } from '@/components/marketing/exam-revision-demo'
 import { LabsSection } from '@/components/marketing/labs-section'
 import { CampusSection } from '@/components/marketing/campus-section'
 import { RolesSection } from '@/components/marketing/roles-section'
@@ -70,25 +69,30 @@ export default async function LandingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationLd) }}
       />
 
-      <CinematicIntro />
+
       <LandingMotionController />
       <PublicHeader isAuthenticated={isAuthenticated} />
 
-      <main className="flex-1">
-        <Hero isAuthenticated={isAuthenticated} />
+      <main className="sky-campus flex-1">
+        <Hero isAuthenticated={isAuthenticated} courses={getAvailableSubjectNotes().map(s => ({
+          name: s.subjectName, code: s.subjectCode, semester: s.semester,
+          lessons: s.units.flatMap(u => u.lessons.map(l => ({title:l.title, slug:l.slug}))),
+        }))} />
         <LearningPath />
-        <LearningModesDemo />
         <TutorDemo />
-        <ExamRevisionDemo />
         <LabsSection />
-        <AcademicIntelligenceOS />
-        <CampusSection />
-        <RolesSection />
-        <TrustSection />
+        <div className="campus-index marketing-container">
+          <h2 className="marketing-h2">Around campus</h2>
+          <details id="academic-os"><summary>Courses by branch and semester</summary><AcademicIntelligenceOS /></details>
+          <details id="campus"><summary>Classes and attendance</summary><CampusSection /></details>
+          <details><summary>Student and staff tools</summary><RolesSection /></details>
+          <details><summary>Privacy and access</summary><TrustSection /></details>
+        </div>
         <FAQ />
         <FinalCTA isAuthenticated={isAuthenticated} />
       </main>
 
+      <div className="intro-slot"><CinematicIntro /></div>
       <PublicFooter />
     </div>
   )

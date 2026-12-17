@@ -1,102 +1,53 @@
-import { Badge } from '@/components/ui/badge'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { MarketingSectionHeader } from './marketing-section'
+'use client'
 
-const MODES = [
-  {
-    id: 'learn',
-    name: 'Learn',
-    desc: 'Read the full lesson, written for diploma students rather than copied from a textbook.',
-    sample: 'A stack follows Last-In-First-Out order. The last element pushed is the first one popped.',
-  },
-  {
-    id: 'simplify',
-    name: 'Simplify',
-    desc: 'The same idea in plain language, with a real-world analogy.',
-    sample: 'Think of a stack of plates: you add to the top, and you take from the top.',
-  },
-  {
-    id: 'visualise',
-    name: 'Visualise',
-    desc: 'A diagram or step-by-step trace so the abstract becomes concrete.',
-    sample: 'push(10) -> [10], push(20) -> [10, 20], pop() -> returns 20.',
-  },
-  {
-    id: 'practise',
-    name: 'Practise',
-    desc: 'Adaptive questions that target the exact sub-skill you are weak on.',
-    sample: 'Q: What is the time complexity of push() on an array-backed stack? A: O(1) amortised.',
-  },
-  {
-    id: 'revise',
-    name: 'Revise',
-    desc: 'Spaced-repetition cards scheduled by your performance. Weak topics return sooner.',
-    sample: 'Card due today: Convert infix (A+B)*C to postfix. Answer: AB+C*.',
-  },
-] as const
+import { useState } from 'react'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Undo2, Plus, RotateCcw } from 'lucide-react'
 
 export function LearningModesDemo() {
+  const [stack, setStack] = useState(['A','B'])
+  const [message, setMessage] = useState('B is on top. Try adding one more edit.')
+  const [answer, setAnswer] = useState('')
+  function change(next: string[], status: string) {
+    setStack(next)
+    setMessage(status)
+    setAnswer('')
+  }
+  const next = String.fromCharCode(65+stack.length)
+  const last = stack.at(-1)
   return (
-    <section
-      id="subjects"
-      className="marketing-section border-b border-border bg-muted/30"
-      aria-labelledby="modes-heading"
-    >
-      <div className="marketing-container">
-        <MarketingSectionHeader
-          id="modes-heading"
-          eyebrow="Five learning modes"
-          title="One topic, five ways to actually understand it."
-          description="Every published lesson supports five modes, so you can learn the way that works for you and switch modes as exams approach."
-        />
-
-        <Tabs defaultValue={MODES[0].id} className="mt-10 gap-5">
-          <div className="-mx-1 overflow-x-auto px-1 pb-1">
-            <TabsList className="flex h-auto min-h-12 w-max min-w-full justify-start">
-              {MODES.map((mode) => (
-                <TabsTrigger
-                  key={mode.id}
-                  value={mode.id}
-                  className="min-h-11 flex-none px-4 text-sm"
-                >
-                  {mode.name}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </div>
-
-          <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
-            {MODES.map((mode) => (
-              <TabsContent key={mode.id} value={mode.id} className="mt-0">
-                <div className="grid gap-5 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
-                  <div>
-                    <h3 className="text-xl font-bold tracking-tight text-foreground">
-                      {mode.name}
-                    </h3>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      {mode.desc}
-                    </p>
-                  </div>
-                  <div className="min-h-36 rounded-xl border border-dashed border-border bg-muted/40 p-4">
-                    <Badge variant="outline" className="mb-3 text-xs">
-                      Sample - Stacks vs queues
-                    </Badge>
-                    <p className="font-mono text-sm leading-6 text-foreground">
-                      {mode.sample}
-                    </p>
-                  </div>
-                </div>
-              </TabsContent>
-            ))}
-          </div>
-        </Tabs>
-
-        <p className="mt-8 text-sm text-muted-foreground">
-          Five modes are available wherever a topic has a published lesson.
-          Today, 11 of 64 Semester-3 topics are complete. The rest show a
-          clear "No lesson yet" state.
-        </p>
+    <div id="subjects" className="stack-desk">
+      <div className="stack-screen">
+        <div className="stack-pile" aria-label="Stack, newest item first">
+          {stack.slice().reverse().map(key=><span key={key}>Edit {key}</span>)}
+          {!last && <p>Empty stack</p>}
+        </div>
+        <div className="stack-buttons">
+          <button disabled={stack.length===5} onClick={()=>change([...stack,next],'Added '+next+'. It is now on top.')}>
+            <Plus size={17}/>{stack.length===5?'Stack full':'Push '+next}
+          </button>
+          <button disabled={!last} onClick={()=>change(stack.slice(0,-1),'Removed '+last+'. '+(stack.length===1?'The stack is empty.':stack.at(-2)+' is on top.'))}>
+            <Undo2 size={17}/>Undo
+          </button>
+          <button onClick={()=>change(['A','B'],'Reset. B is on top.')}><RotateCcw size={16}/>Reset</button>
+        </div>
       </div>
-    </section>
+      <p className="stack-report" role="status">{message}</p>
+      <Tabs defaultValue="Learn">
+        <TabsList aria-label="Lesson examples" className="h-auto flex-wrap">
+          {['Learn','Simplify','Visualise','Practise','Revise'].map(name=><TabsTrigger key={name} value={name}>{name}</TabsTrigger>)}
+        </TabsList>
+        <TabsContent value="Learn">A push adds one item to the top. A pop removes the top item. This order is called last in, first out (LIFO).</TabsContent>
+        <TabsContent value="Simplify">Imagine a pile of plates. The last plate you put down is the easiest one to pick up.</TabsContent>
+        <TabsContent value="Visualise"><code>{stack.map(s=>'push('+s+')').join(' → ') || '[]'}{last && ' → pop() would return '+last}</code></TabsContent>
+        <TabsContent value="Practise">
+          {last ? <>Which edit would Undo remove next?
+            <div className="flex flex-wrap gap-2 py-2">{stack.map(s=><button className="h-11 w-11 rounded-md border" key={s} aria-pressed={answer===s} onClick={()=>setAnswer(s)}>{s}</button>)}</div>
+            <p role="status">{answer && (answer===last?'Correct. '+last+' was added last.':'Try the edit at the top of the stack.')}</p>
+          </> : 'Push an edit to start a question.'}
+        </TabsContent>
+        <TabsContent value="Revise"><details><summary>Which operation looks at the top without removing it?</summary><p>Peek. The number of items stays the same.</p></details></TabsContent>
+      </Tabs>
+    </div>
   )
 }

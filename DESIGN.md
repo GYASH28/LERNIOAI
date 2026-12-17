@@ -35,3 +35,16 @@ Use course names, concrete actions and honest coverage.
 Next App Router. Preserve server authorization and published resource policy. Check production rendering and mobile overflow.
 ## Open questions
 - [ ] Faculty reviewers own approval of pending lecture candidates.
+
+## Replacement brief · 17 December
+The notebook was rejected for simplicity and layout. Reconsider the whole composition.
+
+| Approach | Originality | Brand fit | Impact | Usability |
+|---|---|---|---|---|
+| A flying engineering campus with clickable buildings, transit signs and a study directory | High | High | High | Direct course search and explicit action labels |
+| A radio desk of narrated lectures with a station dial | High | Medium | High | Hard to navigate without audio |
+| A publication led by rotating student projects | Medium | High | High | Requires current project photography |
+| An interactive exploded mainboard linking to tools | High | Medium | High | Dense and difficult to scale to phones |
+| A live weekly desk calendar with planner entries as the main navigation | Medium | High | Medium | Best for returning students with data |
+
+Choose the flying campus. Compose a panoramic, illustrated sky with a huge compact type lockup, search at the point of entry, a deep ink directory for the lessons and tools, and a working lab below. Use graphic architecture as wayfinding. Keep active learning surfaces quieter, with persistent context and a short path to the next task. Move history and study actions above statistics. Preserve authenticated workflows and the brand symbol.

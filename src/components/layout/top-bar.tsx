@@ -149,11 +149,11 @@ export function TopBar() {
           {/* Logo + collapse */}
           <Link href="/dashboard" className="flex shrink-0 items-center gap-2">
             <LernioLogoTile className="h-7 w-7" />
-            <span className="hidden text-sm font-bold sm:inline">Lernio AI</span>
+            <span className="nav-name">Lernio</span>
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden flex-1 items-center gap-0.5 md:flex lg:gap-1">
+          <nav aria-label="Study navigation" className="study-rail hidden flex-1 items-center gap-0.5 md:flex lg:gap-1">
             {primaryItems.map((item) => {
               const href = routeForView(item.key)
               const active = isActivePath(pathname, href)
@@ -177,6 +177,13 @@ export function TopBar() {
               )
             })}
 
+            {moreItems.filter(item=>['revision','exams','planner','labs','coding'].includes(item.key)).map(item=>{
+              const href = routeForView(item.key)
+              return <Link key={item.key} className="rail-extra" prefetch={false} href={href}
+                aria-current={isActivePath(pathname,href) ? 'page' : undefined}>
+                <item.icon size={17}/>{item.label}
+              </Link>
+            })}
             {/* More dropdown for secondary items — click + keyboard accessible */}
             <div className="relative"
               onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)) setMoreOpen(false)}}
@@ -194,7 +201,7 @@ export function TopBar() {
               </button>
               {moreOpen && (
                 <div
-                  className="absolute right-0 top-full z-50 max-h-[75dvh] overflow-y-auto min-w-[210px] rounded-lg border border-border bg-popover py-1 shadow-lg"
+                  className="more-study absolute right-0 top-full z-50 max-h-[75dvh] overflow-y-auto min-w-[210px] rounded-lg border border-border bg-popover py-1 shadow-lg"
 
                 >
                   {moreItems.map((item) => {

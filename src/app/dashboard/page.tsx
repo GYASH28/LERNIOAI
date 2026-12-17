@@ -5,8 +5,8 @@ import Link from 'next/link'
 import { TopBar } from '@/components/layout/top-bar'
 import { Footer } from '@/components/layout/footer'
 import {
-  BookOpen, PlayCircle, Target, Flame, Zap, TrendingUp, ArrowRight,
-  Calendar, Award, Crown, Mail, Clock, Users, GraduationCap,
+  BookOpen, PlayCircle, Target, Flame, Zap, ArrowRight,
+  Crown, Clock, Users, GraduationCap,
   ClipboardList, ChevronRight, AlertTriangle, Database, RotateCw,
   BarChart3,
   Code2,
@@ -15,7 +15,7 @@ import { getManifestSubjectsForSemester } from '@/lib/curriculum/manifest-data'
 import { ContinueLearningCard } from '@/components/dashboard/continue-learning-card'
 import { StreakHeatmap } from '@/components/dashboard/streak-heatmap'
 import { ExamCountdown } from '@/components/dashboard/exam-countdown'
-import { ProgressRing } from '@/components/learning/progress-ring'
+import { getSubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
 import { ClassAvatar } from '@/components/class/class-avatar'
 
 export const dynamic = 'force-dynamic'
@@ -37,7 +37,7 @@ export default async function DashboardPage() {
   let userDivision: string | null = null
   let dailyMins = 120
   let examDate: string | null = null
-  let recentlyViewed: { title: string; href: string; viewedAt: Date }[] = []
+  let recentlyViewed: { id: string; title: string; href: string; viewedAt: Date }[] = []
   let classInfo: {
     id: string; alias: string | null; avatarEmoji: string | null; avatarColor: string | null;
     departmentCode: string; semesterNumber: number; division: string; room: string | null;
@@ -66,8 +66,8 @@ export default async function DashboardPage() {
     recentlyViewed = await db.recentlyViewed.findMany({
       where: { userId: user.id },
       orderBy: { viewedAt: 'desc' },
-      take: 3,
-      select: { title: true, href: true, viewedAt: true },
+      take: 10,
+      select: { id: true, title: true, href: true, viewedAt: true },
     }).catch(() => [])
 
     // Fetch the user's class + today's timetable + attendance
@@ -121,15 +121,56 @@ export default async function DashboardPage() {
 
   // Time-based greeting
   const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit' }).format(new Date()))
-  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : hour < 21 ? 'Good evening' : 'Burning the midnight oil'
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : hour < 21 ? 'Good evening' : 'Welcome back'
   const firstName = user.name.split(' ')[0]
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <TopBar />
       <main className="flex-1 page-wipe">
-      <div className="mx-auto max-w-6xl px-5 py-6 sm:px-6 lg:px-8">
-        {/* ─── Profile completion prompt ─── */}
+      <div className="student-desk">
+        <header className="desk-greeting">
+          <div>
+            <p className="folio">{programmeCode} · Semester {semesterNumber}{userDivision && ' · Division '+userDivision}</p>
+            <h1>{greeting}, {firstName}.</h1>
+          </div>
+          <div className="desk-record"><Flame size={19}/> {streak} day streak <Zap size={17}/> {xp} XP · Level {level}</div>
+        </header>
+        <div className="desk-split">
+          <div className="min-w-0">
+            <ContinueLearningCard items={recentlyViewed}/>
+            <div className="course-manifest">
+              <header><h2>My subjects</h2><Link href="/learn">Semester overview <ArrowRight size={16}/></Link></header>
+              {subjects.map((subject, i) => {
+                const notes = getSubjectNotes(subject.code)
+                const count = notes?.units.reduce((sum,u)=>sum+u.lessons.length,0) ?? 0
+                return (
+                  <Link key={subject.code} prefetch={false} href={count ? '/materials?subject='+subject.code : `/learn/${programmeCode}/semester/${semesterNumber}/subject/${subject.code}`}>
+                    <span>{String(i+1).padStart(2,'0')}</span>
+                    <div><small>{subject.code} · {subject.credits} credits</small><h3>{subject.name}</h3></div>
+                    <small>{count ? count+' lessons' : 'Course guide'}</small>
+                    <ChevronRight size={19}/>
+                  </Link>
+                )
+              })}
+              {!subjects.length && <Link href="/materials">Browse all study materials</Link>}
+            </div>
+          </div>
+          <aside className="daily-desk">
+            <div className="daily-plan">
+              <p className="folio">Today’s study target</p>
+              <h2>{dailyMins} min</h2>
+              <Link href="/planner">Plan my time <ArrowRight size={16}/></Link>
+            </div>
+            <nav aria-label="Study shortcuts">
+              <Link href="/materials?kind=videos"><PlayCircle/>Watch an example</Link>
+              <Link href="/practice"><Target/>Quick practice</Link>
+              <Link href="/revision"><RotateCw/>Revision queue</Link>
+            </nav>
+            <ExamCountdown examDate={examDate} />
+            <StreakHeatmap />
+          </aside>
+        </div>
         {needsClassSetup && (
           <section className="mb-5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4">
             <div className="flex items-start gap-3">
@@ -147,42 +188,6 @@ export default async function DashboardPage() {
           </section>
         )}
 
-        {/* ─── Dynamic Hero with Time-Based Greeting ─── */}
-        <section className="desk p-5 sm:p-8">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-                {programmeCode} / R23 / Semester {semesterNumber}
-                {userDivision && ` · Division ${userDivision}`}
-              </p>
-              <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-                {greeting}, {firstName}
-              </h1>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {subjects.length} subjects this semester
-              </p>
-              <div className="flex flex-wrap gap-3 mt-5">
-                <Link href="/learn" className="start-study">My courses <ArrowRight size={16}/></Link>
-                <Link href="/materials" className="inline-flex items-center gap-2 font-semibold"><BookOpen size={16}/> Study materials</Link>
-              </div>
-            </div>
-            {/* Stats with flame flicker */}
-            <div className="flex gap-3">
-              <div className="rounded-lg border border-border bg-background/80 px-4 py-2 text-center backdrop-blur">
-                <Flame className={`mx-auto h-5 w-5 text-orange-500 ${streak > 0 ? 'flame-flicker' : ''}`} />
-                <p className="mt-1 text-xl font-bold count-up">{streak}</p>
-                <p className="text-[10px] text-muted-foreground">Day streak</p>
-              </div>
-              <div className="rounded-lg border border-border bg-background/80 px-4 py-2 text-center backdrop-blur">
-                <Zap className="mx-auto h-5 w-5 text-amber-500" />
-                <p className="mt-1 text-xl font-bold count-up">{xp}</p>
-                <p className="text-[10px] text-muted-foreground">XP · L{level}</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ─── My Class + Attendance strip ─── */}
         {classInfo && (
           <section className="mt-5 grid gap-3 sm:grid-cols-2">
             <Link
@@ -245,21 +250,10 @@ export default async function DashboardPage() {
           </section>
         )}
 
-        {/* ─── Continue Where You Left Off ─── */}
-        <section className="mt-5">
-          <ContinueLearningCard />
-        </section>
-
-        {/* ─── Streak Heatmap + Exam Countdown ─── */}
-        <section className="mt-5 grid gap-4 lg:grid-cols-2">
-          <StreakHeatmap />
-          <ExamCountdown examDate={examDate} />
-        </section>
-
-        {/* ─── Quick Actions as Game Menu ─── */}
-        <section className="mt-5">
+        {/* ─── All tools as Game Menu ─── */}
+        <section className="desk-tools">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Quick Actions</h2>
+            <h2 className="text-lg font-semibold">All tools</h2>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
             {[
@@ -281,7 +275,7 @@ export default async function DashboardPage() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  prefetch={true}
+                  prefetch={false}
                   className="quest-card flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card p-3 text-center sm:p-4"
                 >
                   <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${item.color} subject-badge`}>
@@ -294,60 +288,6 @@ export default async function DashboardPage() {
           </div>
         </section>
 
-        {/* ─── My Subjects as Quest Cards ─── */}
-        <section className="mt-5">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">My Subjects</h2>
-            <Link href="/learn" className="text-xs text-muted-foreground hover:text-primary">View all →</Link>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {subjects.slice(0, 6).map((subject) => {
-              const subjectCode = subject.code
-              const subjectHref = `/learn/${programmeCode}/semester/${semesterNumber}/subject/${subjectCode}`
-              const progress = Math.min(subject.resources.length * 10, 100)
-              const estimatedMins = subject.resources.length * 15
-              return (
-                <Link
-                  key={subjectCode}
-                  href={subjectHref}
-                  prefetch={true}
-                  className="quest-card group rounded-xl border border-border bg-card p-4"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-semibold uppercase text-muted-foreground">{subjectCode}</span>
-                    <div className="flex items-center gap-1">
-                      <span className="text-[10px] font-bold text-muted-foreground">{progress}%</span>
-                      <ProgressRing value={progress} size={36} label="" />
-                    </div>
-                  </div>
-                  <h3 className="mt-1 truncate text-sm font-semibold">{subject.name}</h3>
-                  <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground">
-                    <span className="flex items-center gap-1"><PlayCircle className="h-3 w-3" />{subject.resources.length} videos</span>
-                    <span className="flex items-center gap-1">💎 {subject.credits}</span>
-                    {estimatedMins > 0 && (
-                      <span className="flex items-center gap-1"><Clock className="h-3 w-3" />~{Math.round(estimatedMins / 60)}h {estimatedMins % 60}m</span>
-                    )}
-                  </div>
-                </Link>
-              )
-            })}
-          </div>
-        </section>
-
-        {/* ─── Today's Goal ─── */}
-        <section className="mt-5">
-          <div className="quest-card rounded-xl border border-border bg-card p-5">
-            <div className="flex items-center gap-2">
-              <Target className="h-5 w-5 text-primary" />
-              <h3 className="text-sm font-semibold">Today&apos;s Goal</h3>
-            </div>
-            <p className="mt-3 text-3xl font-bold count-up">{dailyMins} min</p>
-            <p className="text-xs text-muted-foreground">Study {dailyMins} minutes today to maintain your streak</p>
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
-              <div className="h-full bg-gradient-to-r from-primary to-violet-500 transition-all duration-500" style={{ width: '0%' }} />
-            </div>
-          </div>
-        </section>
       </div>
       </main>
       <Footer />

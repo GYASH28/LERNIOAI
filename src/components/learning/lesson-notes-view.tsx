@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import type { WorkedExample } from './worked-examples'
 import type { findMaterialVideo } from '@/features/learning/server/material-video'
 import { useSearchParams } from 'next/navigation'
 import { RecentlyViewedTracker } from './recently-viewed-tracker'
@@ -25,6 +26,8 @@ const STUDY_MODES = [
 
 export function LessonNotesView({
   lesson,
+  studentId,
+  example,
   reviewedVideo,
   subject,
   prevHref,
@@ -33,6 +36,8 @@ export function LessonNotesView({
   nextTitle,
 }: {
   lesson: Lesson
+  studentId: string
+  example: WorkedExample | null
   reviewedVideo?: Awaited<ReturnType<typeof findMaterialVideo>>
   subject: SubjectNotes
   prevHref?: string | null
@@ -123,7 +128,7 @@ export function LessonNotesView({
     <div className={cn('mx-auto w-full', focusMode ? 'max-w-4xl' : 'max-w-[1440px]')}>
       <RecentlyViewedTracker resourceType="lesson" resourceId={subject.subjectCode+':'+lesson.slug}
         title={lesson.title} href={'/materials/lesson/'+subject.subjectCode+'/'+lesson.slug+'?mode='+mode}/>
-      <div className="mb-5 overflow-hidden rounded-2xl border border-border/80 bg-card">
+      <div className="lecture-title">
         <div className="p-4 sm:p-6">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-primary">
             <BookOpen className="h-4 w-4" />
@@ -210,7 +215,7 @@ export function LessonNotesView({
         </div>
       )}
 
-      <div className={cn('grid items-start gap-6', !focusMode && 'lg:grid-cols-[250px_minmax(0,1fr)]')}>
+      <div className={cn('lecture-grid grid items-start gap-6', !focusMode && 'lg:grid-cols-[250px_minmax(0,1fr)]')}>
         {!focusMode && (
           <aside className="sticky top-20 hidden max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-border/70 bg-card p-4 lg:block">
             <div className="mb-4 flex items-center gap-2 border-b border-border pb-3 text-sm font-semibold">
@@ -237,7 +242,7 @@ export function LessonNotesView({
             ) : mode === 'quick' ? (
               <QuickRevision lesson={lesson} />
             ) : (
-              <LessonVideos reviewedVideo={reviewedVideo} key={lesson.slug} lesson={lesson} subject={subject} />
+              <LessonVideos studentId={studentId} example={example} reviewedVideo={reviewedVideo} key={lesson.slug} lesson={lesson} subject={subject} />
             )}
           </div>
           {mode !== 'read' && mode !== 'slides' && (

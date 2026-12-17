@@ -21,6 +21,7 @@ export interface MaterialLessonLink {
   title: string
   unitNumber: number
   unitTitle: string
+  video?: string
 }
 
 export interface MaterialSubject {
@@ -46,17 +47,23 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
     window.history.replaceState(null,'',url)
   }
   const query = search.trim().toLowerCase()
-  const filtered = pdfs.filter(p =>
+  const videosOnly = kind === 'videos'
+  const catalog = videosOnly
+    ? pdfs.map(p => ({ ...p, lessons: p.lessons.filter(l => l.video) }))
+    : pdfs
+  const matchesLesson = (lesson: MaterialLessonLink) =>
+    [lesson.title, lesson.video].some(text => text?.toLowerCase().includes(query))
+  const filtered = catalog.filter(p =>
     (!semester || String(p.semester) === semester) &&
-    (kind !== 'notes' || p.lessons.length > 0) &&
+    ((kind !== 'notes' && !videosOnly) || p.lessons.length > 0) &&
     (kind !== 'pdf' || p.url) &&
     ([p.name, p.code].some(v => v.toLowerCase().includes(query)) ||
-      p.lessons.some(l => l.title.toLowerCase().includes(query)))
+      p.lessons.some(matchesLesson))
   )
   const back = new URLSearchParams(params)
   back.delete('subject')
-  const subject = pdfs.find(p => p.code === selectedSubject)
-  if (subject) {
+  const subject = catalog.find(p => p.code === selectedSubject)
+  if (subject && (!videosOnly || subject.lessons.length)) {
     const lessonCount = subject.lessons.length
     const hasDetailedNotes = lessonCount > 0
     const byUnit = subject.lessons.reduce<Record<number, { title: string; lessons: MaterialLessonLink[] }>>(
@@ -120,7 +127,7 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
               <BookOpen className="h-4 w-4" />
             </div>
             <h3 className="materials-section__title">
-              {hasDetailedNotes ? 'Lessons by unit' : 'Study Resource'}
+              {videosOnly ? 'Video examples by unit' : hasDetailedNotes ? 'Lessons by unit' : 'Study Resource'}
             </h3>
           </div>
           <div className="materials-section__body">
@@ -131,17 +138,17 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-sm font-bold text-primary">{number}</span>
                     <div>
                       <h4 className="font-semibold leading-6">{group.title}</h4>
-                      <p className="text-xs text-muted-foreground">{group.lessons.length} lessons · Notes, revision and videos</p>
+                      <p className="text-xs text-muted-foreground">{group.lessons.length} {group.lessons.length === 1 ? 'lesson' : 'lessons'} · {videosOnly ? 'Worked examples' : 'Notes and revision'}</p>
                     </div>
                   </div>
                   {group.lessons.map((lesson, index) => (
                     <Link key={lesson.slug}
-                      href={`/materials/lesson/${subject.code}/${lesson.slug}`}
+                      href={`/materials/lesson/${subject.code}/${lesson.slug}${videosOnly ? '?mode=videos' : ''}`}
                       prefetch={false} className="materials-lesson rounded-lg border border-transparent transition hover:border-primary/20 hover:bg-primary/5">
                       <span className="materials-lesson__number">{index + 1}</span>
                       <div className="materials-lesson__info">
                         <p className="materials-lesson__title">{lesson.title}</p>
-                        <p className="materials-lesson__hint">Read · Slides · Revise · Videos</p>
+                        <p className="materials-lesson__hint">{lesson.video ? '▶  ' + lesson.video + ' · 24s' : 'Read · Slides · Revise'}</p>
                       </div>
                       <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
                     </Link>
@@ -230,9 +237,14 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
   }
 
   return (
-    <section aria-label="Study library">
-      <p className="folio">Library / CWIT R23</p>
-      <h1 className="mt-2 mb-6">Study materials</h1>
+    <section className="catalog" aria-label="Study library">
+      <div className="catalog-heading">
+        <div><p className="folio">Library · CWIT R23</p><h1>Study materials</h1></div>
+        <div className="format-strip" role="group" aria-label="Browse formats">
+          {[['','All'],['notes','Notes'],['videos','Videos'],['pdf','PDFs']].map(([key,label])=>
+            <button type="button" key={key} aria-pressed={kind===key} onClick={()=>update('kind',key)}>{label}</button>)}
+        </div>
+      </div>
       <div className="library-tools">
         <label className="relative">
           <Search size={18} className="absolute left-3 top-4 text-muted-foreground"/>
@@ -243,7 +255,7 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
           {Array.from(new Set(pdfs.map(p=>p.semester))).map(n=><option key={n} value={n}>Semester {n}</option>)}
         </select>
         <select aria-label="Format" value={kind} onChange={e=>update('kind',e.target.value)}>
-          <option value="">All formats</option><option value="notes">Interactive notes</option><option value="pdf">PDF guides</option>
+          <option value="">All formats</option><option value="notes">Interactive notes</option><option value="pdf">PDF guides</option><option value="videos">Video examples</option>
         </select>
       </div>
       <div className="my-6 flex items-center justify-between gap-2">
@@ -252,8 +264,8 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
       </div>
       {!filtered.length && <p>Try a shorter keyword or clear the semester and format filters.</p>}
       {Array.from(new Set(filtered.map(p=>p.semester))).map(n=>
-        <section key={n} className="mb-9">
-          <h2 className="folio border-b py-3">Semester {n}</h2>
+        <section key={n} className="catalog-term">
+          <h2 className="term-heading">Semester <span>{String(n).padStart(2,'0')}</span></h2>
           {filtered.filter(p=>p.semester===n).map(p=>{
             const target = new URLSearchParams(params)
             target.set('subject',p.code)
@@ -261,12 +273,12 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
               <Link className="subject-line" href={'/materials?'+target.toString()} prefetch={false}>
                 <span className="font-mono text-xs text-muted-foreground">{p.code}</span>
                 <strong>{p.name}</strong>
-                <span className="text-sm text-muted-foreground">{p.lessons.length ? p.lessons.length+' lessons':'Guide only'}</span>
+                <span className="text-sm text-muted-foreground">{p.lessons.length ? p.lessons.length+(videosOnly ? ' videos' : ' lessons'):'Guide only'}</span>
                 <ChevronRight size={18}/>
               </Link>
               {p.url && <a className="pdf-link" href={p.url} download aria-label={'Download '+p.name+' PDF'}><Download size={16}/> PDF</a>}
-              {query && p.lessons.filter(l=>l.title.toLowerCase().includes(query)).map(l=>
-                <Link key={l.slug} className="block py-3 text-sm text-primary underline" href={'/materials/lesson/'+p.code+'/'+l.slug} prefetch={false}>Unit {l.unitNumber} · {l.title}</Link>)}
+              {query && p.lessons.filter(matchesLesson).map(l=>
+                <Link key={l.slug} className="block py-3 text-sm text-primary underline" href={'/materials/lesson/'+p.code+'/'+l.slug+(videosOnly ? '?mode=videos' : '')} prefetch={false}>Unit {l.unitNumber} · {l.title}{videosOnly && ' · '+l.video}</Link>)}
             </div>
           })}
         </section>)}

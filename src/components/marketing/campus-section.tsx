@@ -13,7 +13,7 @@ const PROFILE_FIELDS = [
 export function CampusSection() {
   return (
     <section
-      id="campus"
+      id="campus-content"
       className="marketing-section border-b border-border bg-muted/30"
       aria-labelledby="campus-heading"
     >

@@ -1,6 +1,5 @@
 'use client'
 
-import { Circuit } from '@/components/marketing/hero'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { ArrowLeft } from 'lucide-react'
@@ -75,18 +74,11 @@ export function AuthShell({
   className?: string
 }) {
   return (
-    <main className="min-h-dvh bg-background text-foreground">
-      <div className="grid min-h-dvh xl:grid-cols-2">
-        <aside className="hidden xl:flex flex-col justify-center items-center gap-8 border-r border-border bg-muted/40 p-12">
-          <div className="w-full max-w-lg">
-            <p className="folio">Lernio / Digital logic</p>
-            <h2 className="my-6 text-4xl">Can you switch the output off?</h2>
-            <Circuit />
-          </div>
-        </aside>
-
+    <main className="campus-entry">
+      <div className="entry-grid">
+        <div className="entry-art" aria-hidden="true" />
         {/* Right form panel */}
-        <section className="flex min-h-dvh flex-col px-5 py-6 sm:px-6 lg:px-10">
+        <section className="entry-form flex flex-col px-5 py-6 sm:px-6 lg:px-10">
           <div className="flex items-center justify-between">
             <BrandLockup />
             <Link
@@ -109,7 +101,7 @@ export function AuthShell({
                   {description}
                 </p>
               </div>
-              <div className="rounded-lg border border-border bg-card p-5 shadow-sm sm:p-6">
+              <div className="entry-fields">
                 {children}
               </div>
             </div>

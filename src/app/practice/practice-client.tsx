@@ -115,8 +115,10 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
         </Link>
       </div>
 
+      <div className="quiz-setup">
+        <section className="quiz-length">
       {/* Preset selector */}
-      <h2 className="mb-3 text-sm font-semibold uppercase text-muted-foreground">Choose Practice Length</h2>
+      <h2 className="mb-3 text-sm font-semibold uppercase text-muted-foreground">Choose length</h2>
       <div className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {PRESETS.map(p => (
           <button key={p.key} disabled={loading} aria-pressed={presetCount === p.count} onClick={() => setPresetCount(p.count)} className={`rounded-lg border p-3 text-center transition-colors ${presetCount === p.count ? 'border-primary bg-primary/5' : 'border-border bg-card hover:bg-accent/5'}`}>
@@ -125,6 +127,8 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
         ))}
       </div>
 
+        </section>
+        <section className="quiz-subjects">
       {error && <div className="mb-4 rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-700">{error}</div>}
 
       {/* Subject list */}
@@ -154,6 +158,8 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
           })}
         </div>
       )}
+        </section>
+      </div>
     </div>
   )
 }

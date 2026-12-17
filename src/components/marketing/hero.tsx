@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { ArrowRight, RotateCcw } from 'lucide-react'
+import { ArrowRight, RotateCcw, Search, Library, Orbit, Bot, FlaskConical, ArrowUpRight, Compass } from 'lucide-react'
 
 const gates = ['AND', 'OR', 'XOR'] as const
 const rules = ['Both inputs must be on.', 'At least one input must be on.', 'Exactly one input must be on.']
@@ -47,21 +47,83 @@ export function Circuit() {
   )
 }
 
-export function Hero({ isAuthenticated = false }: { isAuthenticated?: boolean }) {
+type Course = {
+  code: string
+  name: string
+  semester: number
+  lessons: Array<{ title: string; slug: string }>
+}
+
+export function Hero({isAuthenticated, courses}: {isAuthenticated:boolean; courses:Course[]}) {
+  const [term, setTerm] = useState('')
+  const query = term.trim().toLowerCase()
+  const results = query ? courses.flatMap(course => {
+    const base = { code: course.code, semester: course.semester }
+    if ([course.name,course.code].some(value => value.toLowerCase().includes(query))) {
+      return [{...base, title:course.name, path:'/materials?subject='+course.code}]
+    }
+    return course.lessons.filter(l => l.title.toLowerCase().includes(query)).map(l => ({
+      ...base, title:l.title, path:'/materials/lesson/'+course.code+'/'+l.slug,
+    }))
+  }) : []
+  function enter(path:string) {
+    return isAuthenticated ? path : '/sign-in?callbackUrl='+encodeURIComponent(path)
+  }
   return (
-    <section className="notebook" id="product" data-landing-hero aria-labelledby="hero-heading">
-      <div className="marketing-container notebook-grid">
-        <div>
-          <p className="folio">CWIT Pune / Diploma engineering</p>
-          <h1 id="hero-heading">Learn by<br/><em>doing.</em></h1>
-          <p className="intro-copy">Work through your syllabus with lesson notes, videos and practice questions. Ask LEO when a step doesn’t click.</p>
-          <div className="flex flex-wrap items-center gap-6">
-            <Link className="start-study" href={isAuthenticated?'/dashboard':'/sign-up'}>{isAuthenticated?'Open dashboard':'Start learning'} <ArrowRight size={18}/></Link>
-            <Link className="font-semibold underline underline-offset-4" href="#how-it-works">See how it works</Link>
+    <>
+      <section className="skyline" data-landing-hero aria-labelledby="hero-heading">
+        <div className="skyline-copy">
+          <p><Orbit size={20}/> CWIT Pune <span/> Diploma engineering</p>
+          <h1 id="hero-heading">Learn it.<br/><em>Build it.</em></h1>
+          <div className="skyline-intro">Pick a topic, watch it work and test yourself. Your notes, labs and exam prep live here.</div>
+          <div className="skyline-actions">
+            <Link href={isAuthenticated?'/dashboard':'/sign-up'}>{isAuthenticated?'My dashboard':'Get started'} <ArrowRight size={19}/></Link>
+            <a href="#directory">Find a subject</a>
           </div>
         </div>
-        <div><Circuit/><p className="mt-4 text-sm text-muted-foreground">Try it here. Switch A or B, then change the gate to compare outputs.</p></div>
+        <div className="skyline-map">
+          <a className="pin pin-lab" href="#product"><FlaskConical size={16}/>Logic lab</a>
+          <a className="pin pin-leo" href="#ai-tutor"><Bot size={16}/>Ask LEO</a>
+          <a className="pin pin-library" href="#directory"><Library size={16}/>Library</a>
+        </div>
+      </section>
+      <div className="departures" id="directory">
+        <div className="departure-grid">
+          <div><p><Compass size={17}/> Study directory</p><h2>Where to next?</h2></div>
+          <div className="departure-search">
+            <form role="search" onSubmit={e=>{
+              e.preventDefault()
+              if (results.length) document.getElementById('first-course')?.focus()
+              else if (!query) e.currentTarget.querySelector('input')?.focus()
+            }}>
+              <Search size={22}/>
+              <input type="search" aria-label="Find a subject or lesson" placeholder="Search courses, topics or codes" value={term}
+                onChange={e=>setTerm(e.target.value)} onKeyDown={e=>{if(e.key==='Escape') setTerm('')}}/>
+              <button type="submit" aria-label="Go to first result"><ArrowRight size={21}/></button>
+            </form>
+            <div className="suggestions">
+              {['Data Structures','Networks','Maths'].map(t=><button key={t} onClick={()=>setTerm(t==='Maths'?'Mathematics':t)}>{t}</button>)}
+            </div>
+          </div>
+          <Link className="all-materials" href={enter('/materials')}>All materials <ArrowUpRight size={19}/></Link>
+          {query && <div className="matches">
+            <div role="status">{results.length ? results.length+' matches' : 'No matches. Try a course title or a shorter keyword.'}</div>
+            {results.slice(0,6).map((r,i)=><Link key={r.path} id={!i?'first-course':undefined} href={enter(r.path)} prefetch={false}>
+              <small>Sem {r.semester} · {r.code}</small><strong>{r.title}</strong><ArrowUpRight size={18}/>
+            </Link>)}
+            {results.length>6 && <Link href={enter('/materials?q='+encodeURIComponent(term))}>See all matches</Link>}
+          </div>}
+        </div>
       </div>
-    </section>
+      <section className="workbench" id="product">
+        <div>
+          <p className="folio">Open lab &nbsp; / &nbsp; Digital electronics</p>
+          <h2 className="marketing-h2">Light up<br/>a logic gate.</h2>
+          <p>Try switching A and B. Can you get a 1 with both inputs on? Change the gate and see what happens.</p>
+          <Link href={enter('/labs')}>Explore labs <ArrowRight size={18}/></Link>
+        </div>
+        <Circuit/>
+      </section>
+    </>
   )
 }

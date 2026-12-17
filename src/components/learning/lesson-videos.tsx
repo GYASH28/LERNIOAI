@@ -4,6 +4,7 @@ import { WorkedVideo } from './worked-video'
 import { useState } from 'react'
 import { ExternalLink, Film, Globe2, Languages, Search, ShieldCheck } from 'lucide-react'
 import type { Lesson, SubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
+import type { WorkedExample } from './worked-examples'
 import type { findMaterialVideo } from '@/features/learning/server/material-video'
 import { canonicalizeYouTubeUrl } from '@/lib/resources/lesson-resource-policy'
 import { LessonVideoPlayer } from '@/features/learning/components/lesson/lesson-video-player'
@@ -25,17 +26,21 @@ export function lessonVideoSearchHref(
 export function LessonVideos({
   subject,
   lesson,
+  studentId,
+  example,
   reviewedVideo,
 }: {
   subject: SubjectNotes
   lesson: Lesson
+  studentId: string
+  example: WorkedExample | null
   reviewedVideo?: Awaited<ReturnType<typeof findMaterialVideo>>
 }) {
   const [url,setUrl] = useState('')
   const [error,setError] = useState(false)
   return (
     <div className="space-y-5">
-      {!url && <WorkedVideo key={lesson.slug} code={subject.subjectCode} slug={lesson.slug}/>}
+      {!url && example && <WorkedVideo key={lesson.slug} studentId={studentId} example={example} slug={lesson.slug}/>}
       {reviewedVideo && !url ? (
         <section className="space-y-3">
           <p className="flex items-center gap-2 text-sm text-primary"><ShieldCheck size={18}/> Curriculum reviewed</p>
@@ -48,7 +53,7 @@ export function LessonVideos({
           <YouTubePlayer key={url} url={url} title={'Personal video · '+lesson.title}/>
           <button className="mt-3 text-sm underline" onClick={()=>setUrl('')}>Close personal video</button>
         </section>
-      ) : <p className="text-sm text-muted-foreground">No reviewed external lecture is attached to this lesson.</p>}
+      ) : !example && <p className="text-sm text-muted-foreground">No video is attached yet. Use a teacher’s link or search for a lecture below.</p>}
       <form className="space-y-3 rounded-xl border p-4" onSubmit={event=>{
         event.preventDefault()
         const source=canonicalizeYouTubeUrl(String(new FormData(event.currentTarget).get('video')))
