@@ -10,7 +10,7 @@ export function ContinueLearningCard() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('/api/recently-viewed').then(r => r.json()).then(d => { setItems(d?.data ?? d ?? []); setLoading(false) }).catch(() => setLoading(false))
+    fetch('/api/recently-viewed').then(r => r.json()).then(d => { setItems(Array.isArray(d?.data) ? d.data : Array.isArray(d) ? d : []); setLoading(false) }).catch(() => setLoading(false))
   }, [])
 
   if (loading) return <Skeleton variant="rect" height={120} />

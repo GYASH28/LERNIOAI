@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { PlayCircle, CheckCircle2, XCircle, RotateCw, ChevronRight, Zap, ArrowLeft, BookOpen } from 'lucide-react'
 
@@ -16,6 +17,7 @@ const PRESETS = [
 ]
 
 export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
+  const requested = useSearchParams().get('subject')
   const [selected, setSelected] = useState<string | null>(null)
   const [questions, setQuestions] = useState<any[]>([])
   const [current, setCurrent] = useState(0)
@@ -35,7 +37,7 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
       const res = await fetch(`/api/quiz/generate?subject=${code}&count=${presetCount}&name=${encodeURIComponent(subject?.name ?? code)}&coverage=${encodeURIComponent(subject?.coverageFocus ?? '')}`)
       const data = await res.json()
       const qs = data?.data?.questions ?? data?.questions ?? []
-      if (!res.ok || qs.length === 0) { setError(data?.error ?? 'No questions available.'); setLoading(false); setLoadingCode(null); return }
+      if (!res.ok || qs.length === 0) { setError(data?.error?.message ?? data?.error ?? 'No questions available.'); setLoading(false); setLoadingCode(null); return }
       setQuestions(qs); setSelected(code); setCurrent(0); setSelectedAns(null); setShowAnswer(false); setScore(0); setDone(false)
     } catch { setError('Failed to load.') }
     setLoading(false); setLoadingCode(null)
@@ -94,7 +96,7 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
           })}
         </div>
         {showAnswer && (
-          <div className="mt-3 rounded-md bg-muted/50 p-3">
+          <div role="status" className="mt-3 rounded-md bg-muted/50 p-3">
             <p className="text-xs text-muted-foreground">{selectedAns === q.answer ? '✓ Correct! ' : '✗ Wrong. '}{q.explanation}</p>
             <button onClick={next} className="mt-2 rounded-md bg-primary px-4 py-1.5 text-xs font-medium text-primary-foreground">{current + 1 >= questions.length ? 'Finish' : 'Next →'}</button>
           </div>
@@ -117,7 +119,7 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
       <h2 className="mb-3 text-sm font-semibold uppercase text-muted-foreground">Choose Practice Length</h2>
       <div className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {PRESETS.map(p => (
-          <button key={p.key} onClick={() => setPresetCount(p.count)} className={`rounded-lg border p-3 text-center transition-colors ${presetCount === p.count ? 'border-primary bg-primary/5' : 'border-border bg-card hover:bg-accent/5'}`}>
+          <button key={p.key} disabled={loading} aria-pressed={presetCount === p.count} onClick={() => setPresetCount(p.count)} className={`rounded-lg border p-3 text-center transition-colors ${presetCount === p.count ? 'border-primary bg-primary/5' : 'border-border bg-card hover:bg-accent/5'}`}>
             <p className="text-xs font-semibold">{p.label}</p>
           </button>
         ))}
@@ -126,7 +128,7 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
       {error && <div className="mb-4 rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-700">{error}</div>}
 
       {/* Subject list */}
-      <h2 className="mb-3 text-sm font-semibold uppercase text-muted-foreground">Select a Subject ({presetCount} questions)</h2>
+      <h2 className="mb-3 text-sm font-semibold uppercase text-muted-foreground">Choose a subject · Up to {presetCount} questions</h2>
       {subjects.length === 0 ? (
         <div className="rounded-lg border border-dashed border-border bg-card p-8 text-center">
           <BookOpen className="mx-auto h-10 w-10 text-muted-foreground mb-2" />
@@ -134,15 +136,15 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
           <p className="mt-1 text-xs text-muted-foreground">Subjects will appear here once your curriculum is loaded. Try refreshing the page.</p>
         </div>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {subjects.map(s => {
+        <div className="question-bank divide-y border-y">
+          {subjects.slice().sort((a,b)=>Number(b.code===requested)-Number(a.code===requested)).map(s => {
             const isLoadingThis = loading && loadingCode === s.code
             return (
-              <button key={s.code} onClick={() => start(s.code)} disabled={loading} className="flex items-center justify-between rounded-lg border border-border bg-card p-4 text-left transition-colors hover:border-primary/40 hover:bg-accent/5 disabled:opacity-50">
+              <button key={s.code} data-requested={requested===s.code} onClick={() => start(s.code)} disabled={loading || !s.quizCount} className="question-subject flex items-center justify-between rounded-lg border border-border bg-card p-4 text-left transition-colors hover:border-primary/40 hover:bg-accent/5 disabled:opacity-50">
                 <div className="min-w-0">
                   <p className="text-[10px] font-semibold uppercase text-muted-foreground">{s.code}</p>
                   <h3 className="mt-1 text-sm font-medium">{s.name}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">{s.quizCount > 0 ? `${s.quizCount} practice questions` : `${presetCount} AI-generated questions`}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{s.quizCount > 0 ? `${Math.min(s.quizCount,presetCount)} questions this round` : "No questions available"}</p>
                 </div>
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10">
                   {isLoadingThis ? <RotateCw className="h-4 w-4 animate-spin text-primary" /> : <PlayCircle className="h-4 w-4 text-primary" />}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { FileText, Clock, PlayCircle, CheckCircle2, XCircle, RotateCw, Award, Timer, ArrowLeft, Home, BookOpen } from 'lucide-react'
@@ -19,6 +20,7 @@ const PRESETS: { key: Preset; label: string; count: number; timeMin: number; ico
 ]
 
 export function ExamsClient({ subjects }: { subjects: SubjectInfo[] }) {
+  const requested = useSearchParams().get('subject')
   const [selectedSubject, setSelectedSubject] = useState<string | null>(null)
   const [preset, setPreset] = useState<Preset>('medium')
   const [questions, setQuestions] = useState<any[]>([])
@@ -33,16 +35,16 @@ export function ExamsClient({ subjects }: { subjects: SubjectInfo[] }) {
 
   const currentPreset = PRESETS.find(p => p.key === preset)!
 
-  // Timer
+  const [deadline,setDeadline] = useState(0)
   useEffect(() => {
     if (!examStarted || showResults) return
     if (timeLeft <= 0) {
       setShowResults(true)
       return
     }
-    const timer = setTimeout(() => setTimeLeft(timeLeft - 1), 1000)
-    return () => clearTimeout(timer)
-  }, [examStarted, timeLeft, showResults])
+    const timer = setInterval(() => setTimeLeft(Math.max(0,Math.ceil((deadline-Date.now())/1000))), 500)
+    return () => clearInterval(timer)
+  }, [examStarted, timeLeft, showResults, deadline])
 
   const formatTime = (s: number) => {
     const m = Math.floor(s / 60)
@@ -57,10 +59,11 @@ export function ExamsClient({ subjects }: { subjects: SubjectInfo[] }) {
       const res = await fetch(`/api/quiz/generate?subject=${subjectCode}&preset=${preset}&name=${encodeURIComponent(subject?.name ?? subjectCode)}&coverage=${encodeURIComponent(subject?.coverageFocus ?? '')}`)
       const data = await res.json()
       const qs = data?.data?.questions ?? data?.questions ?? []
-      if (!res.ok || qs.length === 0) { setError(data?.error ?? 'Failed to load.'); setLoading(false); setLoadingCode(null); return }
+      if (!res.ok || qs.length === 0) { setError(data?.error?.message ?? data?.error ?? 'Failed to load.'); setLoading(false); setLoadingCode(null); return }
       setQuestions(qs)
       setSelectedSubject(subjectCode)
       setCurrentQ(0); setAnswers({}); setShowResults(false)
+      setDeadline(Date.now()+currentPreset.timeMin*60000)
       setTimeLeft(currentPreset.timeMin * 60)
       setExamStarted(true)
     } catch { setError('Failed to load.') }
@@ -236,7 +239,7 @@ export function ExamsClient({ subjects }: { subjects: SubjectInfo[] }) {
       <h2 className="mb-3 text-sm font-semibold uppercase text-muted-foreground">Choose Exam Type</h2>
       <div className="mb-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {PRESETS.map(p => (
-          <button key={p.key} onClick={() => setPreset(p.key)} className={`flex items-center gap-3 rounded-lg border p-3 text-left transition-colors ${preset === p.key ? 'border-primary bg-primary/5' : 'border-border bg-card hover:bg-accent/5'}`}>
+          <button key={p.key} disabled={loading} aria-pressed={preset === p.key} onClick={() => setPreset(p.key)} className={`flex items-center gap-3 rounded-lg border p-3 text-left transition-colors ${preset === p.key ? 'border-primary bg-primary/5' : 'border-border bg-card hover:bg-accent/5'}`}>
             <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md ${preset === p.key ? 'bg-primary/10' : 'bg-muted'}`}><p.icon className={`h-4 w-4 ${preset === p.key ? 'text-primary' : 'text-muted-foreground'}`} /></div>
             <div className="min-w-0"><h3 className="text-sm font-semibold">{p.label}</h3><p className="text-xs text-muted-foreground">{p.desc}</p></div>
           </button>
@@ -246,7 +249,7 @@ export function ExamsClient({ subjects }: { subjects: SubjectInfo[] }) {
       {error && <div className="mb-4 rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-700">{error}</div>}
 
       {/* Subject list */}
-      <h2 className="mb-3 text-sm font-semibold uppercase text-muted-foreground">Select a Subject ({currentPreset.count} questions)</h2>
+      <h2 className="mb-3 text-sm font-semibold uppercase text-muted-foreground">Choose a subject · Up to {currentPreset.count} questions</h2>
       {subjects.length === 0 ? (
         <div className="rounded-lg border border-dashed border-border bg-card p-8 text-center">
           <BookOpen className="mx-auto h-10 w-10 text-muted-foreground mb-2" />
@@ -254,12 +257,12 @@ export function ExamsClient({ subjects }: { subjects: SubjectInfo[] }) {
           <p className="mt-1 text-xs text-muted-foreground">Subjects will appear here once your curriculum is loaded. Try refreshing the page.</p>
         </div>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {subjects.map(s => {
+        <div className="question-bank divide-y border-y">
+          {subjects.slice().sort((a,b)=>Number(b.code===requested)-Number(a.code===requested)).map(s => {
             const isLoadingThis = loading && loadingCode === s.code
             return (
-              <button key={s.code} onClick={() => startExam(s.code)} disabled={loading} className="flex items-center justify-between rounded-lg border border-border bg-card p-4 text-left transition-colors hover:border-primary/40 hover:bg-accent/5 disabled:opacity-50">
-                <div className="min-w-0"><p className="text-[10px] font-semibold uppercase text-muted-foreground">{s.code}</p><h3 className="mt-1 text-sm font-medium">{s.name}</h3><p className="mt-1 text-xs text-muted-foreground">{s.credits} credits · {s.quizCount > 0 ? `${s.quizCount} Qs available` : `${currentPreset.count} AI questions`} · {currentPreset.timeMin} min</p></div>
+              <button key={s.code} data-requested={requested===s.code} onClick={() => startExam(s.code)} disabled={loading || !s.quizCount} className="question-subject flex items-center justify-between rounded-lg border border-border bg-card p-4 text-left transition-colors hover:border-primary/40 hover:bg-accent/5 disabled:opacity-50">
+                <div className="min-w-0"><p className="text-[10px] font-semibold uppercase text-muted-foreground">{s.code}</p><h3 className="mt-1 text-sm font-medium">{s.name}</h3><p className="mt-1 text-xs text-muted-foreground">{s.credits} credits · {s.quizCount > 0 ? `${Math.min(s.quizCount,currentPreset.count)} questions` : "No questions available"} · {currentPreset.timeMin} min</p></div>
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10">{isLoadingThis ? <RotateCw className="h-4 w-4 animate-spin text-primary" /> : <PlayCircle className="h-4 w-4 text-primary" />}</div>
               </button>
             )

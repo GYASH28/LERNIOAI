@@ -1,10 +1,11 @@
 import { redirect, notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, ChevronRight, BookOpen, Clock, BarChart3, Layers } from 'lucide-react'
+import { ArrowLeft, Clock, BarChart3 } from 'lucide-react'
 import { getCurrentUser } from '@/lib/auth'
 import { TopBar } from '@/components/layout/top-bar'
 import { Footer } from '@/components/layout/footer'
 import { getSubjectNotes, findLessonBySlug, getAdjacentLessons } from '@/lib/curriculum/lesson-notes-loader'
+import { findMaterialVideo } from '@/features/learning/server/material-video'
 import { LessonNotesView } from '@/components/learning/lesson-notes-view'
 
 export const dynamic = 'force-dynamic'
@@ -33,54 +34,23 @@ export default async function MaterialsLessonPage({
   const { lesson, unit, subject } = match
   const { prev, next } = getAdjacentLessons(subjectCode, lessonSlug)
 
-  const allLessons: Array<{ slug: string; title: string; unitNumber: number }> = []
-  for (const u of subjectNotes.units) {
-    for (const l of u.lessons) {
-      allLessons.push({ slug: l.slug, title: l.title, unitNumber: u.number })
-    }
-  }
-  const currentIdx = allLessons.findIndex((l) => l.slug === lesson.slug)
+  const reviewedVideo = await findMaterialVideo(user.id,subjectCode,subject.semester,unit.number,lesson.title).catch(() => null)
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <TopBar />
       <main className="flex-1 page-wipe">
-        {/* Breadcrumbs */}
-        <section className="border-b border-border/70 bg-muted/30">
-          <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <Link href="/materials" className="inline-flex items-center gap-1 font-medium hover:text-foreground transition-colors">
-                <ArrowLeft className="h-3 w-3" />Materials
-              </Link>
-              <ChevronRight className="h-3 w-3" />
-              <span className="font-medium">{subject.subjectName}</span>
-              <ChevronRight className="h-3 w-3" />
-              <span className="font-medium text-foreground">Unit {unit.number}</span>
-              <ChevronRight className="h-3 w-3" />
-              <span className="truncate font-medium text-foreground">{lesson.title}</span>
-            </div>
-          </div>
-        </section>
-
-        {/* Lesson header */}
-        <section className="border-b border-border/70 bg-gradient-to-br from-primary/5 to-transparent">
-          <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              {subject.subjectCode} · Unit {unit.number}: {unit.title}
-            </p>
-            <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-              <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{lesson.durationMin} min</span>
-              <span>·</span>
-              <span className="flex items-center gap-1"><BarChart3 className="h-3.5 w-3.5" /><span className="capitalize">{lesson.difficulty}</span></span>
-              <span>·</span>
-              <span className="flex items-center gap-1"><Layers className="h-3.5 w-3.5" />Lesson {currentIdx + 1} of {allLessons.length}</span>
-            </div>
-          </div>
-        </section>
-
+        <div className="mx-auto max-w-7xl flex flex-wrap gap-4 items-center px-4 pt-5 text-sm sm:px-6 lg:px-8">
+          <Link className="inline-flex items-center gap-2 text-primary" href={'/materials?subject='+subjectCode}><ArrowLeft size={16}/>{subject.subjectName}</Link>
+          <span>Unit {unit.number}</span>
+          <span className="inline-flex items-center gap-1"><Clock size={14}/>{lesson.durationMin} min</span>
+          <span className="inline-flex items-center gap-1 capitalize"><BarChart3 size={14}/>{lesson.difficulty}</span>
+        </div>
         {/* Presentation Deck */}
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
           <LessonNotesView
+            key={lesson.slug}
+            reviewedVideo={reviewedVideo}
             lesson={lesson}
             subject={subjectNotes}
             prevHref={prev ? `/materials/lesson/${subjectCode}/${prev.slug}` : null}

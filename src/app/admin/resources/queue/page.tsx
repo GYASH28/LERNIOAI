@@ -104,7 +104,7 @@ export default async function AdminResourceQueuePage() {
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-8 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-primary">
             <ShieldCheck className="h-4 w-4" />
-            Admin / Resource Intelligence
+            <Link href="/admin">Admin</Link> / Resource review
           </div>
           <h1 className="text-3xl font-black tracking-normal">Resource Review Queue</h1>
           <p className="max-w-3xl text-sm leading-6 text-muted-foreground">
@@ -119,8 +119,8 @@ export default async function AdminResourceQueuePage() {
         </div>
       </section>
 
-      <section className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-8 lg:grid-cols-[360px_minmax(0,1fr)] sm:px-6 lg:px-8">
-        <div className="grid content-start gap-6">
+      <section className="mx-auto grid grid-cols-1 w-full max-w-7xl gap-6 px-4 py-8 lg:grid-cols-[360px_minmax(0,1fr)] sm:px-6 lg:px-8">
+        <div className="grid min-w-0 grid-cols-1 content-start gap-6">
           {access.canManageProviders ? (
             <Card surface="elevated">
               <CardHeader>
@@ -169,7 +169,7 @@ export default async function AdminResourceQueuePage() {
             </Card>
           )}
 
-          <Card surface="panel">
+          <Card surface="panel" className="min-w-0">
             <CardHeader>
               <CardTitle>Active Providers</CardTitle>
               <CardDescription>{providers.length} provider policies configured.</CardDescription>
@@ -186,7 +186,7 @@ export default async function AdminResourceQueuePage() {
           </Card>
         </div>
 
-        <Card surface="panel">
+        <Card surface="panel" className="min-w-0">
           <CardHeader>
             <CardTitle>Pending Review</CardTitle>
             <CardDescription>{resources.length} resources waiting for quality decisions.</CardDescription>

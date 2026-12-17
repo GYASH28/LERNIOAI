@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { signOut } from 'next-auth/react'
 import { useAppStore } from '@/store/app-store'
 import { cn } from '@/lib/utils'
@@ -34,7 +35,6 @@ import {
   ChevronDown,
   ChevronUp,
   Trophy,
-  GraduationCap,
   HelpCircle,
   Award,
   Bell,
@@ -64,13 +64,13 @@ async function signOutOnCurrentHost() {
 const NAV_ITEMS: { key: ViewKey; label: string; icon: typeof BookOpen }[] = [
   { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { key: 'learn', label: 'Learn', icon: BookOpen },
+  { key: 'materials', label: 'Materials', icon: Library },
   { key: 'practice', label: 'Practice', icon: PenTool },
   { key: 'tutor', label: 'AI Tutor', icon: Bot },
   { key: 'labs', label: 'Labs', icon: FlaskConical },
   { key: 'coding', label: 'Coding Lab', icon: Code2 },
   { key: 'exams', label: 'Exams', icon: FileText },
   { key: 'revision', label: 'Revision', icon: RotateCw },
-  { key: 'materials', label: 'Materials', icon: Library },
   { key: 'planner', label: 'Planner', icon: CalendarCheck },
   { key: 'analytics', label: 'Analytics', icon: BarChart3 },
   { key: 'community', label: 'Community', icon: MessageCircle },
@@ -102,12 +102,22 @@ export function TopBar() {
   const pathname = usePathname() || '/'
   const [hidden, setHidden] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [mobileMoreOpen, setMobileMoreOpen] = useState(false)
+  const mobileTrigger = useRef<HTMLButtonElement>(null)
   const [moreOpen, setMoreOpen] = useState(false)
 
-  const user = useAppStore((s) => s.user)
-  const xp = useAppStore((s) => s.xp)
-  const streak = useAppStore((s) => s.streak)
+  const stored = useAppStore(s=>s.user)
+  const [account,setAccount] = useState<{name:string;email:string;xp:number;streak:number}|null>(null)
+  useEffect(()=>{
+    if (stored) return
+    const controller = new AbortController()
+    fetch('/api/user',{signal:controller.signal}).then(r=>r.json()).then(result=>{
+      if (result.ok) setAccount(result.data)
+    }).catch(()=>undefined)
+    return ()=>controller.abort()
+  },[stored])
+  const user = stored ?? account
+  const xp = useAppStore(s=>s.xp) || user?.xp || 0
+  const streak = useAppStore(s=>s.streak) || user?.streak || 0
   const { pref, setPref } = usePrefs()
   const isDark = pref.appearance === 'dark'
 
@@ -115,8 +125,8 @@ export function TopBar() {
   const toggleMobile = useCallback(() => setMobileOpen((o) => !o), [])
 
   // Primary nav items shown on desktop
-  const primaryItems = NAV_ITEMS.slice(0, 7)
-  const moreItems = NAV_ITEMS.slice(7)
+  const primaryItems = NAV_ITEMS.slice(0, 5)
+  const moreItems = NAV_ITEMS.slice(5)
 
   if (hidden) {
     return (
@@ -134,7 +144,7 @@ export function TopBar() {
   return (
     <>
       {/* Desktop top bar */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+      <header className="study-nav sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
         <div className="flex h-14 items-center gap-3 px-3 sm:px-4">
           {/* Logo + collapse */}
           <Link href="/dashboard" className="flex shrink-0 items-center gap-2">
@@ -151,7 +161,7 @@ export function TopBar() {
                 <Link
                   key={item.key}
                   href={href}
-                  prefetch={true}
+                  prefetch={false}
                   onClick={() => useAppStore.getState().setView(item.key)}
                   className={cn(
                     'flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors',
@@ -159,7 +169,7 @@ export function TopBar() {
                       ? 'bg-primary/10 text-primary'
                       : 'text-muted-foreground hover:bg-accent hover:text-foreground',
                   )}
-                  aria-current={active ? 'page' : undefined}
+                  aria-label={item.label} aria-current={active ? 'page' : undefined}
                 >
                   <item.icon className="h-4 w-4" />
                   <span className="hidden lg:inline">{item.label}</span>
@@ -168,19 +178,10 @@ export function TopBar() {
             })}
 
             {/* More dropdown for secondary items — click + keyboard accessible */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setMoreOpen((v) => !v)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Escape') setMoreOpen(false)
-                }}
-                onBlur={(e) => {
-                  // Close when focus leaves the dropdown container
-                  if (!e.currentTarget.parentElement?.contains(e.relatedTarget as Node)) {
-                    setMoreOpen(false)
-                  }
-                }}
+            <div className="relative"
+              onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)) setMoreOpen(false)}}
+              onKeyDown={e=>{if(e.key==='Escape'){setMoreOpen(false);e.currentTarget.querySelector('button')?.focus()}}}>
+              <button type="button" aria-label="More" onClick={() => setMoreOpen(v=>!v)}
                 aria-expanded={moreOpen}
                 aria-haspopup="true"
                 className={cn(
@@ -193,8 +194,8 @@ export function TopBar() {
               </button>
               {moreOpen && (
                 <div
-                  className="absolute right-0 top-full z-50 min-w-[180px] rounded-lg border border-border bg-popover py-1 shadow-lg"
-                  onMouseLeave={() => setMoreOpen(false)}
+                  className="absolute right-0 top-full z-50 max-h-[75dvh] overflow-y-auto min-w-[210px] rounded-lg border border-border bg-popover py-1 shadow-lg"
+
                 >
                   {moreItems.map((item) => {
                     const href = routeForView(item.key)
@@ -203,7 +204,7 @@ export function TopBar() {
                       <Link
                         key={item.key}
                         href={href}
-                        prefetch={true}
+                        prefetch={false}
                         onClick={() => {
                           useAppStore.getState().setView(item.key)
                           setMoreOpen(false)
@@ -241,7 +242,7 @@ export function TopBar() {
             <NotificationBell />
 
             {/* XP + Streak */}
-            <div className="hidden items-center gap-2 sm:flex">
+            {user && <div className="hidden items-center gap-2 xl:flex">
               <div className="flex items-center gap-1 rounded-md bg-orange-500/10 px-2 py-1 text-xs font-medium text-orange-600">
                 <Flame className="h-3.5 w-3.5" />
                 {streak}
@@ -250,7 +251,7 @@ export function TopBar() {
                 <Zap className="h-3.5 w-3.5" />
                 {xp} XP
               </div>
-            </div>
+            </div>}
 
             {/* Dark mode toggle */}
             <button
@@ -262,7 +263,7 @@ export function TopBar() {
             </button>
 
             {/* User avatar with dropdown (desktop) */}
-            <UserMenu user={user} isDark={isDark} setPref={setPref} />
+            <UserMenu user={user} />
 
             {/* Hide bar button */}
             <button
@@ -275,7 +276,7 @@ export function TopBar() {
 
             {/* Mobile menu button */}
             <button
-              onClick={toggleMobile}
+              ref={mobileTrigger} aria-expanded={mobileOpen} onClick={toggleMobile}
               className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground md:hidden"
               aria-label="Open menu"
             >
@@ -286,13 +287,9 @@ export function TopBar() {
       </header>
 
       {/* Mobile drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 md:hidden" onClick={() => setMobileOpen(false)}>
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
-          <div
-            className="absolute right-0 top-0 h-full w-72 max-w-[85vw] overflow-y-auto border-l border-border bg-background p-4 shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
+      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+        <SheetContent className="overflow-y-auto p-4" onCloseAutoFocus={e=>{e.preventDefault();mobileTrigger.current?.focus()}}>
+          <SheetTitle>Study menu</SheetTitle>
             {/* User card */}
             {user && (
               <div className="mb-4 rounded-lg border border-border bg-card p-3">
@@ -318,7 +315,7 @@ export function TopBar() {
                   <Link
                     key={item.key}
                     href={href}
-                    prefetch={true}
+                    prefetch={false}
                     onClick={() => {
                       useAppStore.getState().setView(item.key)
                       setMobileOpen(false)
@@ -383,16 +380,15 @@ export function TopBar() {
                 </button>
               )}
             </div>
-          </div>
-        </div>
-      )}
+        </SheetContent>
+      </Sheet>
     </>
   )
 }
 
 // ─── User Menu (desktop dropdown with profile, settings, logout) ─────────────
 
-function UserMenu({ user, isDark, setPref }: { user: { name: string; email: string } | null; isDark: boolean; setPref: (p: any) => void }) {
+function UserMenu({user}: {user:{name:string;email:string}|null}) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -411,11 +407,13 @@ function UserMenu({ user, isDark, setPref }: { user: { name: string; email: stri
   const initials = user.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
 
   return (
-    <div className="relative" ref={ref}>
+    <div className="relative" ref={ref}
+      onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setOpen(false)}}
+      onKeyDown={event=>{if(event.key==='Escape'){setOpen(false);ref.current?.querySelector('button')?.focus()}}}>
       <button
         onClick={() => setOpen(!open)}
         className="flex items-center gap-1.5 rounded-md px-1.5 py-1 transition-colors hover:bg-accent"
-        aria-label="User menu"
+        aria-expanded={open} aria-label="User menu"
       >
         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
           {initials}
@@ -459,7 +457,7 @@ function UserMenu({ user, isDark, setPref }: { user: { name: string; email: stri
               className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-sm text-red-600 hover:bg-red-500/10 transition-colors"
             >
               <LogOut className="h-4 w-4" />
-              Sign Out
+              Sign out
             </button>
           </div>
         </div>

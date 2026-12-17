@@ -106,7 +106,7 @@ const providers: NextAuthOptions['providers'] = [
         email === DEMO_AUTH_USER.email &&
         password === DEMO_PASSWORD
       ) {
-        await db.rateLimitBucket.delete({ where: { key: failKey } }).catch(() => {})
+        await db.rateLimitBucket.deleteMany({ where: { key: failKey } }).catch(() => {})
         return DEMO_AUTH_USER
       }
 
@@ -211,7 +211,7 @@ const providers: NextAuthOptions['providers'] = [
         }
       }
 
-      await db.rateLimitBucket.delete({ where: { key: failKey } }).catch(() => {})
+      await db.rateLimitBucket.deleteMany({ where: { key: failKey } }).catch(() => {})
 
       // After all the admin-auto-fix branches above, user is guaranteed non-null
       // here (any path that left user null already returned). The non-null assertion

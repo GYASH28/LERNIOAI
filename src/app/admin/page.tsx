@@ -62,9 +62,17 @@ export default async function AdminPage() {
     <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
         <BackButton />
+        <nav aria-label="Content review" className="review-nav">
+          <Link href="/admin/learning/course-catalog">Courses</Link>
+          <Link href="/admin/learning/unit-candidates">Units</Link>
+          <Link href="/admin/resources/queue">Resource queue</Link>
+          <Link href="/admin/resources/youtube-candidates">Video review</Link>
+          <Link href="/admin/syllabus/sources">Syllabus sources</Link>
+          <Link href="/admin/syllabus/imports">Imports</Link>
+        </nav>
 
         {/* Hero */}
-        <div className="rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/5 to-transparent p-6 mb-6">
+        <div className="desk p-6 mb-6">
           <div className="flex items-center gap-2 mb-1">
             <Shield className="h-5 w-5 text-primary" />
             <p className="text-sm font-bold text-primary">Admin Dashboard</p>

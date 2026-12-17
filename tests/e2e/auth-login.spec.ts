@@ -42,11 +42,13 @@ test('new student registration and credential sign-in keep an authenticated sess
   const currentUrl = new URL(page.url())
   expect(currentUrl.pathname).toBe('/materials')
 
-  const profile = await page.request.get('/api/user', {
-    failOnStatusCode: false,
+  // Exercise the browser's real cookie policy. Playwright's separate HTTP
+  // client omits Secure cookies on HTTP loopback even when Chromium sends them.
+  const { status, json } = await page.evaluate(async () => {
+    const profile = await fetch('/api/user', { cache: 'no-store' })
+    return { status: profile.status, json: await profile.json() }
   })
-  expect(profile.status()).toBe(200)
-  const json = await profile.json()
+  expect(status).toBe(200)
   expect(json.ok).toBe(true)
   expect(json.data?.email).toBe(email)
   expect(json.data?.role).toBe('student')

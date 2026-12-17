@@ -1,10 +1,10 @@
 'use client'
 
+import Link from 'next/link'
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import {
   AlertCircle,
-  Bot,
   Check,
   ChevronRight,
   Clipboard,
@@ -171,7 +171,11 @@ export function TutorView() {
         if (sessionsResult.value.ok && (payload as { ok?: boolean })?.ok) {
           const loaded = ((payload as { data?: TutorSession[] }).data || []) as TutorSession[]
           setSessions(loaded)
-          if (loaded[0]) {
+          const requested = new URLSearchParams(window.location.search).get('subject')
+          const match = requested && subjects.find(s => s.code === requested || s.name === requested || s.id === requested)
+          if (match) setSubjectId(match.id)
+          else if (requested) setDraft('Help me study '+requested+'. ')
+          else if (loaded[0]) {
             setSessionId(loaded[0].id)
             setMessages(loaded[0].messages || [])
             setMode((loaded[0].mode as TutorMode) || 'explain_simple')
@@ -459,7 +463,7 @@ export function TutorView() {
           : ''
 
   return (
-    <div className="mx-auto grid h-[calc(100dvh-8rem)] w-full max-w-[1500px] gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
+    <div className="tutor-room mx-auto grid h-[calc(100dvh-8rem)] w-full max-w-[1500px] gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
       <Card
         className={cn(
           'fixed inset-y-0 left-0 z-50 w-[min(310px,86vw)] overflow-hidden rounded-none border-y-0 p-3 shadow-2xl transition-transform lg:static lg:z-auto lg:h-full lg:w-auto lg:translate-x-0 lg:rounded-xl lg:border-y',
@@ -622,7 +626,7 @@ export function TutorView() {
             </Select>
           </div>
 
-          <div className="relative mt-3 flex gap-2 overflow-x-auto pb-1">
+          <div className="relative mt-3 hidden sm:flex flex-wrap gap-2 pb-1">
             {FEATURED_MODES.map((item) => {
               const config = TUTOR_MODES.find((entry) => entry.key === item)
               return (
@@ -646,6 +650,7 @@ export function TutorView() {
         </div>
 
         <div className="flex-1 overflow-y-auto bg-gradient-to-b from-muted/15 to-background p-4 sm:p-6">
+          {status==='not_configured' && <p className="mb-3 rounded-lg border bg-card p-3 text-sm">Live tutoring is unavailable. <Link href="/materials" className="text-primary underline">Search lesson notes</Link> or <Link href="/practice" className="text-primary underline">try a quiz</Link>.</p>}
           {messages.length === 0 ? (
             <div className="mx-auto flex min-h-[450px] max-w-4xl flex-col items-center justify-center text-center">
               <div className="relative mb-5">

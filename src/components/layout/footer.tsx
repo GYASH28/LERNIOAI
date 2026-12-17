@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { LernioLogoTile } from '@/components/brand/lernio-logo'
-import { Heart, Github, Shield } from 'lucide-react'
+import { Github, Shield } from 'lucide-react'
 
 const AiCopilot = dynamic(
   () => import('@/components/ai/ai-copilot').then((module) => module.AiCopilot),
@@ -27,10 +27,10 @@ export function Footer() {
             <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
               <LernioLogoTile size="sm" />
               <span className="text-sm font-semibold text-foreground">
-                Lernio AI 2.0
+                Lernio
               </span>
               <span className="text-xs text-muted-foreground">
-                CWIT - G Scheme 2023
+                CWIT Pune
               </span>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground sm:justify-end">
@@ -49,9 +49,8 @@ export function Footer() {
                 <Github className="h-3 w-3" />
                 GitHub
               </a>
-              <span className="flex items-center gap-1">
-                Made with <Heart className="h-3 w-3 fill-destructive text-destructive" /> for diploma students
-              </span>
+              <Link href="/help">Help center</Link>
+              <Link href="/feedback">Feedback</Link>
             </div>
           </div>
         </div>

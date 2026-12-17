@@ -26,11 +26,11 @@ export function AcademicIntelligenceOS() {
               eyebrow={
                 <>
                   <Network className="h-3.5 w-3.5" aria-hidden="true" />
-                  CWIT Academic Intelligence OS
+                  Course guide
                 </>
               }
-              title="Seeded academics first. Dashboards appear from real college context."
-              description="The new Lernio model starts from CWIT's branch, semester, subject and role structure. Students and staff should not build a college by hand before using the product."
+              title="Find your branch and semester."
+              description="Your profile brings the subjects, class and resources for your programme together."
               width="wide"
             />
 

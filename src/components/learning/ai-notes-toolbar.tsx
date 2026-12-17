@@ -22,6 +22,7 @@ const BUTTONS: Array<{ action: AiAction; label: string; icon: typeof Brain }> = 
 export function AINotesToolbar({ subjectName, lessonTitle, lessonOverview }: {
   subjectName?: string; lessonTitle?: string; lessonOverview?: string
 }) {
+  const [expanded, setExpanded] = useState(false)
   const [active, setActive] = useState<AiAction | null>(null)
   const [output, setOutput] = useState('')
   const [loading, setLoading] = useState(false)
@@ -48,7 +49,7 @@ export function AINotesToolbar({ subjectName, lessonTitle, lessonOverview }: {
           if (!line.trim()) continue
           try { const evt = JSON.parse(line)
             if (evt.type === 'delta' && evt.delta) setOutput(p => p + evt.delta)
-            else if (evt.type === 'error') setError(evt.message || 'AI error')
+            else if (evt.type === 'error') setError(evt.message?.includes('NOT_CONFIGURED') ? 'LEO is unavailable. The lesson and revision tools still work.' : evt.message || 'AI error')
           } catch {}
         }
       }
@@ -59,16 +60,24 @@ export function AINotesToolbar({ subjectName, lessonTitle, lessonOverview }: {
 
   return (
     <div className="ai-toolbar no-print" role="toolbar" aria-label="AI notes actions">
+      <button type="button" aria-expanded={expanded} className="ai-tools-toggle"
+        onClick={() => setExpanded(value => !value)}>
+        <Sparkles size={16} aria-hidden="true" />
+        {expanded ? 'Hide LEO tools' : 'Show LEO study tools'}
+      </button>
       {BUTTONS.map((btn) => {
         const Icon = btn.icon; const isActive = active === btn.action && loading
         return (
-          <button key={btn.action} onClick={() => runAction(btn.action)} data-active={isActive ? 'true' : undefined}
+          <button key={btn.action} onClick={() => {
+            if (btn.action==='ask') {setActive('ask');setOutput('');setError(null)}
+            else void runAction(btn.action)
+          }} data-active={isActive ? 'true' : undefined}
             className="ai-toolbar__btn" type="button" disabled={loading}>
             <Icon className="h-3.5 w-3.5"/>{btn.label}
           </button>
         )
       })}
-      {active && (output || loading || error) && (
+      {active && (active==='ask' || output || loading || error) && (
         <div className="basis-full mt-2">
           <div className="rounded-lg border border-primary/30 bg-card overflow-hidden shadow-md">
             <div className="flex items-center justify-between border-b border-border px-3 py-2 bg-primary/5">
@@ -76,16 +85,16 @@ export function AINotesToolbar({ subjectName, lessonTitle, lessonOverview }: {
                 {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin"/> : <Brain className="h-3.5 w-3.5"/>}
                 LEO · {BUTTONS.find(b => b.action === active)?.label}
               </div>
-              <button onClick={() => { setActive(null); setOutput(''); setError(null) }} className="rounded p-1 text-muted-foreground hover:bg-accent hover:text-foreground" type="button"><X className="h-3.5 w-3.5"/></button>
+              <button aria-label="Close tutor response" onClick={() => { setActive(null); setOutput(''); setError(null) }} className="rounded p-1 text-muted-foreground hover:bg-accent hover:text-foreground" type="button"><X className="h-3.5 w-3.5"/></button>
             </div>
             <div className="max-h-[60vh] overflow-y-auto p-3">
               {error ? <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
                 : output ? <MarkdownRenderer content={output}/>
-                : <p className="text-sm text-muted-foreground">LEO is thinking…</p>}
+                : <p className="text-sm text-muted-foreground">{loading?"LEO is thinking…":"What would you like to know about this lesson?"}</p>}
             </div>
             {active === 'ask' && (
               <form onSubmit={(e) => { e.preventDefault(); if (askInput.trim()) runAction('ask', askInput.trim()); setAskInput('') }} className="border-t border-border p-2 flex gap-2">
-                <input type="text" value={askInput} onChange={(e) => setAskInput(e.target.value)} placeholder="Ask a follow-up…" className="flex-1 rounded-md border border-border bg-background px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" disabled={loading}/>
+                <input type="text" value={askInput} onChange={(e) => setAskInput(e.target.value)} aria-label="Question about this lesson" placeholder="Ask about this lesson…" maxLength={2000} className="min-w-0 flex-1 rounded-md border border-border bg-background px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" disabled={loading}/>
                 <button type="submit" disabled={loading || !askInput.trim()} className="inline-flex items-center gap-1 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"><Send className="h-3.5 w-3.5"/>Send</button>
               </form>
             )}

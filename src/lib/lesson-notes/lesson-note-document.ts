@@ -96,7 +96,10 @@ export function renderLessonNoteHtml(document: LessonNoteDocument): string {
   <style>
     :root { color-scheme: light; font-family: Inter, system-ui, sans-serif; }
     body { margin: 0; color: #111827; background: #ffffff; line-height: 1.6; }
-    main { max-width: 820px; margin: 0 auto; padding: 40px 28px; }
+    main { max-width: 820px; margin: 0 auto; padding: 40px 28px; overflow-wrap: anywhere; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 500; color: #11234a; }
+    a { color: #1d40bc; }
+    @media screen and (max-width: 480px) { main { padding: 24px 16px; } }
     header { border-bottom: 2px solid #111827; padding-bottom: 20px; margin-bottom: 28px; }
     h1 { font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
     h2 { font-size: 22px; margin: 28px 0 10px; }

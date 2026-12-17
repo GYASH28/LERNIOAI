@@ -99,9 +99,9 @@ function ManifestSemesterView({
       {/* ─── Hero ─── */}
       <section className="border-b border-border/70 bg-muted/30">
         <div className="mx-auto max-w-6xl px-5 py-6 sm:px-6 lg:px-8">
-          <Link href="/learn" className="inline-flex w-fit items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+          <Link href="/dashboard" className="inline-flex w-fit items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
             <ArrowLeft className="h-4 w-4" />
-            <span className="hidden sm:inline">Learn</span>
+            <span className="hidden sm:inline">Dashboard</span>
             <span className="sm:hidden">Back</span>
           </Link>
           <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
@@ -130,7 +130,7 @@ function ManifestSemesterView({
         <section>
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg font-semibold">My Subjects</h2>
-            <span className="text-xs text-muted-foreground hidden sm:inline">{subjects.length} subjects · {totalResources} curated lectures</span>
+            <span className="text-xs text-muted-foreground hidden sm:inline">{subjects.length} subjects · {totalResources} video references</span>
           </div>
           <div className="grid gap-3">
             {subjects.map((subject) => {

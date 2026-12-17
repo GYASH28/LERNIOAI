@@ -138,14 +138,14 @@ export function QuickRevisionHub({ notes }: { notes: SubjectNotes }) {
         </div>
 
         {/* Tab bar */}
-        <div className="notes-hub__tabs" role="tablist">
+        <div className="notes-hub__tabs" role="group" aria-label="Revision topics">
           {visibleTabs.map((tab) => {
             const Icon = tab.icon
             const count = tab.count(notes)
             return (
               <button
                 key={tab.id}
-                role="tab"
+                aria-pressed={active === tab.id}
                 data-active={active === tab.id ? 'true' : undefined}
                 onClick={() => setActive(tab.id)}
                 className="notes-hub__tab"

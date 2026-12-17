@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import { Plus, Trash2, Sparkles, Clock, BookOpen, CheckCircle2, Circle, Calendar, Target, TrendingUp, Loader2 } from 'lucide-react'
 
 interface SubjectInfo {
@@ -24,12 +24,14 @@ const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
 const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 export function PlannerClient({ subjects }: { subjects: SubjectInfo[] }) {
-  const [tasks, setTasks] = useState<Task[]>(() => {
+  const [tasks, setTasks] = useState<Task[]>([])
+  const [message, setMessage] = useState('')
+  useEffect(()=>{
     try {
-      const stored = localStorage.getItem('lernio-planner-tasks')
-      return stored ? JSON.parse(stored) : []
-    } catch { return [] }
-  })
+      const stored=JSON.parse(localStorage.getItem('lernio-planner-tasks') || '[]')
+      if (Array.isArray(stored)) setTasks(stored)
+    } catch {setMessage('Saved tasks could not be loaded.')}
+  },[])
   const [showAdd, setShowAdd] = useState(false)
   const [newTitle, setNewTitle] = useState('')
   const [newSubject, setNewSubject] = useState(subjects[0]?.code ?? '')
@@ -40,11 +42,12 @@ export function PlannerClient({ subjects }: { subjects: SubjectInfo[] }) {
 
   const save = useCallback((updated: Task[]) => {
     setTasks(updated)
-    try { localStorage.setItem('lernio-planner-tasks', JSON.stringify(updated)) } catch {}
+    try { localStorage.setItem('lernio-planner-tasks', JSON.stringify(updated)) }
+    catch { setMessage('Changes are only available until you leave this page.') }
   }, [])
 
   const addTask = () => {
-    if (!newTitle.trim()) return
+    if (generating || !newTitle.trim()) return
     const task: Task = {
       id: Date.now().toString(),
       title: newTitle,
@@ -68,6 +71,7 @@ export function PlannerClient({ subjects }: { subjects: SubjectInfo[] }) {
 
   const autoPlan = async () => {
     setGenerating(true)
+    setMessage('')
     try {
       const response = await fetch('/api/planner/generate', {
         method: 'POST',
@@ -79,11 +83,12 @@ export function PlannerClient({ subjects }: { subjects: SubjectInfo[] }) {
         }),
       })
       const data = await response.json()
-      if (data.ok && data.tasks) {
-        save([...tasks, ...data.tasks])
-      }
+      if (!data.ok || !data.tasks?.length) throw new Error()
+      const additions: Task[] = data.tasks.filter((next:Task)=>!tasks.some(t=>t.date===next.date && t.title===next.title && t.subject===next.subject))
+      setMessage(additions.length ? 'Added '+additions.length+' tasks.' : 'These tasks are already in your plan.')
+      save([...tasks,...additions])
     } catch {
-      // Fallback
+      setMessage('Could not generate a plan. Add a task manually or try again.')
     } finally {
       setGenerating(false)
     }
@@ -105,7 +110,8 @@ export function PlannerClient({ subjects }: { subjects: SubjectInfo[] }) {
   const tasksByDay = (day: string) => tasks.filter(t => t.date === day).sort((a, b) => b.priority - a.priority)
 
   return (
-    <div className="space-y-4">
+    <div className="planner space-y-4">
+      {message && <p role="status">{message}</p>}
       {/* Stats bar */}
       <div className="grid grid-cols-3 gap-3">
         <div className="rounded-xl border border-border bg-card p-4">
@@ -139,7 +145,7 @@ export function PlannerClient({ subjects }: { subjects: SubjectInfo[] }) {
           className="flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50"
         >
           {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-          {generating ? 'AI Planning...' : 'AI Auto-Plan'}
+          {generating ? 'Planning…' : 'Plan my week'}
         </button>
         <button
           onClick={() => setShowAdd(!showAdd)}
@@ -167,7 +173,7 @@ export function PlannerClient({ subjects }: { subjects: SubjectInfo[] }) {
       {showAdd && (
         <div className="rounded-xl border border-border bg-card p-4 space-y-3">
           <input
-            type="text"
+            type="text" aria-label="Task title"
             placeholder="Task title (e.g., Watch: Arrays lecture)"
             value={newTitle}
             onChange={e => setNewTitle(e.target.value)}
@@ -176,21 +182,21 @@ export function PlannerClient({ subjects }: { subjects: SubjectInfo[] }) {
           />
           <div className="flex flex-wrap gap-2">
             <select
-              value={newSubject}
+              aria-label="Subject" value={newSubject}
               onChange={e => setNewSubject(e.target.value)}
               className="rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none"
             >
               {subjects.map(s => <option key={s.code} value={s.code}>{s.code} — {s.name}</option>)}
             </select>
             <select
-              value={newDate}
+              aria-label="Day" value={newDate}
               onChange={e => setNewDate(e.target.value)}
               className="rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none"
             >
               {DAYS.map(d => <option key={d} value={d}>{d}</option>)}
             </select>
             <select
-              value={newPriority}
+              aria-label="Priority" value={newPriority}
               onChange={e => setNewPriority(Number(e.target.value))}
               className="rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none"
             >
@@ -200,7 +206,7 @@ export function PlannerClient({ subjects }: { subjects: SubjectInfo[] }) {
               <option value={4}>Medium-High</option>
               <option value={5}>High</option>
             </select>
-            <button onClick={addTask} className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+            <button disabled={generating || !newTitle.trim()} onClick={addTask} className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">
               Add
             </button>
           </div>
@@ -209,7 +215,7 @@ export function PlannerClient({ subjects }: { subjects: SubjectInfo[] }) {
 
       {/* Week view */}
       {view === 'week' && (
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-7">
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {DAYS.map((day, dayIdx) => {
             const dayTasks = tasksByDay(day)
             return (
@@ -229,15 +235,17 @@ export function PlannerClient({ subjects }: { subjects: SubjectInfo[] }) {
                   {dayTasks.map(task => (
                     <div
                       key={task.id}
-                      className={`rounded-lg border p-2 cursor-pointer transition-all ${task.completed ? 'opacity-50 border-border bg-muted/20' : 'border-border bg-background hover:border-primary/30'}`}
-                      onClick={() => toggleTask(task.id)}
+                      className={`rounded-lg border p-2 transition-all ${task.completed ? 'opacity-50 border-border bg-muted/20' : 'border-border bg-background hover:border-primary/30'}`}
+
                     >
                       <div className="flex items-start gap-1.5">
+                        <button disabled={generating} aria-pressed={task.completed} aria-label={'Complete '+task.title} onClick={()=>toggleTask(task.id)}>
                         {task.completed ? (
                           <CheckCircle2 className="h-3.5 w-3.5 text-green-500 shrink-0 mt-0.5" />
                         ) : (
                           <Circle className="h-3.5 w-3.5 text-muted-foreground shrink-0 mt-0.5" />
                         )}
+                        </button>
                         <div className="min-w-0 flex-1">
                           <p className={`text-xs font-medium leading-tight ${task.completed ? 'line-through' : ''}`}>
                             {task.title}
@@ -258,7 +266,7 @@ export function PlannerClient({ subjects }: { subjects: SubjectInfo[] }) {
                           </div>
                         </div>
                         <button
-                          onClick={(e) => { e.stopPropagation(); deleteTask(task.id) }}
+                          disabled={generating} aria-label={'Delete '+task.title} onClick={()=>deleteTask(task.id)}
                           className="text-muted-foreground hover:text-destructive transition-colors shrink-0"
                         >
                           <Trash2 className="h-3 w-3" />
@@ -282,7 +290,7 @@ export function PlannerClient({ subjects }: { subjects: SubjectInfo[] }) {
           {tasks.length === 0 ? (
             <div className="rounded-xl border border-border bg-card p-12 text-center">
               <Calendar className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
-              <p className="text-sm text-muted-foreground">No tasks yet. Click "AI Auto-Plan" to generate a study plan.</p>
+              <p className="text-sm text-muted-foreground">No tasks yet. Click "Plan my week" to generate a study plan.</p>
             </div>
           ) : (
             tasks.sort((a, b) => {
@@ -293,7 +301,7 @@ export function PlannerClient({ subjects }: { subjects: SubjectInfo[] }) {
                 key={task.id}
                 className={`flex items-center gap-3 rounded-lg border p-3 transition-all ${task.completed ? 'opacity-50 border-border bg-muted/20' : 'border-border bg-card hover:border-primary/30'}`}
               >
-                <button onClick={() => toggleTask(task.id)} className="shrink-0">
+                <button disabled={generating} aria-pressed={task.completed} aria-label={'Complete '+task.title} onClick={() => toggleTask(task.id)} className="shrink-0">
                   {task.completed ? (
                     <CheckCircle2 className="h-5 w-5 text-green-500" />
                   ) : (
@@ -319,7 +327,7 @@ export function PlannerClient({ subjects }: { subjects: SubjectInfo[] }) {
                   </div>
                 </div>
                 <button
-                  onClick={() => deleteTask(task.id)}
+                  disabled={generating} aria-label={'Delete '+task.title} onClick={() => deleteTask(task.id)}
                   className="text-muted-foreground hover:text-destructive transition-colors shrink-0"
                 >
                   <Trash2 className="h-4 w-4" />

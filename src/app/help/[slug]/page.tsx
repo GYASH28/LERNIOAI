@@ -8,13 +8,20 @@ import { Footer } from '@/components/layout/footer'
 export const dynamic = 'force-dynamic'
 
 const ARTICLES: Record<string, { title: string; content: string[] }> = {
+  materials: {
+    title: 'Study materials and videos',
+    content: [
+      'Open Materials to search for a subject code or lesson title. Filter by semester or format. PDF downloads work independently of interactive lessons.',
+      'Choose a lesson and switch between Read, Slides, Revise and Videos. Use the arrow keys on the tabs. Focus hides the outline, and Text enlarges reading content.',
+      'Videos shows a reviewed match when one is available. You can also paste a direct YouTube video link. Personal videos are unreviewed and disappear when you leave the tab.',
+    ],
+  },
   learn: {
     title: 'How to use the Learn section',
     content: [
-      'The Learn section is the heart of Lernio AI. It shows your exact curriculum for your programme (Computer Engineering or Computer Engineering & IoT) and semester.',
-      'To start learning: 1) Click "Learn" in the sidebar. 2) You\'ll see your current semester with all applicable subjects. 3) Click any subject to see curated YouTube lecture playlists. 4) Click "Open Lesson" to access the full lesson studio with video player, notes, and study tools.',
-      'Each subject has a primary lecture playlist (closest match to your CWIT R23 syllabus) and alternate playlists for different explanations. Watch the primary playlist first, then use alternates if a topic is unclear.',
-      'For programming subjects (C, C++, Python, Java, Web Design), don\'t just watch — type out every code example yourself. For practical subjects (Linux, Workshop, Electronics), repeat each step on your own machine.',
+      'Open Learn to see your semester. Select a subject for its outcomes, units and study resources.',
+      'Use the lesson outline to open a topic. Subject video references may cover a broader syllabus. Compare them with the objectives for your lesson.',
+      'Try programming examples in the Coding Lab, then test yourself in Practice.',
     ],
   },
   profile: {
@@ -29,7 +36,7 @@ const ARTICLES: Record<string, { title: string; content: string[] }> = {
     title: 'How to ask LEO questions',
     content: [
       'LEO is your AI tutor, powered by Groq. It can answer questions about any topic in your syllabus.',
-      'To use LEO: 1) Click "AI Tutor" in the sidebar. 2) Type your question in natural language (English or Hinglish). 3) LEO will respond with a grounded answer, citing approved lesson content.',
+      'To use LEO: 1) Click "AI Tutor" in the navigation. 2) Type your question in natural language (English or Hinglish). 3) LEO will respond with a grounded answer, citing approved lesson content.',
       'LEO works best when you ask specific questions about topics in your curriculum. Instead of "explain data structures", try "explain how a linked list differs from an array with an example".',
       'LEO is context-aware — if you open a lesson first and then click "Ask LEO", the tutor will scope its answers to that lesson\'s content.',
     ],

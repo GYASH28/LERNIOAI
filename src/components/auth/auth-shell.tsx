@@ -1,10 +1,11 @@
 'use client'
 
+import { Circuit } from '@/components/marketing/hero'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { ArrowLeft, BookOpenCheck, Building2, GraduationCap, ShieldCheck } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { LernioBrandLockup, LernioLogoTile } from '@/components/brand/lernio-logo'
+import { LernioBrandLockup } from '@/components/brand/lernio-logo'
 
 /**
  * Shared auth surface classes.
@@ -29,12 +30,6 @@ export const authPrimaryButtonClass =
 export const authSecondaryButtonClass =
   'min-h-11 rounded-lg border border-input bg-background px-4 text-sm font-semibold text-foreground shadow-none transition hover:bg-muted focus-visible:ring-primary/15'
 
-const authHighlights = [
-  [BookOpenCheck, 'Structured subject workspace'],
-  [Building2, 'Department and semester profiles'],
-  [ShieldCheck, 'Secure credentials, sessions, and role access'],
-] as const
-
 export function GoogleMark() {
   return (
     <svg className="h-5 w-5" aria-hidden="true" focusable="false" viewBox="0 0 48 48">
@@ -58,87 +53,8 @@ export function GoogleMark() {
   )
 }
 
-function BrandMark() {
-  return <LernioLogoTile size="md" />
-}
-
 function BrandLockup() {
   return <LernioBrandLockup href="/" size="md" />
-}
-
-function WorkspacePreview() {
-  const rows = [
-    ['Readiness', '74%', 'exam signal'],
-    ['Revision', '12', 'cards due'],
-    ['Focus', '86m', 'today'],
-  ] as const
-
-  return (
-    <div className="mt-auto w-full max-w-md">
-      <div
-        className="rounded-lg border p-4 shadow-sm"
-        style={{
-          backgroundColor: 'rgb(30 41 59)',
-          borderColor: 'rgb(51 65 85)',
-          color: 'rgb(248 250 252)',
-        }}
-      >
-        <div className="mb-4 flex items-center justify-between">
-          <div>
-            <p
-              className="text-xs font-semibold uppercase tracking-[0.14em]"
-              style={{ color: 'rgb(148 163 184)' }}
-            >
-              Today
-            </p>
-            <p className="mt-1 text-lg font-bold" style={{ color: 'rgb(248 250 252)' }}>
-              Student command center
-            </p>
-          </div>
-          <span
-            className="grid h-10 w-10 place-items-center rounded-lg ring-1"
-            style={{
-              backgroundColor: 'rgba(6, 182, 212, 0.1)',
-              color: 'rgb(6, 182, 212)',
-              borderColor: 'rgb(51 65 85)',
-            }}
-          >
-            <GraduationCap className="h-5 w-5" />
-          </span>
-        </div>
-        <div className="grid gap-2">
-          {rows.map(([label, value, hint]) => (
-            <div
-              key={label}
-              className="grid grid-cols-[1fr_auto] items-center gap-3 rounded-lg border px-3 py-2"
-              style={{
-                backgroundColor: 'rgba(51, 65, 85, 0.4)',
-                borderColor: 'rgb(51 65 85)',
-              }}
-            >
-              <div>
-                <p className="text-sm font-semibold" style={{ color: 'rgb(248 250 252)' }}>
-                  {label}
-                </p>
-                <p className="text-xs" style={{ color: 'rgb(148 163 184)' }}>
-                  {hint}
-                </p>
-              </div>
-              <p
-                className="font-mono text-lg font-bold tabular-nums"
-                style={{ color: 'rgb(248 250 252)' }}
-              >
-                {value}
-              </p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-3 text-xs" style={{ color: 'rgb(148 163 184)' }}>
-          Demo preview — not your account
-        </p>
-      </div>
-    </div>
-  )
 }
 
 export function AuthShell({
@@ -160,58 +76,13 @@ export function AuthShell({
 }) {
   return (
     <main className="min-h-dvh bg-background text-foreground">
-      <div className="grid min-h-dvh xl:grid-cols-[minmax(0,0.92fr)_minmax(380px,560px)]">
-        {/* Left brand panel — uses semantic tokens, no hardcoded green/gold */}
-        <aside className="relative hidden overflow-hidden border-r border-border bg-muted/40 p-6 xl:flex xl:flex-col 2xl:p-8">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 opacity-90"
-            style={{
-              background:
-                'radial-gradient(circle at 20% 15%, color-mix(in oklch, var(--brand) 18%, transparent), transparent 28%), radial-gradient(circle at 84% 20%, color-mix(in oklch, var(--secondary-action) 16%, transparent), transparent 30%), linear-gradient(145deg, var(--surface-2) 0%, var(--surface-3) 55%, var(--surface-2) 100%)',
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 opacity-[0.06]"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, var(--text-default) 1px, transparent 1px), linear-gradient(to bottom, var(--text-default) 1px, transparent 1px)',
-              backgroundSize: '44px 44px',
-            }}
-          />
-          <div className="relative z-10 flex items-center gap-3">
-            <BrandMark />
-            <div>
-              <p className="text-lg font-extrabold leading-none text-foreground">
-                Lernio
-              </p>
-              <p className="mt-1 text-xs font-semibold text-muted-foreground">
-                Diploma learning OS
-              </p>
-            </div>
+      <div className="grid min-h-dvh xl:grid-cols-2">
+        <aside className="hidden xl:flex flex-col justify-center items-center gap-8 border-r border-border bg-muted/40 p-12">
+          <div className="w-full max-w-lg">
+            <p className="folio">Lernio / Digital logic</p>
+            <h2 className="my-6 text-4xl">Can you switch the output off?</h2>
+            <Circuit />
           </div>
-
-          <div className="relative z-10 my-10 max-w-xl 2xl:my-14">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
-              CWIT ready
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold leading-[1.08] tracking-tight text-foreground 2xl:text-5xl">
-              One account for study, revision, exams, and role access.
-            </h2>
-            <div className="mt-6 grid gap-3 text-sm text-muted-foreground 2xl:mt-8">
-              {authHighlights.map(([Icon, text]) => (
-                <div key={text} className="flex items-center gap-3">
-                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary/10 text-primary ring-1 ring-border">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <span className="font-semibold text-foreground">{text}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <WorkspacePreview />
         </aside>
 
         {/* Right form panel */}

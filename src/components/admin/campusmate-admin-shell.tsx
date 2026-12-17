@@ -258,7 +258,7 @@ export function CampusmateAdminShell({ children, user }: AdminShellProps) {
           </div>
         </header>
 
-        <main>{children}</main>
+        <main className="operations">{children}</main>
       </div>
     </div>
   )

@@ -13,6 +13,7 @@ const HELP_CATEGORIES: { title: string; icon: LucideIcon; articles: { title: str
     title: 'Getting Started',
     icon: BookOpen,
     articles: [
+      { title: 'Study materials and videos', href: '/help/materials', description: 'Find lessons, switch formats and use a personal video.' },
       { title: 'How to use the Learn section', href: '/help/learn', description: 'Browse your curriculum, watch lectures, and track progress.' },
       { title: 'Complete your profile', href: '/help/profile', description: 'Set your programme, semester, and exam date for personalised recommendations.' },
       { title: 'Understanding the dashboard', href: '/help/dashboard', description: 'Learn what each widget shows and how to use it.' },

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import Link from 'next/link'
 import {
   BookOpen,
@@ -27,7 +28,6 @@ import {
   ChevronRight,
   ChevronLeft,
   Search,
-  X,
   Bookmark,
   BookmarkCheck,
   Printer,
@@ -436,8 +436,8 @@ export function PresentationDeck({
   const [direction, setDirection] = useState(1) // 1 = forward, -1 = backward
   const [showOverview, setShowOverview] = useState(false)
   const [bookmarked, setBookmarked] = useState(false)
-  const wheelLockRef = useRef(false)
-  const touchStartY = useRef(0)
+  const [filter, setFilter] = useState('')
+  const touch = useRef({x:0,y:0})
   const containerRef = useRef<HTMLDivElement>(null)
 
   const goTo = useCallback((index: number, dir: number = 1) => {
@@ -463,6 +463,7 @@ export function PresentationDeck({
     const handler = (e: KeyboardEvent) => {
       // Don't intercept when typing in inputs
       const target = e.target as HTMLElement
+      if (showOverview || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || target.closest('[role="tab"],button,a,select')) return
       if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable) return
 
       if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
@@ -477,73 +478,29 @@ export function PresentationDeck({
       } else if (e.key === 'End') {
         e.preventDefault()
         goTo(slides.length - 1, 1)
-      } else if (e.key === 'Escape' && showOverview) {
-        setShowOverview(false)
+
       }
     }
     window.addEventListener('keydown', handler)
     return () => window.removeEventListener('keydown', handler)
   }, [next, prev, goTo, slides.length, showOverview])
 
-  // Wheel navigation (debounced)
-  useEffect(() => {
-    const handler = (e: WheelEvent) => {
-      if (wheelLockRef.current) return
-      // Don't intercept if scrolling inside a scrollable element
-      const target = e.target as HTMLElement
-      if (target.closest('.slide-scrollable')) return
-
-      if (Math.abs(e.deltaY) < 30) return
-      wheelLockRef.current = true
-      if (e.deltaY > 0) {
-        next()
-      } else {
-        prev()
-      }
-      setTimeout(() => { wheelLockRef.current = false }, 800)
-    }
-    const container = containerRef.current
-    if (!container) return
-    container.addEventListener('wheel', handler, { passive: true })
-    return () => container.removeEventListener('wheel', handler)
-  }, [next, prev])
-
-  // Touch / swipe navigation
-  useEffect(() => {
-    const container = containerRef.current
-    if (!container) return
-
-    const handleTouchStart = (e: TouchEvent) => {
-      touchStartY.current = e.touches[0]?.clientY ?? 0
-    }
-    const handleTouchEnd = (e: TouchEvent) => {
-      const endY = e.changedTouches[0]?.clientY ?? 0
-      const diff = touchStartY.current - endY
-      if (Math.abs(diff) > 50) {
-        if (diff > 0) next()
-        else prev()
-      }
-    }
-    container.addEventListener('touchstart', handleTouchStart, { passive: true })
-    container.addEventListener('touchend', handleTouchEnd, { passive: true })
-    return () => {
-      container.removeEventListener('touchstart', handleTouchStart)
-      container.removeEventListener('touchend', handleTouchEnd)
-    }
-  }, [next, prev])
-
+  // Only an intentional horizontal swipe changes slides. Vertical scrolling
+  // must stay available for long explanations and code examples.
   // Bookmark
   useEffect(() => {
     const key = `lernio:materials:bookmark:${subject.subjectCode}:${lesson.slug}`
-    setBookmarked(typeof window !== 'undefined' && localStorage.getItem(key) === '1')
+    try { setBookmarked(localStorage.getItem(key) === '1') } catch { /* optional storage */ }
   }, [subject.subjectCode, lesson.slug])
 
   const toggleBookmark = () => {
     const key = `lernio:materials:bookmark:${subject.subjectCode}:${lesson.slug}`
     const nextVal = !bookmarked
     setBookmarked(nextVal)
-    if (nextVal) localStorage.setItem(key, '1')
-    else localStorage.removeItem(key)
+    try {
+      if (nextVal) localStorage.setItem(key, '1')
+      else localStorage.removeItem(key)
+    } catch { /* session only */ }
   }
 
   const progress = ((current + 1) / slides.length) * 100
@@ -566,13 +523,13 @@ export function PresentationDeck({
           </button>
         </div>
         <div className="deck-topbar__center">
-          <span className="deck-counter">
+          <span className="deck-counter" aria-live="polite">
             {current + 1} <span className="deck-counter__total">/ {slides.length}</span>
           </span>
           <span className="deck-current-title hidden md:inline">{currentSlide.title}</span>
         </div>
         <div className="deck-topbar__right">
-          <button onClick={toggleBookmark} className="deck-btn" type="button" aria-label="Bookmark">
+          <button onClick={toggleBookmark} className="deck-btn" type="button" aria-pressed={bookmarked} aria-label="Bookmark">
             {bookmarked ? <BookmarkCheck className="h-3.5 w-3.5 text-primary" /> : <Bookmark className="h-3.5 w-3.5" />}
           </button>
           <button onClick={() => window.print()} className="deck-btn" type="button" aria-label="Print">
@@ -594,7 +551,14 @@ export function PresentationDeck({
       </div>
 
       {/* ─── Slide viewport ─── */}
-      <div className="slide-viewport">
+      <div className="slide-viewport" tabIndex={0} aria-label="Current slide" role="region"
+        onTouchStart={e=>{touch.current={x:e.touches[0].clientX,y:e.touches[0].clientY}}}
+        onTouchEnd={e=>{
+          if ((e.target as HTMLElement).closest('pre,table,input,button,textarea')) return
+          const dx=e.changedTouches[0].clientX-touch.current.x
+          const dy=e.changedTouches[0].clientY-touch.current.y
+          if (Math.abs(dx)>Math.max(60,Math.abs(dy)*2)) { if(dx<0) next(); else prev() }
+        }}>
         <div
           key={currentSlide.id}
           className={`slide slide--${currentSlide.type}`}
@@ -638,7 +602,7 @@ export function PresentationDeck({
             className={`deck-dot ${i === current ? 'deck-dot--active' : ''}`}
             type="button"
             aria-label={`Go to slide ${i + 1}: ${slide.title}`}
-            title={slide.title}
+            aria-current={current===i?"step":undefined} title={slide.title}
           >
             <span className="deck-dot__icon"><slide.icon className="h-3 w-3" /></span>
           </button>
@@ -646,17 +610,13 @@ export function PresentationDeck({
       </div>
 
       {/* ─── Overview modal ─── */}
-      {showOverview && (
-        <div className="deck-overview no-print" onClick={() => setShowOverview(false)}>
-          <div className="deck-overview__panel" onClick={(e) => e.stopPropagation()}>
-            <div className="deck-overview__header">
-              <h3 className="deck-overview__title">All Slides</h3>
-              <button onClick={() => setShowOverview(false)} className="deck-btn" type="button">
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+      <Dialog open={showOverview} onOpenChange={open=>{setShowOverview(open);setFilter('')}}>
+        <DialogContent className="max-h-[85dvh] overflow-auto" aria-describedby={undefined}>
+          <DialogTitle>All slides</DialogTitle>
+          <input type="search" className="border p-3" aria-label="Search slides" placeholder="Find a slide" value={filter} onChange={e=>setFilter(e.target.value)}/>
+          {!slides.some(s=>s.title.toLowerCase().includes(filter.toLowerCase())) && <p>No matching slides.</p>}
             <div className="deck-overview__grid">
-              {slides.map((slide, i) => (
+              {slides.map((slide, i) => slide.title.toLowerCase().includes(filter.toLowerCase()) && (
                 <button
                   key={slide.id}
                   onClick={() => { goTo(i, i > current ? 1 : -1); setShowOverview(false) }}
@@ -669,14 +629,13 @@ export function PresentationDeck({
                 </button>
               ))}
             </div>
-          </div>
-        </div>
-      )}
+        </DialogContent>
+      </Dialog>
 
       {/* ─── Keyboard hint (first slide only) ─── */}
       {current === 0 && (
         <div className="deck-hint no-print">
-          <kbd>←</kbd> <kbd>→</kbd> or scroll / swipe to navigate
+          <kbd>←</kbd> <kbd>→</kbd> or swipe sideways to navigate
         </div>
       )}
     </div>

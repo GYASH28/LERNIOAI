@@ -76,12 +76,12 @@ export default async function LandingPage() {
 
       <main className="flex-1">
         <Hero isAuthenticated={isAuthenticated} />
-        <AcademicIntelligenceOS />
         <LearningPath />
         <LearningModesDemo />
         <TutorDemo />
         <ExamRevisionDemo />
         <LabsSection />
+        <AcademicIntelligenceOS />
         <CampusSection />
         <RolesSection />
         <TrustSection />

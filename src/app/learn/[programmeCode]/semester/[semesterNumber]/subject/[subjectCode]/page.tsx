@@ -1,3 +1,4 @@
+import { guideFor } from '@/lib/curriculum/guides'
 import Link from 'next/link'
 export const dynamic = 'force-dynamic'
 
@@ -51,6 +52,7 @@ export default async function SubjectLearningPage({
   // If we have rich notes for this subject, use them to drive the unit map
   // (real lesson titles + slugs) instead of the synthetic enhanced-manifest
   // lessons. Falls back to the synthetic units if no notes exist.
+  const pdfUrl = guideFor(subjectCodeResolved)
   const subjectNotes = getSubjectNotes(subjectCodeResolved)
 
   const primaryVideos = subject.resources.filter((r) => r.role === 'primary_video')
@@ -85,7 +87,7 @@ export default async function SubjectLearningPage({
             </div>
             <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:min-w-[320px]">
               <Metric icon={BookOpen} label="Credits" value={subject.credits} />
-              <Metric icon={Layers} label="Units" value={subject.units.length} />
+              <Metric icon={Layers} label="Units" value={subjectNotes?.units.length ?? subject.units.length} />
               <Metric icon={Video} label="Videos" value={subject.resources.length} />
             </div>
           </div>
@@ -93,6 +95,11 @@ export default async function SubjectLearningPage({
       </section>
 
       <div className="mx-auto max-w-6xl px-5 py-6 sm:px-6 lg:px-8 space-y-8">
+        {subjectNotes && <div className="flex flex-wrap gap-4 items-center">
+          <Link className="start-study" href={'/materials?subject='+subjectCodeResolved}>Open {totalLessons} lessons</Link>
+          <Link className="text-primary underline" href={'/practice?subject='+subjectCodeResolved}>Practise this subject</Link>
+          <a className="text-primary underline" href="#lectures">Video resources</a>
+        </div>}
         {/* ─── Course Outcomes ─── */}
         <section>
           <div className="mb-4 flex items-center gap-2">
@@ -111,15 +118,7 @@ export default async function SubjectLearningPage({
 
         {/* ─── Download Notes PDF ─── */}
         {(() => {
-          // Compute PDF URL dynamically — matches the Python script's naming
-          const safeName = subject.name
-            .toLowerCase()
-            .replace(/&/g, 'and')
-            .replace(/\//g, '-')
-            .replace(/[^a-z0-9-]/g, '-')
-            .replace(/-+/g, '-')
-            .replace(/^-+|-+$/g, '')
-          const pdfUrl = `/lesson-notes/${subjectCodeResolved.toLowerCase()}-${safeName}.pdf`
+          if (!pdfUrl) return null
           return (
             <section>
               <a
@@ -227,6 +226,7 @@ export default async function SubjectLearningPage({
         {(() => {
           const notes = getSubjectNotes(subjectCodeResolved)
           if (notes) return <QuickRevisionHub notes={notes} />
+          if (!pdfUrl) return null
           // No V3 notes yet — show a friendly "coming soon" card with PDF link
           return (
             <section>
@@ -241,8 +241,7 @@ export default async function SubjectLearningPage({
                   Concise revision material is available with formulas, key concepts, viva &amp; interview questions, and PYQs.
                 </p>
                 {(() => {
-                  const safeName = subject.name.toLowerCase().replace(/&/g, 'and').replace(/\//g, '-').replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').replace(/^-+|-+$/g, '')
-                  const pdfUrl = `/lesson-notes/${subjectCodeResolved.toLowerCase()}-${safeName}.pdf`
+                  if (!pdfUrl) return null
                   return (
                     <a
                       href={pdfUrl}
@@ -259,13 +258,16 @@ export default async function SubjectLearningPage({
           )
         })()}
 
-        {/* ─── Primary Video Lectures ─── */}
+        <div id="lectures" className="scroll-mt-24">
+          <p className="folio">Video resources</p>
+          <p className="mt-2 text-sm text-muted-foreground">External subject references. Check the Videos tab in each lesson for curriculum-reviewed matches.</p>
+        </div>
         {primaryVideos.length > 0 && (
           <section>
             <div className="mb-4 flex items-center gap-2">
               <PlayCircle className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h2 className="text-lg font-semibold">Primary Lecture{primaryVideos.length > 1 ? 's' : ''}</h2>
-              <span className="hidden text-xs text-muted-foreground sm:inline">Start here</span>
+              <h2 className="text-lg font-semibold">Subject playlists and videos</h2>
+              <span className="hidden text-xs text-muted-foreground sm:inline">Subject level</span>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               {primaryVideos.map((resource, i) => (
@@ -288,7 +290,7 @@ export default async function SubjectLearningPage({
           <section>
             <div className="mb-4 flex items-center gap-2">
               <Video className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
-              <h2 className="text-lg font-semibold">Alternate Lectures</h2>
+              <h2 className="text-lg font-semibold">More explanations</h2>
               <span className="hidden text-xs text-muted-foreground sm:inline">For deeper understanding</span>
             </div>
             <div className="grid gap-4 md:grid-cols-2">

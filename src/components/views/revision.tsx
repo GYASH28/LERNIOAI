@@ -63,8 +63,16 @@ export function RevisionView() {
   const [mode, setMode] = useState<'classic' | 'flashcards'>('classic')
   const { pushMascotToast } = useAppStore()
 
-  const load = () => {
-    fetch('/api/revision/due').then(r => r.json()).then(d => setData(d.data))
+  const [failure,setFailure] = useState('')
+  const [saving,setSaving] = useState(false)
+  const load = async () => {
+    try {
+      const result = await fetch('/api/revision/due')
+      const payload = await result.json()
+      if (!result.ok || !payload.data) throw new Error()
+      setFailure('')
+      setData(payload.data)
+    } catch { setFailure('Could not load your revision schedule.') }
   }
   useEffect(() => { load() }, [])
 
@@ -75,15 +83,22 @@ export function RevisionView() {
   }
 
   const rate = async (quality: number) => {
-    if (!session) return
+    if (!session || saving) return
+    setSaving(true)
+    setFailure('')
     const item = session.items[session.idx]
-    await fetch('/api/revision/due', {
+    const response = await fetch('/api/revision/due', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ scheduleId: item.id, quality, topicId: item.topicId }),
-    })
+    }).catch(()=>null)
+    setSaving(false)
+    if (!response?.ok) {
+      setFailure('Could not confirm your rating. Check your connection and try again.')
+      return
+    }
     if (session.idx + 1 >= session.items.length) {
-      pushMascotToast({ mascot: 'leo', state: 'achievement', message: `Revision complete! You reviewed ${session.items.length} topics. +${session.items.length * 8} XP` })
+      pushMascotToast({ mascot: 'leo', state: 'achievement', message: `Revision complete! You reviewed ${session.items.length} topics.` })
       setSession(null)
       load()
     } else {
@@ -109,6 +124,7 @@ export function RevisionView() {
           <Badge variant="secondary">{session.idx + 1} of {session.items.length}</Badge>
           <Button variant="ghost" size="sm" onClick={() => { setSession(null); load() }}>Exit Session</Button>
         </div>
+        {failure && <p role="alert">{failure}</p>}
         <Progress value={((session.idx + 1) / session.items.length) * 100} className="h-1.5" />
 
         <Card>
@@ -171,7 +187,7 @@ export function RevisionView() {
                       { q: 4, label: 'Easy', desc: 'Knew it well', color: 'border-emerald-500 text-emerald-600 hover:bg-emerald-500/10' },
                       { q: 5, label: 'Perfect', desc: 'Instant recall', color: 'border-green-500 text-green-600 hover:bg-green-500/10' },
                     ].map((r) => (
-                      <button key={r.q} onClick={() => rate(r.q)} className={cn('p-3 rounded-lg border-2 text-center transition-all', r.color)}>
+                      <button disabled={saving} key={r.q} onClick={() => rate(r.q)} className={cn('p-3 rounded-lg border-2 text-center transition-all', r.color)}>
                         <p className="font-medium text-sm">{r.label}</p>
                         <p className="text-meta opacity-70">{r.desc}</p>
                       </button>
@@ -191,16 +207,11 @@ export function RevisionView() {
 
   return (
     <div className="space-y-6">
-      {/* Header — premium hero */}
-      <div className="flex items-center gap-3 p-4 rounded-2xl bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent border border-amber-500/15 shadow-soft">
-        <div className="h-12 w-12 rounded-xl bg-card/60 backdrop-blur flex items-center justify-center shrink-0">
-          <Mascot mascot="leo" state="hinting" size={40} />
-        </div>
-        <div className="flex-1">
-          <h2 className="text-lg font-bold">
-            <span className="text-gradient-warm">Smart Revision</span>
-          </h2>
-          <p className="text-sm text-muted-foreground">Spaced repetition that adapts to your memory.</p>
+      <div className="desk flex items-center justify-between gap-3 p-6">
+        <div>
+          <p className="folio">Spaced repetition</p>
+          <h1 className="mt-2">Revision</h1>
+          <p className="mt-2 text-muted-foreground">Review due topics or practise with flashcards.</p>
         </div>
         <div className="hidden sm:block">
           <div className="text-right">
@@ -210,6 +221,7 @@ export function RevisionView() {
         </div>
       </div>
 
+      {failure && <p role="alert">{failure} <button className="underline" onClick={load}>Retry</button></p>}
       {/* Stats — premium tiles */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <StatTile icon={<Clock className="h-4 w-4" />} value={dueToday.length} label="Due Today" tint="amber" />
@@ -252,7 +264,7 @@ export function RevisionView() {
           </div>
         </CardHeader>
         <CardContent>
-          {dueToday.length > 0 ? (
+          {!data ? <p role="status">{failure || "Loading your schedule…"}</p> : dueToday.length > 0 ? (
             <div className="space-y-2">
               {dueToday.map((r) => <RevisionItem key={r.id} item={r} />)}
             </div>
@@ -262,7 +274,7 @@ export function RevisionView() {
               <p className="text-sm font-medium mt-3">
                 <span className="text-gradient">All caught up!</span>
               </p>
-              <p className="text-xs text-muted-foreground mt-1">No revisions due today. Great job staying on track.</p>
+              <p className="text-xs text-muted-foreground mt-1">No topics are due today. <Link href="/materials" className="text-primary underline">Review a lesson</Link></p>
             </div>
           )}
         </CardContent>

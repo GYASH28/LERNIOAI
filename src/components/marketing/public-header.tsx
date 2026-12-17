@@ -20,18 +20,15 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Product', href: '/#product' },
-  { label: 'Academic OS', href: '/#academic-os' },
+  { label: 'Try the lab', href: '/#product' },
   { label: 'How it works', href: '/#how-it-works' },
   { label: 'Subjects', href: '/#subjects' },
   { label: 'AI Tutor', href: '/#ai-tutor' },
-  { label: 'Exam preparation', href: '/#exam-revision' },
-  { label: 'For CWIT', href: '/#campus' },
   { label: 'FAQ', href: '/#faq' },
 ]
 
 const TABLET_NAV_ITEMS = NAV_ITEMS.filter((item) =>
-  ['Product', 'Academic OS', 'AI Tutor'].includes(item.label),
+  ['Try the lab', 'Subjects', 'AI Tutor'].includes(item.label),
 )
 
 export function PublicHeader({ isAuthenticated = false }: { isAuthenticated?: boolean }) {

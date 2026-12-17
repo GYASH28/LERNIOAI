@@ -356,7 +356,7 @@
   background: color-mix(in oklch, var(--surface-1) 92%, transparent);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-pill, 9999px);
+  border-radius: 10px;
   margin-bottom: 1rem;
 }
 .ai-toolbar__btn {
@@ -1018,7 +1018,7 @@ mark.search-hit {
 .materials-section__body { padding: 0.75rem; }
 
 /* ─── Materials — lesson link ─── */
-.materials-lesson {
+a.materials-lesson {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -1031,8 +1031,8 @@ mark.search-hit {
   transition: all 150ms var(--motion-standard, 200ms);
   margin-bottom: 0.375rem;
 }
-.materials-lesson:last-child { margin-bottom: 0; }
-.materials-lesson:hover {
+a.materials-lesson:last-child { margin-bottom: 0; }
+a.materials-lesson:hover {
   border-color: color-mix(in oklch, var(--brand) 30%, var(--border-subtle));
   background: color-mix(in oklch, var(--brand) 4%, var(--surface-1));
   transform: translateX(2px);
@@ -1170,7 +1170,7 @@ mark.search-hit {
    MATERIALS LESSON — Premium Digital Textbook
    ============================================================================= */
 
-.materials-lesson {
+article.materials-lesson {
   max-width: 100%;
   min-width: 0;
   padding-top: 0.5rem;
@@ -1179,7 +1179,7 @@ mark.search-hit {
 /* ─── Sticky TOC ─── */
 .materials-toc {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.375rem;
   padding: 0.625rem;
   margin-bottom: 2rem;

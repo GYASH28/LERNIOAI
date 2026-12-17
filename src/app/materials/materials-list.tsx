@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useEffect } from 'react'
+import { useSearchParams } from 'next/navigation'
 import {
   FileText,
   Download,
@@ -34,70 +34,29 @@ export interface MaterialSubject {
 }
 
 export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
-  const [search, setSearch] = useState('')
-  const [semesterFilter, setSemesterFilter] = useState<number | null>(null)
-  const [selectedSubject, setSelectedSubject] = useState<string | null>(null)
-  const [resourceFilter, setResourceFilter] = useState<'all' | 'notes' | 'pdf'>('all')
-
-  useEffect(() => {
-    const sync = () => {
-      const code = new URLSearchParams(window.location.search).get('subject')
-      setSelectedSubject(code && pdfs.some(p => p.code === code) ? code : null)
-    }
-    sync()
-    window.addEventListener('popstate', sync)
-    return () => window.removeEventListener('popstate', sync)
-  }, [pdfs])
-
-  function selectSubject(code: string | null) {
-    setSelectedSubject(code)
+  const params = useSearchParams()
+  const search = params.get('q') ?? ''
+  const semester = params.get('semester') ?? ''
+  const kind = params.get('kind') ?? ''
+  const selectedSubject = params.get('subject')
+  function update(key: string, value: string) {
     const url = new URL(window.location.href)
-    if (code) url.searchParams.set('subject', code)
-    else url.searchParams.delete('subject')
-    window.history.pushState(null, '', url.pathname + url.search + url.hash)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (value) url.searchParams.set(key,value)
+    else url.searchParams.delete(key)
+    window.history.replaceState(null,'',url)
   }
-
-  const filtered = useMemo(() => {
-    let result = pdfs
-    if (search.trim()) {
-      const q = search.toLowerCase()
-      result = result.filter(p => p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q))
-    }
-    if (semesterFilter !== null) {
-      result = result.filter(p => p.semester === semesterFilter)
-    }
-    if (resourceFilter === 'notes') result = result.filter(p => p.lessons.length > 0)
-    if (resourceFilter === 'pdf') result = result.filter(p => Boolean(p.url))
-    return result
-  }, [pdfs, search, semesterFilter, resourceFilter])
-
-  const bySemester = useMemo(() => {
-    const groups: Record<number, MaterialSubject[]> = {}
-    filtered.forEach(p => {
-      if (!groups[p.semester]) groups[p.semester] = []
-      groups[p.semester].push(p)
-    })
-    return Object.entries(groups).sort(([a], [b]) => Number(a) - Number(b))
-  }, [filtered])
-
-  // ─── Subject detail view ──────────────────────────────────────────────────
-  if (selectedSubject) {
-    const subject = pdfs.find(p => p.code === selectedSubject)
-    if (!subject) {
-      return (
-        <div className="space-y-4">
-          <button
-            onClick={() => selectSubject(null)}
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to all subjects
-          </button>
-          <p className="text-sm text-muted-foreground">Subject not found.</p>
-        </div>
-      )
-    }
-
+  const query = search.trim().toLowerCase()
+  const filtered = pdfs.filter(p =>
+    (!semester || String(p.semester) === semester) &&
+    (kind !== 'notes' || p.lessons.length > 0) &&
+    (kind !== 'pdf' || p.url) &&
+    ([p.name, p.code].some(v => v.toLowerCase().includes(query)) ||
+      p.lessons.some(l => l.title.toLowerCase().includes(query)))
+  )
+  const back = new URLSearchParams(params)
+  back.delete('subject')
+  const subject = pdfs.find(p => p.code === selectedSubject)
+  if (subject) {
     const lessonCount = subject.lessons.length
     const hasDetailedNotes = lessonCount > 0
     const byUnit = subject.lessons.reduce<Record<number, { title: string; lessons: MaterialLessonLink[] }>>(
@@ -111,12 +70,12 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
     return (
       <div className="materials-detail">
         {/* Back link */}
-        <button
-          onClick={() => selectSubject(null)}
+        <Link
+          href={back.size ? '/materials?' + back.toString() : '/materials'}
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="h-4 w-4" /> Back to all subjects
-        </button>
+        </Link>
 
         {/* Hero header */}
         <div className="materials-detail__hero">
@@ -125,7 +84,7 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
               <BookOpen className="h-6 w-6" />
             </div>
             <div className="min-w-0">
-              <h2 className="materials-detail__title">{subject.name}</h2>
+              <h1 className="materials-detail__title">{subject.name}</h1>
               <div className="materials-detail__meta">
                 <span className="materials-detail__meta-item">
                   <FileText className="h-3 w-3" />
@@ -178,11 +137,11 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
                   {group.lessons.map((lesson, index) => (
                     <Link key={lesson.slug}
                       href={`/materials/lesson/${subject.code}/${lesson.slug}`}
-                      className="materials-lesson rounded-lg border border-transparent transition hover:border-primary/20 hover:bg-primary/5">
+                      prefetch={false} className="materials-lesson rounded-lg border border-transparent transition hover:border-primary/20 hover:bg-primary/5">
                       <span className="materials-lesson__number">{index + 1}</span>
                       <div className="materials-lesson__info">
                         <p className="materials-lesson__title">{lesson.title}</p>
-                        <p className="materials-lesson__hint">Read · Slides · Revision · Video discovery</p>
+                        <p className="materials-lesson__hint">Read · Slides · Revise · Videos</p>
                       </div>
                       <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
                     </Link>
@@ -193,8 +152,7 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
               <div className="rounded-xl border border-dashed border-border bg-muted/30 p-5">
                 <p className="text-sm font-semibold text-foreground">PDF study guide available</p>
                 <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                  This resource does not have a structured interactive lesson deck yet, so Lernio
-                  will not send you to a broken lesson route. Use the verified PDF below.
+                  Open the guide below to study this subject offline.
                 </p>
               </div>
             )}
@@ -271,104 +229,47 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
     )
   }
 
-  // ─── Subject list view ────────────────────────────────────────────────────
   return (
-    <div className="space-y-4">
-      {/* Search + filter */}
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="relative flex-1 min-w-[200px]">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search subjects by name or code..."
-            className="w-full rounded-lg border border-border bg-card py-2.5 pl-10 pr-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors"
-          />
-        </div>
-        <select
-          value={semesterFilter ?? ''}
-          onChange={(e) => setSemesterFilter(e.target.value ? Number(e.target.value) : null)}
-          className="rounded-lg border border-border bg-card px-3 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
-        >
+    <section aria-label="Study library">
+      <p className="folio">Library / CWIT R23</p>
+      <h1 className="mt-2 mb-6">Study materials</h1>
+      <div className="library-tools">
+        <label className="relative">
+          <Search size={18} className="absolute left-3 top-4 text-muted-foreground"/>
+          <input type="search" aria-label="Search subjects and lessons" placeholder="Subject, code or lesson" value={search} onChange={e=>update('q',e.target.value)}/>
+        </label>
+        <select aria-label="Semester" value={semester} onChange={e=>update('semester',e.target.value)}>
           <option value="">All semesters</option>
-          {[1, 2, 3, 4, 5, 6].map(s => <option key={s} value={s}>Semester {s}</option>)}
+          {Array.from(new Set(pdfs.map(p=>p.semester))).map(n=><option key={n} value={n}>Semester {n}</option>)}
+        </select>
+        <select aria-label="Format" value={kind} onChange={e=>update('kind',e.target.value)}>
+          <option value="">All formats</option><option value="notes">Interactive notes</option><option value="pdf">PDF guides</option>
         </select>
       </div>
-
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Resource type">
-        {([
-          ['all', 'All resources'],
-          ['notes', 'Interactive lessons'],
-          ['pdf', 'PDF guides'],
-        ] as const).map(([value, label]) => (
-          <button key={value} type="button" aria-pressed={resourceFilter === value}
-            onClick={() => setResourceFilter(value)}
-            className={`min-h-10 rounded-full border px-4 text-xs font-semibold transition-colors ${
-              resourceFilter === value
-                ? 'border-primary bg-primary text-primary-foreground'
-                : 'border-border bg-card hover:border-primary/40 hover:bg-muted'
-            }`}>
-            {label}
-          </button>
-        ))}
+      <div className="my-6 flex items-center justify-between gap-2">
+        <p role="status">{filtered.length} {filtered.length===1?'subject':'subjects'}</p>
+        {(search || semester || kind) && <Link href="/materials" className="text-primary underline">Clear filters</Link>}
       </div>
-
-      {/* Result count */}
-      <p aria-live="polite" className="text-xs text-muted-foreground">
-        Showing <span className="font-semibold text-foreground">{filtered.length}</span> of {pdfs.length} subjects
-      </p>
-
-      {/* Subject cards grouped by semester */}
-      {bySemester.length === 0 ? (
-        <div className="notes-empty">
-          <div className="notes-empty__icon">
-            <BookOpen className="h-7 w-7" />
-          </div>
-          <p className="notes-empty__title">No subjects found</p>
-          <p className="notes-empty__desc">Try a different search or filter.</p>
-        </div>
-      ) : (
-        bySemester.map(([sem, subjects]) => (
-          <div key={sem}>
-            <div className="mb-2 flex items-center gap-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-xs font-bold text-primary">
-                {sem}
-              </span>
-              <h3 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                Semester {sem}
-              </h3>
-              <span className="text-xs text-muted-foreground">· {subjects.length} subjects</span>
+      {!filtered.length && <p>Try a shorter keyword or clear the semester and format filters.</p>}
+      {Array.from(new Set(filtered.map(p=>p.semester))).map(n=>
+        <section key={n} className="mb-9">
+          <h2 className="folio border-b py-3">Semester {n}</h2>
+          {filtered.filter(p=>p.semester===n).map(p=>{
+            const target = new URLSearchParams(params)
+            target.set('subject',p.code)
+            return <div key={p.code} className="library-row">
+              <Link className="subject-line" href={'/materials?'+target.toString()} prefetch={false}>
+                <span className="font-mono text-xs text-muted-foreground">{p.code}</span>
+                <strong>{p.name}</strong>
+                <span className="text-sm text-muted-foreground">{p.lessons.length ? p.lessons.length+' lessons':'Guide only'}</span>
+                <ChevronRight size={18}/>
+              </Link>
+              {p.url && <a className="pdf-link" href={p.url} download aria-label={'Download '+p.name+' PDF'}><Download size={16}/> PDF</a>}
+              {query && p.lessons.filter(l=>l.title.toLowerCase().includes(query)).map(l=>
+                <Link key={l.slug} className="block py-3 text-sm text-primary underline" href={'/materials/lesson/'+p.code+'/'+l.slug} prefetch={false}>Unit {l.unitNumber} · {l.title}</Link>)}
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {subjects.map((pdf) => (
-                <button
-                  key={pdf.code}
-                  onClick={() => selectSubject(pdf.code)}
-                  className="subject-card min-h-[110px] rounded-2xl border border-border/80 bg-card p-4 text-left transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md sm:p-5"
-                  type="button"
-                >
-                  <div className="subject-card__icon">
-                    <BookOpen className="h-5 w-5" />
-                  </div>
-                  <div className="subject-card__info">
-                    <p className="subject-card__name">{pdf.name}</p>
-                    <div className="subject-card__meta">
-                      <span>{pdf.code}</span>
-                      <span>·</span>
-                      <span>{pdf.credits} credits</span>
-                      {pdf.lessons.length > 0 && (
-                        <span className="subject-card__badge">{pdf.lessons.length} lessons</span>
-                      )}
-                    </div>
-                  </div>
-                  <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
-                </button>
-              ))}
-            </div>
-          </div>
-        ))
-      )}
-    </div>
+          })}
+        </section>)}
+    </section>
   )
 }

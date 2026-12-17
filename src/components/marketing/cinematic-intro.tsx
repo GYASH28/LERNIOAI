@@ -295,19 +295,6 @@ function drawFrame(
   }
 }
 
-function safeHasSeen() {
-  // sessionStorage resets in each tab; that made regular visitors repeatedly
-  // sit behind a full-screen dark canvas. Prefer durable, optional storage.
-  try {
-    if (window.localStorage.getItem(LANDING_INTRO_STORAGE_KEY) === 'complete') return true
-  } catch { /* private browsing may disable localStorage */ }
-  try {
-    return window.sessionStorage.getItem(LANDING_INTRO_STORAGE_KEY) === 'complete'
-  } catch {
-    return false
-  }
-}
-
 function safeMarkSeen() {
   try {
     window.localStorage.setItem(LANDING_INTRO_STORAGE_KEY, 'complete')
@@ -367,11 +354,8 @@ export function CinematicIntro() {
       connection?: { saveData?: boolean; effectiveType?: string }
       deviceMemory?: number
     })
-    const replaying = runId > 0
-    const resolved = replaying
-      ? 'full'
-      : resolveLandingIntroMode({
-          hasSeenIntro: safeHasSeen(),
+    const resolved = resolveLandingIntroMode({
+          hasSeenIntro: runId === 0,
           prefersReducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
           motionPreference:
             document.documentElement.dataset.motion === 'none'
@@ -521,7 +505,7 @@ export function CinematicIntro() {
     return (
       <button type="button" className="cinematic-intro-replay" onClick={replay}>
         <RotateCcw className="h-4 w-4" aria-hidden="true" />
-        Replay intro
+        <span className="sr-only sm:not-sr-only">Replay intro</span>
       </button>
     )
   }

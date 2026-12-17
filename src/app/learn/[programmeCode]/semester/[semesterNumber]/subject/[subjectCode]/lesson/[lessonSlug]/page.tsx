@@ -1,3 +1,4 @@
+import { guideFor } from '@/lib/curriculum/guides'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import {
@@ -267,7 +268,7 @@ export default async function LessonStudioPage({
               </h2>
               <p className="mb-3 text-xs text-muted-foreground">Not clicking with the primary video? Try a different explanation.</p>
               <div className="grid gap-2 sm:grid-cols-2">
-                {studio.resources.alternateVideos.map((video) => (
+                {studio.resources.alternateVideos.filter(v=>v.url).map((video) => (
                   <a
                     key={video.lessonResourceId}
                     href={video.url ?? '#'}
@@ -300,7 +301,7 @@ export default async function LessonStudioPage({
                 Lesson Materials
               </h2>
               <div className="grid gap-2 sm:grid-cols-2">
-                {[...studio.resources.notes, ...studio.resources.supporting].map((resource) => (
+                {[...studio.resources.notes, ...studio.resources.supporting].filter(r=>r.url).map((resource) => (
                   <a
                     key={resource.lessonResourceId}
                     href={resource.url ?? '#'}
@@ -421,14 +422,14 @@ export default async function LessonStudioPage({
                 <FileText className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
                 <p className="text-sm font-medium">Download the PDF summary</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Comprehensive study notes are available as a downloadable PDF for this subject. for this subject.
+                  {guideFor(studio.subject.code) ? 'A study guide is available for this subject.' : 'Browse related subjects in the study library.'}
                 </p>
-                {/* PDF fallback — link to the subject's PDF if it exists */}
                 {(() => {
-                  const pdfUrl = `/lesson-notes/${studio.subject.code.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${studio.subject.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.pdf`
+                  const pdfUrl = guideFor(studio.subject.code)
+                  if (!pdfUrl) return <Link className="text-primary underline" href="/materials">Browse materials</Link>
                   return (
                     <a
-                      href={`/lesson-notes/${studio.subject.code.toLowerCase()}-${studio.subject.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.pdf`}
+                      href={pdfUrl} download
                       className="mt-3 inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium hover:bg-accent/50"
                     >
                       <FileText className="h-3.5 w-3.5" /> Download PDF Summary
@@ -772,8 +773,8 @@ function ManifestLessonView({
     <main className="min-h-screen bg-background text-foreground">
       <RecentlyViewedTracker
         resourceType="lesson"
-        resourceId={subjectCode}
-        title={subject.name}
+        resourceId={subjectCode+':'+lessonSlug}
+        title={lessonMatch?.lesson.title ?? subject.name}
         href={`/learn/${programmeCode}/semester/${semesterNumber}/subject/${subjectCode}/lesson/${lessonSlug}`}
       />
       {/* Breadcrumbs */}
@@ -806,11 +807,12 @@ function ManifestLessonView({
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
           {/* Main content: video player */}
           <div className="space-y-6">
+            {lessonMatch && <Link className="start-study" href={'/materials/lesson/'+resolvedSubjectCode+'/'+lessonSlug+'?mode=videos'}>Open lesson video workspace</Link>}
             {primaryVideos.length > 0 && (
               <div>
                 <div className="mb-3 flex items-center gap-2">
                   <PlayCircle className="h-5 w-5 text-primary" aria-hidden="true" />
-                  <h2 className="text-lg font-semibold">Primary Lecture</h2>
+                  <h2 className="text-lg font-semibold">Subject reference · Unreviewed for this lesson</h2>
                 </div>
                 <YouTubePlayer
                   url={primaryVideos[0]!.url}
@@ -827,7 +829,7 @@ function ManifestLessonView({
               <div>
                 <div className="mb-3 flex items-center gap-2">
                   <Video className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
-                  <h2 className="text-lg font-semibold">Alternate Lectures</h2>
+                  <h2 className="text-lg font-semibold">Other subject references</h2>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {alternateVideos.map((resource, i) => (

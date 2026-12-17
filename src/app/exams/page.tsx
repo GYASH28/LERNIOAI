@@ -29,7 +29,7 @@ export default async function ExamsPage() {
   const subjects = getManifestSubjectsForSemester(programmeCode, semesterNumber)
   const subjectsWithQuizCount = subjects.map(s => {
     const notes = getSubjectNotes(s.code)
-    const quizCount = notes ? notes.units.reduce((sum, u) => sum + u.lessons.reduce((s2, l) => s2 + (l.practiceQuestions?.length ?? 0), 0), 0) : 0
+    const quizCount = new Set(notes?.units.flatMap(u=>u.lessons.flatMap(l=>l.practiceQuestions?.map(q=>q.question.trim()) ?? []))).size
     return { code: s.code, name: s.name, credits: s.credits, quizCount, coverageFocus: s.coverageFocus }
   })
 
@@ -38,7 +38,8 @@ export default async function ExamsPage() {
       <TopBar />
       <main className="flex-1 page-wipe">
         <div className="mx-auto max-w-5xl px-5 py-6 sm:px-6 lg:px-8">
-          <h1 className="text-2xl font-bold">Exams &amp; Practice Tests</h1>
+          <p className="folio mb-2">Semester {semesterNumber} / Timed practice</p>
+        <h1 className="text-2xl font-bold">Exams &amp; Practice Tests</h1>
           <p className="mt-1 text-sm text-muted-foreground">Test your knowledge with practice quizzes, chapter tests, and mock exams.</p>
           <div className="mt-6">
             <ExamsClient subjects={subjectsWithQuizCount} />

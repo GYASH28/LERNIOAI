@@ -1,110 +1,67 @@
-import type { CSSProperties } from 'react'
-import Link from 'next/link'
-import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Hero3DLoader, KnowledgeCorePoster } from './hero-3d'
+'use client'
 
-function revealStyle(index: number) {
-  return { '--hero-reveal-index': index } as CSSProperties
+import Link from 'next/link'
+import { useState } from 'react'
+import { ArrowRight, RotateCcw } from 'lucide-react'
+
+const gates = ['AND', 'OR', 'XOR'] as const
+const rules = ['Both inputs must be on.', 'At least one input must be on.', 'Exactly one input must be on.']
+
+export function Circuit() {
+  const [a, setA] = useState(true)
+  const [b, setB] = useState(false)
+  const [gate, setGate] = useState(2)
+  const lit = [a && b, a || b, a !== b][gate]
+  return (
+    <section className="circuit" aria-label="Interactive logic circuit">
+      <header><span>Lab 01 / Digital logic</span>
+        <button aria-label="Reset circuit" onClick={() => { setA(true); setB(false); setGate(2) }}><RotateCcw size={17}/></button>
+      </header>
+      <div className="wiring">
+        <svg viewBox="0 0 480 272" fill="none" aria-hidden="true" strokeWidth="4" strokeLinejoin="round">
+          <g stroke="#8298ce" strokeWidth="1" strokeDasharray="4 5">
+            <path d="M20 136H460M240 12V260M156 56H330V216H156Z"/>
+          </g>
+          <path d="M60 68H115V105H210" stroke={a?'#ffda53':'#7792d2'}/>
+          <path d="M60 204H115V167H210" stroke={b?'#ffda53':'#7792d2'}/>
+          <g stroke={lit?'#ffda53':'#7792d2'}>
+            <path d="M310 136H408"/>
+            {lit && Array.from({length:12},(_,i)=><path key={i} d="M411 85V70" transform={`rotate(${i*30} 411 136)`}/>)}
+            <circle cx="411" cy="136" r="37" fill={lit?'#ffda53':'#142b72'}/>
+          </g>
+          <g stroke="#fff" fill="#1239a7">
+            <path d={gate===0?'M174 62H245A74 74 0 0 1 245 210H174Z':'M174 62Q270 62 326 136Q270 210 174 210Q235 136 174 62Z'}/>
+            {gate===2 && <path d="M155 62Q216 136 155 210" fill="none"/>}
+          </g>
+          <g fontSize="24" textAnchor="middle" stroke="none" fontFamily="monospace">
+            <text x="253" y="144" fill="white">{gates[gate]}</text>
+            <text x="411" y="145" fill={lit?'#102150':'white'}>{Number(lit)}</text>
+          </g>
+        </svg>
+        {[a,b].map((value,i)=><button key={i} aria-label={`Input ${i?'B':'A'}`} aria-pressed={value}
+          onClick={()=>i?setB(!b):setA(!a)}>{i?'B':'A'} · {Number(value)}</button>)}
+      </div>
+      <div className="gate-select">{gates.map((name,i)=><button key={name} aria-pressed={i===gate} onClick={()=>setGate(i)}>{name}</button>)}</div>
+      <output aria-live="polite"><strong>{lit?'On':'Off'}</strong> {rules[gate]}</output>
+    </section>
+  )
 }
 
 export function Hero({ isAuthenticated = false }: { isAuthenticated?: boolean }) {
-  const primaryHref = isAuthenticated ? '/dashboard' : '/sign-up'
-  const primaryLabel = isAuthenticated ? 'Open dashboard' : 'Start learning'
-
   return (
-    <section
-      className="landing-hero-section relative overflow-hidden border-b border-border"
-      aria-labelledby="hero-heading"
-      data-landing-hero
-    >
-      <div className="marketing-aurora landing-hero-aurora" aria-hidden="true" />
-      <div className="marketing-grid-bg landing-hero-grid" aria-hidden="true" />
-      <div className="landing-hero-paths" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
-
-      <div className="marketing-container relative z-10 grid min-h-[calc(100svh-4rem)] items-center gap-10 py-14 md:py-20 xl:grid-cols-[minmax(0,1.02fr)_minmax(30rem,0.98fr)] xl:gap-16">
-        <div className="landing-hero-copy max-w-2xl">
-          <p className="marketing-eyebrow" data-hero-reveal style={revealStyle(0)}>
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            CWIT academic intelligence OS
-          </p>
-
-          <h1
-            id="hero-heading"
-            className="landing-hero-title mt-4 max-w-[13ch] text-4xl font-extrabold leading-[1.05] tracking-tight text-foreground text-balance sm:max-w-[15ch] sm:text-5xl xl:text-6xl"
-            data-hero-reveal
-            style={revealStyle(1)}
-          >
-            One Academic System. Every CWIT Semester.
-          </h1>
-
-          <p
-            className="mt-5 max-w-xl text-lg leading-7 text-muted-foreground text-pretty"
-            data-hero-reveal
-            style={revealStyle(2)}
-          >
-            Lernio turns CWIT branches, semesters, subjects, resources, practice
-            and LEO tutor support into one fast workspace that already knows what
-            each student needs next.
-          </p>
-
-          <div
-            className="mt-7 flex flex-col gap-3 sm:flex-row"
-            data-hero-reveal
-            style={revealStyle(3)}
-          >
-            <Button size="lg" asChild className="landing-primary-cta h-12 min-h-12 gap-1.5">
-              <Link href={primaryHref}>
-                {primaryLabel}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              asChild
-              className="landing-secondary-cta h-12 min-h-12"
-            >
-              <Link href="/#how-it-works">See how it works</Link>
-            </Button>
+    <section className="notebook" id="product" data-landing-hero aria-labelledby="hero-heading">
+      <div className="marketing-container notebook-grid">
+        <div>
+          <p className="folio">CWIT Pune / Diploma engineering</p>
+          <h1 id="hero-heading">Learn by<br/><em>doing.</em></h1>
+          <p className="intro-copy">Work through your syllabus with lesson notes, videos and practice questions. Ask LEO when a step doesn’t click.</p>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link className="start-study" href={isAuthenticated?'/dashboard':'/sign-up'}>{isAuthenticated?'Open dashboard':'Start learning'} <ArrowRight size={18}/></Link>
+            <Link className="font-semibold underline underline-offset-4" href="#how-it-works">See how it works</Link>
           </div>
-
-          <p
-            className="mt-5 text-sm text-muted-foreground"
-            data-hero-reveal
-            style={revealStyle(4)}
-          >
-            Seeded CWIT catalogue · Role-aware dashboards · Grounded LEO tutor
-          </p>
         </div>
-
-        <div
-          className="landing-hero-visual relative min-w-0 xl:min-w-[30rem]"
-          data-hero-reveal
-          style={revealStyle(2)}
-        >
-          <div className="mb-3 flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Living knowledge system
-            </span>
-            <span className="landing-live-pill">
-              <i aria-hidden="true" />
-              Academic core online
-            </span>
-          </div>
-          <KnowledgeCorePoster />
-          <Hero3DLoader />
-        </div>
+        <div><Circuit/><p className="mt-4 text-sm text-muted-foreground">Try it here. Switch A or B, then change the gate to compare outputs.</p></div>
       </div>
-
-      <a className="landing-scroll-cue" href="#academic-os" aria-label="Explore the Lernio academic system">
-        <ArrowDown className="h-4 w-4" aria-hidden="true" />
-        Explore the system
-      </a>
     </section>
   )
 }

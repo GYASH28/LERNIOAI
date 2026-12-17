@@ -5,7 +5,7 @@ const STEPS = [
   {
     n: 1,
     title: 'Choose a subject and topic',
-    body: 'Start from the curriculum rail. Data Structures, OOP with C++, Microprocessors, and Data Communication map to real units.',
+    body: 'Choose your semester in Learn, or search Materials for a lesson by name.',
     Icon: BookOpen,
   },
   {
@@ -17,7 +17,7 @@ const STEPS = [
   {
     n: 3,
     title: 'Practise and reveal weak areas',
-    body: 'Adaptive practice surfaces the topics you struggle with. Correctness is scored on the server.',
+    body: 'Answer one question at a time. Read the explanation before moving on.',
     Icon: PenTool,
   },
   {
@@ -39,8 +39,8 @@ export function LearningPath() {
         <MarketingSectionHeader
           id="how-heading"
           eyebrow="How Lernio works"
-          title="One workspace, four clear steps."
-          description="No more jumping between notes apps, question banks, and random videos. Lernio follows the natural flow of studying for a diploma exam."
+          title="From first read to exam day."
+          description="Start with one topic and check what you remember."
         />
 
         <ol className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">

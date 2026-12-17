@@ -116,23 +116,13 @@ export default async function DashboardPage() {
   const programmeCode = userDept === 'DCIOT' ? 'DCIOT' : 'DCOMP'
   const semesterNumber = userSemester || 3
   const subjects = getManifestSubjectsForSemester(programmeCode, semesterNumber)
-  const totalResources = subjects.reduce((sum, s) => sum + s.resources.length, 0)
   const alias = classInfo?.alias?.trim()
   const needsClassSetup = !userDept || !userSemester || !userDivision
 
   // Time-based greeting
-  const hour = new Date().getHours()
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit' }).format(new Date()))
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : hour < 21 ? 'Good evening' : 'Burning the midnight oil'
   const firstName = user.name.split(' ')[0]
-
-  // Time-based hero gradient
-  const heroGradient = hour < 12
-    ? 'from-orange-500/10 via-yellow-500/5 to-transparent'
-    : hour < 17
-    ? 'from-blue-500/10 via-cyan-500/5 to-transparent'
-    : hour < 21
-    ? 'from-purple-500/10 via-orange-500/5 to-transparent'
-    : 'from-indigo-500/10 via-blue-900/5 to-transparent'
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
@@ -158,7 +148,7 @@ export default async function DashboardPage() {
         )}
 
         {/* ─── Dynamic Hero with Time-Based Greeting ─── */}
-        <section className={`rounded-xl border border-primary/20 bg-gradient-to-br ${heroGradient} p-5 sm:p-6`}>
+        <section className="desk p-5 sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wide text-primary">
@@ -166,11 +156,15 @@ export default async function DashboardPage() {
                 {userDivision && ` · Division ${userDivision}`}
               </p>
               <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-                {greeting}, <span className="gradient-text">{firstName}</span> 👋
+                {greeting}, {firstName}
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">
-                You have {subjects.length} subjects with {totalResources} curated lectures · ~{Math.round(totalResources * 15 / 60)}h of content
+                {subjects.length} subjects this semester
               </p>
+              <div className="flex flex-wrap gap-3 mt-5">
+                <Link href="/learn" className="start-study">My courses <ArrowRight size={16}/></Link>
+                <Link href="/materials" className="inline-flex items-center gap-2 font-semibold"><BookOpen size={16}/> Study materials</Link>
+              </div>
             </div>
             {/* Stats with flame flicker */}
             <div className="flex gap-3">

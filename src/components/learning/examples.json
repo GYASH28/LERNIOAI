@@ -1,0 +1,83 @@
+{
+  "introduction-to-data-structures": {
+    "title": "One list, two rules",
+    "steps": [
+      "Three requests arrive in order A, B, C. Which one should run first?",
+      "A queue serves A first. A printer uses this rule to respect arrival order.",
+      "A stack removes C first. Undo needs the most recent edit, not the earliest.",
+      "Undo once more and B goes next. Choose a structure by the operation you need."
+    ]
+  },
+  "asymptotic-notation": {
+    "title": "How fast does work grow?",
+    "steps": [
+      "Searching four unsorted entries can take four comparisons.",
+      "Double the entries and the worst case doubles. This scan takes linear time, O(n).",
+      "For direct array access we already know the index. Reading index 4 takes one lookup.",
+      "The shorter array also needs one lookup. Direct access takes constant time, O(1)."
+    ]
+  },
+  "arrays": {
+    "title": "Find the address",
+    "steps": [
+      "An array starts at byte address 100. Each integer occupies four bytes.",
+      "Index 1 is one slot away. Its address is 100 + 4 = 104.",
+      "To read 25, jump straight to index 2. Its address is 100 + 2 × 4 = 108.",
+      "Index 3 holds 31 at address 112. The rule is base + index × size."
+    ]
+  },
+  "linked-lists": {
+    "title": "Insert without shifting",
+    "steps": [
+      "A points to C. The empty symbol marks the end of the list.",
+      "Keep a reference to C before changing the link from A.",
+      "Create node B. Set B.next to C. The list still starts at A.",
+      "Set A.next to B. Following the links now visits A, B, C without moving C."
+    ]
+  },
+  "stacks": {
+    "title": "Trace an undo stack",
+    "steps": [
+      "Type A. Push that edit onto an empty stack. The top is on the right.",
+      "Type B. Push B above A. A peek now returns B without removing it.",
+      "Push C. Undo pops the top edit, so C is removed first.",
+      "B is back on top. A second undo removes B. The last edit in is the first out."
+    ]
+  },
+  "queues": {
+    "title": "A printer queue",
+    "steps": [
+      "Job A arrives. It is both the front and the rear of the queue.",
+      "Enqueue B at the rear. A still waits at the front.",
+      "C arrives. The printer is ready, so dequeue A from the front.",
+      "B gets the next turn. Jobs leave in the order they arrived."
+    ]
+  },
+  "searching-algorithms": {
+    "title": "Binary search for 23",
+    "steps": [
+      "The array is sorted. Compare 23 with the middle value, 16.",
+      "23 is larger. Discard indices 0 through 3. The new low index is 4.",
+      "Indices 4 through 6 remain. The midpoint is (4 + 6) ÷ 2 = 5.",
+      "Index 5 holds 23. Two comparisons found the target. Each miss halves the remaining range."
+    ]
+  },
+  "sorting-algorithms": {
+    "title": "Bubble sort in two passes",
+    "steps": [
+      "Compare neighbours 5 and 2. They are out of order, so swap them.",
+      "Move one place right. Compare 5 and 4, then swap again.",
+      "The largest value is at the end. Leave it in place for the next pass.",
+      "Compare 2 and 4. This pass makes no swaps, so the list is sorted."
+    ]
+  },
+  "binary-trees": {
+    "title": "Search a binary search tree",
+    "steps": [
+      "Find 10. Start at the root, 8. Smaller keys go left and larger keys go right.",
+      "10 is larger than 8. Follow the right branch to 12.",
+      "10 is smaller than 12. Follow the left branch to 10.",
+      "The keys match. We visited three nodes and skipped the entire left subtree."
+    ]
+  }
+}

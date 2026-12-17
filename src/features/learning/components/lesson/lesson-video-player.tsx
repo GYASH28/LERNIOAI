@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 interface LessonVideoPlayerProps {
   lessonId: string
@@ -30,6 +30,7 @@ interface YouTubePlayerConstructor {
     element: HTMLIFrameElement,
     options: {
       events: {
+        onError?: () => void
         onReady?: () => void
         onStateChange?: (event: { data: number }) => void
       }
@@ -65,15 +66,15 @@ export function LessonVideoPlayer({
   const playerRef = useRef<YouTubePlayer | null>(null)
   const lastSyncedSecondRef = useRef(0)
 
+  const [ready, setReady] = useState(false)
+  const [failed, setFailed] = useState(false)
   const iframeSrc = useMemo(() => {
     const url = new URL(embedUrl)
     url.searchParams.set('enablejsapi', '1')
     url.searchParams.set('rel', '0')
-    if (typeof window !== 'undefined') {
-      url.searchParams.set('origin', window.location.origin)
-    }
+    if (initialLastSecond && initialLastSecond > 5) url.searchParams.set('start', String(Math.floor(initialLastSecond)))
     return url.toString()
-  }, [embedUrl])
+  }, [embedUrl, initialLastSecond])
 
   const syncProgress = useCallback(
     async (playerState: 'playing' | 'paused' | 'ended' | 'unknown' = 'unknown') => {
@@ -81,7 +82,7 @@ export function LessonVideoPlayer({
       if (!player) return
 
       const lastSecond = Math.max(0, Math.floor(player.getCurrentTime() || 0))
-      if (playerState !== 'ended' && Math.abs(lastSecond - lastSyncedSecondRef.current) < 10) return
+      if (playerState === 'playing' && Math.abs(lastSecond - lastSyncedSecondRef.current) < 10) return
 
       lastSyncedSecondRef.current = lastSecond
 
@@ -104,7 +105,7 @@ export function LessonVideoPlayer({
     (seconds: number) => {
       playerRef.current?.seekTo(seconds, true)
       playerRef.current?.playVideo()
-      lastSyncedSecondRef.current = seconds
+      lastSyncedSecondRef.current = -10
       void syncProgress('playing')
     },
     [syncProgress],
@@ -118,7 +119,9 @@ export function LessonVideoPlayer({
 
       playerRef.current = new window.YT.Player(iframeRef.current, {
         events: {
+          onError: () => setFailed(true),
           onReady: () => {
+            setReady(true)
             if (initialLastSecond && initialLastSecond > 5) {
               playerRef.current?.seekTo(initialLastSecond, true)
               lastSyncedSecondRef.current = initialLastSecond
@@ -155,16 +158,19 @@ export function LessonVideoPlayer({
     <div className="bg-black">
       <iframe
         ref={iframeRef}
+        referrerPolicy="strict-origin-when-cross-origin"
         className="aspect-video w-full bg-black"
         src={iframeSrc}
         title={title}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen
       />
+      {failed && <p role="alert" className="bg-card p-4 text-sm text-foreground">Playback failed. Try the original video link or use the lesson notes below.</p>}
       {chapters.length > 0 ? (
         <div className="grid gap-2 border-t border-white/10 bg-background p-3 sm:grid-cols-2">
           {chapters.map((chapter) => (
             <button
+              disabled={!ready || failed}
               key={chapter.id}
               type="button"
               onClick={() => seekToChapter(chapter.startSeconds)}

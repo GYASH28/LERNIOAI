@@ -12,24 +12,7 @@ interface YouTubePlayerProps {
   isPlaylist?: boolean
 }
 
-/**
- * Extract playlist ID from a YouTube URL.
- */
-function extractPlaylistId(url: string): string | null {
-  const match = url.match(/[?&]list=([\w-]+)/)
-  return match ? match[1] : null
-}
-
-/**
- * Extract video ID from a YouTube URL.
- */
-function extractVideoId(url: string): string | null {
-  const watchMatch = url.match(/[?&]v=([\w-]{11})/)
-  if (watchMatch) return watchMatch[1]
-  const shortMatch = url.match(/youtu\.be\/([\w-]{11})/)
-  if (shortMatch) return shortMatch[1]
-  return null
-}
+import { canonicalizeYouTubeUrl } from '@/lib/resources/lesson-resource-policy'
 
 /**
  * YouTube video/playlist embed player with thumbnails.
@@ -51,8 +34,10 @@ export function YouTubePlayer({
   const [thumbLoaded, setThumbLoaded] = useState(false)
   const [thumbError, setThumbError] = useState(false)
 
-  const videoId = extractVideoId(url)
-  const playlistId = extractPlaylistId(url)
+  const source = canonicalizeYouTubeUrl(url)
+  const videoId = source?.videoId?.length === 11 ? source.videoId : null
+  const playlistId = source?.playlistId
+  const playlist = Boolean(playlistId && (isPlaylist || !videoId))
 
   useEffect(() => {
     // For single videos, use i.ytimg.com directly (instant, no fetch)
@@ -77,6 +62,7 @@ export function YouTubePlayer({
       fetch(`/api/youtube-thumbnail?url=${encodeURIComponent(url)}`)
         .then((res) => res.json())
         .then((data) => {
+          if (!data.thumbnail) setThumbError(true)
           if (data.thumbnail) {
             setThumbnail(data.thumbnail)
             try {
@@ -94,14 +80,16 @@ export function YouTubePlayer({
   }, [url, videoId, playlistId])
 
   const buildEmbedUrl = useCallback(() => {
-    if (isPlaylist && playlistId) {
+    if (playlist && playlistId) {
       return `https://www.youtube-nocookie.com/embed/videoseries?list=${playlistId}&rel=0&autoplay=1`
     }
     if (videoId) {
       return `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1`
     }
-    return url
-  }, [url, isPlaylist, playlistId, videoId])
+    return ''
+  }, [playlist, playlistId, videoId])
+
+  if (!source || (!videoId && !playlistId)) return <p role="status">This video link is unavailable.</p>
 
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-card">
@@ -161,7 +149,7 @@ export function YouTubePlayer({
             </span>
 
             {/* Playlist badge */}
-            {isPlaylist && (
+            {playlist && (
               <span className="absolute top-2 left-2 z-10 rounded bg-black/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
                 Playlist
               </span>
@@ -175,7 +163,7 @@ export function YouTubePlayer({
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-sm font-semibold text-foreground line-clamp-2">{title}</h3>
           <a
-            href={url}
+            href={source.canonicalUrl}
             target="_blank" rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors"
             aria-label="Watch on YouTube (opens in new tab)"
@@ -191,7 +179,7 @@ export function YouTubePlayer({
               {language}
             </span>
           )}
-          {isPlaylist && (
+          {playlist && (
             <span className="rounded bg-red-600/10 px-1.5 py-0.5 font-medium text-red-600">
               Playlist
             </span>

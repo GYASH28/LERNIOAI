@@ -1,22 +1,13 @@
 'use client'
 
+import { WorkedVideo } from './worked-video'
+import { useState } from 'react'
 import { ExternalLink, Film, Globe2, Languages, Search, ShieldCheck } from 'lucide-react'
 import type { Lesson, SubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
-
-/**
- * Keep unreviewed YouTube candidates out of the embedded player.
- * The lesson-specific searches below are discovery links, NOT reviewed videos.
- * When the governed resource-review pipeline publishes a valid direct video,
- * it can be passed here as a reviewedVideo and embedded separately.
- */
-export interface ReviewedLessonVideo {
-  videoId: string
-  title: string
-  channel: string
-  language: 'en' | 'hi' | 'hinglish'
-  verifiedAt: string
-  curriculumMatch: true
-}
+import type { findMaterialVideo } from '@/features/learning/server/material-video'
+import { canonicalizeYouTubeUrl } from '@/lib/resources/lesson-resource-policy'
+import { LessonVideoPlayer } from '@/features/learning/components/lesson/lesson-video-player'
+import { YouTubePlayer } from './youtube-player-lazy'
 
 export function lessonVideoSearchHref(
   lessonTitle: string,
@@ -38,59 +29,42 @@ export function LessonVideos({
 }: {
   subject: SubjectNotes
   lesson: Lesson
-  reviewedVideo?: ReviewedLessonVideo | null
+  reviewedVideo?: Awaited<ReturnType<typeof findMaterialVideo>>
 }) {
+  const [url,setUrl] = useState('')
+  const [error,setError] = useState(false)
   return (
     <div className="space-y-5">
-      <div className="overflow-hidden rounded-2xl border border-border bg-card">
-        <div className="border-b border-border bg-gradient-to-br from-primary/10 via-background to-background p-5 sm:p-7">
-          <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
-            <Film className="h-4 w-4" />
-            Watch & learn
-          </div>
-          <h2 className="text-xl font-bold tracking-tight sm:text-2xl">{lesson.title}</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-            Learn at your own pace. Compare what the video teaches with the written
-            objectives and practice examples before moving to the next lesson.
-          </p>
+      {!url && <WorkedVideo key={lesson.slug} code={subject.subjectCode} slug={lesson.slug}/>}
+      {reviewedVideo && !url ? (
+        <section className="space-y-3">
+          <p className="flex items-center gap-2 text-sm text-primary"><ShieldCheck size={18}/> Curriculum reviewed</p>
+          <h2 className="text-xl font-semibold">{reviewedVideo.title}</h2>
+          <LessonVideoPlayer {...reviewedVideo}/>
+          {reviewedVideo.url && <a className="inline-block text-primary underline" href={reviewedVideo.url} target="_blank" rel="noopener noreferrer">Open on YouTube</a>}
+        </section>
+      ) : url ? (
+        <section>
+          <YouTubePlayer key={url} url={url} title={'Personal video · '+lesson.title}/>
+          <button className="mt-3 text-sm underline" onClick={()=>setUrl('')}>Close personal video</button>
+        </section>
+      ) : <p className="text-sm text-muted-foreground">No reviewed external lecture is attached to this lesson.</p>}
+      <form className="space-y-3 rounded-xl border p-4" onSubmit={event=>{
+        event.preventDefault()
+        const source=canonicalizeYouTubeUrl(String(new FormData(event.currentTarget).get('video')))
+        if (!source?.videoId || source.videoId.length!==11) {setError(true);return}
+        setError(false)
+        setUrl('https://www.youtube.com/watch?v='+source.videoId)
+      }}>
+        <label htmlFor="personal-video" className="flex items-center gap-2 font-semibold"><Film size={18}/> Study with a YouTube video</label>
+        <p className="text-sm text-muted-foreground">Paste a single video link from your teacher or a search below. Personal videos stay in this tab and are unreviewed.</p>
+        <div className="flex flex-wrap gap-2">
+          <input id="personal-video" name="video" required className="min-w-0 w-full flex-1 basis-48 border bg-background p-3 text-sm" placeholder="https://youtu.be/…" onChange={()=>setError(false)}/>
+          <button className="start-study">Load video</button>
         </div>
-        {reviewedVideo ? (
-          <div className="p-4 sm:p-6">
-            <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 font-semibold text-emerald-700 dark:text-emerald-300">
-                <ShieldCheck className="h-3.5 w-3.5" /> Curriculum reviewed
-              </span>
-              <span>{reviewedVideo.channel}</span>
-              <span>·</span>
-              <span>{reviewedVideo.language.toUpperCase()}</span>
-            </div>
-            <div className="aspect-video overflow-hidden rounded-xl bg-black">
-              <iframe
-                className="h-full w-full"
-                title={reviewedVideo.title}
-                src={`https://www.youtube-nocookie.com/embed/${reviewedVideo.videoId}`}
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
-            </div>
-            <p className="mt-3 text-sm font-semibold">{reviewedVideo.title}</p>
-          </div>
-        ) : (
-          <div className="flex flex-col items-start gap-3 p-5 sm:p-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-300">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Lesson video awaiting review
-            </span>
-            <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
-              Lernio has not approved a specific lecture for this exact lesson yet.
-              Rather than autoplaying an unrelated playlist, you can search for the
-              topic below. Search results are external and have not been checked by Lernio.
-            </p>
-          </div>
-        )}
-      </div>
+        {error && <p role="alert">Use a direct YouTube video link, not a playlist or search page.</p>}
+      </form>
+      <h3 className="font-semibold">Search YouTube for {lesson.title}</h3>
       <div className="grid gap-3 sm:grid-cols-3">
         {([
           { language: 'hinglish' as const, label: 'Hinglish', detail: 'Easy explanations & examples', icon: Languages },
@@ -118,7 +92,7 @@ export function LessonVideos({
         ))}
       </div>
       <section className="rounded-xl border border-border/80 bg-muted/30 p-5">
-        <h3 className="text-sm font-bold">What this video needs to teach</h3>
+        <h3 className="text-sm font-bold">Check your understanding</h3>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {(lesson.objectives?.length ? lesson.objectives : lesson.keyConcepts.slice(0,5))
             .slice(0,6).map((objective, index) => (

@@ -1,6 +1,9 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import type { findMaterialVideo } from '@/features/learning/server/material-video'
+import { useSearchParams } from 'next/navigation'
+import { RecentlyViewedTracker } from './recently-viewed-tracker'
 import Link from 'next/link'
 import { BookOpen, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, EyeOff, Focus, ListTree, Play, Presentation, Type, Zap } from 'lucide-react'
 import type { Lesson, SubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
@@ -22,6 +25,7 @@ const STUDY_MODES = [
 
 export function LessonNotesView({
   lesson,
+  reviewedVideo,
   subject,
   prevHref,
   nextHref,
@@ -29,13 +33,21 @@ export function LessonNotesView({
   nextTitle,
 }: {
   lesson: Lesson
+  reviewedVideo?: Awaited<ReturnType<typeof findMaterialVideo>>
   subject: SubjectNotes
   prevHref?: string | null
   nextHref?: string | null
   prevTitle?: string | null
   nextTitle?: string | null
 }) {
-  const [mode, setMode] = useState<ViewMode>('read')
+  const params = useSearchParams()
+  const mode = STUDY_MODES.find(item=>item.id===params.get('mode'))?.id ?? 'read'
+  function setMode(next: ViewMode) {
+    const url = new URL(window.location.href)
+    url.searchParams.set('mode',next)
+    url.hash = ''
+    window.history.replaceState(null,'',url)
+  }
   const [focusMode, setFocusMode] = useState(false)
   const [largeText, setLargeText] = useState(false)
   const [showMobileOutline, setShowMobileOutline] = useState(false)
@@ -70,7 +82,8 @@ export function LessonNotesView({
     try { localStorage.setItem('lernio:notes:large', String(next)) } catch {}
   }
 
-  const shared = { lesson, subject, prevHref, nextHref, prevTitle, nextTitle }
+  const formatLink = (href?: string | null) => href && mode !== 'read' ? href+'?mode='+mode : href
+  const shared = { lesson, subject, prevHref:formatLink(prevHref), nextHref:formatLink(nextHref), prevTitle, nextTitle }
 
   const outline = (
     <nav aria-label="Subject lesson outline" className="space-y-4">
@@ -85,7 +98,7 @@ export function LessonNotesView({
               return (
                 <Link
                   key={item.slug}
-                  href={`/materials/lesson/${encodeURIComponent(subject.subjectCode)}/${encodeURIComponent(item.slug)}`}
+                  href={formatLink(`/materials/lesson/${encodeURIComponent(subject.subjectCode)}/${encodeURIComponent(item.slug)}`)!} prefetch={false}
                   aria-current={active ? 'page' : undefined}
                   onClick={() => setShowMobileOutline(false)}
                   className={cn(
@@ -108,6 +121,8 @@ export function LessonNotesView({
 
   return (
     <div className={cn('mx-auto w-full', focusMode ? 'max-w-4xl' : 'max-w-[1440px]')}>
+      <RecentlyViewedTracker resourceType="lesson" resourceId={subject.subjectCode+':'+lesson.slug}
+        title={lesson.title} href={'/materials/lesson/'+subject.subjectCode+'/'+lesson.slug+'?mode='+mode}/>
       <div className="mb-5 overflow-hidden rounded-2xl border border-border/80 bg-card">
         <div className="p-4 sm:p-6">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-primary">
@@ -136,7 +151,7 @@ export function LessonNotesView({
             </div>
           </div>
           <div className="mt-4 flex items-center justify-between gap-4 text-xs text-muted-foreground">
-            <span>Study path progress</span>
+            <span>Position in course</span>
             <span>{percentage}% · {lessonCount - currentNumber} lessons after this</span>
           </div>
           <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
@@ -152,6 +167,17 @@ export function LessonNotesView({
               role="tab"
               aria-selected={mode === item.id}
               aria-controls="study-panel"
+              tabIndex={mode === item.id ? 0 : -1}
+              onKeyDown={event=>{
+                const index = STUDY_MODES.indexOf(item)
+                const last = STUDY_MODES.length-1
+                const next = ({ArrowRight:index===last?0:index+1,ArrowLeft:index===0?last:index-1,Home:0,End:last} as Record<string,number>)[event.key]
+                const target = STUDY_MODES[next]
+                if (!target) return
+                event.preventDefault()
+                setMode(target.id)
+                document.getElementById('study-tab-'+target.id)?.focus()
+              }}
               onClick={() => setMode(item.id)}
               className={cn(
                 'flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-xs font-semibold transition sm:flex-row sm:gap-2 sm:text-sm',
@@ -211,13 +237,13 @@ export function LessonNotesView({
             ) : mode === 'quick' ? (
               <QuickRevision lesson={lesson} />
             ) : (
-              <LessonVideos lesson={lesson} subject={subject} />
+              <LessonVideos reviewedVideo={reviewedVideo} key={lesson.slug} lesson={lesson} subject={subject} />
             )}
           </div>
           {mode !== 'read' && mode !== 'slides' && (
             <nav aria-label="Adjacent lessons" className="mt-4 flex flex-wrap gap-3">
-              {prevHref && <Link href={prevHref} className="inline-flex min-h-11 flex-1 items-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-medium hover:bg-muted"><ChevronLeft className="h-4 w-4" />{prevTitle || 'Previous lesson'}</Link>}
-              {nextHref && <Link href={nextHref} className="inline-flex min-h-11 flex-1 items-center justify-end gap-2 rounded-xl border border-border bg-card px-4 text-right text-sm font-medium hover:bg-muted">{nextTitle || 'Next lesson'}<ChevronRight className="h-4 w-4" /></Link>}
+              {prevHref && <Link href={formatLink(prevHref)!} className="inline-flex min-h-11 flex-1 items-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-medium hover:bg-muted"><ChevronLeft className="h-4 w-4" />{prevTitle || 'Previous lesson'}</Link>}
+              {nextHref && <Link href={formatLink(nextHref)!} className="inline-flex min-h-11 flex-1 items-center justify-end gap-2 rounded-xl border border-border bg-card px-4 text-right text-sm font-medium hover:bg-muted">{nextTitle || 'Next lesson'}<ChevronRight className="h-4 w-4" /></Link>}
             </nav>
           )}
         </div>
