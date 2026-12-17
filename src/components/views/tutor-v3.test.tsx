@@ -100,6 +100,17 @@ describe('TutorView send flow', () => {
     useAppStore.setState({ subjects: [] })
   })
 
+  it('opens course tools instead of an unusable composer without a provider', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) =>
+      Response.json({ ok: true, data: String(input) === '/api/ai/status' ? { available: false } : [] })
+    ))
+    render(<TutorView />)
+    expect(await screen.findByRole('searchbox', { name: 'Search lesson notes' })).toHaveAttribute('name', 'q')
+    expect(screen.getByRole('search')).toHaveAttribute('action', '/materials')
+    expect(screen.getByRole('link', { name: 'Watch how stacks work' })).toHaveAttribute('href', '/materials/lesson/R23CP2402/stacks?mode=videos')
+    expect(screen.queryByRole('button', { name: 'Send message to LEO' })).not.toBeInTheDocument()
+  })
+
   it('creates the first session and sends when the Send button is clicked', async () => {
     const user = userEvent.setup()
     render(<TutorView />)

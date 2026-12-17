@@ -1,9 +1,9 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { SaveStudyResult } from '@/components/learning/study-results'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { FileText, Clock, PlayCircle, CheckCircle2, XCircle, RotateCw, Award, Timer, ArrowLeft, Home, BookOpen } from 'lucide-react'
 
 interface SubjectInfo { code: string; name: string; credits: number; quizCount: number; coverageFocus: string }
@@ -19,7 +19,7 @@ const PRESETS: { key: Preset; label: string; count: number; timeMin: number; ico
   { key: 'marathon', label: 'Marathon (70Q)', count: 70, timeMin: 120, icon: Award,       desc: '70 questions · 2 hours' },
 ]
 
-export function ExamsClient({ subjects }: { subjects: SubjectInfo[] }) {
+export function ExamsClient({ student, subjects }: { student: string; subjects: SubjectInfo[] }) {
   const requested = useSearchParams().get('subject')
   const [selectedSubject, setSelectedSubject] = useState<string | null>(null)
   const [preset, setPreset] = useState<Preset>('medium')
@@ -107,6 +107,8 @@ export function ExamsClient({ subjects }: { subjects: SubjectInfo[] }) {
           <Award className="mx-auto h-12 w-12 text-amber-500" />
           <h2 className="mt-3 text-xl font-bold">Exam Complete!</h2>
           <p className="mt-1 text-4xl font-bold text-primary">{percentage}%</p>
+      {selectedSubject && <SaveStudyResult student={student} mode="exams" code={selectedSubject}
+        name={subjects.find(s => s.code === selectedSubject)?.name ?? selectedSubject} score={score} total={questions.length} />}
           <p className="text-sm text-muted-foreground">You scored {score} out of {questions.length}</p>
           <div className="mt-2 flex justify-center gap-4 text-sm">
             <span className="flex items-center gap-1 text-green-600"><CheckCircle2 className="h-4 w-4" />{score} correct</span>

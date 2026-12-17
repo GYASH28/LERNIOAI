@@ -133,6 +133,7 @@ export function TutorView() {
   const [firstTokenMs, setFirstTokenMs] = useState<number | null>(null)
   const [totalMs, setTotalMs] = useState<number | null>(null)
   const [status, setStatus] = useState<AiStatus>('checking')
+  const libraryMode = status === 'not_configured' || status === 'offline'
   const [sessionsOpen, setSessionsOpen] = useState(false)
   const abortRef = useRef<AbortController | null>(null)
   const sendingRef = useRef(false)
@@ -594,6 +595,7 @@ export function TutorView() {
             </div>
           </div>
 
+          {!libraryMode && <>
           <div className="relative mt-4 grid gap-2 md:grid-cols-2">
             <Select value={mode} onValueChange={(value) => setMode(value as TutorMode)} disabled={busy}>
               <SelectTrigger className="bg-background/75">
@@ -647,11 +649,32 @@ export function TutorView() {
               )
             })}
           </div>
+          </>}
         </div>
 
         <div className="flex-1 overflow-y-auto bg-gradient-to-b from-muted/15 to-background p-4 sm:p-6">
-          {status==='not_configured' && <p className="mb-3 rounded-lg border bg-card p-3 text-sm">Live tutoring is unavailable. <Link href="/materials" className="text-primary underline">Search lesson notes</Link> or <Link href="/practice" className="text-primary underline">try a quiz</Link>.</p>}
-          {messages.length === 0 ? (
+          {libraryMode && (
+            <section className="mx-auto mb-4 max-w-2xl overflow-hidden rounded-xl border-2 border-foreground bg-card">
+              <div aria-hidden="true" className="h-28 bg-cover bg-[center_53%] sm:h-48" style={{ backgroundImage: 'url(/campus/library.webp)' }} />
+              <div className="space-y-4 p-4 sm:p-6">
+                <h2 className="text-2xl font-bold tracking-tight">What are you studying?</h2>
+                <p className="text-sm">Live tutoring is unavailable. Search your course notes or try a worked example.</p>
+                <form action="/materials" role="search" className="flex gap-2">
+                  <input type="search" name="q" aria-label="Search lesson notes" placeholder="Topic or subject" required maxLength={120}
+                    className="min-w-0 flex-1 rounded-lg border border-foreground bg-background px-3 text-base" />
+                  <Button type="submit">Search</Button>
+                </form>
+                <div className="divide-y border-y">
+                  {[
+                    ['Watch how stacks work', '/materials/lesson/R23CP2402/stacks?mode=videos'],
+                    ['Explore interactive labs', '/labs'],
+                    ['Try a practice quiz', '/practice'],
+                  ].map(([title, href]) => <Link key={href} href={href} className="flex justify-between py-3 text-sm font-bold text-primary hover:underline">{title}<span aria-hidden="true">↗</span></Link>)}
+                </div>
+              </div>
+            </section>
+          )}
+          {messages.length === 0 ? libraryMode ? null : (
             <div className="mx-auto flex min-h-[450px] max-w-4xl flex-col items-center justify-center text-center">
               <div className="relative mb-5">
                 <div className="absolute inset-0 rounded-full bg-primary/15 blur-2xl" />
@@ -738,6 +761,7 @@ export function TutorView() {
               </div>
             ) : null}
 
+            {!libraryMode && <>
             <form onSubmit={submitComposer} className="rounded-2xl border border-border bg-card p-2 shadow-lg transition focus-within:border-primary/40 focus-within:ring-2 focus-within:ring-primary/10">
               <Textarea
                 ref={composerRef}
@@ -785,6 +809,7 @@ export function TutorView() {
             <p className="mt-2 text-center text-[10px] text-muted-foreground">
               LEO can make mistakes. Verify formulas, code, and important exam facts with approved course material.
             </p>
+            </>}
             {voiceError ? <p className="mt-1 text-center text-xs text-destructive">Voice: {voiceError}</p> : null}
           </div>
         </div>

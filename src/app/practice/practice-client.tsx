@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { SaveStudyResult } from '@/components/learning/study-results'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { PlayCircle, CheckCircle2, XCircle, RotateCw, ChevronRight, Zap, ArrowLeft, BookOpen } from 'lucide-react'
@@ -16,8 +17,12 @@ const PRESETS = [
   { key: 'marathon', label: 'Marathon (70Q)', count: 70 },
 ]
 
-export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
-  const requested = useSearchParams().get('subject')
+export function PracticeClient({ student, subjects }: { student: string; subjects: SubjectInfo[] }) {
+  const target = useSearchParams().get('subject')?.trim().toLowerCase()
+  // Imported student records may use older codes for the same subject.
+  const requested = subjects.find(subject =>
+    subject.code.toLowerCase() === target || subject.name.toLowerCase() === target
+  )?.code
   const [selected, setSelected] = useState<string | null>(null)
   const [questions, setQuestions] = useState<any[]>([])
   const [current, setCurrent] = useState(0)
@@ -26,6 +31,7 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
   const [score, setScore] = useState(0)
   const [loading, setLoading] = useState(false)
   const [loadingCode, setLoadingCode] = useState<string | null>(null)
+  const [missed, setMissed] = useState<number[]>([])
   const [done, setDone] = useState(false)
   const [error, setError] = useState('')
   const [presetCount, setPresetCount] = useState(5)
@@ -38,12 +44,30 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
       const data = await res.json()
       const qs = data?.data?.questions ?? data?.questions ?? []
       if (!res.ok || qs.length === 0) { setError(data?.error?.message ?? data?.error ?? 'No questions available.'); setLoading(false); setLoadingCode(null); return }
+      setMissed([])
       setQuestions(qs); setSelected(code); setCurrent(0); setSelectedAns(null); setShowAnswer(false); setScore(0); setDone(false)
     } catch { setError('Failed to load.') }
     setLoading(false); setLoadingCode(null)
   }
 
-  const answer = (i: number) => { if (showAnswer) return; setSelectedAns(i); setShowAnswer(true); if (i === questions[current].answer) setScore(score + 1) }
+  const answer = (i: number) => {
+    if (showAnswer) return
+    setSelectedAns(i)
+    setShowAnswer(true)
+    if (i === questions[current].answer) setScore(score + 1)
+    else setMissed([...missed, current])
+  }
+
+  function retryMissed() {
+    setQuestions(missed.map(index => questions[index]))
+    setMissed([])
+    setCurrent(0)
+    setSelectedAns(null)
+    setShowAnswer(false)
+    setScore(0)
+    setDone(false)
+  }
+
   const next = () => { if (current + 1 >= questions.length) { setDone(true) } else { setCurrent(current + 1); setSelectedAns(null); setShowAnswer(false) } }
   const reset = () => { setSelected(null); setQuestions([]); setScore(0); setDone(false); setError('') }
 
@@ -53,7 +77,10 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
       <h2 className="mt-3 text-xl font-bold">Practice Complete!</h2>
       <p className="text-4xl font-bold text-primary">{score}/{questions.length}</p>
       <p className="text-sm text-muted-foreground">{Math.round((score / questions.length) * 100)}% correct</p>
-      <div className="mt-4 flex justify-center gap-2">
+      {selected && <SaveStudyResult student={student} mode="practice" code={selected}
+        name={subjects.find(s => s.code === selected)?.name ?? selected} score={score} total={questions.length} />}
+      <div className="mt-4 flex flex-wrap justify-center gap-2">
+        {missed.length > 0 && <button onClick={retryMissed} className="rounded-md border border-primary px-4 py-2 text-sm font-bold text-primary">Retry missed ({missed.length})</button>}
         <button onClick={reset} className="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-accent">Back to Subjects</button>
         <button onClick={() => { reset(); setTimeout(() => start(selected!), 100) }} className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Try Again</button>
       </div>
@@ -131,6 +158,9 @@ export function PracticeClient({ subjects }: { subjects: SubjectInfo[] }) {
         <section className="quiz-subjects">
       {error && <div className="mb-4 rounded-md border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-700">{error}</div>}
 
+      {target && !requested && (
+        <p role="status" className="mb-4 text-sm">That subject has no matching quiz in your current semester. Choose another subject below.</p>
+      )}
       {/* Subject list */}
       <h2 className="mb-3 text-sm font-semibold uppercase text-muted-foreground">Choose a subject · Up to {presetCount} questions</h2>
       {subjects.length === 0 ? (

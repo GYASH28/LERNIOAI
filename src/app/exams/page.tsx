@@ -42,7 +42,7 @@ export default async function ExamsPage() {
         <h1 className="text-2xl font-bold">Exams &amp; Practice Tests</h1>
           <p className="mt-1 text-sm text-muted-foreground">Test your knowledge with practice quizzes, chapter tests, and mock exams.</p>
           <div className="mt-6">
-            <ExamsClient subjects={subjectsWithQuizCount} />
+            <ExamsClient student={user.id} subjects={subjectsWithQuizCount} />
           </div>
         </div>
       </main>

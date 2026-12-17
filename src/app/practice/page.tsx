@@ -42,7 +42,7 @@ export default async function PracticePage() {
         <h1 className="text-2xl font-bold">Practice</h1>
         <p className="mt-1 text-sm text-muted-foreground">Quick practice quizzes with instant feedback. Choose a subject to start.</p>
         <div className="mt-6">
-          <PracticeClient subjects={subjectsWithQuizCount} />
+          <PracticeClient student={user.id} subjects={subjectsWithQuizCount} />
         </div>
       </div>
     </main>

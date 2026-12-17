@@ -3,13 +3,12 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAppStore } from '@/store/app-store'
+import { RecentResults } from '@/components/learning/study-results'
 import { Mascot } from '@/components/mascots/mascot'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
-import { ScrollArea } from '@/components/ui/scroll-area'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { SubjectProgressTree } from '@/components/ui/subject-progress-tree'
 import { FocusSessionsPanel } from '@/components/ui/focus-sessions-panel'
 import { AchievementWall } from '@/components/ui/achievement-wall'
@@ -18,7 +17,7 @@ import { ExamReadinessWidget } from '@/components/ui/exam-readiness-widget'
 import { SubjectReadinessRadar } from '@/components/ui/subject-readiness-radar'
 import {
   Zap, Flame, Brain, Clock, TrendingUp, TrendingDown,
-  Target, Award, Sparkles, ChevronRight,
+  Target, Award, ChevronRight,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { routeForView } from '@/lib/routes'
@@ -37,13 +36,31 @@ export function AnalyticsView() {
   const router = useRouter()
   const { user, subjects, setLearnContext } = useAppStore()
   const [data, setData] = useState<any>(null)
-  const goToPractice = () => router.push(routeForView('practice'))
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+  function goToPractice(subjectId: string) {
+    setLearnContext({ subjectId })
+    const subject = subjects.find(item => item.id === subjectId)
+    const target = subject ? '?subject=' + encodeURIComponent(subject.name) : ''
+    router.push(routeForView('practice') + target)
+  }
 
   useEffect(() => {
-    fetch('/api/progress').then((r) => r.json()).then((prog) => {
-      if (prog.ok) setData(prog.data)
+    const controller = new AbortController()
+    fetch('/api/progress', { signal: controller.signal }).then(r => r.json()).then(prog => {
+      if (!prog.ok || !prog.data) throw new Error('Progress unavailable')
+      if (!controller.signal.aborted) setData(prog.data)
+    }).catch(() => {
+      if (!controller.signal.aborted) setFailed(true)
     })
-  }, [])
+    return () => controller.abort()
+  }, [attempt])
+
+  if (failed) return <div role="alert">Couldn’t load your progress. <Button onClick={() => {
+    setFailed(false)
+    setAttempt(n => n + 1)
+  }}>Try again</Button></div>
+  if (!data) return <p role="status">Loading study activity…</p>
 
   const mastery = data?.mastery || []
   const lessons = data?.lessonCompletions || []
@@ -85,33 +102,28 @@ export function AnalyticsView() {
 
   return (
     <div className="space-y-6">
-      {/* Header — gradient hero */}
-      <div className="flex items-center gap-3 p-4 rounded-2xl bg-gradient-to-br from-primary/10 via-violet-500/5 to-transparent border border-primary/15 shadow-soft">
-        <div className="h-12 w-12 rounded-xl bg-card/60 backdrop-blur flex items-center justify-center shrink-0">
-          <Mascot mascot="leo" state="explaining" size={40} />
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-foreground pb-4">
+        <div>
+          <p className="mb-2 font-mono text-xs font-bold uppercase tracking-widest text-primary">Progress / {subjects.length} subjects</p>
+          <h1 className="text-4xl font-extrabold tracking-tight">Learning analytics</h1>
         </div>
-        <div className="flex-1">
-          <h2 className="text-lg font-bold">
-            <span className="text-gradient">Learning Analytics</span>
-          </h2>
-          <p className="text-sm text-muted-foreground">Your learning journey at a glance.</p>
-        </div>
-        <Badge className="hidden sm:flex gap-1.5 bg-primary/10 text-primary border-primary/20">
-          <Sparkles className="h-3 w-3" /> {subjects.length} subjects
-        </Badge>
-      </div>
+        <Button onClick={() => router.push(weakTopics.length ? '/revision' : '/practice')}>
+          {weakTopics.length ? 'Start revision' : 'Take a quiz'} <ChevronRight size={16} />
+        </Button>
+      </header>
 
       {/* Stat Cards — premium tiles */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <StatTile icon={<Zap className="h-4 w-4" />} value={user?.xp || 0} label="Total XP" sub={`Level ${user?.level || 1}`} tint="primary" />
         <StatTile icon={<Flame className="h-4 w-4" />} value={user?.streak || 0} label="Day Streak" sub="Keep it up!" tint="amber" />
         <StatTile icon={<Brain className="h-4 w-4" />} value={masteredCount} label="Topics Mastered" sub={`${totalTopics} total`} tint="emerald" />
-        <StatTile icon={<Clock className="h-4 w-4" />} value={`${Math.round(studyMins / 60 * 10) / 10}h`} label="Study Time" sub="All time" tint="cyan" />
+        <StatTile icon={<Clock className="h-4 w-4" />} value={studyMins < 60 ? `${studyMins} min` : `${Math.round(studyMins / 60 * 10) / 10}h`} label="Study Time" sub="Last 30 sessions" tint="cyan" />
       </div>
 
+      {user && <RecentResults key={user.id} student={user.id} />}
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <ChartCard title="Subject Mastery" icon={<Target className="h-4 w-4 text-primary" />}>
+        {totalTopics > 0 && subjects.length >= 3 && <ChartCard title="Subject Mastery" icon={<Target className="h-4 w-4 text-primary" />}>
           <div className="h-56">
             {subjectRadar.length > 0 ? (
               <ResponsiveContainer width="100%" height="100%">
@@ -130,9 +142,9 @@ export function AnalyticsView() {
               </ResponsiveContainer>
             ) : <EmptyChart text="Practice to see mastery" />}
           </div>
-        </ChartCard>
+        </ChartCard>}
 
-        <ChartCard title="Topic Mastery Distribution" icon={<Brain className="h-4 w-4 text-primary" />}>
+        {stateData.length > 0 && <ChartCard title="Topic Mastery Distribution" icon={<Brain className="h-4 w-4 text-primary" />}>
           <div className="h-56">
             {stateData.length > 0 ? (
               <ResponsiveContainer width="100%" height="100%">
@@ -151,9 +163,9 @@ export function AnalyticsView() {
               </ResponsiveContainer>
             ) : <EmptyChart text="Start learning to see distribution" />}
           </div>
-        </ChartCard>
+        </ChartCard>}
 
-        <ChartCard title="Weekly Study Activity" icon={<TrendingUp className="h-4 w-4 text-primary" />}>
+        {weekData.some(day => day.minutes > 0) && <ChartCard title="Weekly Study Activity" icon={<TrendingUp className="h-4 w-4 text-primary" />}>
           <div className="h-56">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={weekData}>
@@ -170,9 +182,9 @@ export function AnalyticsView() {
               </BarChart>
             </ResponsiveContainer>
           </div>
-        </ChartCard>
+        </ChartCard>}
 
-        <ChartCard title="Quiz Score Trend" icon={<Award className="h-4 w-4 text-primary" />}>
+        {scoreTrend.length > 0 && <ChartCard title="Quiz Score Trend" icon={<Award className="h-4 w-4 text-primary" />}>
           <div className="h-56">
             {scoreTrend.length > 0 ? (
               <ResponsiveContainer width="100%" height="100%">
@@ -191,11 +203,11 @@ export function AnalyticsView() {
               </ResponsiveContainer>
             ) : <EmptyChart text="Take quizzes to see trend" />}
           </div>
-        </ChartCard>
+        </ChartCard>}
       </div>
 
       {/* Subject Progress — horizontal bar */}
-      <ChartCard title="Subject Progress" icon={<TrendingUp className="h-4 w-4 text-primary" />}>
+      {subjectProgress.some(item => item.progress > 0) ? <ChartCard title="Subject Progress" icon={<TrendingUp className="h-4 w-4 text-primary" />}>
         <div className="h-48">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={subjectProgress} layout="vertical">
@@ -212,17 +224,27 @@ export function AnalyticsView() {
             </BarChart>
           </ResponsiveContainer>
         </div>
-      </ChartCard>
+      </ChartCard> : (
+        <section className="overflow-hidden rounded-xl border-2 border-foreground bg-card">
+          <div className="bg-[#092e40] p-5 text-white">
+            <h2 className="text-xl font-bold text-white">Choose a subject to practise</h2>
+            <p className="mt-1 text-sm">Completed lessons will appear here. Try a short quiz to check what you remember.</p>
+          </div>
+          {subjects.map((subject) => <button key={subject.id} onClick={() => goToPractice(subject.id)}
+            className="flex w-full items-center gap-3 border-b px-5 py-4 text-left hover:bg-muted focus-visible:outline-offset-[-3px]">
+            <span className="hidden font-mono text-xs text-primary sm:inline">{subject.code}</span>
+            <strong className="flex-1">{subject.name}</strong>
+            <ChevronRight size={18} />
+          </button>)}
+        </section>
+      )}
 
       {/* NEW — Subject Progress Tree (Phase 10) */}
       <SubjectProgressTree
         subjects={subjects}
         mastery={mastery}
         lessons={lessons}
-        onPractice={(subjectId) => {
-          setLearnContext({ subjectId })
-          goToPractice()
-        }}
+        onPractice={goToPractice}
       />
 
       {/* NEW — Focus Sessions panel (Phase 11) */}
@@ -247,7 +269,7 @@ export function AnalyticsView() {
               {weakTopics.map((m: any) => (
                 <button
                   key={m.id}
-                  onClick={() => { setLearnContext({ subjectId: m.topic.unit.subject.id }); goToPractice() }}
+                  onClick={() => { goToPractice(m.topic.unit.subject.id) }}
                   className="w-full flex items-center gap-3 p-2.5 rounded-lg border border-border hover-soft text-left focus-ring"
                 >
                   <div className="h-9 w-9 rounded-lg bg-rose-500/10 flex items-center justify-center shrink-0">
@@ -274,7 +296,7 @@ export function AnalyticsView() {
       </Card>
 
       {/* Subject Readiness Radar — NEW Phase 13 (overlay all subjects) */}
-      <SubjectReadinessRadar />
+      {totalTopics > 0 && <SubjectReadinessRadar />}
 
       {/* AI Exam Readiness Predictor — single-subject deep dive (Phase 12) */}
       <ExamReadinessWidget />

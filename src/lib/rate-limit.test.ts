@@ -38,6 +38,7 @@ describe('checkRateLimit (memory fallback path — audit fix #30)', () => {
   })
 
   afterEach(() => {
+    vi.useRealTimers()
     vi.clearAllMocks()
   })
 
@@ -77,6 +78,7 @@ describe('checkRateLimit (memory fallback path — audit fix #30)', () => {
   })
 
   it('resets the counter after the window expires', async () => {
+    vi.useFakeTimers()
     const action = 'test-reset'
     const identifier = 'user-3'
 
@@ -92,7 +94,7 @@ describe('checkRateLimit (memory fallback path — audit fix #30)', () => {
     })
     expect(blocked.allowed).toBe(false)
 
-    await new Promise((resolve) => setTimeout(resolve, 20))
+    vi.advanceTimersByTime(10)
 
     const after = await checkRateLimit({
       action,
