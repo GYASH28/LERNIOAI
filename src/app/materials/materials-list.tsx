@@ -110,7 +110,7 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
                   {lessonCount} lessons
                 </span>
                 {hasDetailedNotes && (
-                  <span className="materials-detail__meta-item" style={{ background: 'color-mix(in oklch, #10b981 15%, transparent)', color: '#059669', border: 'none' }}>
+                  <span className="materials-detail__meta-item materials-detail__meta-item--interactive">
                     <Sparkles className="h-3 w-3" />
                     Interactive lessons
                   </span>

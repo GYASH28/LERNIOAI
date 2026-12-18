@@ -166,8 +166,7 @@ export function TopBar() {
   const user = stored ?? account
   const xp = useAppStore(s=>s.xp) || user?.xp || 0
   const streak = useAppStore(s=>s.streak) || user?.streak || 0
-  const { pref, setPref } = usePrefs()
-  const isDark = pref.appearance === 'dark'
+  const { isDark, setPref } = usePrefs()
 
   const toggleHidden = useCallback(() => setHidden((h) => !h), [])
   const toggleMobile = useCallback(() => setMobileOpen((o) => !o), [])
