@@ -9,7 +9,7 @@ export function MiniFlashcard({ card }: { card: Flashcard }) {
   const [showHint, setShowHint] = useState(false)
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex min-w-0 flex-col gap-1.5">
       <div
         className="mini-flashcard"
         data-flipped={flipped}
@@ -22,16 +22,17 @@ export function MiniFlashcard({ card }: { card: Flashcard }) {
             setFlipped((v) => !v)
           }
         }}
-        aria-label={flipped ? 'Showing answer. Click to flip back.' : 'Showing question. Click to flip.'}
+        aria-pressed={flipped}
+        aria-label={flipped ? 'Answer: ' + card.back + '. Show question' : 'Question: ' + card.front + '. Show answer'}
       >
         <div className="mini-flashcard__inner">
-          <div className="mini-flashcard__face mini-flashcard__face--front">
+          <div aria-hidden={flipped} className="mini-flashcard__face mini-flashcard__face--front">
             <div>
               <p className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">Q</p>
               <p>{card.front}</p>
             </div>
           </div>
-          <div className="mini-flashcard__face mini-flashcard__face--back">
+          <div aria-hidden={!flipped} className="mini-flashcard__face mini-flashcard__face--back">
             <div>
               <p className="text-[10px] uppercase tracking-wide text-primary mb-1">A</p>
               <p>{card.back}</p>
@@ -45,7 +46,7 @@ export function MiniFlashcard({ card }: { card: Flashcard }) {
             e.stopPropagation()
             setFlipped((v) => !v)
           }}
-          className="flex items-center gap-1 hover:text-foreground"
+          className="flex min-h-10 items-center gap-1 px-2 text-xs hover:text-foreground"
           type="button"
         >
           <RotateCcw className="h-3 w-3" /> Flip
@@ -56,7 +57,7 @@ export function MiniFlashcard({ card }: { card: Flashcard }) {
               e.stopPropagation()
               setShowHint((v) => !v)
             }}
-            className="flex items-center gap-1 hover:text-foreground"
+            className="flex min-h-10 items-center gap-1 px-2 text-xs hover:text-foreground"
             type="button"
           >
             <Lightbulb className="h-3 w-3" /> {showHint ? 'Hide hint' : 'Hint'}
@@ -72,7 +73,7 @@ export function MiniFlashcard({ card }: { card: Flashcard }) {
 
 export function MiniFlashcardGrid({ cards }: { cards: Flashcard[] }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))]">
       {cards.map((c, i) => (
         <MiniFlashcard key={i} card={c} />
       ))}

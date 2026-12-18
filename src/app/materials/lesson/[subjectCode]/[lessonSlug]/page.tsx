@@ -1,3 +1,4 @@
+import { libraryFilters, studyLink } from '@/app/materials/study-links'
 import { redirect, notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, Clock, BarChart3 } from 'lucide-react'
@@ -12,16 +13,20 @@ import { LessonNotesView } from '@/components/learning/lesson-notes-view'
 export const dynamic = 'force-dynamic'
 
 export default async function MaterialsLessonPage({
-  params,
+  params, searchParams,
 }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
   params: Promise<{ subjectCode: string; lessonSlug: string }>
 }) {
   const user = await getCurrentUser()
-  if (!user) {
-    redirect(`/sign-in?callbackUrl=/materials/lesson/${(await params).subjectCode}/${(await params).lessonSlug}`)
-  }
-
   const { subjectCode, lessonSlug } = await params
+  const filters = libraryFilters(await searchParams)
+  const mode = filters.get('mode') ?? 'read'
+  const base = '/materials/lesson/' + encodeURIComponent(subjectCode) + '/'
+  if (!user) {
+    const callback = studyLink(base + encodeURIComponent(lessonSlug), filters, mode)
+    redirect('/sign-in?callbackUrl=' + encodeURIComponent(callback))
+  }
   const subjectNotes = getSubjectNotes(subjectCode)
   if (!subjectNotes) notFound()
 
@@ -29,7 +34,7 @@ export default async function MaterialsLessonPage({
   if (!match) {
     const firstLesson = subjectNotes.units[0]?.lessons[0]
     if (!firstLesson) notFound()
-    redirect(`/materials/lesson/${subjectCode}/${firstLesson.slug}`)
+    redirect(studyLink(base + firstLesson.slug, filters, mode))
   }
 
   const { lesson, unit, subject } = match
@@ -42,7 +47,7 @@ export default async function MaterialsLessonPage({
       <TopBar />
       <main className="flex-1 page-wipe">
         <div className="mx-auto max-w-7xl flex flex-wrap gap-4 items-center px-4 pt-5 text-sm sm:px-6 lg:px-8">
-          <Link className="inline-flex items-center gap-2 text-primary" href={'/materials?subject='+subjectCode}><ArrowLeft size={16}/>{subject.subjectName}</Link>
+          <Link className="inline-flex items-center gap-2 text-primary" href={studyLink('/materials', filters, undefined, subjectCode)}><ArrowLeft size={16}/>{subject.subjectName}</Link>
           <span>Unit {unit.number}</span>
           <span className="inline-flex items-center gap-1"><Clock size={14}/>{lesson.durationMin} min</span>
           <span className="inline-flex items-center gap-1 capitalize"><BarChart3 size={14}/>{lesson.difficulty}</span>

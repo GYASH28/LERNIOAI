@@ -15,6 +15,7 @@ import {
   Film,
 } from 'lucide-react'
 import Link from 'next/link'
+import { studyLink } from './study-links'
 
 export interface MaterialLessonLink {
   slug: string
@@ -150,7 +151,7 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
                   </div>
                   {group.lessons.map((lesson, index) => (
                     <div key={lesson.slug} className="lesson-access">
-                    <Link href={`/materials/lesson/${subject.code}/${lesson.slug}${videosOnly ? '?mode=videos' : ''}`}
+                    <Link href={studyLink(`/materials/lesson/${subject.code}/${lesson.slug}`, params, videosOnly ? 'videos' : 'read')}
                       prefetch={false} className="materials-lesson rounded-lg border border-transparent transition hover:border-primary/20 hover:bg-primary/5">
                       <span className="materials-lesson__number">{index + 1}</span>
                       <div className="materials-lesson__info">
@@ -160,7 +161,7 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
                       <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
                     </Link>
                     {lesson.video && !videosOnly && (
-                      <Link className="watch-lesson" prefetch={false} href={`/materials/lesson/${subject.code}/${lesson.slug}?mode=videos`}
+                      <Link className="watch-lesson" prefetch={false} href={studyLink(`/materials/lesson/${subject.code}/${lesson.slug}`, params, 'videos')}
                         aria-label={'Watch ' + lesson.video}>
                         <Film size={16}/> Watch · 24s
                       </Link>
@@ -292,7 +293,7 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
               </Link>
               {p.url && <a className="pdf-link" href={p.url} download aria-label={'Download '+p.name+' PDF'}><Download size={16}/> PDF</a>}
               {query && p.lessons.filter(matchesLesson).map(l=>
-                <Link key={l.slug} className="block py-3 text-sm text-primary underline" href={'/materials/lesson/'+p.code+'/'+l.slug+(videosOnly ? '?mode=videos' : '')} prefetch={false}>Unit {l.unitNumber} · {l.title}{videosOnly && ' · '+l.video}</Link>)}
+                <Link key={l.slug} className="block py-3 text-sm text-primary underline" href={studyLink('/materials/lesson/'+p.code+'/'+l.slug, params, videosOnly ? 'videos' : 'read')} prefetch={false}>Unit {l.unitNumber} · {l.title}{videosOnly && ' · '+l.video}</Link>)}
             </div>
           })}
         </section>)}

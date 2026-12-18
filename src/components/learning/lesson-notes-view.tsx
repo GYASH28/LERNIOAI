@@ -11,7 +11,8 @@ import type { Lesson, SubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
 import { MaterialsLessonRenderer } from '@/components/learning/materials-lesson-renderer'
 import { PresentationDeck } from '@/components/learning/presentation-deck'
 import { MarkdownRenderer } from '@/components/learning/markdown-renderer'
-import { MiniFlashcardGrid } from '@/components/learning/mini-flashcard'
+import { LessonRecall } from './lesson-recall'
+import { studyLink } from '@/app/materials/study-links'
 import { LessonVideos } from '@/components/learning/lesson-videos'
 import { cn } from '@/lib/utils'
 
@@ -87,7 +88,7 @@ export function LessonNotesView({
     try { localStorage.setItem('lernio:notes:large', String(next)) } catch {}
   }
 
-  const formatLink = (href?: string | null) => href && mode !== 'read' ? href+'?mode='+mode : href
+  const formatLink = (href?: string | null) => href ? studyLink(href, params, mode) : href
   const shared = { lesson, subject, prevHref:formatLink(prevHref), nextHref:formatLink(nextHref), prevTitle, nextTitle }
 
   const outline = (
@@ -266,7 +267,8 @@ function QuickRevision({ lesson }: { lesson: Lesson }) {
         : lesson.examTips
 
   return (
-    <article className="space-y-5">
+    <article className="space-y-5 [overflow-wrap:anywhere]">
+      {!!lesson.flashcards?.length && <LessonRecall cards={lesson.flashcards} />}
       <section className="rounded-2xl border border-primary/20 bg-primary/5 p-5">
         <div className="mb-3 flex items-center gap-2">
           <Zap className="h-5 w-5 text-primary" />
@@ -326,14 +328,6 @@ function QuickRevision({ lesson }: { lesson: Lesson }) {
         </section>
       ) : null}
 
-      {lesson.flashcards?.length ? (
-        <section className="rounded-2xl border border-border bg-card p-5">
-          <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-muted-foreground">
-            Flashcards
-          </h3>
-          <MiniFlashcardGrid cards={lesson.flashcards} />
-        </section>
-      ) : null}
     </article>
   )
 }

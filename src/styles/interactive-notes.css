@@ -386,22 +386,24 @@
 /* ─── Flashcard (inline mini version) ─── */
 .mini-flashcard {
   perspective: 1000px;
-  height: 140px;
+  min-width: 0;
   cursor: pointer;
 }
 .mini-flashcard__inner {
   position: relative;
   width: 100%;
-  height: 100%;
-  transition: transform 400ms var(--motion-standard, 200ms);
+  display: grid;
+  min-height: 140px;
+  transition: transform 360ms cubic-bezier(.22,.8,.26,1);
   transform-style: preserve-3d;
 }
 .mini-flashcard[data-flipped="true"] .mini-flashcard__inner {
   transform: rotateY(180deg);
 }
 .mini-flashcard__face {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   backface-visibility: hidden;
   display: flex;
   align-items: center;

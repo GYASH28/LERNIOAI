@@ -1,3 +1,4 @@
+import { libraryFilters, studyLink } from '@/app/materials/study-links'
 import { workedExampleFor } from '@/components/learning/worked-examples'
 import { ALL_PDFS } from '@/lib/curriculum/guides'
 import { redirect } from 'next/navigation'
@@ -9,9 +10,13 @@ import { Footer } from '@/components/layout/footer'
 
 export const dynamic = 'force-dynamic'
 
-export default async function MaterialsPage() {
+export default async function MaterialsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const user = await getCurrentUser()
-  if (!user) redirect('/sign-in?callbackUrl=/materials')
+  if (!user) {
+    const filters = libraryFilters(await searchParams)
+    const callback = studyLink('/materials', filters, undefined, filters.get('subject') ?? undefined)
+    redirect('/sign-in?callbackUrl=' + encodeURIComponent(callback))
+  }
 
   const materials = buildMaterialsCatalog()
   return (
