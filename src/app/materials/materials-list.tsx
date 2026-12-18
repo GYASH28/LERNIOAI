@@ -120,6 +120,13 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
           </div>
         </div>
 
+        {!!pdfs.find(p => p.code === subject.code)?.lessons.some(item => item.video) && (
+          <div className="format-strip w-fit my-5" role="group" aria-label="Subject formats">
+            <button aria-pressed={!videosOnly} onClick={() => update('kind','')}>All lessons</button>
+            <button aria-pressed={videosOnly} onClick={() => update('kind','videos')}>Video examples</button>
+          </div>
+        )}
+
         {/* Detailed lesson notes — only render routes that actually exist. */}
         <div className="materials-section">
           <div className="materials-section__header">
@@ -142,16 +149,23 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
                     </div>
                   </div>
                   {group.lessons.map((lesson, index) => (
-                    <Link key={lesson.slug}
-                      href={`/materials/lesson/${subject.code}/${lesson.slug}${videosOnly ? '?mode=videos' : ''}`}
+                    <div key={lesson.slug} className="lesson-access">
+                    <Link href={`/materials/lesson/${subject.code}/${lesson.slug}${videosOnly ? '?mode=videos' : ''}`}
                       prefetch={false} className="materials-lesson rounded-lg border border-transparent transition hover:border-primary/20 hover:bg-primary/5">
                       <span className="materials-lesson__number">{index + 1}</span>
                       <div className="materials-lesson__info">
                         <p className="materials-lesson__title">{lesson.title}</p>
-                        <p className="materials-lesson__hint">{lesson.video ? '▶  ' + lesson.video + ' · 24s' : 'Read · Slides · Revise'}</p>
+                        <p className="materials-lesson__hint">{videosOnly ? lesson.video + ' · 24s' : 'Read · Slides · Revise'}</p>
                       </div>
                       <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
                     </Link>
+                    {lesson.video && !videosOnly && (
+                      <Link className="watch-lesson" prefetch={false} href={`/materials/lesson/${subject.code}/${lesson.slug}?mode=videos`}
+                        aria-label={'Watch ' + lesson.video}>
+                        <Film size={16}/> Watch · 24s
+                      </Link>
+                    )}
+                    </div>
                   ))}
                 </section>
               ))
@@ -200,7 +214,7 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
 
           {/* Practice Quiz */}
           <Link
-            href={`/exams`}
+            href={`/practice?subject=${encodeURIComponent(subject.code)}`}
             className="materials-download"
             style={{ background: 'linear-gradient(135deg, color-mix(in oklch, #10b981 5%, var(--surface-1)), var(--surface-1))' }}
           >
@@ -208,8 +222,8 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
               <Award className="h-5 w-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="materials-download__title">Open Practice & Exams</p>
-              <p className="materials-download__hint">Use Lernio's question bank and mock-exam tools</p>
+              <p className="materials-download__title">Practise this subject</p>
+              <p className="materials-download__hint">Open the question bank for your semester</p>
             </div>
             <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
           </Link>

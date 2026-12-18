@@ -1,14 +1,14 @@
 'use client'
 
-import { useState, useCallback, useRef } from 'react'
-import { Play, Terminal, Code2, Loader2, Copy, Check, Maximize2, Minimize2, RotateCcw, BookOpen } from 'lucide-react'
+import { useState, useEffect, useRef } from 'react'
+import { Play, Terminal, ChevronDown, Copy, Maximize2, Minimize2, RotateCcw, BookOpen } from 'lucide-react'
 
 const LANGUAGES = [
-  { key: 'c', label: 'C', icon: '🔧' },
-  { key: 'cpp', label: 'C++', icon: '⚡' },
-  { key: 'python', label: 'Python', icon: '🐍' },
-  { key: 'java', label: 'Java', icon: '☕' },
-  { key: 'javascript', label: 'JavaScript', icon: '🟨' },
+  { key: 'c', label: 'C' },
+  { key: 'cpp', label: 'C++' },
+  { key: 'python', label: 'Python' },
+  { key: 'java', label: 'Java' },
+  { key: 'javascript', label: 'JavaScript' },
 ] as const
 
 type LangKey = (typeof LANGUAGES)[number]['key']
@@ -28,7 +28,7 @@ int main() {
     return 0;
 }`,
   python: `print("Hello, Lernio!")`,
-  java: `public class Main {
+  java: `class Main {
     public static void main(String[] args) {
         System.out.println("Hello, Lernio!");
     }
@@ -81,7 +81,7 @@ int main() {
         print("Buzz")
     else:
         print(i)`,
-      java: `public class Main {
+      java: `class Main {
     public static void main(String[] args) {
         for (int i = 1; i <= 20; i++) {
             if (i % 15 == 0) System.out.println("FizzBuzz");
@@ -128,7 +128,7 @@ fact = 1
 for i in range(1, n + 1):
     fact *= i
 print(f"{n}! = {fact}")`,
-      java: `public class Main {
+      java: `class Main {
     public static void main(String[] args) {
         int n = 5, fact = 1;
         for (int i = 1; i <= n; i++) fact *= i;
@@ -190,7 +190,7 @@ int main() {
 
 for n in [17, 18]:
     print(f"{n} is {'prime' if is_prime(n) else 'not prime'}")`,
-      java: `public class Main {
+      java: `class Main {
     static boolean isPrime(int n) {
         if (n < 2) return false;
         for (int i = 2; i * i <= n; i++)
@@ -253,7 +253,7 @@ reversed_text = ""
 for char in text:
     reversed_text = char + reversed_text
 print(f"Reversed: {reversed_text}")`,
-      java: `public class Main {
+      java: `class Main {
     public static void main(String[] args) {
         String str = "Lernio";
         char[] chars = str.toCharArray();
@@ -309,7 +309,7 @@ total = sum(arr)
 avg = total / len(arr)
 print(f"Sum: {total}")
 print(f"Average: {avg}")`,
-      java: `public class Main {
+      java: `class Main {
     public static void main(String[] args) {
         int[] arr = {1, 2, 3, 4, 5};
         int sum = 0;
@@ -384,7 +384,7 @@ int main() {
 arr = [64, 34, 25, 12, 22, 11, 90]
 bubble_sort(arr)
 print("Sorted:", arr)`,
-      java: `public class Main {
+      java: `class Main {
     static void bubbleSort(int[] arr) {
         int n = arr.length;
         for (int i = 0; i < n - 1; i++)
@@ -460,7 +460,7 @@ for i in range(n):
     print(a, end=" ")
     a, b = b, a + b
 print()`,
-      java: `public class Main {
+      java: `class Main {
     public static void main(String[] args) {
         int n = 10, a = 0, b = 1;
         System.out.print("Fibonacci: ");
@@ -537,7 +537,7 @@ int main() {
 words = ["radar", "hello", "level"]
 for w in words:
     print(f'"{w}" is {"a palindrome" if is_palindrome(w) else "not a palindrome"}')`,
-      java: `public class Main {
+      java: `class Main {
     static boolean isPalindrome(String str) {
         str = str.toLowerCase();
         int left = 0, right = str.length() - 1;
@@ -570,413 +570,147 @@ for w in words:
   },
 ]
 
-// ─── Browser-based code execution (free, unlimited, no API) ───
+type Result = { output: string; exitCode: number }
 
-/**
- * Run JavaScript code in the browser by capturing console.log output.
- */
-function runJavaScriptInBrowser(code: string): string {
-  const output: string[] = []
-  const originalLog = console.log
-  const originalError = console.error
-  const originalWarn = console.warn
-
-  const captureLog = (...args: any[]) => {
-    output.push(args.map(a => {
-      if (typeof a === 'object') {
-        try { return JSON.stringify(a) } catch { return String(a) }
-      }
-      return String(a)
-    }).join(' '))
-  }
-
-  console.log = captureLog
-  console.error = captureLog
-  console.warn = captureLog
-
-  try {
-    // Create a function scope and execute
-    const fn = new Function(code)
-    fn()
-    if (output.length === 0) {
-      output.push('No output (code ran successfully)')
-    }
-  } catch (err) {
-    output.push(`Error: ${err instanceof Error ? err.message : String(err)}`)
-  } finally {
-    console.log = originalLog
-    console.error = originalError
-    console.warn = originalWarn
-  }
-
-  return output.join('\n')
-}
-
-/**
- * Run Python code in the browser using Pyodide (WebAssembly).
- * Pyodide is loaded from CDN — completely free and unlimited.
- */
-let pyodidePromise: Promise<any> | null = null
-
-async function loadPyodide(): Promise<any> {
-  if (pyodidePromise) return pyodidePromise
-
-  pyodidePromise = new Promise((resolve, reject) => {
-    // Load Pyodide script from CDN
-    const script = document.createElement('script')
-    script.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js'
-    script.onload = async () => {
-      try {
-        // @ts-ignore
-        const pyodide = await window.loadPyodide({
-          indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.2/full/',
-        })
-        resolve(pyodide)
-      } catch (err) {
-        reject(err)
-      }
-    }
-    script.onerror = () => reject(new Error('Failed to load Pyodide'))
-    document.head.appendChild(script)
-  })
-
-  return pyodidePromise
-}
-
-async function runPythonInBrowser(code: string, stdin?: string): Promise<string> {
-  try {
-    const pyodide = await loadPyodide()
-
-    // Capture stdout
-    pyodide.runPython(`
-import sys
-import io
-sys.stdout = io.StringIO()
-sys.stderr = io.StringIO()
-`)
-
-    // If stdin is provided, set it
-    if (stdin) {
-      pyodide.runPython(`
-import sys
-sys.stdin = io.StringIO(${JSON.stringify(stdin)})
-`)
-    }
-
-    // Run the user's code
-    try {
-      pyodide.runPython(code)
-    } catch (err: any) {
-      // Get stderr output
-      const stderr = pyodide.runPython('sys.stderr.getvalue()')
-      const stdout = pyodide.runPython('sys.stdout.getvalue()')
-      let result = ''
-      if (stdout) result += stdout
-      if (stderr) result += `\nError:\n${stderr}`
-      if (!result) result = `Error: ${err.message || String(err)}`
-      return result
-    }
-
-    // Get captured output
-    const stdout = pyodide.runPython('sys.stdout.getvalue()')
-    const stderr = pyodide.runPython('sys.stderr.getvalue()')
-
-    let result = ''
-    if (stdout) result += stdout
-    if (stderr) result += `\n${stderr}`
-    if (!result) result = 'No output (code ran successfully)'
-
-    return result
-  } catch (err) {
-    if (err instanceof Error && err.message.includes('Failed to load Pyodide')) {
-      return 'Loading Python runtime... Please try again in a few seconds.\n\nFirst run downloads Pyodide (~10MB). Subsequent runs are instant.'
-    }
-    return `Error: ${err instanceof Error ? err.message : String(err)}`
-  }
-}
-
-// ─── Component ───
-
-export function CodePlayground({
-  language = 'c',
-  initialCode,
-}: {
-  language?: string
-  initialCode?: string
-}) {
-  const [lang, setLang] = useState<LangKey>(
-    (LANGUAGES.find((l) => l.key === language)?.key as LangKey) || 'c'
-  )
-  const [code, setCode] = useState(initialCode || STARTER_CODE[lang])
-  const [output, setOutput] = useState('')
+export function CodePlayground({ language = 'c', initialCode }: { language?: string; initialCode?: string }) {
+  const [lang, setLang] = useState<LangKey>(LANGUAGES.find(item => item.key === language)?.key ?? 'c')
+  const [exercise, setExercise] = useState(-1)
+  const [edits, setEdits] = useState<Record<string,string>>({})
+  const [inputs, setInputs] = useState<Record<string,string>>({})
+  const [result, setResult] = useState<Result | null>(null)
   const [running, setRunning] = useState(false)
-  const [copied, setCopied] = useState(false)
+  const [copyLabel, setCopyLabel] = useState('Copy')
   const [fullscreen, setFullscreen] = useState(false)
-  const [showExamples, setShowExamples] = useState(true)
-  const [stdin, setStdin] = useState('')
+  const [showExamples, setShowExamples] = useState(false)
   const [showStdin, setShowStdin] = useState(false)
-  const containerRef = useRef<HTMLDivElement>(null)
+  const editor = useRef<HTMLDivElement>(null)
+  const request = useRef<AbortController | null>(null)
+  const key = lang + '/' + exercise
+  const current = EXAMPLES[exercise]
+  const starter = current?.code[lang] ?? (lang === language ? initialCode : undefined) ?? STARTER_CODE[lang]
+  const code = edits[key] ?? starter
+  const stdin = inputs[key] ?? ''
+  const languageName = LANGUAGES.find(item => item.key === lang)?.label
 
-  const switchLanguage = (newLang: LangKey) => {
-    setLang(newLang)
-    setCode(STARTER_CODE[newLang])
-    setOutput('')
+  useEffect(() => {
+    function sync() { setFullscreen(document.fullscreenElement === editor.current) }
+    document.addEventListener('fullscreenchange', sync)
+    return () => {
+      request.current?.abort()
+      document.removeEventListener('fullscreenchange', sync)
+    }
+  }, [])
+
+  function clearConsole() {
+    setResult(null)
+    setCopyLabel('Copy')
   }
 
-  const loadExample = (example: CodeExample) => {
-    setCode(example.code[lang])
-    setOutput('')
-    setShowExamples(false)
-  }
-
-  const runCode = async () => {
+  async function runCode() {
+    if (running || !code.trim()) return
+    const controller = new AbortController()
+    request.current = controller
     setRunning(true)
-    setOutput('⏳ Running...')
-
+    setResult(null)
     try {
-      // Python and JavaScript run IN THE BROWSER — free, unlimited, no API
-      if (lang === 'javascript') {
-        const result = runJavaScriptInBrowser(code)
-        setOutput(result)
-        setRunning(false)
-        return
-      }
-
-      if (lang === 'python') {
-        const result = await runPythonInBrowser(code, stdin)
-        setOutput(result)
-        setRunning(false)
-        return
-      }
-
-      // C, C++, Java → use server API (Wandbox — free, unlimited)
       const res = await fetch('/api/coding', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code, language: lang, stdin: stdin || undefined }),
+        body: JSON.stringify({ code, language: lang, stdin, sendToWandbox: true }),
+        signal: controller.signal,
       })
       const data = await res.json()
-      if (data.error) {
-        setOutput(`❌ ${data.error}`)
-      } else {
-        setOutput(data.output || 'No output')
+      if (!res.ok || typeof data.output !== 'string') {
+        throw new Error(data.error?.message || 'The compiler is unavailable. Please try again.')
       }
-    } catch {
-      setOutput('❌ Error: Could not run code. Check your connection.')
+      setResult(data)
+    } catch (error) {
+      setResult({ exitCode: -1, output: controller.signal.aborted ? 'Request cancelled.' :
+        error instanceof Error ? error.message : 'Could not reach the compiler.' })
     } finally {
       setRunning(false)
+      request.current = null
     }
   }
 
-  const copyCode = () => {
-    navigator.clipboard.writeText(code)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
-
-  const resetCode = () => {
-    setCode(STARTER_CODE[lang])
-    setOutput('')
-  }
-
-  const toggleFullscreen = useCallback(() => {
-    setFullscreen((f) => !f)
-  }, [])
-
-  const inputStyle: React.CSSProperties = {
-    width: '100%',
-    height: '44px',
-    borderRadius: '8px',
-    border: '1px solid #334155',
-    backgroundColor: '#0f172a',
-    color: '#f8fafc',
-    padding: '0 12px',
-    fontSize: '14px',
-    outline: 'none',
+  async function copyCode() {
+    try {
+      await navigator.clipboard.writeText(code)
+      setCopyLabel('Copied')
+    } catch {
+      setCopyLabel('Select and copy manually')
+    }
   }
 
   return (
-    <div
-      ref={containerRef}
-      className={fullscreen ? 'fixed inset-0 z-[100] bg-[#0f172a] p-4 overflow-auto' : ''}
-    >
-      {/* Examples panel */}
-      {showExamples && !fullscreen && (
-        <div className="mb-4 rounded-lg border border-border bg-card p-4">
-          <div className="flex items-center gap-2 mb-3">
-            <BookOpen className="h-4 w-4 text-primary" />
-            <h3 className="text-sm font-semibold">Code Examples</h3>
-            <button
-              onClick={() => setShowExamples(false)}
-              className="ml-auto text-xs text-muted-foreground hover:text-foreground"
-            >
-              Hide
+    <div className="code-workshop" data-expanded={showExamples}>
+      <nav aria-label="Code examples">
+        <button className="example-menu" aria-expanded={showExamples} onClick={() => setShowExamples(!showExamples)}>
+          <BookOpen size={17}/> {showExamples ? 'Hide examples' : 'Choose an example'} <ChevronDown size={18}/>
+        </button>
+        <div className="example-list">
+          {['Starter program', ...EXAMPLES.map(item => item.name)].map((name, i) => (
+            <button key={name} disabled={running} aria-pressed={exercise === i-1} onClick={() => {
+              setExercise(i-1)
+              setShowExamples(false)
+              clearConsole()
+            }}>
+              <span>{String(i).padStart(2, '0')}</span>{name}
             </button>
-          </div>
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {EXAMPLES.map((ex) => (
-              <button
-                key={ex.name}
-                onClick={() => loadExample(ex)}
-                className="text-left rounded-lg border border-border bg-muted/20 p-3 hover:border-primary/40 hover:bg-muted/40 transition-colors"
-              >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-sm font-semibold">{ex.name}</span>
-                  <span
-                    className="text-[10px] font-bold px-1.5 py-0.5 rounded"
-                    style={{
-                      backgroundColor:
-                        ex.difficulty === 'Easy' ? 'rgba(16,185,129,0.15)' :
-                        ex.difficulty === 'Medium' ? 'rgba(245,158,11,0.15)' :
-                        'rgba(239,68,68,0.15)',
-                      color:
-                        ex.difficulty === 'Easy' ? '#10b981' :
-                        ex.difficulty === 'Medium' ? '#f59e0b' :
-                        '#ef4444',
-                    }}
-                  >
-                    {ex.difficulty}
-                  </span>
-                </div>
-                <p className="text-xs text-muted-foreground line-clamp-2">{ex.description}</p>
-              </button>
-            ))}
-          </div>
+          ))}
         </div>
-      )}
-
-      {/* Main editor */}
-      <div className="rounded-lg border border-border bg-card overflow-hidden">
-        {/* Toolbar */}
-        <div className="flex items-center justify-between border-b border-border bg-muted/30 px-3 py-2 flex-wrap gap-2">
-          <div className="flex items-center gap-2">
-            <Code2 className="h-4 w-4 text-green-500" />
-            {/* Language tabs */}
-            <div className="flex gap-1 flex-wrap">
-              {LANGUAGES.map((l) => (
-                <button
-                  key={l.key}
-                  onClick={() => switchLanguage(l.key)}
-                  className={`rounded px-2 py-0.5 text-xs font-medium transition-colors ${
-                    lang === l.key
-                      ? 'bg-primary text-primary-foreground'
-                      : 'text-muted-foreground hover:bg-accent hover:text-foreground'
-                  }`}
-                >
-                  {l.icon} {l.label}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="flex items-center gap-1">
-            <button
-              onClick={() => setShowExamples(!showExamples)}
-              className="flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-accent transition-colors"
-              title="Show examples"
-            >
-              <BookOpen className="h-3 w-3" />
-            </button>
-            <button
-              onClick={resetCode}
-              className="flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-accent transition-colors"
-              title="Reset code"
-            >
-              <RotateCcw className="h-3 w-3" />
-            </button>
-            <button
-              onClick={() => setShowStdin(!showStdin)}
-              className={`flex items-center gap-1 rounded-md border px-2 py-1 text-xs transition-colors ${
-                showStdin
-                  ? 'border-primary text-primary bg-primary/10'
-                  : 'border-border text-muted-foreground hover:bg-accent'
-              }`}
-              title="Toggle input"
-            >
-              <Terminal className="h-3 w-3" />
-            </button>
-            <button
-              onClick={copyCode}
-              className="flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-accent transition-colors"
-              title="Copy code"
-            >
-              {copied ? <Check className="h-3 w-3 text-green-500" /> : <Copy className="h-3 w-3" />}
-            </button>
-            <button
-              onClick={toggleFullscreen}
-              className="flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-accent transition-colors"
-              title={fullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-            >
-              {fullscreen ? <Minimize2 className="h-3 w-3" /> : <Maximize2 className="h-3 w-3" />}
-            </button>
-            <button
-              onClick={runCode}
-              disabled={running}
-              className="flex items-center gap-1.5 rounded-md bg-green-600 px-3 py-1 text-xs font-medium text-white hover:bg-green-700 disabled:opacity-50 transition-colors ml-1"
-            >
-              {running ? <Loader2 className="h-3 w-3 animate-spin" /> : <Play className="h-3 w-3" />}
-              {running ? 'Running...' : 'Run'}
-            </button>
-          </div>
+      </nav>
+      <div className="code-bench" ref={editor}>
+        <div className="code-switch" role="group" aria-label="Programming language">
+          {LANGUAGES.map(item => (
+            <button key={item.key} aria-pressed={item.key===lang} disabled={running} onClick={() => {
+              setLang(item.key)
+              clearConsole()
+            }}>{item.label}</button>
+          ))}
         </div>
-
-        {/* Stdin input */}
-        {showStdin && (
-          <div className="border-b border-border bg-zinc-900 p-3">
-            <label className="text-[10px] font-semibold uppercase text-muted-foreground mb-1 block">Input (stdin)</label>
-            <textarea
-              value={stdin}
-              onChange={(e) => setStdin(e.target.value)}
-              rows={2}
-              className="w-full bg-zinc-950 p-2 font-mono text-xs text-zinc-300 outline-none border border-zinc-800 rounded resize-y"
-              placeholder="Enter input for your program..."
-              spellCheck={false}
-            />
-          </div>
-        )}
-
-        {/* Code editor */}
-        <textarea
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
-          rows={fullscreen ? 20 : 14}
-          className="w-full bg-zinc-900 p-3 font-mono text-xs text-green-400 outline-none resize-y"
-          spellCheck={false}
-          placeholder={`Write your ${LANGUAGES.find((l) => l.key === lang)?.label} code here...`}
-          style={{ tabSize: 4 }}
-        />
-
-        {/* Output panel */}
-        {output && (
-          <div className="border-t border-border bg-zinc-900 p-3">
-            <div className="flex items-center gap-1.5 mb-1">
-              <Terminal className="h-3 w-3 text-muted-foreground" />
-              <span className="text-[10px] font-semibold uppercase text-muted-foreground">Output</span>
-            </div>
-            <pre className="text-xs text-zinc-300 whitespace-pre-wrap font-mono max-h-64 overflow-auto">{output}</pre>
-          </div>
-        )}
+        <div className="code-goal" key={key}>
+          <h2>{current?.name ?? 'Hello, Lernio!'}</h2>
+          {lang === "java" && <p>Use class Main without the public modifier. Wandbox names the file prog.java.</p>}
+          <p>{current?.description ?? 'Change the greeting, then run your program to see what prints.'}</p>
+        </div>
+        <div className="code-bar">
+          <button onClick={() => setShowStdin(!showStdin)} aria-expanded={showStdin}><Terminal size={16}/>Input</button>
+          <button onClick={copyCode}><Copy size={15}/>{copyLabel}</button>
+          <button disabled={running || (code===starter && !stdin)} onClick={() => {
+            if (!confirm('Replace this draft and input with the starter example?')) return
+            setEdits({...edits,[key]:starter})
+            setInputs({...inputs,[key]:''})
+            clearConsole()
+          }}><RotateCcw size={15}/>Reset</button>
+          <button className="code-expand" aria-label={fullscreen ? 'Exit fullscreen' : 'Fullscreen'} onClick={async () => {
+            try {
+              if (fullscreen) await document.exitFullscreen()
+              else await editor.current?.requestFullscreen()
+            } catch { setResult({exitCode:-1,output:'Fullscreen is unavailable in this browser.'}) }
+          }}>{fullscreen ? <Minimize2 size={17}/> : <Maximize2 size={17}/>}</button>
+        </div>
+        <textarea aria-label={languageName + ' source code'} spellCheck={false} className="code-source" readOnly={running}
+          value={code} maxLength={64000} onChange={event => {
+            setEdits({...edits, [key]:event.target.value})
+            clearConsole()
+          }} />
+        {showStdin && <textarea aria-label="Program input" className="code-stdin" placeholder="Standard input, one value per line"
+          readOnly={running} value={stdin} rows={3} maxLength={8000}
+          onChange={event => { setInputs({...inputs,[key]:event.target.value}); setResult(null) }} />}
+        <div className="code-send">
+          <p>Run sends code and input to Wandbox. Leave out private data.{stdin && !showStdin && ' Saved input is included.'}</p>
+          {running ? <button onClick={() => request.current?.abort()}>Cancel request</button> :
+            <button disabled={!code.trim()} onClick={runCode}><Play size={16}/>Run code</button>}
+        </div>
+        <section className="code-console" aria-live="polite" aria-label="Program output">
+          <header><Terminal size={16}/>Output
+            {running && <span>Running…</span>}
+            {result && <span data-success={result.exitCode===0}>{result.exitCode < 0 ? 'Request stopped' : 'Exit '+result.exitCode}</span>}
+          </header>
+          {result && <pre>{result.output}</pre>}
+        </section>
       </div>
-
-      {/* Supported languages info */}
-      {!fullscreen && (
-        <div className="mt-4 rounded-lg border border-border bg-card p-4">
-          <h3 className="text-sm font-semibold mb-2">Supported Languages</h3>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-            {[
-              { name: 'C', desc: 'gcc 10.2' },
-              { name: 'C++', desc: 'g++ 10.2' },
-              { name: 'Python', desc: '3.10' },
-              { name: 'Java', desc: 'OpenJDK 15' },
-              { name: 'JavaScript', desc: 'Node 18' },
-            ].map((l) => (
-              <div key={l.name} className="rounded-md border border-border bg-muted/30 px-3 py-2 text-center">
-                <p className="text-xs font-semibold">{l.name}</p>
-                <p className="text-[10px] text-muted-foreground">{l.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   )
 }

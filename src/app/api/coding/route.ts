@@ -1,121 +1,67 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
+import { z } from 'zod'
+import { ApiError, requireUser, withApi } from '@/lib/auth'
+import { parseBody } from '@/lib/schemas'
+import { checkRateLimit } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
-/**
- * Code execution endpoint for C, C++, and Java.
- * Uses Wandbox API (free, unlimited, no API key required).
- *
- * Python and JavaScript run client-side in the browser via Pyodide/eval
- * — see code-playground.tsx for that implementation.
- *
- * Wandbox supports: C (gcc, clang), C++ (g++, clang++), and more.
- * https://github.com/melpon/wandbox/blob/master/API.md
- */
-
-// Wandbox compiler IDs
-const WANDBOX_COMPILERS: Record<string, string> = {
+const compilers = {
   c: 'gcc-head-c',
   cpp: 'gcc-head',
   'c++': 'gcc-head',
+  java: 'openjdk-jdk-22+36',
+  javascript: 'nodejs-20.17.0',
+  python: 'cpython-3.12.16',
 }
 
-export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json().catch(() => ({}))
-    const { code, language, stdin } = body
+const submission = z.object({
+  language: z.enum(['c', 'cpp', 'c++', 'java', 'javascript', 'python']),
+  code: z.string().max(64000).refine(text => text.trim().length > 0),
+  stdin: z.string().max(8000).optional(),
+  sendToWandbox: z.literal(true),
+})
 
-    if (!code || typeof code !== 'string') {
-      return NextResponse.json({ error: 'Missing code' }, { status: 400 })
-    }
+const resultSchema = z.object({
+  status: z.union([z.string(), z.number()]).optional(),
+  signal: z.string().optional(),
+  compiler_error: z.string().optional(),
+  compiler_output: z.string().optional(),
+  program_output: z.string().optional(),
+  program_error: z.string().optional(),
+})
 
-    const langKey = (language || 'c').toLowerCase()
-    const compiler = WANDBOX_COMPILERS[langKey]
+export function POST(req: NextRequest) {
+  return withApi(async () => {
+    const user = await requireUser()
+    const { language, code, stdin } = await parseBody(req, submission)
+    const limit = await checkRateLimit({ action: 'code-run', identifier: user.id, limit: 15, windowMs: 60000 })
+    if (!limit.allowed) throw new ApiError('RATE_LIMITED', 'Wait a minute before running more programs.', 429, true)
 
-    if (!compiler) {
-      if (langKey === 'java') {
-        return NextResponse.json({
-          output: 'Java execution requires the Judge0 API.\n\nTo enable Java:\n1. Get a free key at rapidapi.com (search Judge0 CE)\n2. Add RAPIDAPI_KEY to Vercel env vars\n\nAlternatively, use Python or JavaScript which run free in the browser.',
-          exitCode: -1,
-          executed: false,
-        })
-      }
-      return NextResponse.json(
-        { error: `Unsupported language: ${language}` },
-        { status: 400 },
-      )
-    }
-
-    // Call Wandbox API — free, unlimited, no key needed
-    const wandboxResponse = await fetch('https://wandbox.org/api/compile.json', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        code,
-        compiler,
-        stdin: stdin || '',
-        runtime: true,
-      }),
-      signal: AbortSignal.timeout(20000),
-    })
-
-    if (!wandboxResponse.ok) {
-      const errorText = await wandboxResponse.text().catch(() => 'Unknown error')
-      return NextResponse.json({
-        error: `Wandbox API error (${wandboxResponse.status}): ${errorText}`,
-        output: `Failed to execute code. Please try again.`,
-        exitCode: -1,
-        executed: false,
+    const timeout = AbortSignal.timeout(30000)
+    try {
+      const response = await fetch('https://wandbox.org/api/compile.json', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ compiler: compilers[language], code, stdin: stdin ?? '', save: false }),
+        signal: AbortSignal.any([timeout, req.signal]),
+        cache: 'no-store',
       })
+      if (!response.ok) throw new Error('Compiler unavailable')
+      const result = resultSchema.parse(await response.json())
+      if (result.status == null && !result.compiler_error && !result.signal) throw new Error('Missing result')
+      const exit = Number(result.status)
+      const exitCode = result.signal || !Number.isInteger(exit) ? 1 : exit
+      const output = [result.compiler_output, result.compiler_error, result.program_output, result.program_error,
+        result.signal && 'Stopped by ' + result.signal].filter(Boolean).join('\n')
+      return Response.json({
+        output: output || (exitCode ? 'The program stopped before producing output.' : 'Program finished without output.'),
+        exitCode, language,
+      })
+    } catch {
+      if (timeout.aborted) throw new ApiError('TIMEOUT', 'The compiler did not respond within 30 seconds.', 504, true)
+      throw new ApiError('COMPILER_UNAVAILABLE', 'Wandbox could not run this program. Try again later.', 502, true)
     }
-
-    const result = await wandboxResponse.json()
-
-    // Build output from Wandbox response
-    let output = ''
-    if (result.compiler_output) {
-      // Check if it's an error or just warnings
-      if (result.compiler_error || result.status === 'failure') {
-        output += `Compilation Error:\n${result.compiler_output}\n`
-      } else {
-        // Warnings — show but continue
-        output += result.compiler_output
-      }
-    }
-    if (result.compiler_error) {
-      output += result.compiler_error
-    }
-    if (result.program_output) {
-      output += result.program_output
-    }
-    if (result.program_error) {
-      output += `\nRuntime Error:\n${result.program_error}\n`
-    }
-    if (result.status === 'failure' && !output) {
-      output = 'Compilation failed. Check your code for syntax errors.'
-    }
-    if (!output) {
-      output = 'No output (program ran successfully but produced no output)'
-    }
-
-    return NextResponse.json({
-      output,
-      exitCode: result.status === 'success' ? 0 : 1,
-      language: langKey,
-      executed: true,
-    })
-  } catch (err) {
-    const message = err instanceof Error ? err.message : 'Unknown error'
-    if (message.includes('timeout') || message.includes('abort')) {
-      return NextResponse.json(
-        { error: 'Code execution timed out (20 second limit). Check for infinite loops.' },
-        { status: 504 },
-      )
-    }
-    return NextResponse.json(
-      { error: `Failed to execute code: ${message}` },
-      { status: 500 },
-    )
-  }
+  })
 }

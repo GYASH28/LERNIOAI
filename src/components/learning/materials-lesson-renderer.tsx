@@ -284,34 +284,34 @@ export function MaterialsLessonRenderer({
       </div>
 
       {/* Footer nav */}
-      <nav className="mt-10 flex items-stretch gap-3 border-t border-border pt-6 no-print">
+      <nav aria-label="Adjacent lessons" className="mt-10 flex flex-wrap items-stretch gap-3 border-t border-border pt-6 no-print">
         {prevHref ? (
           <Link
             href={prevHref}
-            className="flex flex-1 items-center gap-3 rounded-xl border border-border bg-card p-4 hover:border-primary/30 hover:bg-accent/5 transition-colors"
+            className="flex min-w-0 flex-1 basis-64 items-center gap-3 rounded-xl border border-border bg-card p-4 hover:border-primary/30 hover:bg-accent/5 transition-colors"
           >
             <ArrowLeft className="h-5 w-5 text-muted-foreground shrink-0" />
             <div className="min-w-0 text-left">
               <p className="text-[10px] font-semibold uppercase text-muted-foreground">Previous</p>
-              <p className="truncate text-sm font-semibold">{prevTitle || 'Previous lesson'}</p>
+              <p className="[overflow-wrap:anywhere] text-sm font-semibold">{prevTitle || 'Previous lesson'}</p>
             </div>
           </Link>
         ) : (
-          <div className="flex-1" />
+          null
         )}
         {nextHref ? (
           <Link
             href={nextHref}
-            className="flex flex-1 items-center justify-end gap-3 rounded-xl border border-border bg-card p-4 hover:border-primary/30 hover:bg-accent/5 transition-colors"
+            className="flex min-w-0 flex-1 basis-64 items-center justify-end gap-3 rounded-xl border border-border bg-card p-4 hover:border-primary/30 hover:bg-accent/5 transition-colors"
           >
             <div className="min-w-0 text-right">
               <p className="text-[10px] font-semibold uppercase text-muted-foreground">Next</p>
-              <p className="truncate text-sm font-semibold">{nextTitle || 'Next lesson'}</p>
+              <p className="[overflow-wrap:anywhere] text-sm font-semibold">{nextTitle || 'Next lesson'}</p>
             </div>
             <ArrowRight className="h-5 w-5 text-muted-foreground shrink-0" />
           </Link>
         ) : (
-          <div className="flex-1" />
+          null
         )}
       </nav>
     </article>

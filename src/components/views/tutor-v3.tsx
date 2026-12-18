@@ -468,7 +468,7 @@ export function TutorView() {
       <Card
         className={cn(
           'fixed inset-y-0 left-0 z-50 w-[min(310px,86vw)] overflow-hidden rounded-none border-y-0 p-3 shadow-2xl transition-transform lg:static lg:z-auto lg:h-full lg:w-auto lg:translate-x-0 lg:rounded-xl lg:border-y',
-          sessionsOpen ? 'translate-x-0' : '-translate-x-full',
+          sessionsOpen ? 'translate-x-0' : 'invisible -translate-x-full lg:visible',
         )}
       >
         <div className="flex items-center gap-2 border-b pb-3">
@@ -480,7 +480,7 @@ export function TutorView() {
             type="button"
             variant="ghost"
             size="icon"
-            className="xl:hidden"
+            className="lg:hidden"
             onClick={() => setSessionsOpen(false)}
             aria-label="Close conversations"
           >
@@ -531,7 +531,7 @@ export function TutorView() {
       {sessionsOpen ? (
         <button
           type="button"
-          className="fixed inset-0 z-40 bg-black/40 xl:hidden"
+          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
           onClick={() => setSessionsOpen(false)}
           aria-label="Close conversations"
         />
@@ -545,7 +545,7 @@ export function TutorView() {
               type="button"
               variant="outline"
               size="icon"
-              className="h-10 w-10 xl:hidden"
+              className="h-10 w-10 lg:hidden"
               onClick={() => setSessionsOpen(true)}
               aria-label="Open conversations"
             >

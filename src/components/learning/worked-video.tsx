@@ -89,6 +89,7 @@ export function WorkedVideo({ example, slug, studentId }: {
         <summary>Transcript and chapter links</summary>
         {example.steps.map((step, index) => (
           <button key={index} type="button" disabled={failed} onClick={() => seek(index * 6)}
+            aria-current={chapter === index ? 'step' : undefined}
             className="mt-3 flex w-full gap-3 border-t pt-3 text-left leading-6">
             <span className="font-mono text-primary">{timestamp(index * 6)}</span>
             {step}

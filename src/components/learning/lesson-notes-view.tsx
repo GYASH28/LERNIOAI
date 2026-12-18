@@ -125,7 +125,7 @@ export function LessonNotesView({
   )
 
   return (
-    <div className={cn('mx-auto w-full', focusMode ? 'max-w-4xl' : 'max-w-[1440px]')}>
+    <div className={cn('mx-auto w-full', focusMode && mode === 'read' && 'max-w-4xl')}>
       <RecentlyViewedTracker resourceType="lesson" resourceId={subject.subjectCode+':'+lesson.slug}
         title={lesson.title} href={'/materials/lesson/'+subject.subjectCode+'/'+lesson.slug+'?mode='+mode}/>
       <div className="lecture-title">

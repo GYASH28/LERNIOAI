@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef, useEffect, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { FullscreenControl } from './fullscreen-control'
 import { CampusLine } from './campus-line'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { signOut } from 'next-auth/react'
@@ -242,6 +243,7 @@ export function TopBar() {
               <kbd className="hidden rounded border border-border px-1 font-mono text-[10px] lg:inline">{typeof navigator !== 'undefined' && navigator.platform.includes('Mac') ? '⌘K' : 'Ctrl K'}</kbd>
             </button>
 
+            <FullscreenControl />
             <NotificationBell />
 
             {/* XP + Streak */}
