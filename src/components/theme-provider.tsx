@@ -187,8 +187,18 @@ function getPrefersReducedMotionSnapshot(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-function getPrefersReducedMotionServerSnapshot(): boolean {
+function getMediaServerSnapshot(): boolean {
   return false
+}
+
+function subscribeSystemAppearance(callback: () => void): () => void {
+  const media = window.matchMedia('(prefers-color-scheme: dark)')
+  media.addEventListener('change', callback)
+  return () => media.removeEventListener('change', callback)
+}
+
+function getSystemDark(): boolean {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
 }
 
 // ---------------------------------------------------------------------------
@@ -285,15 +295,13 @@ function refreshOsReducedMotion(): void {
  * and reflect all preferences onto <html> as data-attributes + the
  * legacy `.dark` class. Idempotent — safe to call on every pref change.
  */
-function applyPrefsToDom(pref: ThemePreferences, osReducedMotion: boolean) {
+function applyPrefsToDom(pref: ThemePreferences, osReducedMotion: boolean, systemDark: boolean) {
   if (typeof document === 'undefined') return
   const root = document.documentElement
 
   const resolvedDark =
     pref.appearance === 'dark' ||
-    (pref.appearance === 'system' &&
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-color-scheme: dark)').matches)
+    (pref.appearance === 'system' && systemDark)
 
   root.classList.toggle('dark', resolvedDark)
   root.classList.toggle('reduce-motion', pref.reducedMotion)
@@ -343,11 +351,13 @@ function persistPrefs(pref: ThemePreferences) {
 
 interface ThemeContextValue {
   pref: ThemePreferences
+  isDark: boolean
   setPref: (p: ThemePrefUpdate) => void
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
   pref: DEFAULT_THEME_PREFS,
+  isDark: false,
   setPref: () => {},
 })
 
@@ -364,30 +374,22 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const osReducedMotion = useSyncExternalStore(
     subscribePrefersReducedMotion,
     getPrefersReducedMotionSnapshot,
-    getPrefersReducedMotionServerSnapshot,
+    getMediaServerSnapshot,
   )
 
-  // -------- Reflect pref onto <html> + persist on every change --------
+  const systemDark = useSyncExternalStore(subscribeSystemAppearance, getSystemDark, getMediaServerSnapshot)
+  const isDark = pref.appearance === 'dark' || (pref.appearance === 'system' && systemDark)
+
+  // Reflect the actual browser preference on mount, not the SSR fallback.
   // Side-effects only — no setState, so this is safe under the
   // react-hooks/set-state-in-effect rule.
   useEffect(() => {
-    applyPrefsToDom(pref, osReducedMotion)
-  }, [pref, osReducedMotion])
-
-  // -------- Live OS colour-scheme listener --------
-  // When appearance === 'system', re-resolve .dark as the OS
-  // theme changes while the app is open. (Audit 4.7 fix.)
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-    const mq = window.matchMedia('(prefers-color-scheme: dark)')
-    const handler = () => {
-      // No state change needed — applyPrefsToDom reads
-      // matchMedia internally for system appearance.
-      applyPrefsToDom(pref, osReducedMotion)
+    if (pref === DEFAULT_THEME_PREFS) {
+      applyPrefsToDom(getPrefsSnapshot(), getPrefersReducedMotionSnapshot(), getSystemDark())
+    } else {
+      applyPrefsToDom(pref, osReducedMotion, systemDark)
     }
-    mq.addEventListener('change', handler)
-    return () => mq.removeEventListener('change', handler)
-  }, [pref, osReducedMotion])
+  }, [pref, osReducedMotion, systemDark])
 
   // -------- Live OS reduced-motion listener --------
   // If the user turns on OS reduced-motion while the app is
@@ -407,8 +409,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const value = useMemo<ThemeContextValue>(
-    () => ({ pref, setPref }),
-    [pref, setPref],
+    () => ({ pref, isDark, setPref }),
+    [pref, isDark, setPref],
   )
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>

@@ -360,8 +360,7 @@ export function MobileNav() {
 // Uses the existing ThemeProvider's usePrefs() to toggle between light/dark.
 
 function ThemeToggleSidebar() {
-  const { pref, setPref } = usePrefs()
-  const isDark = pref.appearance === 'dark'
+  const { isDark, setPref } = usePrefs()
 
   return (
     <button

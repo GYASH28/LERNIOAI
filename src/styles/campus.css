@@ -145,6 +145,11 @@ main .student-desk .desk-greeting h1 {margin:.45rem 0 0;font-size:clamp(2.3rem,3
 main .materials-detail__hero {background:#ffdfa1;padding:2rem;border:2px solid var(--ocean);border-radius:16px;color:var(--ocean)}
 main .materials-detail__title,main .materials-detail__meta-item {color:var(--ocean)}
 main .materials-detail__meta-item {background:#fff9e9}
+:root.dark main .materials-detail__hero {background:var(--card);border-color:var(--border);border-left-color:var(--primary);color:var(--card-foreground)}
+:root.dark main .materials-detail__title,:root.dark main .materials-detail__meta-item {color:var(--card-foreground)}
+:root.dark main .materials-detail__meta-item {background:var(--muted)}
+main .materials-detail__meta-item--interactive {background:#d1efe7;color:#045049;border-color:transparent}
+:root.dark main .materials-detail__meta-item--interactive {background:var(--brand-soft);color:var(--accent-foreground)}
 main .materials-detail__icon {background:var(--ocean);color:white}
 main .materials-lesson__title {font-size:1.01rem}
 main .materials-lesson__hint {font-size:.83rem;line-height:1.5}
