@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import { getCurrentUser } from '@/lib/auth'
 import { resolveRuntimeAuthUrl } from '@/lib/auth-policy'
-import { CinematicIntro } from '@/components/marketing/cinematic-intro'
-import { LandingMotionController } from '@/components/marketing/landing-motion-controller'
 import { PublicHeader } from '@/components/marketing/public-header'
 import { getAvailableSubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
 import { Hero } from '@/components/marketing/hero'
@@ -63,14 +61,13 @@ export default async function LandingPage() {
   const isAuthenticated = !!authUser
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="observatory-home flex min-h-screen flex-col bg-background text-foreground">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplicationLd) }}
       />
 
 
-      <LandingMotionController />
       <PublicHeader isAuthenticated={isAuthenticated} />
 
       <main className="sky-campus flex-1">
@@ -92,7 +89,6 @@ export default async function LandingPage() {
         <FinalCTA isAuthenticated={isAuthenticated} />
       </main>
 
-      <div className="intro-slot"><CinematicIntro /></div>
       <PublicFooter />
     </div>
   )

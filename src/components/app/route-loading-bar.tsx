@@ -1,52 +1,78 @@
 'use client'
 
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
+import { useMotionPolicy } from '@/components/motion/motion-provider'
 
-/**
- * Route Loading Bar — only shows when navigation takes >200ms.
- *
- * The previous version faked a 900ms loading bar on EVERY navigation,
- * making the app feel slow even when pages loaded instantly. This version
- * only appears if the page hasn't loaded within 200ms, and disappears
- * the moment the new page renders.
- */
+// Start at navigation intent. Waiting for the pathname change misses the network delay.
 export function RouteLoadingBar() {
-  const pathname = usePathname()
-  const [visible, setVisible] = useState(false)
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const prevPath = useRef(pathname)
+  const path = usePathname()
+  const bar = useRef<HTMLDivElement>(null)
+  const { decorativeEnabled } = useMotionPolicy()
 
   useEffect(() => {
-    if (prevPath.current === pathname) return
-    prevPath.current = pathname
-
-    // Start a timer — only show the bar if navigation takes >200ms
-    timerRef.current = setTimeout(() => setVisible(true), 200)
-
-    // Hide immediately on next render (the new page has loaded)
-    requestAnimationFrame(() => {
-      if (timerRef.current) {
-        clearTimeout(timerRef.current)
-        timerRef.current = null
-      }
-      setVisible(false)
-    })
-
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current)
+    const indicator = bar.current
+    if (!indicator) return
+    let timer = 0
+    let timeout = 0
+    function stop() {
+      clearTimeout(timer)
+      clearTimeout(timeout)
+      if (indicator) indicator.hidden = true
     }
-  }, [pathname])
+    function begin(event: MouseEvent) {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+      const link = event.target instanceof Element ? event.target.closest('a[href]') : null
+      if (!(link instanceof HTMLAnchorElement) || link.download || link.hasAttribute('download') ||
+          (link.target && link.target !== '_self') || link.origin !== location.origin ||
+          link.pathname === location.pathname || link.pathname.startsWith('/api/')) return
+      stop()
+      timer = window.setTimeout(() => { if (indicator) indicator.hidden = false }, 180)
+      timeout = window.setTimeout(stop, 12000)
+    }
+    document.addEventListener('click', begin, true)
+    window.addEventListener('pageshow', stop)
+    return () => {
+      stop()
+      document.removeEventListener('click', begin, true)
+      window.removeEventListener('pageshow', stop)
+    }
+  }, [path])
 
-  if (!visible) return null
+  useEffect(() => {
+    if (!decorativeEnabled || !('IntersectionObserver' in window)) return
+    const animations = new Set<Animation>()
+    const observer = new IntersectionObserver(entries => {
+      let delay = 0
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        observer.unobserve(entry.target)
+        if (entry.target.matches(':focus-within') || entry.boundingClientRect.top < 0) continue
+        const motion = entry.target.animate(
+          [{ opacity: .28, translate: '0 22px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 510, delay, fill: 'backwards', easing: 'cubic-bezier(.16,.85,.24,1)' },
+        )
+        delay = Math.min(delay + 65, 195)
+        animations.add(motion)
+        motion.onfinish = () => animations.delete(motion)
+      }
+    }, { rootMargin: '0px 0px -4% 0px' })
+    const selector = '.workbench>div,.workbench>.circuit,.mini-lesson>div,.leo-study>div,.campus-index>*,.marketing-section .marketing-container,main [data-slot="card"],main .catalog-term,.desk-tools>*,main article>section'
+    for (const item of document.querySelectorAll(selector)) {
+      if (item.getBoundingClientRect().top >= window.innerHeight && !item.parentElement?.closest(selector)) {
+        observer.observe(item)
+      }
+    }
+    return () => {
+      observer.disconnect()
+      animations.forEach(animation => animation.cancel())
+    }
+  }, [path, decorativeEnabled])
 
   return (
-    <div
-      className="fixed top-0 left-0 right-0 z-[60] h-0.5 pointer-events-none"
-      role="progressbar"
-      aria-label="Loading"
-    >
-      <div className="h-full w-1/3 animate-pulse bg-primary" />
+    <div ref={bar} hidden className="fixed top-0 left-0 right-0 z-[60] h-1 pointer-events-none overflow-hidden"
+      role="progressbar" aria-label="Loading">
+      <div className="route-progress h-full w-1/3 bg-primary" />
     </div>
   )
 }

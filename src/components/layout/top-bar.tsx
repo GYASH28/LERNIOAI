@@ -1,14 +1,16 @@
 'use client'
 
-import { useState, useCallback, useRef, useEffect } from 'react'
+import { useState, useCallback, useRef, useEffect, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { CampusLine } from './campus-line'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { signOut } from 'next-auth/react'
 import { useAppStore } from '@/store/app-store'
-import { cn } from '@/lib/utils'
 import { LernioLogoTile } from '@/components/brand/lernio-logo'
 import {
+  PanelLeftClose,
+  PanelsTopLeft,
   LayoutDashboard,
   BookOpen,
   PenTool,
@@ -93,17 +95,62 @@ function isActivePath(pathname: string, href: string) {
   return false
 }
 
-/**
- * Collapsible TopBar — replaces the sidebar.
- * Can be hidden/shown with a toggle button.
- * On mobile, collapses into a hamburger menu drawer.
- */
+const lines = [
+  { title: 'Study', stops: NAV_ITEMS.slice(0, 5) },
+  { title: 'Workshop', stops: NAV_ITEMS.slice(5, 10) },
+  { title: 'Campus', stops: NAV_ITEMS.slice(10) },
+]
+
+function navigateStops(event: React.KeyboardEvent<HTMLElement>) {
+  if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return
+  const stops = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a, button'))
+  const index = stops.indexOf(event.target as HTMLElement)
+  if (index < 0) return
+  event.preventDefault()
+  const next = event.key === 'Home' ? 0 : event.key === 'End' ? stops.length - 1
+    : (index + (event.key === 'ArrowDown' ? 1 : -1) + stops.length) % stops.length
+  stops[next].focus()
+}
+
+function subscribeDock(onChange: () => void) {
+  window.addEventListener('lernio-dock-change', onChange)
+  return () => window.removeEventListener('lernio-dock-change', onChange)
+}
+
+function dockIsCompact() {
+  return document.documentElement.dataset.dock === 'compact'
+}
+
 export function TopBar() {
   const pathname = usePathname() || '/'
   const [hidden, setHidden] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const mobileTrigger = useRef<HTMLButtonElement>(null)
-  const [moreOpen, setMoreOpen] = useState(false)
+  const directoryTrigger = useRef<HTMLButtonElement>(null)
+  const [query, setQuery] = useState('')
+  const compact = useSyncExternalStore(subscribeDock, dockIsCompact, () => false)
+  const toggleDock = useCallback(() => {
+    const root = document.documentElement
+    const next = root.dataset.dock !== 'compact'
+    root.dataset.dock = next ? 'compact' : 'open'
+    window.dispatchEvent(new Event('lernio-dock-change'))
+    try { localStorage.setItem('lernio-dock', root.dataset.dock) } catch { /* Session only */ }
+  }, [])
+
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.repeat || event.altKey || event.shiftKey ||
+          !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'b') return
+      if (event.target instanceof HTMLElement &&
+          event.target.closest('textarea, input, select, [contenteditable], [role=dialog], .monaco-editor, .cm-editor')) return
+      event.preventDefault()
+      if (hidden) setHidden(false)
+      else if (matchMedia('(min-width: 960px)').matches) toggleDock()
+      else setMobileOpen(true)
+    }
+    window.addEventListener('keydown', shortcut)
+    return () => window.removeEventListener('keydown', shortcut)
+  }, [hidden, toggleDock])
 
   const stored = useAppStore(s=>s.user)
   const [account,setAccount] = useState<{name:string;email:string;xp:number;streak:number}|null>(null)
@@ -124,9 +171,9 @@ export function TopBar() {
   const toggleHidden = useCallback(() => setHidden((h) => !h), [])
   const toggleMobile = useCallback(() => setMobileOpen((o) => !o), [])
 
-  // Primary nav items shown on desktop
-  const primaryItems = NAV_ITEMS.slice(0, 5)
-  const moreItems = NAV_ITEMS.slice(5)
+  const current = NAV_ITEMS.find(item => isActivePath(pathname, routeForView(item.key)))
+  const matches = (label: string) => label.toLowerCase().includes(query.trim().toLowerCase())
+  const closeDirectory = () => { setMobileOpen(false); setQuery('') }
 
   if (hidden) {
     return (
@@ -152,83 +199,32 @@ export function TopBar() {
             <span className="nav-name">Lernio</span>
           </Link>
 
-          {/* Desktop nav */}
-          <nav aria-label="Study navigation" className="study-rail hidden flex-1 items-center gap-0.5 md:flex lg:gap-1">
-            {primaryItems.map((item) => {
-              const href = routeForView(item.key)
-              const active = isActivePath(pathname, href)
-              return (
-                <Link
-                  key={item.key}
-                  href={href}
-                  prefetch={false}
-                  onClick={() => useAppStore.getState().setView(item.key)}
-                  className={cn(
-                    'flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors',
-                    active
-                      ? 'bg-primary/10 text-primary'
-                      : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-                  )}
-                  aria-label={item.label} aria-current={active ? 'page' : undefined}
-                >
-                  <item.icon className="h-4 w-4" />
-                  <span className="hidden lg:inline">{item.label}</span>
-                </Link>
-              )
-            })}
-
-            {moreItems.filter(item=>['revision','exams','planner','labs','coding'].includes(item.key)).map(item=>{
-              const href = routeForView(item.key)
-              return <Link key={item.key} className="rail-extra" prefetch={false} href={href}
-                aria-current={isActivePath(pathname,href) ? 'page' : undefined}>
-                <item.icon size={17}/>{item.label}
-              </Link>
-            })}
-            {/* More dropdown for secondary items — click + keyboard accessible */}
-            <div className="relative"
-              onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)) setMoreOpen(false)}}
-              onKeyDown={e=>{if(e.key==='Escape'){setMoreOpen(false);e.currentTarget.querySelector('button')?.focus()}}}>
-              <button type="button" aria-label="More" onClick={() => setMoreOpen(v=>!v)}
-                aria-expanded={moreOpen}
-                aria-haspopup="true"
-                className={cn(
-                  'flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors',
-                  moreOpen ? 'bg-accent text-foreground' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-                )}
-              >
-                <span className="hidden lg:inline">More</span>
-                <ChevronDown className={cn('h-3 w-3 transition-transform', moreOpen && 'rotate-180')} />
-              </button>
-              {moreOpen && (
-                <div
-                  className="more-study absolute right-0 top-full z-50 max-h-[75dvh] overflow-y-auto min-w-[210px] rounded-lg border border-border bg-popover py-1 shadow-lg"
-
-                >
-                  {moreItems.map((item) => {
-                    const href = routeForView(item.key)
-                    const active = isActivePath(pathname, href)
-                    return (
-                      <Link
-                        key={item.key}
-                        href={href}
-                        prefetch={false}
-                        onClick={() => {
-                          useAppStore.getState().setView(item.key)
-                          setMoreOpen(false)
-                        }}
-                        className={cn(
-                          'flex items-center gap-2 px-3 py-2 text-sm transition-colors',
-                          active ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-                        )}
-                      >
-                        <item.icon className="h-4 w-4" />
-                        {item.label}
-                      </Link>
-                    )
+          {current && <div className="station-name"><span>/</span> {current.label}</div>}
+          <nav aria-label="Study navigation" className="study-rail" onKeyDown={navigateStops}>
+            <button type="button" className="rail-switch" onClick={toggleDock}
+              aria-label={compact ? 'Expand dock' : 'Collapse dock'} aria-expanded={!compact}
+              aria-controls="rail-routes" aria-keyshortcuts="Control+B Meta+B" title="Toggle dock (Ctrl/⌘ B)">
+              <PanelLeftClose size={21}/><span>Campus line</span>
+            </button>
+            <div className="rail-scroll" id="rail-routes">
+              {lines.slice(0, 2).map(line => (
+                <div className="rail-zone" key={line.title}>
+                  <p><span>{line.title}</span></p>
+                  {line.stops.map(({ key, label, icon: Icon }) => {
+                    const href = routeForView(key)
+                    return <Link key={key} href={href} prefetch={false} aria-label={label}
+                      aria-current={isActivePath(pathname, href) ? 'page' : undefined}>
+                      <Icon size={19}/><span>{label}</span>
+                    </Link>
                   })}
                 </div>
-              )}
+              ))}
             </div>
+            <button ref={directoryTrigger} type="button" className="rail-directory" onClick={toggleMobile}
+              aria-expanded={mobileOpen} aria-haspopup="dialog" aria-label="More">
+              <PanelsTopLeft size={20}/><span>All destinations</span>
+            </button>
+            <CampusLine />
           </nav>
 
           {/* Search + actions */}
@@ -284,7 +280,7 @@ export function TopBar() {
             {/* Mobile menu button */}
             <button
               ref={mobileTrigger} aria-expanded={mobileOpen} onClick={toggleMobile}
-              className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground md:hidden"
+              className="rail-mobile h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-accent"
               aria-label="Open menu"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -294,58 +290,59 @@ export function TopBar() {
       </header>
 
       {/* Mobile drawer */}
-      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent className="overflow-y-auto p-4" onCloseAutoFocus={e=>{e.preventDefault();mobileTrigger.current?.focus()}}>
-          <SheetTitle>Study menu</SheetTitle>
-            {/* User card */}
-            {user && (
-              <div className="mb-4 rounded-lg border border-border bg-card p-3">
-                <p className="text-sm font-semibold">{user.name}</p>
-                <p className="text-xs text-muted-foreground">{user.email}</p>
-                <div className="mt-2 flex gap-2">
-                  <span className="rounded bg-orange-500/10 px-1.5 py-0.5 text-[10px] font-medium text-orange-600">
-                    🔥 {streak} day streak
-                  </span>
-                  <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-600">
-                    ⚡ {xp} XP
-                  </span>
-                </div>
-              </div>
-            )}
-
-            {/* All nav items */}
-            <nav className="space-y-0.5">
-              {NAV_ITEMS.map((item) => {
-                const href = routeForView(item.key)
-                const active = isActivePath(pathname, href)
-                return (
-                  <Link
-                    key={item.key}
-                    href={href}
-                    prefetch={false}
-                    onClick={() => {
-                      useAppStore.getState().setView(item.key)
-                      setMobileOpen(false)
-                    }}
-                    className={cn(
-                      'flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                      active ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-                    )}
-                  >
-                    <item.icon className="h-4 w-4" />
-                    {item.label}
+      <Sheet open={mobileOpen} onOpenChange={open => open ? setMobileOpen(true) : closeDirectory()}>
+        <SheetContent side="left" className="campus-directory overflow-y-auto" aria-describedby={undefined}
+          onOpenAutoFocus={event => {
+            if (matchMedia('(max-width: 959px)').matches) {
+              event.preventDefault()
+              document.getElementById('study-menu-heading')?.focus()
+            }
+          }}
+          onCloseAutoFocus={e => {
+            e.preventDefault()
+            const target = matchMedia('(min-width: 960px)').matches ? directoryTrigger : mobileTrigger
+            target.current?.focus()
+          }}>
+          <div className="directory-banner">
+            <SheetTitle><span id="study-menu-heading" tabIndex={-1}>Study menu</span></SheetTitle>
+            <CampusLine />
+          </div>
+          <label className="directory-search">
+            <Search size={18}/>
+            <input type="search" aria-label="Find a destination" placeholder="Find a destination" value={query}
+              onChange={event => setQuery(event.target.value)}
+              onKeyDown={event => {
+                if (event.key !== 'ArrowDown' && event.key !== 'Enter') return
+                const first = event.currentTarget.closest('[role=dialog]')?.querySelector<HTMLAnchorElement>('a')
+                if (event.key === 'ArrowDown') first?.focus()
+                else if (query.trim()) first?.click()
+              }} />
+          </label>
+          <nav aria-label="Campus directory" onKeyDown={navigateStops}>
+            {lines.map(line => {
+              const stops = line.stops.filter(item => matches(item.label))
+              if (!stops.length) return null
+              return <section key={line.title}>
+                <h3>{line.title}</h3>
+                {stops.map(({key, label, icon: Icon}) => {
+                  const href = routeForView(key)
+                  return <Link key={key} href={href} prefetch={false} onClick={closeDirectory}
+                    aria-current={isActivePath(pathname, href) ? 'page' : undefined}>
+                    <Icon size={18}/>{label}
                   </Link>
-                )
-              })}
-            </nav>
-
+                })}
+              </section>
+            })}
+            {!NAV_ITEMS.some(item => matches(item.label)) && ![...EXTRA_LINKS, {label:'Settings'}].some(item => matches(item.label)) &&
+              <p role="status">No matching destinations. <button className="underline" onClick={() => setQuery('')}>Clear search</button></p>}
+          </nav>
             {/* Divider */}
             <div className="my-3 border-t border-border" />
 
             {/* Extra links */}
             <div className="space-y-0.5">
-              {EXTRA_LINKS.map((link) => (
-                <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground">
+              {EXTRA_LINKS.filter(link => matches(link.label)).map((link) => (
+                <Link key={link.href} href={link.href} onClick={closeDirectory} className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground">
                   <link.icon className="h-4 w-4" />
                   {link.label}
                 </Link>
@@ -354,22 +351,14 @@ export function TopBar() {
 
             {/* Quick actions */}
             <div className="space-y-0.5">
-              <Link
+              {matches('Settings') && <Link
                 href="/settings"
-                onClick={() => setMobileOpen(false)}
+                onClick={closeDirectory}
                 className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
               >
                 <Settings className="h-4 w-4" />
                 Settings
-              </Link>
-              <Link
-                href="/feedback"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
-              >
-                <MessageSquare className="h-4 w-4" />
-                Send feedback
-              </Link>
+              </Link>}
               <button
                 onClick={() => setPref({ appearance: isDark ? 'light' : 'dark' })}
                 className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"

@@ -9,7 +9,7 @@ import {
 } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { usePrefs } from '@/components/theme-provider'
-import { useAppStore } from '@/store/app-store'
+import { usePathname } from 'next/navigation'
 import { canAnimate, resolveMotionPolicy } from '@/lib/motion/policy'
 import { getThemeMotion } from '@/lib/motion/theme-motion'
 import type { EffectiveMotionPolicy, MotionCategory, ThemeMotionSignature } from '@/lib/motion/types'
@@ -49,7 +49,7 @@ function getVisibilitySnapshot(): boolean {
 
 export function LernioMotionProvider({ children }: { children: ReactNode }) {
   const { pref } = usePrefs()
-  const strictExam = useAppStore((state) => state.view === 'exams')
+  const strictExam = usePathname() === '/exams'
   const osReducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotionSnapshot,

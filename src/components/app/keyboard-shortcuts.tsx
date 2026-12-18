@@ -6,6 +6,7 @@ import { X } from 'lucide-react'
 
 const SHORTCUTS = [
   { keys: '⌘ K', description: 'Open command palette' },
+  { keys: 'Ctrl / ⌘ B', description: 'Toggle study dock' },
   { keys: 'G D', description: 'Go to Dashboard' },
   { keys: 'G L', description: 'Go to Learn' },
   { keys: 'G T', description: 'Go to AI Tutor' },

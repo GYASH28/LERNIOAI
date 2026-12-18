@@ -2,7 +2,8 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { ArrowRight, RotateCcw, Search, Library, Orbit, Bot, FlaskConical, ArrowUpRight, Compass } from 'lucide-react'
+import { CinematicIntro } from './cinematic-intro'
+import { ArrowRight, RotateCcw, Search, Library, Orbit, Bot, FlaskConical, ArrowUpRight, Layers } from 'lucide-react'
 
 const gates = ['AND', 'OR', 'XOR'] as const
 const rules = ['Both inputs must be on.', 'At least one input must be on.', 'Exactly one input must be on.']
@@ -71,41 +72,26 @@ export function Hero({isAuthenticated, courses}: {isAuthenticated:boolean; cours
   }
   return (
     <>
-      <section className="skyline" data-landing-hero aria-labelledby="hero-heading">
-        <div className="skyline-copy">
-          <p><Orbit size={20}/> CWIT Pune <span/> Diploma engineering</p>
-          <h1 id="hero-heading">Learn it.<br/><em>Build it.</em></h1>
-          <div className="skyline-intro">Pick a topic, watch it work and test yourself. Your notes, labs and exam prep live here.</div>
-          <div className="skyline-actions">
-            <Link href={isAuthenticated?'/dashboard':'/sign-up'}>{isAuthenticated?'My dashboard':'Get started'} <ArrowRight size={19}/></Link>
-            <a href="#directory">Find a subject</a>
-          </div>
-        </div>
-        <div className="skyline-map">
-          <a className="pin pin-lab" href="#product"><FlaskConical size={16}/>Logic lab</a>
-          <a className="pin pin-leo" href="#ai-tutor"><Bot size={16}/>Ask LEO</a>
-          <a className="pin pin-library" href="#directory"><Library size={16}/>Library</a>
-        </div>
-      </section>
-      <div className="departures" id="directory">
-        <div className="departure-grid">
-          <div><p><Compass size={17}/> Study directory</p><h2>Where to next?</h2></div>
-          <div className="departure-search">
+      <section className="observatory" data-landing-hero aria-labelledby="hero-heading">
+        <CinematicIntro />
+        <div className="arrival">
+          <p><Orbit size={19}/> CWIT Pune <span/> Diploma engineering</p>
+          <h1 id="hero-heading">What will you<br/><em>learn today?</em></h1>
+          <div className="arrival-search" id="directory">
             <form role="search" onSubmit={e=>{
               e.preventDefault()
               if (results.length) document.getElementById('first-course')?.focus()
               else if (!query) e.currentTarget.querySelector('input')?.focus()
             }}>
               <Search size={22}/>
-              <input type="search" aria-label="Find a subject or lesson" placeholder="Search courses, topics or codes" value={term}
+              <input type="search" aria-label="Find a subject or lesson" placeholder="Subject, lesson or code" value={term}
                 onChange={e=>setTerm(e.target.value)} onKeyDown={e=>{if(e.key==='Escape') setTerm('')}}/>
               <button type="submit" aria-label="Go to first result"><ArrowRight size={21}/></button>
             </form>
             <div className="suggestions">
               {['Data Structures','Networks','Maths'].map(t=><button key={t} onClick={()=>setTerm(t==='Maths'?'Mathematics':t)}>{t}</button>)}
+              <Link href={enter('/materials')}>All materials <ArrowUpRight size={14}/></Link>
             </div>
-          </div>
-          <Link className="all-materials" href={enter('/materials')}>All materials <ArrowUpRight size={19}/></Link>
           {query && <div className="matches">
             <div role="status">{results.length ? results.length+' matches' : 'No matches. Try a course title or a shorter keyword.'}</div>
             {results.slice(0,6).map((r,i)=><Link key={r.path} id={!i?'first-course':undefined} href={enter(r.path)} prefetch={false}>
@@ -113,8 +99,15 @@ export function Hero({isAuthenticated, courses}: {isAuthenticated:boolean; cours
             </Link>)}
             {results.length>6 && <Link href={enter('/materials?q='+encodeURIComponent(term))}>See all matches</Link>}
           </div>}
+          </div>
         </div>
-      </div>
+      </section>
+      <nav aria-label="Explore campus" className="platform">
+        <a href="#directory" aria-label="Library" onClick={() => document.querySelector<HTMLInputElement>('#directory input')?.focus()}><Library/><span><strong>Library</strong><small>Find a subject</small></span><ArrowUpRight/></a>
+        <a href="#product"><FlaskConical/><span><strong>Logic lab</strong><small>Build a circuit</small></span><ArrowUpRight/></a>
+        <a href="#subjects"><Layers/><span><strong>Mini lesson</strong><small>Try a stack</small></span><ArrowUpRight/></a>
+        <a href="#ai-tutor"><Bot/><span><strong>Ask LEO</strong><small>Meet your tutor</small></span><ArrowUpRight/></a>
+      </nav>
       <section className="workbench" id="product">
         <div>
           <p className="folio">Open lab &nbsp; / &nbsp; Digital electronics</p>

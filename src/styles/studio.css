@@ -187,7 +187,6 @@ main h1#hero-heading {letter-spacing:-.048em}
   .ai-tools-toggle {display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:42px;font-size:.875rem;color:var(--primary)}
   .ai-tools-toggle[aria-expanded=false] ~ .ai-toolbar__btn {display:none}
   .ai-toolbar__btn {min-height:42px}
-  .cinematic-intro-replay svg {flex-shrink:0}
   .planner>.grid.grid-cols-3 {gap:.35rem}
   .planner>.grid.grid-cols-3>div {padding:.5rem}
 }

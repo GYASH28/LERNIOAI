@@ -1,0 +1,135 @@
+:root {
+  --dock-width: 212px;
+  --coast: cubic-bezier(.2,.78,.22,1);
+  --spring: cubic-bezier(.18,.95,.25,1.22);
+}
+:root[data-dock="compact"] { --dock-width: 72px }
+.study-rail,.station-name { display:none }
+.rail-mobile { display:flex }
+.campus-line { width:212px; flex:none; pointer-events:none }
+.station-name { font-weight:600; color:var(--muted-foreground); gap:1rem; font-size:.9rem }
+.station-name span { color:var(--border-strong) }
+@media (min-width:960px) {
+  header.study-nav { backdrop-filter:none!important; background:var(--card)!important }
+  .study-nav>div:first-child { padding-inline:1.5rem; height:64px; gap:1.25rem }
+  .rail-mobile { display:none }
+  .station-name { display:flex; margin-right:auto }
+  .study-nav>div:first-child>div:last-child { margin-left:auto }
+  .study-nav~main,.study-nav~footer {
+    margin-left:var(--dock-width); width:calc(100% - var(--dock-width)); min-width:0
+  }
+  .study-rail {
+    --labels:1;
+    position:fixed; inset:64px auto auto 0; height:calc(100dvh - 64px);
+    width:var(--dock-width); display:flex; flex-direction:column; overflow:hidden;
+    background:var(--ocean); color:#f6fff9; padding-top:12px;
+  }
+  .study-rail .rail-scroll { overflow:auto; overflow-x:hidden; scrollbar-width:thin; scrollbar-color:#407280 transparent; flex:1 }
+  .study-rail :is(a,button) {
+    position:relative; display:flex; align-items:center; flex:none; width:calc(100% - 20px); margin:2px 10px;
+    gap:14px; padding:0 0 0 16px; min-height:clamp(40px,5.1vh,48px); border-radius:10px;
+    font:550 .93rem var(--font-geist-sans); color:#effaf8; white-space:nowrap;
+  }
+  .study-rail :is(a,button) svg { flex:none; color:#9edbd7 }
+  .study-rail :is(a,button):hover { background:#16485b }
+  .study-rail :is(a,button):focus-visible { outline:2px solid #fff; outline-offset:-2px }
+  .study-rail .rail-switch { font:750 1.07rem var(--display-face); letter-spacing:-.02em }
+  .rail-switch svg { color:var(--sun)!important }
+  .study-rail .rail-directory { background:#144556; margin-block:10px; border:1px solid #39717e; padding-left:15px }
+  .study-rail .rail-directory:hover { background:#215766 }
+  .rail-zone { position:relative }
+  .rail-zone p { display:flex; align-items:center; height:34px; padding-inline:26px; font:650 .68rem var(--font-geist-mono); letter-spacing:.14em; text-transform:uppercase; color:#91c8c8 }
+  .rail-zone p::after { content:""; height:1px; background:#366072; flex:1; margin-left:12px }
+  .rail-zone::before { content:""; position:absolute; top:54px; bottom:20px; left:18px; width:1px; background:#3a6878 }
+  .rail-zone a::before { content:""; position:absolute; width:5px; height:5px; border-radius:50%; left:6px; background:#72a3ad }
+  .study-nav .study-rail a[aria-current=page] { color:var(--ocean); background:var(--sun); font-weight:750 }
+  .study-rail a[aria-current=page] svg { color:inherit }
+  .study-rail a[aria-current=page]::before { background:var(--ocean); box-shadow:0 0 0 2px #fff4bb }
+  .study-rail span { opacity:var(--labels); white-space:nowrap }
+  :root[data-dock=compact] .study-rail { --labels:0 }
+  :root[data-dock=compact] .rail-switch svg { transform:rotate(180deg) }
+  :root[data-dock=compact] .rail-zone p::before { content:""; position:absolute; width:20px; height:1px; background:#457381 }
+  :root[data-dock=compact] .study-rail:has(.rail-scroll:hover,.rail-directory:hover,a:focus-visible,.rail-directory:focus-visible) {
+    width:212px; --labels:1; box-shadow:10px 6px 22px #001b3033
+  }
+  :root[data-dock=compact] .study-rail:has(.rail-scroll:hover,.rail-directory:hover,a:focus-visible,.rail-directory:focus-visible) p::before { display:none }
+  @media(max-height:810px) {
+    .study-rail { padding-top:4px }
+    .rail-zone p { height:25px }
+    .study-rail :is(a,button) { min-height:39px }
+    .study-rail>.campus-line { margin-top:-6px }
+  }
+  @media(max-height:730px) { .study-rail>.campus-line { display:none } }
+}
+.campus-directory[data-slot=sheet-content] { width:min(100vw,440px); max-width:none; display:block; padding:0 20px max(24px,env(safe-area-inset-bottom)); background:var(--canvas) }
+.directory-banner { display:flex; align-items:flex-end; overflow:hidden; background:var(--ocean); margin:0 -20px; padding:32px 0 0 20px }
+.directory-banner [data-slot=sheet-title] { font:800 1.9rem/1 var(--display-face); letter-spacing:-.05em; color:white; padding-bottom:20px; flex:1 }
+.directory-banner .campus-line { width:52% }
+.campus-directory>[data-slot=sheet-close],.campus-directory>button:last-child { color:white; opacity:1; background:var(--ocean); padding:7px; top:6px; right:8px }
+.directory-search { display:flex; align-items:center; gap:10px; padding:0 12px; background:var(--card); border:1px solid var(--border-strong); border-radius:10px; margin:18px 0 }
+.directory-search:focus-within { outline:2px solid var(--primary) }
+.directory-search input { width:100%; min-width:0; min-height:46px; outline:none; font-size:16px }
+.campus-directory nav section { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-bottom:15px }
+.campus-directory nav h3 { grid-column:1/-1; color:var(--primary); text-transform:uppercase; font:700 .74rem var(--font-geist-mono); letter-spacing:.11em; padding-block:4px }
+.campus-directory nav a { display:flex; align-items:center; gap:8px; padding:8px; min-height:46px; font-size:clamp(.78rem,3.45vw,.92rem); font-weight:600; overflow-wrap:anywhere; border-radius:9px; background:var(--card); border:1px solid var(--border) }
+.campus-directory nav a svg { color:var(--primary); flex:none }
+.campus-directory nav a:is(:hover,[aria-current=page]) { background:var(--sun); color:var(--ocean); border-color:var(--ocean) }
+.campus-directory nav a:is(:hover,[aria-current=page]) svg { color:inherit }
+@media (max-width:359px) { .campus-directory nav section { grid-template-columns:1fr } }
+
+@keyframes embark { from { opacity:0; translate:0 14px } to { opacity:1; translate:0 } }
+@keyframes appear { from { opacity:0 } to { opacity:1 } }
+@keyframes ride { from { transform:translate(114px,15px) } to { transform:translate(0,0) } }
+@keyframes dock-arrival { from { translate:-10px; opacity:.55 } to { translate:0; opacity:1 } }
+@keyframes unfold { from { clip-path:inset(0 100% 0 0) } to { clip-path:inset(0) } }
+@keyframes push-edit { from { opacity:0; translate:0 -20px; scale:.93 } to { opacity:1; translate:0; scale:1 } }
+@keyframes route-load { from { transform:translateX(-105%) } to { transform:translateX(310%) } }
+@media (prefers-reduced-motion:no-preference) {
+  html[data-motion=full][data-low-power=false]:not(:has(.study-rail a[href="/exams"][aria-current="page"])) {
+    & .study-nav~main, & .study-nav~footer { transition:margin-left .36s var(--coast),width .36s var(--coast) }
+    & .study-rail { transition:width .36s var(--coast),box-shadow .25s }
+    & .study-rail span { transition:opacity .18s }
+    & .study-rail :is(a,button) { transition:background-color .2s, color .2s }
+    & .study-rail svg:not(.campus-line) { transition:transform .4s var(--spring), color .22s }
+    & .study-rail a:is(:hover,:focus-visible) svg { transform:translateX(3px) scale(1.12) }
+    & .study-rail a[aria-current=page] { animation:dock-arrival .4s var(--coast) }
+    & .tram-car { animation:ride 1.35s var(--coast); transition:translate .85s var(--coast) }
+    & .study-rail:has(a:hover) .tram-car { translate:54px 7px }
+    & .campus-directory nav section { animation:embark .4s var(--coast) backwards }
+    & .campus-directory nav section:nth-child(2) { animation-delay:.05s }
+    & .campus-directory nav section:nth-child(3) { animation-delay:.1s }
+    & .entry-art { animation:appear .65s ease-out }
+    & .entry-form>div:last-child { animation:embark .55s var(--coast) backwards }
+    & main:not(.sky-campus,.campus-entry) h1, & .station-name { animation:embark .42s var(--coast) backwards }
+    & .return-ticket, & .library-tools, & .lecture-title, & .quiz-length { animation:embark .48s .05s var(--coast) backwards }
+    & .ticket-cover::after { animation:unfold .65s .12s var(--coast) backwards }
+    & .daily-desk>*, & .course-manifest>a, & .question-bank>button, & .catalog-term .library-row { animation:embark .4s var(--coast) backwards }
+    & :is(.daily-desk,.course-manifest,.question-bank,.catalog-term)>:nth-child(2) { animation-delay:.045s }
+    & :is(.daily-desk,.course-manifest,.question-bank,.catalog-term)>:nth-child(3) { animation-delay:.09s }
+    & :is(.daily-desk,.course-manifest,.question-bank,.catalog-term)>:nth-child(4) { animation-delay:.135s }
+    & :is(.daily-desk,.course-manifest,.question-bank,.catalog-term)>:nth-child(5) { animation-delay:.18s }
+    & :is(.daily-desk,.course-manifest,.question-bank,.catalog-term)>:nth-child(6) { animation-delay:.225s }
+    & :is(.stack-desk [role=tabpanel],#study-panel>*,.worked-caption,details[open]>:not(summary),main [role=alert],main [role=status]) { animation:embark .32s var(--coast) }
+    & .stack-pile span:first-child { animation:push-edit .32s var(--spring) }
+    & .wiring svg :is(path,circle) { transition:fill .2s,stroke .2s }
+    & :is(.course-manifest>a,.subject-line,.question-subject,.materials-lesson,.daily-desk nav a) svg { transition:translate .25s var(--spring) }
+    & :is(.course-manifest>a,.subject-line,.question-subject,.materials-lesson,.daily-desk nav a):hover>svg:last-child { translate:4px }
+    & :is(.ticket-cover,.campus-mast) a svg { transition:translate .28s var(--spring) }
+    & :is(.ticket-cover,.campus-mast) a:hover svg { translate:4px }
+    & :is(main,.campus-mast,.study-nav,.campus-directory) :is(button:not(:disabled),a) { transition-duration:.18s; transition-timing-function:var(--coast) }
+    & :is(main,.campus-mast,.study-nav,.campus-directory) :is(button:not(:disabled),a):active { scale:.977 }
+    & .route-progress { animation:route-load 1.1s ease-in-out infinite }
+  }
+}
+@media(prefers-reduced-motion:no-preference) {
+  html[data-motion=full][data-low-power=false]:not(:has(.study-rail a[href="/exams"][aria-current="page"])) {
+    & .app-main-scroll>*, & main:not(.sky-campus,.campus-entry,.page-wipe,.app-main-container)>div:first-child:not(:has(header.sticky)) { animation:appear .35s ease-out }
+    & main [data-slot=card]:not([data-state=closed]), & main [role=tabpanel]:not([hidden]) { animation:appear .33s var(--coast) }
+    & main :is([role=tab],[aria-pressed=true]) svg { transition:transform .3s var(--spring) }
+    & main :is([role=tab][aria-selected=true],[aria-pressed=true]) svg { transform:scale(1.09) }
+    & .campus-mast nav a { background-image:linear-gradient(currentColor,currentColor); background-size:0 2px; background-position:left bottom; background-repeat:no-repeat; transition:background-size .3s var(--coast) }
+    & .campus-mast nav a:hover { background-size:100% 2px }
+  }
+}
+.directory-search input:focus-visible { outline:none!important; box-shadow:none!important }
+#study-menu-heading:focus { outline:none }
