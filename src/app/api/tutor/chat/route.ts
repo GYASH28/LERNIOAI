@@ -16,7 +16,7 @@ import { extractStudentMemory, memoryRecall } from '@/lib/leo/memory/policy'
 import { buildTutorSystemPrompt, createTutorSessionTitle } from '@/lib/ai/tutor-runtime'
 import { adaptiveTeachingHint, isTutorGreeting } from '@/lib/leo/tools/lab-links'
 import { tutorStudentContext } from '@/lib/leo/student/context'
-import { isLeoGatewayEnabled } from '@/lib/leo/inference/runtime'
+import { isLeoGatewayEnabled, isLeoStudyToolsEnabled } from '@/lib/leo/inference/runtime'
 import { getAiProvider, type Citation, type TutorMessage } from '@/lib/ai/provider'
 import {
   findScopedTopic,
@@ -49,6 +49,7 @@ export async function POST(req: NextRequest) {
     const { sessionId, clientMessageId, message, lessonId, subjectName, unitTitle, topicTitle } = body
     const mode = body.mode || 'explain_simple'
     const leo=isLeoGatewayEnabled()
+    const studyTools=isLeoStudyToolsEnabled()
     const clean=message.trim()
 
     const session = await db.tutorSession.findUnique({
@@ -180,7 +181,7 @@ export async function POST(req: NextRequest) {
         unitTitle: session.unitNumber ? undefined : unitTitle,
         topicTitle: session.topicId ? undefined : topicTitle,
         allowedSubjectIds: subjectIdsForLearningScope(learningScope),
-        ...(leo?{query:clean}:{}),
+        ...(studyTools?{query:clean}:{}),
       })
       const contextBlock = chunksToContextBlock(chunks)
       const citations: Citation[] = chunksToCitations(chunks)
@@ -210,7 +211,7 @@ export async function POST(req: NextRequest) {
 
       const providerResponse = memory.reply ? {content:memory.reply,groundingStatus:'general',citations:[],followUps:[],usedFallback:false}
         : await getAiProvider().chat({
-        systemPrompt:buildTutorSystemPrompt({mode,academicContext,contextBlock,citations,leo}),
+        systemPrompt:buildTutorSystemPrompt({mode,academicContext,contextBlock,citations,leo:studyTools}),
         messages: [...(leo?budgetTutorHistory(history):history), { role: 'user', content: clean }],
         citations,
         mode,

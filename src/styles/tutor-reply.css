@@ -1,0 +1,54 @@
+.leo-reply{max-inline-size:75ch;color:var(--foreground);font-size:1rem;line-height:1.75;overflow-wrap:anywhere}
+.leo-reply>*+*{margin-block-start:1rem}
+.leo-reply>p:first-child{font-size:1.08em;font-weight:600;line-height:1.6;max-inline-size:64ch;text-wrap:pretty}
+.leo-reply :is(h1,h2,h3,h4){font-weight:750;line-height:1.24;text-wrap:balance;margin-block-start:1.6rem;margin-block-end:.42rem;letter-spacing:-.024em}
+.leo-reply :is(h1,h2){font-size:clamp(1.25rem,2vw,1.55rem)}
+.leo-reply :is(h3,h4){font-size:1.15rem}
+.leo-reply :is(h1,h2,h3,h4)+*{margin-block-start:.42rem}
+.leo-reply :is(ul,ol):not(.leo-flow ol){padding-inline-start:1.6em}
+.leo-reply ul:not(.leo-flow ul){list-style:disc}
+.leo-reply ol:not(.leo-flow ol){list-style:decimal}
+.leo-reply li+li{margin-block-start:.32rem}
+.leo-reply li::marker{color:var(--primary);font-weight:700}
+.leo-reply a{color:var(--primary);text-underline-offset:3px;text-decoration:underline;font-weight:600}
+.leo-reply blockquote{padding:.7rem 1rem;border-inline-start:3px solid var(--primary);background:color-mix(in srgb,var(--primary) 7%,var(--background));border-radius:0 .5rem .5rem 0}
+.leo-reply hr{border-color:var(--border);margin-block:1.3rem}
+.leo-reply :not(pre)>code{border:1px solid var(--border);border-radius:.3rem;padding:.08em .3em;background:var(--muted);font-size:.88em;overflow-wrap:anywhere}
+.leo-reply .leo-table-wrap,.leo-reply pre{max-inline-size:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.leo-reply table{font-size:.9em;border-collapse:collapse;inline-size:100%;text-align:start}
+.leo-reply :is(th,td){padding:.55rem .75rem;border:1px solid var(--border);vertical-align:top}
+.leo-reply th{background:var(--muted);font-weight:700}
+.leo-code,.leo-flow,.leo-check{border:1px solid var(--border);border-radius:.8rem;background:var(--card);overflow:hidden}
+.leo-code{background:var(--muted)}
+.leo-code-bar{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.15rem .8rem;border-bottom:1px solid var(--border);font-size:.78rem;font-weight:650}
+.leo-code-bar :is(span,button){display:inline-flex;align-items:center;gap:.34rem}
+.leo-code-bar button{min-height:2.75rem;padding-inline:.45rem;border-radius:.3rem;cursor:pointer}
+.leo-code pre,.leo-card-fallback{font-family:monospace;margin:0;padding:.8rem 1rem;font-size:.87rem;white-space:pre}
+.leo-card-fallback{white-space:pre-wrap}
+.leo-flow{padding:1rem}
+.leo-flow figcaption,.leo-card-kicker{display:flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:750;text-transform:uppercase;letter-spacing:.075em;color:var(--foreground)}
+.leo-flow figcaption span,.leo-sources summary span{font-variant-numeric:tabular-nums;color:var(--primary);font-weight:800}
+.leo-flow ol{display:flex;align-items:stretch;list-style:none;gap:.5rem;margin:.8rem 0 0;padding:0}
+.leo-flow li{display:flex;flex:1;align-items:center;gap:.5rem;min-width:0;margin:0!important}
+.leo-flow li div{flex:1;align-self:stretch;padding:.62rem;border:1px solid var(--border);border-radius:.5rem;background:var(--background)}
+.leo-flow li strong{font-size:.88rem;line-height:1.3;display:block}
+.leo-flow li p{margin:.23rem 0 0;font-size:.76rem;line-height:1.45}
+.leo-flow svg{color:var(--primary);flex:none}
+.leo-flow .leo-arrow-down{display:none}
+.leo-check{padding:1rem}
+.leo-check .leo-question{font-weight:650;margin:.55rem 0}
+.leo-check-choices{display:grid;gap:.35rem}
+.leo-check-choices button{display:flex;align-items:start;gap:.6rem;text-align:start;min-height:44px;padding:.5rem .65rem;border:1px solid var(--border);border-radius:.5rem;cursor:pointer;background:var(--background);line-height:1.4;font-size:.9rem}
+.leo-check-choices button[aria-pressed=true]{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,var(--background))}
+.leo-check-choices button span{font-weight:800;color:var(--primary)}
+.leo-feedback{border-inline-start:2px solid var(--primary);padding-inline-start:.6rem;margin:.65rem 0 0;font-size:.9rem}
+.leo-sources{border-top:1px solid var(--border);margin-top:1.2rem;padding-top:.85rem;max-inline-size:75ch}
+.leo-sources>div{margin-top:.55rem;display:grid;gap:.36rem}
+.leo-sources details{border:1px solid var(--border);background:var(--card);border-radius:.55rem;padding:.15rem .65rem;font-size:.85rem}
+.leo-sources summary{padding:.45rem 0;cursor:pointer;min-height:44px;font-weight:650;overflow-wrap:anywhere}
+.leo-sources :is(p,blockquote){margin:0 0 .48rem;overflow-wrap:anywhere}
+.leo-sources blockquote{color:var(--muted-foreground);line-height:1.55}
+.leo-stream-caret{display:inline-block;width:.35rem;height:1.1rem;background:var(--primary);border-radius:.2rem}
+.leo-rendering{color:var(--muted-foreground);font-size:.85rem}
+.leo-reply :is(button,a,pre,.leo-table-wrap):focus-visible,.leo-sources summary:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+@media (max-width:680px){.leo-flow ol,.leo-flow li{flex-direction:column;align-items:stretch}.leo-flow .leo-arrow-side{display:none}.leo-flow .leo-arrow-down{display:block;align-self:center}.leo-reply{font-size:.94rem}.leo-flow{padding:.75rem}}

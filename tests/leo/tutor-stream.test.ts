@@ -99,3 +99,12 @@ it('runs tools-only rollout without the new gateway or an invented result',async
   expect(f.answer).not.toHaveBeenCalled()
   expect(f.lecture).not.toHaveBeenCalled()
 })
+
+it('searches actual course evidence in the deployed study-tools mode even with the new gateway off',async()=>{
+  f.gateway=false
+  await send('Explain embedded systems according to our syllabus').then(events)
+  expect(f.lecture).toHaveBeenCalledWith(expect.objectContaining({
+    query:'Explain embedded systems according to our syllabus',allowedSubjectIds:['course-a'],
+  }))
+  expect(f.answer).not.toHaveBeenCalled()
+})

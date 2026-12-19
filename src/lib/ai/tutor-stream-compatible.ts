@@ -222,13 +222,13 @@ export async function handleTutorStream(req: NextRequest) {
         unitTitle: session.unitNumber ? undefined : body.unitTitle,
         topicTitle: session.topicId ? undefined : body.topicTitle,
         allowedSubjectIds: subjectIdsForLearningScope(learningScope),
-        ...(leo?{query:cleanMessage}:{}),
+        ...(studyTools?{query:cleanMessage}:{}),
       })
     } catch (error) {
       console.error('[tutor/stream] course retrieval unavailable; continuing with general knowledge', error)
     }
 
-    if (isLeoGatewayEnabled()) {
+    if (studyTools) {
       let bytes=0
       const encoder=new TextEncoder()
       chunks=chunks.filter(chunk=>{
@@ -298,7 +298,7 @@ export async function handleTutorStream(req: NextRequest) {
           const inference = {
             systemPrompt:buildTutorSystemPrompt({mode,
               academicContext:[academicContext,leo?memory.context:''].filter(Boolean).join('\n'),
-              contextBlock,citations,leo}),
+              contextBlock,citations,leo:studyTools}),
             messages: [...(leo?budgetTutorHistory(history):history), { role: 'user' as const, content: cleanMessage }],
             maxTokens: tutorMaxTokens(mode),
             signal: streamSignal,

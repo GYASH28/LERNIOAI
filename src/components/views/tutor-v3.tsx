@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { studyRoute, tutorStudyContext } from '@/lib/revision/study-route'
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react'
-import ReactMarkdown from 'react-markdown'
+import { TutorReply, TutorSourceCards } from './tutor-reply'
 import {
   AlertCircle,
   Check,
@@ -111,12 +111,14 @@ function parseCitations(value?: string | null) {
   try {
     const parsed = JSON.parse(value) as unknown
     if (!Array.isArray(parsed)) return []
-    return parsed
-      .filter((item): item is { sourceId: string; title: string; location?: string } => {
-        if (!item || typeof item !== 'object') return false
-        const row = item as Record<string, unknown>
-        return typeof row.sourceId === 'string' && typeof row.title === 'string'
-      })
+    return parsed.flatMap((item) => {
+      if (!item || typeof item !== 'object') return []
+      const row = item as Record<string, unknown>
+      if (typeof row.sourceId!=='string'||typeof row.title!=='string') return []
+      const value=(key:string,limit:number)=>typeof row[key]==='string'?(row[key] as string).slice(0,limit):undefined
+      return [{sourceId:row.sourceId.slice(0,150),title:row.title.slice(0,160),
+        subject:value('subject',100),unit:value('unit',100),location:value('location',100),snippet:value('snippet',250)}]
+    })
       .slice(0, 6)
   } catch {
     return []
@@ -884,7 +886,10 @@ function AssistantMessage({
           <p className="text-xs font-extrabold text-foreground">LEO</p>
           <p className="text-[10px] capitalize text-muted-foreground">
             {(message.mode || 'explain_simple').replaceAll('_', ' ')}
-            {message.groundingStatus ? ` · ${message.groundingStatus.replaceAll('_', ' ')}` : ''}
+            {message.groundingStatus === 'general' ? ' · General explanation' :
+              message.groundingStatus === 'grounded' ? ' · With course sources' :
+              message.groundingStatus === 'partially_grounded' ? ' · Includes course sources' :
+              message.groundingStatus ? ` · ${message.groundingStatus.replaceAll('_', ' ')}` : ''}
           </p>
         </div>
         <div className="flex items-center gap-1">
@@ -918,10 +923,7 @@ function AssistantMessage({
 
       <div className="p-4 sm:p-5">
         {message.content ? (
-          <div className="prose prose-sm max-w-none dark:prose-invert prose-headings:scroll-mt-20 prose-pre:overflow-x-auto">
-            <ReactMarkdown>{message.content}</ReactMarkdown>
-            {streaming ? <span className="ml-1 inline-block h-4 w-1.5 animate-pulse rounded-sm bg-primary align-middle" /> : null}
-          </div>
+          <TutorReply content={message.content} streaming={streaming}/>
         ) : streaming ? (
           <div className="space-y-2 py-2" aria-label="LEO is beginning the response">
             <span className="block h-3 w-4/5 animate-pulse rounded bg-muted" />
@@ -932,31 +934,17 @@ function AssistantMessage({
 
         {message.groundingStatus==='planner_preview'&&!streaming?<TutorPlannerConfirm messageId={message.id} />:null}
 
-        {citations.length > 0 && !streaming ? (
-          <div className="mt-5 border-t border-border/60 pt-4">
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Course sources</p>
-            <div className="flex flex-wrap gap-2">
-              {citations.map((citation, index) => (
-                <span
-                  key={`${citation.sourceId}-${index}`}
-                  className="rounded-lg border border-primary/15 bg-primary/5 px-2.5 py-1.5 text-[11px] font-semibold text-primary"
-                  title={citation.location}
-                >
-                  [{index + 1}] {citation.title}
-                </span>
-              ))}
-            </div>
-          </div>
-        ) : null}
+        {citations.length > 0 && !streaming ? <TutorSourceCards citations={citations}/> : null}
 
         {followUps.length > 0 && !streaming ? (
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-xs font-semibold text-muted-foreground">Keep learning</span>
             {followUps.map((followUp) => (
               <button
                 key={followUp}
                 type="button"
                 onClick={() => onFollowUp(followUp)}
-                className="rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-muted-foreground transition hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+                className="min-h-10 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-muted-foreground transition hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
               >
                 {followUp}
               </button>
