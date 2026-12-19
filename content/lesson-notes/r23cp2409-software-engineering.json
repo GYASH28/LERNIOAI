@@ -2,1849 +2,508 @@
   "subjectCode": "R23CP2409",
   "subjectName": "Software Engineering",
   "semester": 5,
-  "credits": 4,
+  "credits": 2,
   "units": [
     {
       "number": 1,
-      "title": "Software Engineering Fundamentals",
-      "weightage": 20,
+      "title": "Introduction to Software Engineering",
+      "weightage": null,
+      "theoryMarks": 10,
       "lessons": [
         {
           "slug": "se-introduction",
-          "title": "Introduction to Software Engineering",
-          "durationMin": 25,
-          "difficulty": "easy",
-          "overview": "Software Engineering is the systematic application of engineering principles to the development of software. It addresses the 'software crisis' — cost overruns, missed deadlines, poor quality — through processes, methodologies, tools, and best practices. IEEE defines it as 'the application of a systematic, disciplined, quantifiable approach to the development, operation, and maintenance of software.'",
+          "title": "Choose a development process",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "Name the smallest usable outcome: mark a practical done.",
+          "objectives": [
+            "Explain Waterfall in a worked software example.",
+            "Apply Agile and XP to a student notebook."
+          ],
+          "theory": "A process model decides when a team discovers requirements, designs, implements and checks work. Sequential models fit a stable contract with formal sign-offs; incremental delivery puts usable slices in front of learners early.\n\nA spiral adds a deliberate risk check to each loop. An agile iteration still has planning and verification, but shows small working increments and adapts the backlog from evidence. XP practices such as test-first development and continuous integration make change safer; they don't replace acceptance criteria.\n\nFor a practical notebook, implement marking a practical as done before adding reminders or dashboards. Let a class try the first slice, record what breaks, then decide what the next slice must prove.\n\nRAD uses short construction cycles and user feedback to produce working modules quickly when the team can split the work and obtain timely decisions. Concurrent development models represent activities in states such as under development or under review rather than pretending all work moves in lockstep.",
           "keyConcepts": [
-            "Software Engineering: systematic approach to software development",
-            "Software Crisis: projects over budget, late, low quality (1968 NATO conference)",
-            "SDLC: Software Development Life Cycle — phases from requirement to maintenance",
-            "Process: a set of activities and their relationships",
-            "Methodology: a specific process framework (Waterfall, Agile, etc.)",
-            "CACM: Computer-Aided Software Engineering tools",
-            "Software vs Program: software = programs + data + documentation",
-            "Characteristics: maintainability, dependability, efficiency, usability"
+            "Waterfall",
+            "Incremental delivery",
+            "Spiral",
+            "Agile and XP"
           ],
-          "formulas": [
-            "Software = Programs + Data + Documentation",
-            "SDLC phases: Requirement → Design → Coding → Testing → Maintenance",
-            "Cost of fixing a bug grows ~10x per phase later it's found"
-          ],
-          "tables": [
-            {
-              "title": "Software vs Program",
-              "headers": [
-                "Aspect",
-                "Program",
-                "Software"
-              ],
-              "rows": [
-                [
-                  "Size",
-                  "Small",
-                  "Large"
-                ],
-                [
-                  "Author",
-                  "Single developer",
-                  "Team"
-                ],
-                [
-                  "Documentation",
-                  "Minimal",
-                  "Comprehensive"
-                ],
-                [
-                  "Lifecycle",
-                  "Write-and-run",
-                  "Multi-phase SDLC"
-                ],
-                [
-                  "Maintenance",
-                  "Rare",
-                  "Ongoing"
-                ]
-              ]
-            }
-          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
           "commonMistakes": [
-            "Confusing software (system) with program (code)",
-            "Forgetting that maintenance is the longest and most expensive phase",
-            "Thinking Software Engineering is just 'writing code with discipline'",
-            "Skipping requirements phase (leads to building the wrong thing)"
+            "Naming a method without showing how it changes the result or decision."
           ],
           "examTips": [
-            "Always mention the IEEE definition when asked what SE is",
-            "List the SDLC phases in order when asked about the lifecycle",
-            "Mention the 1968 NATO conference as the birth of SE"
+            "State the required inputs, assumptions and your expected result."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked walkthrough",
+              "problem": "Name the smallest usable outcome: mark a practical done.",
+              "solution": "Identify uncertain behaviour: should completion persist after reopening? Deliver one testable slice with the required persistence. Gather feedback, then reorder the next work rather than freezing guesses."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "Which conference is considered the birth of software engineering?",
+              "question": "Which approach best tests uncertain usage with working slices?",
               "options": [
-                "1968 NATO",
-                "1969 UN",
-                "1970 ACM",
-                "1972 IEEE"
-              ],
-              "answer": 0,
-              "explanation": "The 1968 NATO Software Engineering Conference in Garmisch, Germany is considered the formal start of SE as a discipline."
-            },
-            {
-              "question": "What does SDLC stand for?",
-              "options": [
-                "Software Design Life Cycle",
-                "Software Development Life Cycle",
-                "System Design Life Cycle",
-                "Standard Development Lifecycle"
+                "Skipping all testing",
+                "Incremental delivery",
+                "A single final handoff"
               ],
               "answer": 1,
-              "explanation": "SDLC = Software Development Life Cycle — phases from requirements through maintenance."
+              "explanation": "A small release gives observable feedback while changes are still cheap."
             },
             {
-              "question": "Software = Programs + ?",
+              "question": "What distinguishes each spiral loop?",
               "options": [
-                "Hardware",
-                "Data + Documentation",
-                "Algorithms",
-                "Testing"
+                "A ban on prototypes",
+                "A guarantee of no changes",
+                "An explicit risk analysis"
               ],
-              "answer": 1,
-              "explanation": "Software = Programs + Data + Documentation. Programs alone are just code."
-            },
-            {
-              "question": "Which is the most expensive phase of SDLC?",
-              "options": [
-                "Design",
-                "Coding",
-                "Testing",
-                "Maintenance"
-              ],
-              "answer": 3,
-              "explanation": "Maintenance accounts for 60-80% of total software cost over its lifetime."
-            }
-          ],
-          "objectives": [
-            "Understand Software Engineering and explain its significance",
-            "Understand Software Crisis and explain its significance",
-            "Understand SDLC and explain its significance",
-            "Understand Process and explain its significance",
-            "Understand Methodology and explain its significance",
-            "Attempt the practice quiz and viva questions on Introduction to Software Engineering"
-          ],
-          "prerequisites": [
-            "Basic programming experience",
-            "Understanding of software development",
-            "Familiarity with team projects"
-          ],
-          "theory": "## Introduction\n\nSoftware Engineering is the systematic application of engineering principles to the development of software. It addresses the 'software crisis' — cost overruns, missed deadlines, poor quality — through processes, methodologies, tools, and best practices. IEEE defines it as 'the application of a systematic, disciplined, quantifiable approach to the development, operation, and maintenance of software.'\n## Key Concepts\n\n- Software Engineering: systematic approach to software development\n- Software Crisis: projects over budget, late, low quality (1968 NATO conference)\n- SDLC: Software Development Life Cycle — phases from requirement to maintenance\n- Process: a set of activities and their relationships\n- Methodology: a specific process framework (Waterfall, Agile, etc.)\n- CACM: Computer-Aided Software Engineering tools\n- Software vs Program: software = programs + data + documentation\n- Characteristics: maintainability, dependability, efficiency, usability\n\n## Important Formulas\n\n- `Software = Programs + Data + Documentation`\n- `SDLC phases: Requirement → Design → Coding → Testing → Maintenance`\n- `Cost of fixing a bug grows ~10x per phase later it's found`\n\n## Comparison Tables\n\n### Software vs Program\n\n| Aspect | Program | Software |\n| --- | --- | --- |\n| Size | Small | Large |\n| Author | Single developer | Team |\n| Documentation | Minimal | Comprehensive |\n| Lifecycle | Write-and-run | Multi-phase SDLC |\n| Maintenance | Rare | Ongoing |\n\n\n## Summary\n\nSoftware Engineering is the systematic application of engineering principles to the development of software. It addresses the 'software crisis' — cost overruns, missed deadlines, poor quality — through processes, methodologies, tools, and best practices. IEEE defines it as 'the application of a systematic, disciplined, quantifiable approach to the development, operation, and maintenance of software.'",
-          "analogies": [
-            {
-              "scenario": "SDLC like building a house",
-              "mapping": "Requirements = architect's brief, Design = blueprint, Coding = construction, Testing = inspection, Maintenance = ongoing repairs. Skipping any phase leads to a shoddy house."
-            },
-            {
-              "scenario": "Waterfall like a waterfall",
-              "mapping": "Water only flows down — once you've passed a phase, you don't go back. Suitable when the path is well-known, terrible when requirements shift."
-            }
-          ],
-          "flowcharts": [
-            {
-              "type": "mermaid",
-              "title": "Introduction to Software Engineering — Process Flow",
-              "content": "flowchart TD\n    A[Requirements] --> B[Design]\n    B --> C[Coding]\n    C --> D[Testing]\n    D --> E[Deployment]\n    E --> F[Maintenance]\n    F -.-> A"
-            }
-          ],
-          "mindMaps": [
-            {
-              "type": "mermaid",
-              "title": "Introduction to Software Engineering — Concept Map",
-              "content": "mindmap\n  root((Introduction to Software Engin))\n    Process\n      Waterfall\n      Agile\n      Spiral\n    Requirements\n      FR\n      NFR\n      SRS\n    Design\n      HLD\n      LLD\n      Cohesion\n    Testing\n      Unit\n      Integration\n      System\n    Management\n      COCOMO\n      CMMI\n      Risk"
-            }
-          ],
-          "complexity": {
-            "time": "N/A — process model, not algorithm",
-            "space": "N/A"
-          },
-          "workedExamples": [
-            {
-              "title": "Worked example: MCQ walkthrough",
-              "problem": "Which conference is considered the birth of software engineering?",
-              "solution": "Correct answer: 1968 NATO",
-              "explanation": "The 1968 NATO Software Engineering Conference in Garmisch, Germany is considered the formal start of SE as a discipline."
-            },
-            {
-              "title": "Exam-style worked example",
-              "problem": "Explain Introduction to Software Engineering with reference to the key concepts.",
-              "solution": "Always mention the IEEE definition when asked what SE is → List the SDLC phases in order when asked about the lifecycle → Mention the 1968 NATO conference as the birth of SE",
-              "explanation": "Use these tips to structure your written answer for maximum marks."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Software Engineering.",
-              "modelAnswer": "systematic approach to software development"
-            },
-            {
-              "marks": 2,
-              "question": "Define Software Crisis.",
-              "modelAnswer": "projects over budget, late, low quality (1968 NATO conference)"
-            },
-            {
-              "marks": 2,
-              "question": "Define SDLC.",
-              "modelAnswer": "Software Development Life Cycle — phases from requirement to maintenance"
-            },
-            {
-              "marks": 2,
-              "question": "What is SDLC?",
-              "modelAnswer": "Software Development Life Cycle — the phases a software project goes through: Requirements, Design, Coding, Testing, Maintenance."
-            },
-            {
-              "marks": 2,
-              "question": "Define cohesion.",
-              "modelAnswer": "Cohesion measures how focused a module is on a single task. High cohesion (one task per module) is desirable."
-            }
-          ],
-          "interviewQuestions": [
-            {
-              "marks": 5,
-              "question": "Explain the formula: Software = Programs + Data + Documentation",
-              "modelAnswer": "Break down each term, explain when to use it, and give one example."
-            },
-            {
-              "marks": 10,
-              "question": "Compare Waterfall and Agile. When would you choose each?",
-              "modelAnswer": "Waterfall: linear, sequential, heavy documentation, requires stable requirements — use for regulated/mission-critical systems (aerospace, medical). Agile: iterative, adaptive, customer-focused, embraces change — use for product development where requirements evolve. Choose Waterfall when the cost of change is high; Agile when customer feedback shapes the product."
-            },
-            {
-              "marks": 5,
-              "question": "What is the difference between verification and validation?",
-              "modelAnswer": "Verification: 'Are we building the product right?' — checks if the software meets the spec (reviews, inspections). Validation: 'Are we building the right product?' — checks if the software meets user needs (acceptance testing). Verification is process-oriented; validation is product-oriented."
-            }
-          ],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Software Engineering.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 2,
-              "question": "Define Software Crisis.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Software = Programs + Data + Documentation",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: SDLC phases: Requirement → Design → Coding → Testing → Maintenance",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain Introduction to Software Engineering in detail with a diagram.",
-              "modelAnswer": "Software Engineering is the systematic application of engineering principles to the development of software. It addresses the 'software crisis' — cost overruns, missed deadlines, poor quality — through processes, methodologies, tools, and best practices. IEEE defines it as 'the application of a systematic, disciplined, quantifiable approach to the development, operation, and maintenance of software.'"
-            },
-            {
-              "marks": 15,
-              "question": "Discuss Introduction to Software Engineering with examples, advantages, and applications.",
-              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-              "tips": [
-                "Draw a diagram",
-                "Use at least one code example",
-                "Mention real-world use case"
-              ]
-            }
-          ],
-          "revisionSummary": "# Revision Summary — Introduction to Software Engineering\n\n**One-line definition:** Software Engineering is the systematic application of engineering principles to the development of software. It addresses the 'software crisis' — cost overruns, missed deadlines, poor quality — throug\n\n**Key points:**\n\n- Software Engineering: systematic approach to software development\n- Software Crisis: projects over budget, late, low quality (1968 NATO conference)\n- SDLC: Software Development Life Cycle — phases from requirement to maintenance\n- Process: a set of activities and their relationships\n- Methodology: a specific process framework (Waterfall, Agile, etc.)\n\n**Important formulas:**\n\n- `Software = Programs + Data + Documentation`\n- `SDLC phases: Requirement → Design → Coding → Testing → Maintenance`\n- `Cost of fixing a bug grows ~10x per phase later it's found`\n\n**Common mistake to avoid:** Confusing software (system) with program (code)\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
-          "cheatSheet": [
-            "Software Engineering: systematic approach to software development",
-            "Software Crisis: projects over budget, late, low quality (1968 NATO conference)",
-            "SDLC: Software Development Life Cycle — phases from requirement to maintenance",
-            "Process: a set of activities and their relationships",
-            "Methodology: a specific process framework (Waterfall, Agile, etc.)",
-            "Formula: Software = Programs + Data + Documentation",
-            "Formula: SDLC phases: Requirement → Design → Coding → Testing → Maintenance",
-            "Formula: Cost of fixing a bug grows ~10x per phase later it's found",
-            "SDLC: RDCTM phases",
-            "HCLC: High Cohesion, Low Coupling",
-            "Testing levels: Unit → Integration → System → Acceptance"
-          ],
-          "mnemonics": [
-            {
-              "phrase": "RDCTM",
-              "expansion": "Requirements, Design, Coding, Testing, Maintenance",
-              "meaning": "The 5 SDLC phases in order."
-            },
-            {
-              "phrase": "HCLC",
-              "expansion": "High Cohesion, Low Coupling",
-              "meaning": "The golden rule of software design."
-            }
-          ],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Always mention the IEEE definition when asked what SE is"
-            },
-            {
-              "type": "exam-tip",
-              "content": "List the SDLC phases in order when asked about the lifecycle"
-            },
-            {
-              "type": "warning",
-              "content": "Confusing software (system) with program (code)"
-            },
-            {
-              "type": "warning",
-              "content": "Forgetting that maintenance is the longest and most expensive phase"
-            },
-            {
-              "type": "info",
-              "title": "Why this matters",
-              "content": "Software Engineering is the systematic application of engineering principles to the development of software. It addresses the 'software crisis' — cost overruns, missed deadlines, poor quality — through processes, methodologies, tools, and best practices. IEEE defines it as 'the application of a syst..."
-            },
-            {
-              "type": "definition",
-              "content": "Software Engineering: systematic approach to software development"
+              "answer": 2,
+              "explanation": "The next experiment or prototype is chosen using the risks identified."
             }
           ],
           "flashcards": [
             {
-              "front": "What is Software Engineering?",
-              "back": "systematic approach to software development",
-              "hint": "Refer to the definition in key concepts."
+              "front": "Which approach best tests uncertain usage with working slices?",
+              "back": "Incremental delivery — A small release gives observable feedback while changes are still cheap."
             },
             {
-              "front": "What is Software Crisis?",
-              "back": "projects over budget, late, low quality (1968 NATO conference)",
-              "hint": "Refer to the definition in key concepts."
-            },
+              "front": "What distinguishes each spiral loop?",
+              "back": "An explicit risk analysis — The next experiment or prototype is chosen using the risks identified."
+            }
+          ]
+        },
+        {
+          "slug": "process-models",
+          "title": "Compare process models: a selection exercise",
+          "durationMin": 8,
+          "difficulty": "medium",
+          "overview": "Select a process based on a known constraint and observable risk.",
+          "objectives": [
+            "Explain Waterfall in a worked software example.",
+            "Apply Agile and XP to a student notebook."
+          ],
+          "theory": "Compare a fixed-format college form with a new collaborative notebook. The form has a signed-off schema and a firm sign-off date, so a planned sequence can be practical. The notebook workflow is not yet agreed, so incremental trials or a throwaway prototype can test assumptions before committing. Agile still requires an explicit Definition of Done.",
+          "keyConcepts": [
+            "Waterfall",
+            "Incremental delivery",
+            "Spiral",
+            "Agile and XP"
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "commonMistakes": [
+            "Naming a method without showing how it changes the result or decision."
+          ],
+          "examTips": [
+            "State the required inputs, assumptions and your expected result."
+          ],
+          "workedExamples": [
             {
-              "front": "What is SDLC?",
-              "back": "Software Development Life Cycle — phases from requirement to maintenance",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Process?",
-              "back": "a set of activities and their relationships",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Methodology?",
-              "back": "a specific process framework (Waterfall, Agile, etc.)",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is CACM?",
-              "back": "Computer-Aided Software Engineering tools",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Software vs Program?",
-              "back": "software = programs + data + documentation",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Characteristics?",
-              "back": "maintainability, dependability, efficiency, usability",
-              "hint": "Refer to the definition in key concepts."
+              "title": "Selection exercise",
+              "problem": "Two classes disagree on a notebook workflow. Should the team promise both complete designs at once?",
+              "solution": "No. Prototype one common flow, invite representatives of both classes, record exceptions, then pick the next slice."
             }
           ],
-          "aiSummaries": [
+          "practiceQuestions": [
             {
-              "style": "short",
-              "content": "Software Engineering is the systematic application of engineering principles to the development of software. It addresses the 'software crisis' — cost overruns, missed deadlines, poor quality — through processes, methodologies, tools, and best practices. IEEE defines it as 'the application of a syst"
-            },
-            {
-              "style": "detailed",
-              "content": "Software Engineering is the systematic application of engineering principles to the development of software. It addresses the 'software crisis' — cost overruns, missed deadlines, poor quality — through processes, methodologies, tools, and best practices. IEEE defines it as 'the application of a systematic, disciplined, quantifiable approach to the development, operation, and maintenance of software.'\n\nKey concepts: Software Engineering: systematic approach to software development, Software Crisis: projects over budget, late, low quality (1968 NATO conference), SDLC: Software Development Life Cycle — phases from requirement to maintenance."
+              "question": "What should a prototype test when two classes disagree about a workflow?",
+              "options": [
+                "How the shared workflow behaves for both classes",
+                "Whether all future work can be avoided",
+                "Whether a signed-off specification never changes"
+              ],
+              "answer": 0,
+              "explanation": "A prototype should gather evidence about the assumption at risk without pretending to be the completed system."
             }
           ],
-          "recommendedNextLessons": [
-            "process-models",
-            "requirements-engineering"
+          "flashcards": [
+            {
+              "front": "What should the notebook prototype test?",
+              "back": "Test the disputed common workflow with both classes before committing to an implementation."
+            }
           ]
         }
       ]
     },
     {
       "number": 2,
-      "title": "Software Process Models",
-      "weightage": 25,
+      "title": "Requirement Engineering",
+      "weightage": null,
+      "theoryMarks": 15,
       "lessons": [
         {
-          "slug": "process-models",
-          "title": "Software Process Models",
-          "durationMin": 30,
+          "slug": "requirements-engineering",
+          "title": "Write measurable requirements and an SRS",
+          "durationMin": 15,
           "difficulty": "medium",
-          "overview": "A software process model is a simplified representation of a software process. Common models: Waterfall (linear, sequential), Incremental (build in pieces), Spiral (risk-driven iterations), Prototyping (build early sample), Agile (adaptive, iterative). Each model has different cost, risk, and flexibility trade-offs.",
+          "overview": "Replace ‘keep my work’ with a named actor and action.",
+          "objectives": [
+            "Explain Elicitation in a worked software example.",
+            "Apply Traceability to a student notebook."
+          ],
+          "theory": "Interview students and teachers separately, observe their existing workflow, then resolve conflicts before making the requirements baseline. A functional requirement describes behaviour; a quality requirement states a measurable condition such as responsiveness or accessibility.\n\nAn SRS should make scope, actors, interfaces, constraints and acceptance criteria findable. Give each requirement a stable ID and record its origin and verification method. A statement like ‘easy to use’ is not verifiable until you specify task, users and success criteria.\n\nR-03: a signed-in student can save one completed practical and see the same state after refresh. Include failure behaviour: an unavailable service must not display a confirmed save. T-03 checks both the successful path and error path.",
           "keyConcepts": [
-            "Waterfall: linear, sequential — requirements → design → code → test → deploy",
-            "Incremental: build in working increments",
-            "Spiral: iterative with risk analysis at each loop (Boehm)",
-            "Prototyping: build a quick sample to clarify requirements",
-            "Agile: iterative, adaptive, customer-focused (Scrum, XP, Kanban)",
-            "V-Model: extension of Waterfall with testing at each level",
-            "RAD: Rapid Application Development — minimal planning, max dev speed",
-            "Iterative: repeat the cycle, refining each time"
+            "Elicitation",
+            "Functional requirement",
+            "Quality requirement",
+            "Traceability"
           ],
-          "formulas": [
-            "Waterfall phases: Requirements → Design → Implementation → Testing → Maintenance",
-            "Spiral sectors: Planning → Risk Analysis → Engineering → Evaluation",
-            "Agile manifesto: Individuals & interactions > Processes & tools"
-          ],
-          "tables": [
-            {
-              "title": "Process model comparison",
-              "headers": [
-                "Model",
-                "When to use",
-                "Risk"
-              ],
-              "rows": [
-                [
-                  "Waterfall",
-                  "Stable requirements",
-                  "High — late defect discovery"
-                ],
-                [
-                  "Incremental",
-                  "Need early delivery",
-                  "Medium"
-                ],
-                [
-                  "Spiral",
-                  "High-risk, large projects",
-                  "Low (risk-focused)"
-                ],
-                [
-                  "Prototyping",
-                  "Unclear requirements",
-                  "Medium — prototype discarded"
-                ],
-                [
-                  "Agile",
-                  "Changing requirements",
-                  "Low — frequent feedback"
-                ]
-              ]
-            }
-          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
           "commonMistakes": [
-            "Choosing Waterfall for projects with changing requirements",
-            "Forgetting that Spiral includes risk analysis at each iteration",
-            "Confusing incremental (add features) with iterative (refine same product)",
-            "Thinking Agile means 'no documentation' — it means 'just enough'"
+            "Naming a method without showing how it changes the result or decision."
           ],
           "examTips": [
-            "Always compare 2-3 models when asked which to use",
-            "Draw the Spiral model with its 4 sectors (Planning, Risk, Engineering, Eval)",
-            "Mention the Agile Manifesto's 4 values"
+            "State the required inputs, assumptions and your expected result."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked walkthrough",
+              "problem": "Replace ‘keep my work’ with a named actor and action.",
+              "solution": "State what a student must observe after refreshing. Name a failure outcome that can be tested. Map requirement R-03 to acceptance checks T-03a and T-03b."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "Which model is best for changing requirements?",
+              "question": "Which requirement can a tester verify directly?",
               "options": [
-                "Waterfall",
-                "Agile",
-                "V-Model",
-                "Big Bang"
+                "Make the app awesome",
+                "Improve things everywhere",
+                "Saved completion remains visible after refresh"
               ],
-              "answer": 1,
-              "explanation": "Agile embraces change through short iterations and frequent feedback."
+              "answer": 2,
+              "explanation": "The action, condition and result are all observable."
             },
             {
-              "question": "Which model emphasises risk analysis?",
+              "question": "What connects requirement R-03 to test T-03?",
               "options": [
-                "Waterfall",
-                "Spiral",
-                "Incremental",
-                "Prototyping"
+                "Traceability",
+                "A graphical theme",
+                "An implementation language"
               ],
-              "answer": 1,
-              "explanation": "Spiral model (Boehm) explicitly includes risk analysis at each iteration."
-            },
-            {
-              "question": "Waterfall is best suited for:",
-              "options": [
-                "Changing requirements",
-                "Stable, well-understood requirements",
-                "High-risk projects",
-                "Small prototypes"
-              ],
-              "answer": 1,
-              "explanation": "Waterfall works when requirements are stable and well-understood — it doesn't handle change well."
-            },
-            {
-              "question": "What does RAD stand for?",
-              "options": [
-                "Rapid App Design",
-                "Rapid Application Development",
-                "Random App Development",
-                "Reusable App Design"
-              ],
-              "answer": 1,
-              "explanation": "RAD = Rapid Application Development — emphasises speed, minimal planning, reusable components."
-            }
-          ],
-          "objectives": [
-            "Understand Waterfall and explain its significance",
-            "Understand Incremental and explain its significance",
-            "Understand Spiral and explain its significance",
-            "Understand Prototyping and explain its significance",
-            "Understand Agile and explain its significance",
-            "Attempt the practice quiz and viva questions on Software Process Models"
-          ],
-          "prerequisites": [
-            "Basic programming experience",
-            "Understanding of software development",
-            "Familiarity with team projects",
-            "Completion of the previous lesson in this unit"
-          ],
-          "theory": "## Introduction\n\nA software process model is a simplified representation of a software process. Common models: Waterfall (linear, sequential), Incremental (build in pieces), Spiral (risk-driven iterations), Prototyping (build early sample), Agile (adaptive, iterative). Each model has different cost, risk, and flexibility trade-offs.\n## Key Concepts\n\n- Waterfall: linear, sequential — requirements → design → code → test → deploy\n- Incremental: build in working increments\n- Spiral: iterative with risk analysis at each loop (Boehm)\n- Prototyping: build a quick sample to clarify requirements\n- Agile: iterative, adaptive, customer-focused (Scrum, XP, Kanban)\n- V-Model: extension of Waterfall with testing at each level\n- RAD: Rapid Application Development — minimal planning, max dev speed\n- Iterative: repeat the cycle, refining each time\n\n## Important Formulas\n\n- `Waterfall phases: Requirements → Design → Implementation → Testing → Maintenance`\n- `Spiral sectors: Planning → Risk Analysis → Engineering → Evaluation`\n- `Agile manifesto: Individuals & interactions > Processes & tools`\n\n## Comparison Tables\n\n### Process model comparison\n\n| Model | When to use | Risk |\n| --- | --- | --- |\n| Waterfall | Stable requirements | High — late defect discovery |\n| Incremental | Need early delivery | Medium |\n| Spiral | High-risk, large projects | Low (risk-focused) |\n| Prototyping | Unclear requirements | Medium — prototype discarded |\n| Agile | Changing requirements | Low — frequent feedback |\n\n\n## Summary\n\nA software process model is a simplified representation of a software process. Common models: Waterfall (linear, sequential), Incremental (build in pieces), Spiral (risk-driven iterations), Prototyping (build early sample), Agile (adaptive, iterative). Each model has different cost, risk, and flexibility trade-offs.",
-          "analogies": [
-            {
-              "scenario": "SDLC like building a house",
-              "mapping": "Requirements = architect's brief, Design = blueprint, Coding = construction, Testing = inspection, Maintenance = ongoing repairs. Skipping any phase leads to a shoddy house."
-            },
-            {
-              "scenario": "Waterfall like a waterfall",
-              "mapping": "Water only flows down — once you've passed a phase, you don't go back. Suitable when the path is well-known, terrible when requirements shift."
-            }
-          ],
-          "flowcharts": [
-            {
-              "type": "mermaid",
-              "title": "Software Process Models — Process Flow",
-              "content": "flowchart TD\n    A[Requirements] --> B[Design]\n    B --> C[Coding]\n    C --> D[Testing]\n    D --> E[Deployment]\n    E --> F[Maintenance]\n    F -.-> A"
-            }
-          ],
-          "mindMaps": [
-            {
-              "type": "mermaid",
-              "title": "Software Process Models — Concept Map",
-              "content": "mindmap\n  root((Software Process Models))\n    Process\n      Waterfall\n      Agile\n      Spiral\n    Requirements\n      FR\n      NFR\n      SRS\n    Design\n      HLD\n      LLD\n      Cohesion\n    Testing\n      Unit\n      Integration\n      System\n    Management\n      COCOMO\n      CMMI\n      Risk"
-            }
-          ],
-          "complexity": {
-            "time": "N/A — process model, not algorithm",
-            "space": "N/A"
-          },
-          "workedExamples": [
-            {
-              "title": "Worked example: MCQ walkthrough",
-              "problem": "Which model is best for changing requirements?",
-              "solution": "Correct answer: Agile",
-              "explanation": "Agile embraces change through short iterations and frequent feedback."
-            },
-            {
-              "title": "Exam-style worked example",
-              "problem": "Explain Software Process Models with reference to the key concepts.",
-              "solution": "Always compare 2-3 models when asked which to use → Draw the Spiral model with its 4 sectors (Planning, Risk, Engineering, Eval) → Mention the Agile Manifesto's 4 values",
-              "explanation": "Use these tips to structure your written answer for maximum marks."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Waterfall.",
-              "modelAnswer": "linear, sequential — requirements → design → code → test → deploy"
-            },
-            {
-              "marks": 2,
-              "question": "Define Incremental.",
-              "modelAnswer": "build in working increments"
-            },
-            {
-              "marks": 2,
-              "question": "Define Spiral.",
-              "modelAnswer": "iterative with risk analysis at each loop (Boehm)"
-            },
-            {
-              "marks": 2,
-              "question": "What is SDLC?",
-              "modelAnswer": "Software Development Life Cycle — the phases a software project goes through: Requirements, Design, Coding, Testing, Maintenance."
-            },
-            {
-              "marks": 2,
-              "question": "Define cohesion.",
-              "modelAnswer": "Cohesion measures how focused a module is on a single task. High cohesion (one task per module) is desirable."
-            }
-          ],
-          "interviewQuestions": [
-            {
-              "marks": 5,
-              "question": "Explain the formula: Waterfall phases: Requirements → Design → Implementation → Testing → Maintenance",
-              "modelAnswer": "Break down each term, explain when to use it, and give one example."
-            },
-            {
-              "marks": 10,
-              "question": "Compare Waterfall and Agile. When would you choose each?",
-              "modelAnswer": "Waterfall: linear, sequential, heavy documentation, requires stable requirements — use for regulated/mission-critical systems (aerospace, medical). Agile: iterative, adaptive, customer-focused, embraces change — use for product development where requirements evolve. Choose Waterfall when the cost of change is high; Agile when customer feedback shapes the product."
-            },
-            {
-              "marks": 5,
-              "question": "What is the difference between verification and validation?",
-              "modelAnswer": "Verification: 'Are we building the product right?' — checks if the software meets the spec (reviews, inspections). Validation: 'Are we building the right product?' — checks if the software meets user needs (acceptance testing). Verification is process-oriented; validation is product-oriented."
-            }
-          ],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Waterfall.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 2,
-              "question": "Define Incremental.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Waterfall phases: Requirements → Design → Implementation → Testing → Maintenance",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Spiral sectors: Planning → Risk Analysis → Engineering → Evaluation",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain Software Process Models in detail with a diagram.",
-              "modelAnswer": "A software process model is a simplified representation of a software process. Common models: Waterfall (linear, sequential), Incremental (build in pieces), Spiral (risk-driven iterations), Prototyping (build early sample), Agile (adaptive, iterative). Each model has different cost, risk, and flexibility trade-offs."
-            },
-            {
-              "marks": 15,
-              "question": "Discuss Software Process Models with examples, advantages, and applications.",
-              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-              "tips": [
-                "Draw a diagram",
-                "Use at least one code example",
-                "Mention real-world use case"
-              ]
-            }
-          ],
-          "revisionSummary": "# Revision Summary — Software Process Models\n\n**One-line definition:** A software process model is a simplified representation of a software process. Common models: Waterfall (linear, sequential), Incremental (build in pieces), Spiral (risk-driven iterations), Prototypin\n\n**Key points:**\n\n- Waterfall: linear, sequential — requirements → design → code → test → deploy\n- Incremental: build in working increments\n- Spiral: iterative with risk analysis at each loop (Boehm)\n- Prototyping: build a quick sample to clarify requirements\n- Agile: iterative, adaptive, customer-focused (Scrum, XP, Kanban)\n\n**Important formulas:**\n\n- `Waterfall phases: Requirements → Design → Implementation → Testing → Maintenance`\n- `Spiral sectors: Planning → Risk Analysis → Engineering → Evaluation`\n- `Agile manifesto: Individuals & interactions > Processes & tools`\n\n**Common mistake to avoid:** Choosing Waterfall for projects with changing requirements\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
-          "cheatSheet": [
-            "Waterfall: linear, sequential — requirements → design → code → test → deploy",
-            "Incremental: build in working increments",
-            "Spiral: iterative with risk analysis at each loop (Boehm)",
-            "Prototyping: build a quick sample to clarify requirements",
-            "Agile: iterative, adaptive, customer-focused (Scrum, XP, Kanban)",
-            "Formula: Waterfall phases: Requirements → Design → Implementation → Testing → Maintenance",
-            "Formula: Spiral sectors: Planning → Risk Analysis → Engineering → Evaluation",
-            "Formula: Agile manifesto: Individuals & interactions > Processes & tools",
-            "SDLC: RDCTM phases",
-            "HCLC: High Cohesion, Low Coupling",
-            "Testing levels: Unit → Integration → System → Acceptance"
-          ],
-          "mnemonics": [
-            {
-              "phrase": "RDCTM",
-              "expansion": "Requirements, Design, Coding, Testing, Maintenance",
-              "meaning": "The 5 SDLC phases in order."
-            },
-            {
-              "phrase": "HCLC",
-              "expansion": "High Cohesion, Low Coupling",
-              "meaning": "The golden rule of software design."
-            }
-          ],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Always compare 2-3 models when asked which to use"
-            },
-            {
-              "type": "exam-tip",
-              "content": "Draw the Spiral model with its 4 sectors (Planning, Risk, Engineering, Eval)"
-            },
-            {
-              "type": "warning",
-              "content": "Choosing Waterfall for projects with changing requirements"
-            },
-            {
-              "type": "warning",
-              "content": "Forgetting that Spiral includes risk analysis at each iteration"
-            },
-            {
-              "type": "info",
-              "title": "Why this matters",
-              "content": "A software process model is a simplified representation of a software process. Common models: Waterfall (linear, sequential), Incremental (build in pieces), Spiral (risk-driven iterations), Prototyping (build early sample), Agile (adaptive, iterative). Each model has different cost, risk, and flexib..."
-            },
-            {
-              "type": "definition",
-              "content": "Waterfall: linear, sequential — requirements → design → code → test → deploy"
+              "answer": 0,
+              "explanation": "A trace link helps find verification gaps and change impact."
             }
           ],
           "flashcards": [
             {
-              "front": "What is Waterfall?",
-              "back": "linear, sequential — requirements → design → code → test → deploy",
-              "hint": "Refer to the definition in key concepts."
+              "front": "Which requirement can a tester verify directly?",
+              "back": "Saved completion remains visible after refresh — The action, condition and result are all observable."
             },
             {
-              "front": "What is Incremental?",
-              "back": "build in working increments",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Spiral?",
-              "back": "iterative with risk analysis at each loop (Boehm)",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Prototyping?",
-              "back": "build a quick sample to clarify requirements",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Agile?",
-              "back": "iterative, adaptive, customer-focused (Scrum, XP, Kanban)",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is V-Model?",
-              "back": "extension of Waterfall with testing at each level",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is RAD?",
-              "back": "Rapid Application Development — minimal planning, max dev speed",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Iterative?",
-              "back": "repeat the cycle, refining each time",
-              "hint": "Refer to the definition in key concepts."
+              "front": "What connects requirement R-03 to test T-03?",
+              "back": "Traceability — A trace link helps find verification gaps and change impact."
             }
-          ],
-          "aiSummaries": [
-            {
-              "style": "short",
-              "content": "A software process model is a simplified representation of a software process. Common models: Waterfall (linear, sequential), Incremental (build in pieces), Spiral (risk-driven iterations), Prototyping (build early sample), Agile (adaptive, iterative). Each model has different cost, risk, and flexib"
-            },
-            {
-              "style": "detailed",
-              "content": "A software process model is a simplified representation of a software process. Common models: Waterfall (linear, sequential), Incremental (build in pieces), Spiral (risk-driven iterations), Prototyping (build early sample), Agile (adaptive, iterative). Each model has different cost, risk, and flexibility trade-offs.\n\nKey concepts: Waterfall: linear, sequential — requirements → design → code → test → deploy, Incremental: build in working increments, Spiral: iterative with risk analysis at each loop (Boehm)."
-            }
-          ],
-          "recommendedNextLessons": [
-            "requirements-engineering",
-            "design-and-testing"
           ]
         }
       ]
     },
     {
       "number": 3,
-      "title": "Requirements Engineering",
-      "weightage": 20,
+      "title": "Design Engineering",
+      "weightage": null,
+      "theoryMarks": 10,
       "lessons": [
         {
-          "slug": "requirements-engineering",
-          "title": "Requirements Engineering",
-          "durationMin": 30,
+          "slug": "se-design-models",
+          "title": "Turn requirements into models and modules",
+          "durationMin": 15,
           "difficulty": "medium",
-          "overview": "Requirements engineering is the process of defining, documenting, and maintaining software requirements. It includes elicitation (gathering), analysis, specification (SRS document), validation, and management. Requirements are classified as functional (what the system does) and non-functional (how well it does it).",
+          "overview": "Draw Student and ‘Record completion’ as actor and use case.",
+          "objectives": [
+            "Explain Architecture in a worked software example.",
+            "Apply Use case to a student notebook."
+          ],
+          "theory": "Architecture partitions the system into units with defined responsibilities and interfaces. Keep related operations together (high cohesion) and limit cross-module dependencies (low coupling). The view should ask a notebook service for completion rather than manipulate storage details.\n\nA use-case diagram answers who requests which goals. A DFD answers how data travels among actors, processes and stores. In a level-0 context diagram the whole app can be one process; a child decomposition must preserve the external flows from its parent.\n\nAn ER model answers what facts are stored. A Student and a Practical have a many-to-many relationship; Completion links them, storing status and timestamp with a uniqueness rule for each student/practical pair.\n\nIn a call-and-return structure the control path follows calls between modules; in a layered design, each layer exposes services to adjacent layers. Sketch the dependency direction before drawing boxes so the diagram can expose incorrect dependencies.",
           "keyConcepts": [
-            "Functional Requirement (FR): what the system must do (e.g., 'user can login')",
-            "Non-Functional Requirement (NFR): quality attributes (performance, security)",
-            "SRS: Software Requirements Specification — formal document",
-            "Elicitation: gathering requirements from stakeholders",
-            "Analysis: resolving conflicts, prioritising",
-            "Validation: ensuring requirements are correct and complete",
-            "User requirement: high-level, in natural language",
-            "System requirement: detailed, may use formal notation"
+            "Architecture",
+            "Coupling and cohesion",
+            "Data flow diagram",
+            "Use case"
           ],
-          "formulas": [
-            "Requirements engineering: Elicitation → Analysis → Specification → Validation → Management",
-            "FR examples: 'system shall allow user to upload a file'",
-            "NFR examples: 'response time < 2 seconds', 'availability 99.9%'"
-          ],
-          "tables": [
-            {
-              "title": "FR vs NFR",
-              "headers": [
-                "Aspect",
-                "Functional",
-                "Non-Functional"
-              ],
-              "rows": [
-                [
-                  "Defines",
-                  "What system does",
-                  "How well it does it"
-                ],
-                [
-                  "Example",
-                  "User can login",
-                  "Login < 2 seconds"
-                ],
-                [
-                  "Testability",
-                  "Direct (pass/fail)",
-                  "Often metric-based"
-                ],
-                [
-                  "Categories",
-                  "Features",
-                  "Performance, security, usability, reliability"
-                ]
-              ]
-            }
-          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
           "commonMistakes": [
-            "Mixing FRs with NFRs in the same section",
-            "Writing vague NFRs ('fast', 'secure') without metrics",
-            "Not involving all stakeholders during elicitation",
-            "Skipping validation (assuming SRS is correct)"
+            "Naming a method without showing how it changes the result or decision."
           ],
           "examTips": [
-            "Always give a metric for NFRs (e.g., 'response < 2s' not 'fast response')",
-            "List the 5 RE activities when asked about the process",
-            "Distinguish user (high-level) from system (detailed) requirements"
+            "State the required inputs, assumptions and your expected result."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked walkthrough",
+              "problem": "Draw Student and ‘Record completion’ as actor and use case.",
+              "solution": "Show completion input and confirmation output in the context DFD. Decompose into validate, update and confirm processes. Model student/practical pairs with a Completion relationship table."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "Which is a NON-functional requirement?",
+              "question": "Which diagram represents movement of completion data?",
               "options": [
-                "User can upload files",
-                "Response time < 2 seconds",
-                "User can reset password",
-                "System sends email alerts"
+                "Data flow diagram",
+                "Use-case diagram",
+                "Gantt chart"
+              ],
+              "answer": 0,
+              "explanation": "A DFD shows processes, stores, actors and the flows between them."
+            },
+            {
+              "question": "What does high cohesion mean?",
+              "options": [
+                "One diagram represents everything",
+                "One module has closely related responsibilities",
+                "Every module depends on every other"
               ],
               "answer": 1,
-              "explanation": "Response time is a performance NFR. The others are functional (what the system does)."
-            },
-            {
-              "question": "What does SRS stand for?",
-              "options": [
-                "Software Requirement System",
-                "Software Requirements Specification",
-                "Standard Requirement Sheet",
-                "System Requirement Standard"
-              ],
-              "answer": 1,
-              "explanation": "SRS = Software Requirements Specification — the formal document of all requirements."
-            },
-            {
-              "question": "Which is the FIRST activity in requirements engineering?",
-              "options": [
-                "Validation",
-                "Analysis",
-                "Elicitation",
-                "Specification"
-              ],
-              "answer": 2,
-              "explanation": "Elicitation (gathering requirements from stakeholders) is the first activity."
-            },
-            {
-              "question": "Which is NOT an NFR category?",
-              "options": [
-                "Performance",
-                "Security",
-                "Login",
-                "Usability"
-              ],
-              "answer": 2,
-              "explanation": "Login is a functional feature. Performance, security, usability are non-functional quality attributes."
-            }
-          ],
-          "objectives": [
-            "Understand Functional Requirement (FR) and explain its significance",
-            "Understand Non-Functional Requirement (NFR) and explain its significance",
-            "Understand SRS and explain its significance",
-            "Understand Elicitation and explain its significance",
-            "Understand Analysis and explain its significance",
-            "Attempt the practice quiz and viva questions on Requirements Engineering"
-          ],
-          "prerequisites": [
-            "Basic programming experience",
-            "Understanding of software development",
-            "Familiarity with team projects",
-            "Completion of the previous lesson in this unit"
-          ],
-          "theory": "## Introduction\n\nRequirements engineering is the process of defining, documenting, and maintaining software requirements. It includes elicitation (gathering), analysis, specification (SRS document), validation, and management. Requirements are classified as functional (what the system does) and non-functional (how well it does it).\n## Key Concepts\n\n- Functional Requirement (FR): what the system must do (e.g., 'user can login')\n- Non-Functional Requirement (NFR): quality attributes (performance, security)\n- SRS: Software Requirements Specification — formal document\n- Elicitation: gathering requirements from stakeholders\n- Analysis: resolving conflicts, prioritising\n- Validation: ensuring requirements are correct and complete\n- User requirement: high-level, in natural language\n- System requirement: detailed, may use formal notation\n\n## Important Formulas\n\n- `Requirements engineering: Elicitation → Analysis → Specification → Validation → Management`\n- `FR examples: 'system shall allow user to upload a file'`\n- `NFR examples: 'response time < 2 seconds', 'availability 99.9%'`\n\n## Comparison Tables\n\n### FR vs NFR\n\n| Aspect | Functional | Non-Functional |\n| --- | --- | --- |\n| Defines | What system does | How well it does it |\n| Example | User can login | Login < 2 seconds |\n| Testability | Direct (pass/fail) | Often metric-based |\n| Categories | Features | Performance, security, usability, reliability |\n\n\n## Summary\n\nRequirements engineering is the process of defining, documenting, and maintaining software requirements. It includes elicitation (gathering), analysis, specification (SRS document), validation, and management. Requirements are classified as functional (what the system does) and non-functional (how well it does it).",
-          "analogies": [
-            {
-              "scenario": "SDLC like building a house",
-              "mapping": "Requirements = architect's brief, Design = blueprint, Coding = construction, Testing = inspection, Maintenance = ongoing repairs. Skipping any phase leads to a shoddy house."
-            },
-            {
-              "scenario": "Waterfall like a waterfall",
-              "mapping": "Water only flows down — once you've passed a phase, you don't go back. Suitable when the path is well-known, terrible when requirements shift."
-            }
-          ],
-          "flowcharts": [
-            {
-              "type": "mermaid",
-              "title": "Requirements Engineering — Process Flow",
-              "content": "flowchart TD\n    A[Requirements] --> B[Design]\n    B --> C[Coding]\n    C --> D[Testing]\n    D --> E[Deployment]\n    E --> F[Maintenance]\n    F -.-> A"
-            }
-          ],
-          "mindMaps": [
-            {
-              "type": "mermaid",
-              "title": "Requirements Engineering — Concept Map",
-              "content": "mindmap\n  root((Requirements Engineering))\n    Process\n      Waterfall\n      Agile\n      Spiral\n    Requirements\n      FR\n      NFR\n      SRS\n    Design\n      HLD\n      LLD\n      Cohesion\n    Testing\n      Unit\n      Integration\n      System\n    Management\n      COCOMO\n      CMMI\n      Risk"
-            }
-          ],
-          "complexity": {
-            "time": "N/A — process model, not algorithm",
-            "space": "N/A"
-          },
-          "workedExamples": [
-            {
-              "title": "Worked example: MCQ walkthrough",
-              "problem": "Which is a NON-functional requirement?",
-              "solution": "Correct answer: Response time < 2 seconds",
-              "explanation": "Response time is a performance NFR. The others are functional (what the system does)."
-            },
-            {
-              "title": "Exam-style worked example",
-              "problem": "Explain Requirements Engineering with reference to the key concepts.",
-              "solution": "Always give a metric for NFRs (e.g., 'response < 2s' not 'fast response') → List the 5 RE activities when asked about the process → Distinguish user (high-level) from system (detailed) requirements",
-              "explanation": "Use these tips to structure your written answer for maximum marks."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Functional Requirement (FR).",
-              "modelAnswer": "what the system must do (e.g., 'user can login')"
-            },
-            {
-              "marks": 2,
-              "question": "Define Non-Functional Requirement (NFR).",
-              "modelAnswer": "quality attributes (performance, security)"
-            },
-            {
-              "marks": 2,
-              "question": "Define SRS.",
-              "modelAnswer": "Software Requirements Specification — formal document"
-            },
-            {
-              "marks": 2,
-              "question": "What is SDLC?",
-              "modelAnswer": "Software Development Life Cycle — the phases a software project goes through: Requirements, Design, Coding, Testing, Maintenance."
-            },
-            {
-              "marks": 2,
-              "question": "Define cohesion.",
-              "modelAnswer": "Cohesion measures how focused a module is on a single task. High cohesion (one task per module) is desirable."
-            }
-          ],
-          "interviewQuestions": [
-            {
-              "marks": 5,
-              "question": "Explain the formula: Requirements engineering: Elicitation → Analysis → Specification → Validation → Management",
-              "modelAnswer": "Break down each term, explain when to use it, and give one example."
-            },
-            {
-              "marks": 10,
-              "question": "Compare Waterfall and Agile. When would you choose each?",
-              "modelAnswer": "Waterfall: linear, sequential, heavy documentation, requires stable requirements — use for regulated/mission-critical systems (aerospace, medical). Agile: iterative, adaptive, customer-focused, embraces change — use for product development where requirements evolve. Choose Waterfall when the cost of change is high; Agile when customer feedback shapes the product."
-            },
-            {
-              "marks": 5,
-              "question": "What is the difference between verification and validation?",
-              "modelAnswer": "Verification: 'Are we building the product right?' — checks if the software meets the spec (reviews, inspections). Validation: 'Are we building the right product?' — checks if the software meets user needs (acceptance testing). Verification is process-oriented; validation is product-oriented."
-            }
-          ],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Functional Requirement (FR).",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 2,
-              "question": "Define Non-Functional Requirement (NFR).",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Requirements engineering: Elicitation → Analysis → Specification → Validation → Management",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: FR examples: 'system shall allow user to upload a file'",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain Requirements Engineering in detail with a diagram.",
-              "modelAnswer": "Requirements engineering is the process of defining, documenting, and maintaining software requirements. It includes elicitation (gathering), analysis, specification (SRS document), validation, and management. Requirements are classified as functional (what the system does) and non-functional (how well it does it)."
-            },
-            {
-              "marks": 15,
-              "question": "Discuss Requirements Engineering with examples, advantages, and applications.",
-              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-              "tips": [
-                "Draw a diagram",
-                "Use at least one code example",
-                "Mention real-world use case"
-              ]
-            }
-          ],
-          "revisionSummary": "# Revision Summary — Requirements Engineering\n\n**One-line definition:** Requirements engineering is the process of defining, documenting, and maintaining software requirements. It includes elicitation (gathering), analysis, specification (SRS document), validation, and ma\n\n**Key points:**\n\n- Functional Requirement (FR): what the system must do (e.g., 'user can login')\n- Non-Functional Requirement (NFR): quality attributes (performance, security)\n- SRS: Software Requirements Specification — formal document\n- Elicitation: gathering requirements from stakeholders\n- Analysis: resolving conflicts, prioritising\n\n**Important formulas:**\n\n- `Requirements engineering: Elicitation → Analysis → Specification → Validation → Management`\n- `FR examples: 'system shall allow user to upload a file'`\n- `NFR examples: 'response time < 2 seconds', 'availability 99.9%'`\n\n**Common mistake to avoid:** Mixing FRs with NFRs in the same section\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
-          "cheatSheet": [
-            "Functional Requirement (FR): what the system must do (e.g., 'user can login')",
-            "Non-Functional Requirement (NFR): quality attributes (performance, security)",
-            "SRS: Software Requirements Specification — formal document",
-            "Elicitation: gathering requirements from stakeholders",
-            "Analysis: resolving conflicts, prioritising",
-            "Formula: Requirements engineering: Elicitation → Analysis → Specification → Validation → Management",
-            "Formula: FR examples: 'system shall allow user to upload a file'",
-            "Formula: NFR examples: 'response time < 2 seconds', 'availability 99.9%'",
-            "SDLC: RDCTM phases",
-            "HCLC: High Cohesion, Low Coupling",
-            "Testing levels: Unit → Integration → System → Acceptance"
-          ],
-          "mnemonics": [
-            {
-              "phrase": "RDCTM",
-              "expansion": "Requirements, Design, Coding, Testing, Maintenance",
-              "meaning": "The 5 SDLC phases in order."
-            },
-            {
-              "phrase": "HCLC",
-              "expansion": "High Cohesion, Low Coupling",
-              "meaning": "The golden rule of software design."
-            }
-          ],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Always give a metric for NFRs (e.g., 'response < 2s' not 'fast response')"
-            },
-            {
-              "type": "exam-tip",
-              "content": "List the 5 RE activities when asked about the process"
-            },
-            {
-              "type": "warning",
-              "content": "Mixing FRs with NFRs in the same section"
-            },
-            {
-              "type": "warning",
-              "content": "Writing vague NFRs ('fast', 'secure') without metrics"
-            },
-            {
-              "type": "info",
-              "title": "Why this matters",
-              "content": "Requirements engineering is the process of defining, documenting, and maintaining software requirements. It includes elicitation (gathering), analysis, specification (SRS document), validation, and management. Requirements are classified as functional (what the system does) and non-functional (how w..."
-            },
-            {
-              "type": "definition",
-              "content": "Functional Requirement (FR): what the system must do (e.g., 'user can login')"
+              "explanation": "Cohesion measures the affinity of responsibilities inside a module."
             }
           ],
           "flashcards": [
             {
-              "front": "What is Functional Requirement (FR)?",
-              "back": "what the system must do (e.g., 'user can login')",
-              "hint": "Refer to the definition in key concepts."
+              "front": "Which diagram represents movement of completion data?",
+              "back": "Data flow diagram — A DFD shows processes, stores, actors and the flows between them."
             },
             {
-              "front": "What is Non-Functional Requirement (NFR)?",
-              "back": "quality attributes (performance, security)",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is SRS?",
-              "back": "Software Requirements Specification — formal document",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Elicitation?",
-              "back": "gathering requirements from stakeholders",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Analysis?",
-              "back": "resolving conflicts, prioritising",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Validation?",
-              "back": "ensuring requirements are correct and complete",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is User requirement?",
-              "back": "high-level, in natural language",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is System requirement?",
-              "back": "detailed, may use formal notation",
-              "hint": "Refer to the definition in key concepts."
+              "front": "What does high cohesion mean?",
+              "back": "One module has closely related responsibilities — Cohesion measures the affinity of responsibilities inside a module."
             }
-          ],
-          "aiSummaries": [
-            {
-              "style": "short",
-              "content": "Requirements engineering is the process of defining, documenting, and maintaining software requirements. It includes elicitation (gathering), analysis, specification (SRS document), validation, and management. Requirements are classified as functional (what the system does) and non-functional (how w"
-            },
-            {
-              "style": "detailed",
-              "content": "Requirements engineering is the process of defining, documenting, and maintaining software requirements. It includes elicitation (gathering), analysis, specification (SRS document), validation, and management. Requirements are classified as functional (what the system does) and non-functional (how well it does it).\n\nKey concepts: Functional Requirement (FR): what the system must do (e.g., 'user can login'), Non-Functional Requirement (NFR): quality attributes (performance, security), SRS: Software Requirements Specification — formal document."
-            }
-          ],
-          "recommendedNextLessons": [
-            "design-and-testing",
-            "project-management"
           ]
         }
       ]
     },
     {
       "number": 4,
-      "title": "Software Design and Testing",
-      "weightage": 20,
+      "title": "Software Testing Techniques",
+      "weightage": null,
+      "theoryMarks": 15,
       "lessons": [
         {
           "slug": "design-and-testing",
-          "title": "Software Design and Testing",
-          "durationMin": 35,
-          "difficulty": "hard",
-          "overview": "Software design transforms requirements into a structure that can be implemented. It includes architectural design (high-level), high-level design (modules), and detailed design (classes/algorithms). Testing verifies the software meets requirements — unit testing (individual modules), integration testing (combined modules), system testing (whole system), and acceptance testing (user confirms).",
+          "title": "Design test cases and review the release",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "Define the inclusive 1–120 input rule.",
+          "objectives": [
+            "Explain Black-box in a worked software example.",
+            "Apply Regression to a student notebook."
+          ],
+          "theory": "Verification asks whether work meets specified requirements; validation asks whether the product serves the intended users. Reviews can find ambiguity before running code. Tests use inputs, expected results and repeatable setup.\n\nBlack-box tests derive expectations from externally visible requirements. White-box tests target internal decisions or paths. Unit tests check individual behaviour; integration checks interactions; system checks the full flow; acceptance checks what the intended user needs.\n\nIf a note permits 1–120 characters, test 0, 1, 120 and 121. Record which invalid cases should block saving. A regression test keeps a fixed case repeatable, and a formal technical review records findings and follow-up.\n\nFor a control-flow graph, independent basis paths are a way to select test cases that exercise separate decisions. A passing test reveals no failure for its observed inputs; debugging identifies and fixes the cause after a failure is observed.",
           "keyConcepts": [
-            "Architectural Design: high-level structure (client-server, MVC, microservices)",
-            "High-Level Design (HLD): module breakdown and interfaces",
-            "Low-Level Design (LLD): detailed class and algorithm design",
-            "Cohesion: how focused a module is (high = good)",
-            "Coupling: how dependent modules are (low = good)",
-            "Unit Testing: test individual units (functions, classes)",
-            "Integration Testing: test combined modules (top-down, bottom-up)",
-            "System Testing: test the whole system against SRS"
+            "Black-box",
+            "White-box",
+            "Boundary values",
+            "Regression"
           ],
-          "formulas": [
-            "Design principle: High Cohesion, Low Coupling",
-            "Testing levels: Unit → Integration → System → Acceptance",
-            "Black box: test via inputs/outputs (no code knowledge)",
-            "White box: test via internal structure (path, branch coverage)"
-          ],
-          "tables": [
-            {
-              "title": "Testing levels",
-              "headers": [
-                "Level",
-                "Scope",
-                "By"
-              ],
-              "rows": [
-                [
-                  "Unit",
-                  "Single function/class",
-                  "Developer"
-                ],
-                [
-                  "Integration",
-                  "Module combinations",
-                  "Developer / QA"
-                ],
-                [
-                  "System",
-                  "Whole system vs SRS",
-                  "QA"
-                ],
-                [
-                  "Acceptance",
-                  "User confirms requirements met",
-                  "Customer / User"
-                ],
-                [
-                  "Regression",
-                  "Re-test after change",
-                  "QA"
-                ]
-              ]
-            }
-          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
           "commonMistakes": [
-            "Designing before requirements are stable",
-            "High coupling between modules (changes cascade)",
-            "Skipping unit tests (only doing system testing)",
-            "Confusing verification (did we build it right?) with validation (did we build the right thing?)"
+            "Naming a method without showing how it changes the result or decision."
           ],
           "examTips": [
-            "Always mention 'high cohesion, low coupling' when discussing design quality",
-            "Distinguish black box (spec-based) from white box (code-based) testing",
-            "List the 4 testing levels in order"
+            "State the required inputs, assumptions and your expected result."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked walkthrough",
+              "problem": "Define the inclusive 1–120 input rule.",
+              "solution": "Try 0 and 1 at the lower boundary. Try 120 and 121 at the upper boundary. Retest the past 121-character defect after an unrelated edit."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "What is the goal of high cohesion?",
+              "question": "What is an invalid upper boundary test for 1–120 characters?",
               "options": [
-                "More modules",
-                "Focused, single-purpose modules",
-                "Faster code",
-                "Less testing"
+                "1",
+                "121",
+                "120"
               ],
               "answer": 1,
-              "explanation": "High cohesion means each module does one thing well — focused and single-purpose."
+              "explanation": "121 is the first invalid value above the upper bound."
             },
             {
-              "question": "Which testing checks individual functions?",
+              "question": "Which testing level checks components working together?",
               "options": [
-                "System",
-                "Integration",
-                "Unit",
-                "Acceptance"
+                "Unit in isolation",
+                "A static desk review",
+                "Integration"
               ],
               "answer": 2,
-              "explanation": "Unit testing tests individual units (functions, classes) in isolation."
-            },
-            {
-              "question": "Black box testing is based on:",
-              "options": [
-                "Code structure",
-                "Inputs and outputs",
-                "Internal logic",
-                "Branch coverage"
-              ],
-              "answer": 1,
-              "explanation": "Black box testing treats the system as a 'black box' — only inputs and outputs matter, not internal code."
-            },
-            {
-              "question": "Verification answers:",
-              "options": [
-                "Did we build the right thing?",
-                "Did we build it right?",
-                "Is the user happy?",
-                "Is it fast?"
-              ],
-              "answer": 1,
-              "explanation": "Verification = 'Did we build it right?' (matches spec). Validation = 'Did we build the right thing?' (meets user needs)."
-            }
-          ],
-          "objectives": [
-            "Understand Architectural Design and explain its significance",
-            "Understand High-Level Design (HLD) and explain its significance",
-            "Understand Low-Level Design (LLD) and explain its significance",
-            "Understand Cohesion and explain its significance",
-            "Understand Coupling and explain its significance",
-            "Attempt the practice quiz and viva questions on Software Design and Testing"
-          ],
-          "prerequisites": [
-            "Basic programming experience",
-            "Understanding of software development",
-            "Familiarity with team projects",
-            "Completion of the previous lesson in this unit"
-          ],
-          "theory": "## Introduction\n\nSoftware design transforms requirements into a structure that can be implemented. It includes architectural design (high-level), high-level design (modules), and detailed design (classes/algorithms). Testing verifies the software meets requirements — unit testing (individual modules), integration testing (combined modules), system testing (whole system), and acceptance testing (user confirms).\n## Key Concepts\n\n- Architectural Design: high-level structure (client-server, MVC, microservices)\n- High-Level Design (HLD): module breakdown and interfaces\n- Low-Level Design (LLD): detailed class and algorithm design\n- Cohesion: how focused a module is (high = good)\n- Coupling: how dependent modules are (low = good)\n- Unit Testing: test individual units (functions, classes)\n- Integration Testing: test combined modules (top-down, bottom-up)\n- System Testing: test the whole system against SRS\n\n## Important Formulas\n\n- `Design principle: High Cohesion, Low Coupling`\n- `Testing levels: Unit → Integration → System → Acceptance`\n- `Black box: test via inputs/outputs (no code knowledge)`\n- `White box: test via internal structure (path, branch coverage)`\n\n## Comparison Tables\n\n### Testing levels\n\n| Level | Scope | By |\n| --- | --- | --- |\n| Unit | Single function/class | Developer |\n| Integration | Module combinations | Developer / QA |\n| System | Whole system vs SRS | QA |\n| Acceptance | User confirms requirements met | Customer / User |\n| Regression | Re-test after change | QA |\n\n\n## Summary\n\nSoftware design transforms requirements into a structure that can be implemented. It includes architectural design (high-level), high-level design (modules), and detailed design (classes/algorithms). Testing verifies the software meets requirements — unit testing (individual modules), integration testing (combined modules), system testing (whole system), and acceptance testing (user confirms).",
-          "analogies": [
-            {
-              "scenario": "SDLC like building a house",
-              "mapping": "Requirements = architect's brief, Design = blueprint, Coding = construction, Testing = inspection, Maintenance = ongoing repairs. Skipping any phase leads to a shoddy house."
-            },
-            {
-              "scenario": "Waterfall like a waterfall",
-              "mapping": "Water only flows down — once you've passed a phase, you don't go back. Suitable when the path is well-known, terrible when requirements shift."
-            }
-          ],
-          "flowcharts": [
-            {
-              "type": "mermaid",
-              "title": "Software Design and Testing — Process Flow",
-              "content": "flowchart TD\n    A[Requirements] --> B[Design]\n    B --> C[Coding]\n    C --> D[Testing]\n    D --> E[Deployment]\n    E --> F[Maintenance]\n    F -.-> A"
-            }
-          ],
-          "mindMaps": [
-            {
-              "type": "mermaid",
-              "title": "Software Design and Testing — Concept Map",
-              "content": "mindmap\n  root((Software Design and Testing))\n    Process\n      Waterfall\n      Agile\n      Spiral\n    Requirements\n      FR\n      NFR\n      SRS\n    Design\n      HLD\n      LLD\n      Cohesion\n    Testing\n      Unit\n      Integration\n      System\n    Management\n      COCOMO\n      CMMI\n      Risk"
-            }
-          ],
-          "complexity": {
-            "time": "N/A — process model, not algorithm",
-            "space": "N/A"
-          },
-          "workedExamples": [
-            {
-              "title": "Worked example: MCQ walkthrough",
-              "problem": "What is the goal of high cohesion?",
-              "solution": "Correct answer: Focused, single-purpose modules",
-              "explanation": "High cohesion means each module does one thing well — focused and single-purpose."
-            },
-            {
-              "title": "Exam-style worked example",
-              "problem": "Explain Software Design and Testing with reference to the key concepts.",
-              "solution": "Always mention 'high cohesion, low coupling' when discussing design quality → Distinguish black box (spec-based) from white box (code-based) testing → List the 4 testing levels in order",
-              "explanation": "Use these tips to structure your written answer for maximum marks."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Architectural Design.",
-              "modelAnswer": "high-level structure (client-server, MVC, microservices)"
-            },
-            {
-              "marks": 2,
-              "question": "Define High-Level Design (HLD).",
-              "modelAnswer": "module breakdown and interfaces"
-            },
-            {
-              "marks": 2,
-              "question": "Define Low-Level Design (LLD).",
-              "modelAnswer": "detailed class and algorithm design"
-            },
-            {
-              "marks": 2,
-              "question": "What is SDLC?",
-              "modelAnswer": "Software Development Life Cycle — the phases a software project goes through: Requirements, Design, Coding, Testing, Maintenance."
-            },
-            {
-              "marks": 2,
-              "question": "Define cohesion.",
-              "modelAnswer": "Cohesion measures how focused a module is on a single task. High cohesion (one task per module) is desirable."
-            }
-          ],
-          "interviewQuestions": [
-            {
-              "marks": 5,
-              "question": "Explain the formula: Design principle: High Cohesion, Low Coupling",
-              "modelAnswer": "Break down each term, explain when to use it, and give one example."
-            },
-            {
-              "marks": 10,
-              "question": "Compare Waterfall and Agile. When would you choose each?",
-              "modelAnswer": "Waterfall: linear, sequential, heavy documentation, requires stable requirements — use for regulated/mission-critical systems (aerospace, medical). Agile: iterative, adaptive, customer-focused, embraces change — use for product development where requirements evolve. Choose Waterfall when the cost of change is high; Agile when customer feedback shapes the product."
-            },
-            {
-              "marks": 5,
-              "question": "What is the difference between verification and validation?",
-              "modelAnswer": "Verification: 'Are we building the product right?' — checks if the software meets the spec (reviews, inspections). Validation: 'Are we building the right product?' — checks if the software meets user needs (acceptance testing). Verification is process-oriented; validation is product-oriented."
-            }
-          ],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Architectural Design.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 2,
-              "question": "Define High-Level Design (HLD).",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Design principle: High Cohesion, Low Coupling",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Testing levels: Unit → Integration → System → Acceptance",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain Software Design and Testing in detail with a diagram.",
-              "modelAnswer": "Software design transforms requirements into a structure that can be implemented. It includes architectural design (high-level), high-level design (modules), and detailed design (classes/algorithms). Testing verifies the software meets requirements — unit testing (individual modules), integration testing (combined modules), system testing (whole system), and acceptance testing (user confirms)."
-            },
-            {
-              "marks": 15,
-              "question": "Discuss Software Design and Testing with examples, advantages, and applications.",
-              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-              "tips": [
-                "Draw a diagram",
-                "Use at least one code example",
-                "Mention real-world use case"
-              ]
-            }
-          ],
-          "revisionSummary": "# Revision Summary — Software Design and Testing\n\n**One-line definition:** Software design transforms requirements into a structure that can be implemented. It includes architectural design (high-level), high-level design (modules), and detailed design (classes/algorithms). \n\n**Key points:**\n\n- Architectural Design: high-level structure (client-server, MVC, microservices)\n- High-Level Design (HLD): module breakdown and interfaces\n- Low-Level Design (LLD): detailed class and algorithm design\n- Cohesion: how focused a module is (high = good)\n- Coupling: how dependent modules are (low = good)\n\n**Important formulas:**\n\n- `Design principle: High Cohesion, Low Coupling`\n- `Testing levels: Unit → Integration → System → Acceptance`\n- `Black box: test via inputs/outputs (no code knowledge)`\n- `White box: test via internal structure (path, branch coverage)`\n\n**Common mistake to avoid:** Designing before requirements are stable\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
-          "cheatSheet": [
-            "Architectural Design: high-level structure (client-server, MVC, microservices)",
-            "High-Level Design (HLD): module breakdown and interfaces",
-            "Low-Level Design (LLD): detailed class and algorithm design",
-            "Cohesion: how focused a module is (high = good)",
-            "Coupling: how dependent modules are (low = good)",
-            "Formula: Design principle: High Cohesion, Low Coupling",
-            "Formula: Testing levels: Unit → Integration → System → Acceptance",
-            "Formula: Black box: test via inputs/outputs (no code knowledge)",
-            "Formula: White box: test via internal structure (path, branch coverage)",
-            "SDLC: RDCTM phases",
-            "HCLC: High Cohesion, Low Coupling",
-            "Testing levels: Unit → Integration → System → Acceptance"
-          ],
-          "mnemonics": [
-            {
-              "phrase": "RDCTM",
-              "expansion": "Requirements, Design, Coding, Testing, Maintenance",
-              "meaning": "The 5 SDLC phases in order."
-            },
-            {
-              "phrase": "HCLC",
-              "expansion": "High Cohesion, Low Coupling",
-              "meaning": "The golden rule of software design."
-            }
-          ],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Always mention 'high cohesion, low coupling' when discussing design quality"
-            },
-            {
-              "type": "exam-tip",
-              "content": "Distinguish black box (spec-based) from white box (code-based) testing"
-            },
-            {
-              "type": "warning",
-              "content": "Designing before requirements are stable"
-            },
-            {
-              "type": "warning",
-              "content": "High coupling between modules (changes cascade)"
-            },
-            {
-              "type": "info",
-              "title": "Why this matters",
-              "content": "Software design transforms requirements into a structure that can be implemented. It includes architectural design (high-level), high-level design (modules), and detailed design (classes/algorithms). Testing verifies the software meets requirements — unit testing (individual modules), integration te..."
-            },
-            {
-              "type": "definition",
-              "content": "Architectural Design: high-level structure (client-server, MVC, microservices)"
+              "explanation": "Integration exercises the connection between real components."
             }
           ],
           "flashcards": [
             {
-              "front": "What is Architectural Design?",
-              "back": "high-level structure (client-server, MVC, microservices)",
-              "hint": "Refer to the definition in key concepts."
+              "front": "What is an invalid upper boundary test for 1–120 characters?",
+              "back": "121 — 121 is the first invalid value above the upper bound."
             },
             {
-              "front": "What is High-Level Design (HLD)?",
-              "back": "module breakdown and interfaces",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Low-Level Design (LLD)?",
-              "back": "detailed class and algorithm design",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Cohesion?",
-              "back": "how focused a module is (high = good)",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Coupling?",
-              "back": "how dependent modules are (low = good)",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Unit Testing?",
-              "back": "test individual units (functions, classes)",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Integration Testing?",
-              "back": "test combined modules (top-down, bottom-up)",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is System Testing?",
-              "back": "test the whole system against SRS",
-              "hint": "Refer to the definition in key concepts."
+              "front": "Which testing level checks components working together?",
+              "back": "Integration — Integration exercises the connection between real components."
             }
-          ],
-          "aiSummaries": [
-            {
-              "style": "short",
-              "content": "Software design transforms requirements into a structure that can be implemented. It includes architectural design (high-level), high-level design (modules), and detailed design (classes/algorithms). Testing verifies the software meets requirements — unit testing (individual modules), integration te"
-            },
-            {
-              "style": "detailed",
-              "content": "Software design transforms requirements into a structure that can be implemented. It includes architectural design (high-level), high-level design (modules), and detailed design (classes/algorithms). Testing verifies the software meets requirements — unit testing (individual modules), integration testing (combined modules), system testing (whole system), and acceptance testing (user confirms).\n\nKey concepts: Architectural Design: high-level structure (client-server, MVC, microservices), High-Level Design (HLD): module breakdown and interfaces, Low-Level Design (LLD): detailed class and algorithm design."
-            }
-          ],
-          "recommendedNextLessons": [
-            "project-management"
           ]
         }
       ]
     },
     {
       "number": 5,
-      "title": "Project Management and Quality",
-      "weightage": 15,
+      "title": "Process and Project Metrics and Estimation",
+      "weightage": null,
+      "theoryMarks": 10,
       "lessons": [
         {
-          "slug": "project-management",
-          "title": "Project Management and Quality Assurance",
-          "durationMin": 30,
+          "slug": "se-project-estimation",
+          "title": "Estimate effort, cost and delivery risk",
+          "durationMin": 15,
           "difficulty": "medium",
-          "overview": "Software project management involves planning, scheduling, estimating, risk management, and team coordination. Key metrics: LOC (lines of code), function points, COCOMO (Constructive Cost Model). Quality assurance includes reviews, inspections, standards (ISO 9001, CMMI), and metrics (defect density, MTTR).",
+          "overview": "Choose and state the estimation model and assumptions.",
+          "objectives": [
+            "Explain Size vs effort in a worked software example.",
+            "Apply Risk exposure to a student notebook."
+          ],
+          "theory": "Software size, effort, elapsed duration and cost are distinct. Basic COCOMO models effort as a × KLOC to the power b; the coefficients depend on the project category. It is an estimate to calibrate, not a promise or a way to infer real project productivity from one example.\n\nProject risks have a probability, impact, owner, planned response and trigger. Expected exposure can help order comparable financial risks, but a low-probability severe risk might still need contingency. Record estimate assumptions before comparing approaches.\n\nFor a classroom calculation with a=2.4, b=1.05 and size 5 KLOC, effort is approximately 13.0 person-months. Do not translate that into 13 calendar months or divide it mechanically by 13 people.\n\nSize can be estimated through inputs, outputs, queries, files and interfaces with function points or through lines of code. Compare make-versus-buy decisions using implementation, integration, maintenance and licensing costs against capability and schedule constraints.",
           "keyConcepts": [
-            "Project triangle: scope, time, cost (quality in the middle)",
-            "COCOMO: Constructive Cost Model — estimates effort from LOC",
-            "Function Points: measure functionality from user perspective",
-            "LOC: Lines of Code — simple size metric",
-            "Gantt chart: visual project schedule",
-            "PERT/CPM: critical path method for scheduling",
-            "Risk management: identify, analyse, mitigate, monitor",
-            "CMMI: Capability Maturity Model Integration — 5 levels of process maturity"
+            "Size vs effort",
+            "Basic COCOMO",
+            "Person-month",
+            "Risk exposure"
           ],
-          "formulas": [
-            "COCOMO basic: Effort = a × (KLOC)^b (person-months)",
-            "Function points: UFP × (0.65 + 0.01 × VAF) = FP",
-            "Defect density = defects / KLOC",
-            "MTTR = Mean Time To Repair"
-          ],
-          "tables": [
-            {
-              "title": "CMMI Maturity Levels",
-              "headers": [
-                "Level",
-                "Name",
-                "Description"
-              ],
-              "rows": [
-                [
-                  "1",
-                  "Initial",
-                  "Ad-hoc, chaotic"
-                ],
-                [
-                  "2",
-                  "Repeatable",
-                  "Basic project management"
-                ],
-                [
-                  "3",
-                  "Defined",
-                  "Standard process across org"
-                ],
-                [
-                  "4",
-                  "Managed",
-                  "Quantitative metrics"
-                ],
-                [
-                  "5",
-                  "Optimising",
-                  "Continuous improvement"
-                ]
-              ]
-            }
-          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
           "commonMistakes": [
-            "Underestimating project time (planning fallacy)",
-            "Not tracking defects by category",
-            "Confusing effort (person-months) with duration (calendar months)",
-            "Ignoring risk management until risks materialise"
+            "Naming a method without showing how it changes the result or decision."
           ],
           "examTips": [
-            "Mention the project triangle (scope, time, cost, quality) when discussing PM",
-            "List the 5 CMMI levels when asked about process maturity",
-            "Differentiate COCOMO (LOC-based) from function points (user-facing)"
+            "State the required inputs, assumptions and your expected result."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked walkthrough",
+              "problem": "Choose and state the estimation model and assumptions.",
+              "solution": "Convert 5,000 lines to 5 KLOC. Compute 2.4 × 5^1.05 ≈ 13.0 person-months. Record separately what could shift size, effort or elapsed time."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "What does COCOMO estimate?",
+              "question": "What does COCOMO effort measure in this example?",
               "options": [
-                "Quality",
-                "Effort from KLOC",
-                "Risk",
-                "Team size"
-              ],
-              "answer": 1,
-              "explanation": "COCOMO (Constructive Cost Model) estimates effort in person-months based on KLOC."
-            },
-            {
-              "question": "How many CMMI maturity levels are there?",
-              "options": [
-                "3",
-                "4",
-                "5",
-                "6"
+                "KLOC",
+                "Calendar days",
+                "Person-months"
               ],
               "answer": 2,
-              "explanation": "5 levels: Initial, Repeatable, Defined, Managed, Optimising."
+              "explanation": "Size is the input; person-months are the estimated effort output."
             },
             {
-              "question": "Which is NOT part of the project triangle?",
+              "question": "A risk has probability 0.25 and loss ₹8,000. Its expected exposure is?",
               "options": [
-                "Scope",
-                "Time",
-                "Cost",
-                "Code"
+                "₹2,000",
+                "₹8,250",
+                "₹32,000"
               ],
-              "answer": 3,
-              "explanation": "The project triangle is Scope, Time, Cost (with Quality in the middle)."
-            },
-            {
-              "question": "Defect density is measured as:",
-              "options": [
-                "Defects / month",
-                "Defects / KLOC",
-                "Bugs / developer",
-                "Time / defect"
-              ],
-              "answer": 1,
-              "explanation": "Defect density = number of defects per KLOC (thousand lines of code)."
-            }
-          ],
-          "objectives": [
-            "Understand Project triangle and explain its significance",
-            "Understand COCOMO and explain its significance",
-            "Understand Function Points and explain its significance",
-            "Understand LOC and explain its significance",
-            "Understand Gantt chart and explain its significance",
-            "Attempt the practice quiz and viva questions on Project Management and Quality Assurance"
-          ],
-          "prerequisites": [
-            "Basic programming experience",
-            "Understanding of software development",
-            "Familiarity with team projects",
-            "Completion of the previous lesson in this unit"
-          ],
-          "theory": "## Introduction\n\nSoftware project management involves planning, scheduling, estimating, risk management, and team coordination. Key metrics: LOC (lines of code), function points, COCOMO (Constructive Cost Model). Quality assurance includes reviews, inspections, standards (ISO 9001, CMMI), and metrics (defect density, MTTR).\n## Key Concepts\n\n- Project triangle: scope, time, cost (quality in the middle)\n- COCOMO: Constructive Cost Model — estimates effort from LOC\n- Function Points: measure functionality from user perspective\n- LOC: Lines of Code — simple size metric\n- Gantt chart: visual project schedule\n- PERT/CPM: critical path method for scheduling\n- Risk management: identify, analyse, mitigate, monitor\n- CMMI: Capability Maturity Model Integration — 5 levels of process maturity\n\n## Important Formulas\n\n- `COCOMO basic: Effort = a × (KLOC)^b (person-months)`\n- `Function points: UFP × (0.65 + 0.01 × VAF) = FP`\n- `Defect density = defects / KLOC`\n- `MTTR = Mean Time To Repair`\n\n## Comparison Tables\n\n### CMMI Maturity Levels\n\n| Level | Name | Description |\n| --- | --- | --- |\n| 1 | Initial | Ad-hoc, chaotic |\n| 2 | Repeatable | Basic project management |\n| 3 | Defined | Standard process across org |\n| 4 | Managed | Quantitative metrics |\n| 5 | Optimising | Continuous improvement |\n\n\n## Summary\n\nSoftware project management involves planning, scheduling, estimating, risk management, and team coordination. Key metrics: LOC (lines of code), function points, COCOMO (Constructive Cost Model). Quality assurance includes reviews, inspections, standards (ISO 9001, CMMI), and metrics (defect density, MTTR).",
-          "analogies": [
-            {
-              "scenario": "SDLC like building a house",
-              "mapping": "Requirements = architect's brief, Design = blueprint, Coding = construction, Testing = inspection, Maintenance = ongoing repairs. Skipping any phase leads to a shoddy house."
-            },
-            {
-              "scenario": "Waterfall like a waterfall",
-              "mapping": "Water only flows down — once you've passed a phase, you don't go back. Suitable when the path is well-known, terrible when requirements shift."
-            }
-          ],
-          "flowcharts": [
-            {
-              "type": "mermaid",
-              "title": "Project Management and Quality Assurance — Process Flow",
-              "content": "flowchart TD\n    A[Requirements] --> B[Design]\n    B --> C[Coding]\n    C --> D[Testing]\n    D --> E[Deployment]\n    E --> F[Maintenance]\n    F -.-> A"
-            }
-          ],
-          "mindMaps": [
-            {
-              "type": "mermaid",
-              "title": "Project Management and Quality Assurance — Concept Map",
-              "content": "mindmap\n  root((Project Management and Quality))\n    Process\n      Waterfall\n      Agile\n      Spiral\n    Requirements\n      FR\n      NFR\n      SRS\n    Design\n      HLD\n      LLD\n      Cohesion\n    Testing\n      Unit\n      Integration\n      System\n    Management\n      COCOMO\n      CMMI\n      Risk"
-            }
-          ],
-          "complexity": {
-            "time": "N/A — process model, not algorithm",
-            "space": "N/A"
-          },
-          "workedExamples": [
-            {
-              "title": "Worked example: MCQ walkthrough",
-              "problem": "What does COCOMO estimate?",
-              "solution": "Correct answer: Effort from KLOC",
-              "explanation": "COCOMO (Constructive Cost Model) estimates effort in person-months based on KLOC."
-            },
-            {
-              "title": "Exam-style worked example",
-              "problem": "Explain Project Management and Quality Assurance with reference to the key concepts.",
-              "solution": "Mention the project triangle (scope, time, cost, quality) when discussing PM → List the 5 CMMI levels when asked about process maturity → Differentiate COCOMO (LOC-based) from function points (user-facing)",
-              "explanation": "Use these tips to structure your written answer for maximum marks."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Project triangle.",
-              "modelAnswer": "scope, time, cost (quality in the middle)"
-            },
-            {
-              "marks": 2,
-              "question": "Define COCOMO.",
-              "modelAnswer": "Constructive Cost Model — estimates effort from LOC"
-            },
-            {
-              "marks": 2,
-              "question": "Define Function Points.",
-              "modelAnswer": "measure functionality from user perspective"
-            },
-            {
-              "marks": 2,
-              "question": "What is SDLC?",
-              "modelAnswer": "Software Development Life Cycle — the phases a software project goes through: Requirements, Design, Coding, Testing, Maintenance."
-            },
-            {
-              "marks": 2,
-              "question": "Define cohesion.",
-              "modelAnswer": "Cohesion measures how focused a module is on a single task. High cohesion (one task per module) is desirable."
-            }
-          ],
-          "interviewQuestions": [
-            {
-              "marks": 5,
-              "question": "Explain the formula: COCOMO basic: Effort = a × (KLOC)^b (person-months)",
-              "modelAnswer": "Break down each term, explain when to use it, and give one example."
-            },
-            {
-              "marks": 10,
-              "question": "Compare Waterfall and Agile. When would you choose each?",
-              "modelAnswer": "Waterfall: linear, sequential, heavy documentation, requires stable requirements — use for regulated/mission-critical systems (aerospace, medical). Agile: iterative, adaptive, customer-focused, embraces change — use for product development where requirements evolve. Choose Waterfall when the cost of change is high; Agile when customer feedback shapes the product."
-            },
-            {
-              "marks": 5,
-              "question": "What is the difference between verification and validation?",
-              "modelAnswer": "Verification: 'Are we building the product right?' — checks if the software meets the spec (reviews, inspections). Validation: 'Are we building the right product?' — checks if the software meets user needs (acceptance testing). Verification is process-oriented; validation is product-oriented."
-            }
-          ],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Project triangle.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 2,
-              "question": "Define COCOMO.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: COCOMO basic: Effort = a × (KLOC)^b (person-months)",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Function points: UFP × (0.65 + 0.01 × VAF) = FP",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain Project Management and Quality Assurance in detail with a diagram.",
-              "modelAnswer": "Software project management involves planning, scheduling, estimating, risk management, and team coordination. Key metrics: LOC (lines of code), function points, COCOMO (Constructive Cost Model). Quality assurance includes reviews, inspections, standards (ISO 9001, CMMI), and metrics (defect density, MTTR)."
-            },
-            {
-              "marks": 15,
-              "question": "Discuss Project Management and Quality Assurance with examples, advantages, and applications.",
-              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-              "tips": [
-                "Draw a diagram",
-                "Use at least one code example",
-                "Mention real-world use case"
-              ]
-            }
-          ],
-          "revisionSummary": "# Revision Summary — Project Management and Quality Assurance\n\n**One-line definition:** Software project management involves planning, scheduling, estimating, risk management, and team coordination. Key metrics: LOC (lines of code), function points, COCOMO (Constructive Cost Model). Qual\n\n**Key points:**\n\n- Project triangle: scope, time, cost (quality in the middle)\n- COCOMO: Constructive Cost Model — estimates effort from LOC\n- Function Points: measure functionality from user perspective\n- LOC: Lines of Code — simple size metric\n- Gantt chart: visual project schedule\n\n**Important formulas:**\n\n- `COCOMO basic: Effort = a × (KLOC)^b (person-months)`\n- `Function points: UFP × (0.65 + 0.01 × VAF) = FP`\n- `Defect density = defects / KLOC`\n- `MTTR = Mean Time To Repair`\n\n**Common mistake to avoid:** Underestimating project time (planning fallacy)\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
-          "cheatSheet": [
-            "Project triangle: scope, time, cost (quality in the middle)",
-            "COCOMO: Constructive Cost Model — estimates effort from LOC",
-            "Function Points: measure functionality from user perspective",
-            "LOC: Lines of Code — simple size metric",
-            "Gantt chart: visual project schedule",
-            "Formula: COCOMO basic: Effort = a × (KLOC)^b (person-months)",
-            "Formula: Function points: UFP × (0.65 + 0.01 × VAF) = FP",
-            "Formula: Defect density = defects / KLOC",
-            "Formula: MTTR = Mean Time To Repair",
-            "SDLC: RDCTM phases",
-            "HCLC: High Cohesion, Low Coupling",
-            "Testing levels: Unit → Integration → System → Acceptance"
-          ],
-          "mnemonics": [
-            {
-              "phrase": "RDCTM",
-              "expansion": "Requirements, Design, Coding, Testing, Maintenance",
-              "meaning": "The 5 SDLC phases in order."
-            },
-            {
-              "phrase": "HCLC",
-              "expansion": "High Cohesion, Low Coupling",
-              "meaning": "The golden rule of software design."
-            }
-          ],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Mention the project triangle (scope, time, cost, quality) when discussing PM"
-            },
-            {
-              "type": "exam-tip",
-              "content": "List the 5 CMMI levels when asked about process maturity"
-            },
-            {
-              "type": "warning",
-              "content": "Underestimating project time (planning fallacy)"
-            },
-            {
-              "type": "warning",
-              "content": "Not tracking defects by category"
-            },
-            {
-              "type": "info",
-              "title": "Why this matters",
-              "content": "Software project management involves planning, scheduling, estimating, risk management, and team coordination. Key metrics: LOC (lines of code), function points, COCOMO (Constructive Cost Model). Quality assurance includes reviews, inspections, standards (ISO 9001, CMMI), and metrics (defect density..."
-            },
-            {
-              "type": "definition",
-              "content": "Project triangle: scope, time, cost (quality in the middle)"
+              "answer": 0,
+              "explanation": "Multiply the probability by the estimated impact."
             }
           ],
           "flashcards": [
             {
-              "front": "What is Project triangle?",
-              "back": "scope, time, cost (quality in the middle)",
-              "hint": "Refer to the definition in key concepts."
+              "front": "What does COCOMO effort measure in this example?",
+              "back": "Person-months — Size is the input; person-months are the estimated effort output."
             },
             {
-              "front": "What is COCOMO?",
-              "back": "Constructive Cost Model — estimates effort from LOC",
-              "hint": "Refer to the definition in key concepts."
-            },
+              "front": "A risk has probability 0.25 and loss ₹8,000. Its expected exposure is?",
+              "back": "₹2,000 — Multiply the probability by the estimated impact."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Risk Management, Project Scheduling and Configuration",
+      "weightage": null,
+      "theoryMarks": 10,
+      "lessons": [
+        {
+          "slug": "project-management",
+          "title": "Schedule dependencies and control changes",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "Start A at 0 and finish at day 2.",
+          "objectives": [
+            "Explain Critical path in a worked software example.",
+            "Apply Configuration baseline to a student notebook."
+          ],
+          "theory": "Break a deliverable into identifiable tasks, estimate duration and list dependencies. A forward pass calculates earliest starts and finishes. A backward pass from project finish computes latest dates; slack is latest start minus earliest start. A zero-slack path controls the earliest finish with the given constraints.\n\nA Gantt chart communicates timing, while a dependency network makes ordering constraints visible. With uncertain durations, PERT can use optimistic, likely and pessimistic inputs; document assumptions rather than presenting the expected value as a guarantee.\n\nIf A takes 2 days, B and C depend on A and take 4 and 3 days, and D depends on both and takes 2, the earliest finish is 8 days. A→B→D is critical; C has one day of slack. Baseline changes should record requester, impact, decision and verified version.\n\nAn RMMM plan separates mitigation (reduce probability or impact), monitoring (watch a trigger) and management (act if the risk occurs). A configuration baseline identifies replaceable versions of code, SRS, design and test assets as a controlled set.",
+          "keyConcepts": [
+            "Critical path",
+            "Slack",
+            "Gantt",
+            "Configuration baseline"
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "commonMistakes": [
+            "Naming a method without showing how it changes the result or decision."
+          ],
+          "examTips": [
+            "State the required inputs, assumptions and your expected result."
+          ],
+          "workedExamples": [
             {
-              "front": "What is Function Points?",
-              "back": "measure functionality from user perspective",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is LOC?",
-              "back": "Lines of Code — simple size metric",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Gantt chart?",
-              "back": "visual project schedule",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is PERT/CPM?",
-              "back": "critical path method for scheduling",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Risk management?",
-              "back": "identify, analyse, mitigate, monitor",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is CMMI?",
-              "back": "Capability Maturity Model Integration — 5 levels of process maturity",
-              "hint": "Refer to the definition in key concepts."
+              "title": "Worked walkthrough",
+              "problem": "Start A at 0 and finish at day 2.",
+              "solution": "Run B and C after A; they finish at 6 and 5. Start D only after both finish, at day 6. Finish at day 8; the shorter C branch has one day of slack."
             }
           ],
-          "aiSummaries": [
+          "practiceQuestions": [
             {
-              "style": "short",
-              "content": "Software project management involves planning, scheduling, estimating, risk management, and team coordination. Key metrics: LOC (lines of code), function points, COCOMO (Constructive Cost Model). Quality assurance includes reviews, inspections, standards (ISO 9001, CMMI), and metrics (defect density"
+              "question": "When should D start in the example?",
+              "options": [
+                "Day 6",
+                "Day 5",
+                "Day 2"
+              ],
+              "answer": 0,
+              "explanation": "D waits for both predecessors, so use their maximum finish."
             },
             {
-              "style": "detailed",
-              "content": "Software project management involves planning, scheduling, estimating, risk management, and team coordination. Key metrics: LOC (lines of code), function points, COCOMO (Constructive Cost Model). Quality assurance includes reviews, inspections, standards (ISO 9001, CMMI), and metrics (defect density, MTTR).\n\nKey concepts: Project triangle: scope, time, cost (quality in the middle), COCOMO: Constructive Cost Model — estimates effort from LOC, Function Points: measure functionality from user perspective."
+              "question": "How much slack does C have?",
+              "options": [
+                "Zero days",
+                "One day",
+                "Two days"
+              ],
+              "answer": 1,
+              "explanation": "C may finish at day 6 rather than day 5 without changing the project finish."
             }
           ],
-          "recommendedNextLessons": []
+          "flashcards": [
+            {
+              "front": "When should D start in the example?",
+              "back": "Day 6 — D waits for both predecessors, so use their maximum finish."
+            },
+            {
+              "front": "How much slack does C have?",
+              "back": "One day — C may finish at day 6 rather than day 5 without changing the project finish."
+            }
+          ]
         }
       ]
     }
@@ -2023,6 +682,19 @@
         "Draw a diagram",
         "Use at least one code example",
         "Mention real-world use case"
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/COMP_R23_curriculum.pdf",
+      "pages": [
+        224,
+        225,
+        226,
+        227,
+        228,
+        229
       ]
     }
   ]

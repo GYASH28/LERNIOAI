@@ -207,7 +207,7 @@ export function ComprehensiveNotesSection({ notes }: { notes: SubjectNotes }) {
                         <span className="unit-group__badge">U{u.number}</span>
                         {u.title}
                       </div>
-                      <span className="unit-group__weight">{u.weightage}% weightage</span>
+                      {u.theoryMarks != null ? <span className="unit-group__weight">{u.theoryMarks} theory marks</span> : u.weightage != null && <span className="unit-group__weight">{u.weightage}% weightage</span>}
                     </div>
                     <div className="unit-group__body">
                       {lessonsWithInterviews.map((l) => (
@@ -251,7 +251,7 @@ export function ComprehensiveNotesSection({ notes }: { notes: SubjectNotes }) {
                         <span className="unit-group__badge">U{u.number}</span>
                         {u.title}
                       </div>
-                      <span className="unit-group__weight">{u.weightage}% weightage</span>
+                      {u.theoryMarks != null ? <span className="unit-group__weight">{u.theoryMarks} theory marks</span> : u.weightage != null && <span className="unit-group__weight">{u.weightage}% weightage</span>}
                     </div>
                     <div className="unit-group__body">
                       {lessonsWithViva.map((l) => (
@@ -295,7 +295,7 @@ export function ComprehensiveNotesSection({ notes }: { notes: SubjectNotes }) {
                         <span className="unit-group__badge">U{u.number}</span>
                         {u.title}
                       </div>
-                      <span className="unit-group__weight">{u.weightage}% weightage</span>
+                      {u.theoryMarks != null ? <span className="unit-group__weight">{u.theoryMarks} theory marks</span> : u.weightage != null && <span className="unit-group__weight">{u.weightage}% weightage</span>}
                     </div>
                     <div className="unit-group__body">
                       {lessonsWithQuizzes.map((l) => (
@@ -329,7 +329,7 @@ export function ComprehensiveNotesSection({ notes }: { notes: SubjectNotes }) {
                         <span className="unit-group__badge">U{u.number}</span>
                         {u.title}
                       </div>
-                      <span className="unit-group__weight">{u.weightage}% weightage</span>
+                      {u.theoryMarks != null ? <span className="unit-group__weight">{u.theoryMarks} theory marks</span> : u.weightage != null && <span className="unit-group__weight">{u.weightage}% weightage</span>}
                     </div>
                     <div className="unit-group__body">
                       {lessonsWithCards.map((l) => (

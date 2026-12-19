@@ -1,0 +1,17 @@
+.tile {
+  min-width: 0;
+  padding: .9rem .8rem;
+  border: 1px dashed var(--border);
+  border-radius: .9rem;
+  text-align: center;
+  background: var(--card);
+}
+.tile[data-earned="true"] {
+  border-style: solid;
+  background: color-mix(in oklab, var(--primary) 7%, var(--card));
+}
+.stamp {position: relative; display: grid; place-items: center; width: 4.4rem; aspect-ratio: 1; margin-inline: auto; color: var(--muted-foreground);}
+.tile[data-earned="true"] .stamp {color: var(--primary);}
+.frame {position: absolute; inset: 0; width: 100%; height: 100%;}
+.symbol {width: 1.65rem; height: 1.65rem;}
+.state {margin-top: .45rem; color: var(--muted-foreground); font: 600 .69rem/1.4 var(--font-mono, monospace); overflow-wrap: anywhere;}

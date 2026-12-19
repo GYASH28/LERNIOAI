@@ -82,5 +82,17 @@
     "subjectName": "Capstone Project",
     "semester": 6,
     "credits": 2
+  },
+  "R23CI1701": {
+    "sourceCode": "R23CP1701",
+    "subjectName": "Basic Mathematics",
+    "semester": 1,
+    "credits": 4
+  },
+  "R23CI1703": {
+    "sourceCode": "R23CP1703",
+    "subjectName": "Applied Mathematics",
+    "semester": 2,
+    "credits": 2
   }
 }

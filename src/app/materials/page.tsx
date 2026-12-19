@@ -32,7 +32,7 @@ export default async function MaterialsPage({ searchParams }: { searchParams: Pr
       <TopBar />
       <main className="flex-1 page-wipe bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
-          <MaterialsList pdfs={materials} currentSemester={profile?.semesterNumber} />
+          <MaterialsList pdfs={materials} studentId={user.id} currentSemester={profile?.semesterNumber} />
 
       </div>
     </main>

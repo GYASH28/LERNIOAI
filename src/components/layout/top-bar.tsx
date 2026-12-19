@@ -86,6 +86,7 @@ const NAV_ITEMS: { key: ViewKey; label: string; icon: typeof BookOpen }[] = [
 ]
 
 const EXTRA_LINKS: { href: string; label: string; icon: typeof BookOpen }[] = [
+  { href: '/practicals', label: 'Practicals', icon: ClipboardList },
   { href: '/feedback', label: 'Feedback', icon: MessageSquare },
   { href: '/help', label: 'Help Center', icon: HelpCircle },
 ]

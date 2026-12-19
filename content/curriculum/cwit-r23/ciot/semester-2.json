@@ -45,24 +45,19 @@
       "units": [
         {
           "order": 1,
-          "title": "substitution. functions using the integration by",
+          "title": "Indefinite Integration",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                10,
                 11,
-                12,
-                13,
-                14,
-                15,
-                16
+                12
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         },
         {
           "order": 2,
@@ -72,39 +67,29 @@
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                10,
                 11,
-                12,
-                13,
-                14,
-                15,
-                16
+                12
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         },
         {
           "order": 3,
-          "title": "Numerical Methods",
+          "title": "Numerical Methods: Linear Systems",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                10,
                 11,
-                12,
-                13,
-                14,
-                15,
-                16
+                12
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         },
         {
           "order": 4,
@@ -114,60 +99,45 @@
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                10,
                 11,
-                12,
-                13,
-                14,
-                15,
-                16
+                12
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         },
         {
           "order": 5,
-          "title": "Differential equations",
+          "title": "Differential Equation",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                10,
                 11,
-                12,
-                13,
-                14,
-                15,
-                16
+                12
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         },
         {
           "order": 6,
-          "title": "Numerical Methods",
+          "title": "Numerical Methods: Nonlinear Equations",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                10,
                 11,
-                12,
-                13,
-                14,
-                15,
-                16
+                12
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         }
       ],
       "outcomes": [

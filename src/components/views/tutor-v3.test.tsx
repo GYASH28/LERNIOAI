@@ -161,3 +161,23 @@ describe('TutorView send flow', () => {
     expect(composer).toHaveValue('Explain arrays')
   })
 })
+
+it('prepares a revision handoff without submitting it, even when tutoring is unavailable', async () => {
+  window.history.replaceState({}, '', '/tutor?subject=CP123&unit=4&topic=Pointers+%26+C%2B%2B')
+  Element.prototype.scrollIntoView = vi.fn()
+  const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+    if (String(input) === '/api/ai/status') return Response.json({ ok: true, data: { available: false } })
+    return Response.json({ ok: false }, { status: 503 })
+  })
+  vi.stubGlobal('fetch', fetchMock)
+  try {
+    render(<TutorView />)
+    expect(await screen.findByText('Live tutoring is unavailable. Search your course notes or try a worked example.')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Find lesson notes' }).getAttribute('href')).toBe('/materials?subject=CP123&q=Pointers+%26+C%2B%2B')
+    expect(screen.getByRole('link', { name: 'Open revision flashcards' }).getAttribute('href')).toBe('/revision?subject=CP123')
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(['/api/tutor/session', '/api/ai/status'])
+  } finally {
+    window.history.replaceState({}, '', '/')
+    vi.unstubAllGlobals()
+  }
+})

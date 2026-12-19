@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { studyLink } from './study-links'
+import { useLessonCompletion } from '@/components/learning/lesson-completion'
 
 export interface MaterialLessonLink {
   slug: string
@@ -36,7 +37,8 @@ export interface MaterialSubject {
   lessons: MaterialLessonLink[]
 }
 
-export function MaterialsList({ pdfs, currentSemester }: { pdfs: MaterialSubject[]; currentSemester?: number | null }) {
+export function MaterialsList({ pdfs, currentSemester, studentId }: { pdfs: MaterialSubject[]; currentSemester?: number | null; studentId?: string }) {
+  const completion = useLessonCompletion(studentId)
   const params = useSearchParams()
   const search = params.get('q') ?? ''
   const semester = params.get('semester') ?? ''
@@ -305,7 +307,7 @@ export function MaterialsList({ pdfs, currentSemester }: { pdfs: MaterialSubject
             return <div key={p.code} className="library-row">
               <Link className="subject-line" href={'/materials?'+target.toString()} prefetch={false}>
                 <span className="font-mono text-xs text-muted-foreground">{p.code}</span>
-                <strong>{p.name}</strong>
+                <strong>{p.name}{!videosOnly && p.lessons.some(l => completion.isComplete(p.code, l.slug)) && <span className="ml-2 text-xs font-normal text-primary">{p.lessons.filter(l => completion.isComplete(p.code, l.slug)).length} complete</span>}</strong>
                 <span className="text-sm text-muted-foreground">{p.lessons.length ? p.lessons.length + (videosOnly ? ' video' : ' lesson') + (p.lessons.length === 1 ? '' : 's'):'Guide only'}</span>
                 <ChevronRight size={18}/>
               </Link>

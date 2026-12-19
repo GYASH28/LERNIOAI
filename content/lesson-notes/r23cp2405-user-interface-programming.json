@@ -2,159 +2,90 @@
   "subjectCode": "R23CP2405",
   "subjectName": "User Interface Programming",
   "semester": 3,
-  "credits": 4,
+  "credits": 2,
   "units": [
     {
       "number": 1,
-      "title": "UI Design Principles",
-      "weightage": 20,
+      "title": "Introduction to .NET Framework and VB.NET",
+      "weightage": null,
       "lessons": [
         {
-          "slug": "ui-ux-fundamentals",
-          "title": "UI/UX Fundamentals",
-          "durationMin": 25,
-          "difficulty": "easy",
-          "overview": "User interface (UI) describes the controls and content a person sees; user experience (UX) includes how easily they achieve a goal, recover from errors and feel confident using the product. This lesson uses a student sign-in and notes search as practical examples.",
+          "slug": "vbnet-runtime-and-console",
+          "title": "How .NET runs a Visual Basic program",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Explain the CLR and class library, then build and run a tiny console program.",
+          "objectives": [
+            "Explain the CLR and class library, then build and run a tiny console program."
+          ],
+          "theory": "The .NET Framework is the older Windows .NET implementation used in many college labs. Its Common Language Runtime (CLR) runs managed code and provides services such as garbage collection, exceptions and runtime type checks. The Framework Class Library includes System.Console, collections, files, graphics and database access. Compilation turns VB source into intermediate language plus metadata in an assembly; the runtime usually compiles intermediate language to machine instructions as needed. A build error is different from an error that occurs after launch.\n\nIn the college Windows setup, choose a Visual Basic Console App project targeting the framework specified by the lab. In a modern .NET SDK a console project can also be created with dotnet new console -lang VB; that does not make classic .NET Framework or WinForms cross-platform. Option Strict On helps expose accidental narrowing and late binding at build time. Name your starter module and make Sub Main the entry point.",
           "keyConcepts": [
-            "UI is the visible layer—fields, buttons, typography and layout. UX includes task success, clarity, loading, errors and recovery.",
-            "A user flow connects an entry point, decision and success state. Draw the shortest reliable path before styling the screen.",
-            "Information hierarchy uses placement, spacing, contrast and visual weight to distinguish primary and secondary actions.",
-            "Accessibility requires visible input labels, keyboard operability, perceivable feedback and sufficient readable contrast.",
-            "Usability testing observes whether real students can complete a task, rather than asking only whether the page looks attractive."
+            "CLR runs managed code; FCL provides reusable classes.",
+            "A managed assembly includes intermediate language and metadata.",
+            "Console programs and Windows Forms are different project types."
           ],
           "formulas": [],
           "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "vbnet",
+              "title": "VB.NET console",
+              "code": "Option Strict On\nModule Program\n    Sub Main()\n        Console.WriteLine(\"Lab ready\")\n        Console.WriteLine(2 + 3)\n    End Sub\nEnd Module",
+              "explanation": "Main starts; Console.WriteLine prints Lab ready and then 5 on a separate line."
+            }
+          ],
           "commonMistakes": [
-            "Relying on placeholder text instead of persistent input labels.",
-            "Making decoration more prominent than the main action.",
-            "Using only colour to show a form error.",
-            "Testing the homepage but not the loading, empty and error states."
+            "Calling a syntax or type error a runtime exception; it blocks the build before the program starts."
           ],
           "examTips": [
-            "For 5 marks, define UI and UX separately and illustrate the complete task flow.",
-            "Show a simple wireframe with field labels and a recovery link.",
-            "Explain a concrete usability test and what you would measure."
+            "During the practical, record the input, expected behaviour, observed behaviour and the step used to test an error."
+          ],
+          "workedExamples": [
+            {
+              "title": "Solve on paper",
+              "problem": "Predict the two lines printed when the program starts.",
+              "solution": "Main starts; Console.WriteLine prints Lab ready and then 5 on a separate line."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "Which statement best distinguishes UI from UX?",
+              "question": "Which component manages managed-code execution?",
               "options": [
-                "UI covers only backend speed; UX covers fonts",
-                "UI is visible controls; UX includes the entire task journey",
-                "UI and UX are identical",
-                "UX only means animations"
+                "FCL",
+                "CLR",
+                "Visual Studio Designer"
               ],
               "answer": 1,
-              "explanation": "UI is part of the wider user experience, which includes outcomes and error recovery."
+              "explanation": "The CLR executes managed code and provides runtime services."
             },
             {
-              "question": "What is the best way to check whether a lesson-search redesign works?",
+              "question": "Which is a build-time problem?",
               "options": [
-                "Count colours",
-                "Ask students to find a topic and observe their attempts",
-                "Add more motion",
-                "Remove all labels"
+                "Misspelled variable under Option Explicit",
+                "A file disappears during reading",
+                "A database connection closes while running"
               ],
-              "answer": 1,
-              "explanation": "A realistic usability task reveals discoverability and navigation friction."
-            }
-          ],
-          "objectives": [
-            "Explain and apply: UI is the visible layer—fields, buttons, typography and layout. UX includes task success, clarity, loading, errors and recovery.",
-            "Explain and apply: A user flow connects an entry point, decision and success state. Draw the shortest reliable path before styling the screen.",
-            "Explain and apply: Information hierarchy uses placement, spacing, contrast and visual weight to distinguish primary and secondary actions.",
-            "Explain and apply: Accessibility requires visible input labels, keyboard operability, perceivable feedback and sufficient readable contrast."
-          ],
-          "prerequisites": [
-            "Ability to navigate a browser and understand a basic web page",
-            "Basic familiarity with HTML elements and user interactions"
-          ],
-          "theory": "## Learning goal\nUser interface (UI) describes the controls and content a person sees; user experience (UX) includes how easily they achieve a goal, recover from errors and feel confident using the product. This lesson uses a student sign-in and notes search as practical examples.\n\n## Practical deep dive: UI/UX Fundamentals\n\n## Build a usable screen from the user's goal\nStart with the task, not the colours. For a student login screen, the goal is to enter credentials, understand errors and reach the dashboard with as little confusion as possible. A useful sequence is **research → information architecture → wireframe → prototype → usability test → iteration**.\n\n### Information architecture and hierarchy\nGroup related controls into sections, put the main action where the eyes naturally go, and avoid making secondary actions look stronger than the primary button. Visual hierarchy is built using size, spacing, alignment, type weight and contrast. Repetition creates predictability: once students learn how a subject card works, every subject card should behave the same way.\n\n### Accessibility is functionality\nUse real labels for text inputs; a placeholder disappears when the student types and must not replace a label. Make keyboard focus clearly visible. Use sufficient text contrast; the commonly used WCAG AA contrast guideline for ordinary text is **4.5:1**, with exceptions for large text. Provide visible error feedback in words (not only red borders). Make every action reachable using Tab, Enter and Space where appropriate. Touch targets need enough space to avoid accidental taps.\n\n### Responsive design\nDesign for narrow phones first, then grow. One column is easier to scan at 360–390px widths, while a wider display can show a lesson outline beside the reading article. Do not hard-code a desktop-only width or allow tables to push the whole screen horizontally.\n\n### How to evaluate a design\nGive a student a concrete task such as “find the notes for your third-semester subject.” Observe hesitation, misclicks and time spent finding the resource. Change the UI based on those observations instead of guessing what “looks good.” Distinguish *UI* (the visible controls) from *UX* (the entire interaction, including loading, errors and recovery).\n\n## Concepts to remember\n- UI is the visible layer—fields, buttons, typography and layout. UX includes task success, clarity, loading, errors and recovery.\n- A user flow connects an entry point, decision and success state. Draw the shortest reliable path before styling the screen.\n- Information hierarchy uses placement, spacing, contrast and visual weight to distinguish primary and secondary actions.\n- Accessibility requires visible input labels, keyboard operability, perceivable feedback and sufficient readable contrast.\n- Usability testing observes whether real students can complete a task, rather than asking only whether the page looks attractive.\n\n## Classroom exercise\n1. Sketch a 360px login flow and mark the primary action.\n2. Test Tab order and error recovery before visual polish.\n\n## Common errors to avoid\n- Relying on placeholder text instead of persistent input labels.\n- Making decoration more prominent than the main action.\n- Using only colour to show a form error.\n- Testing the homepage but not the loading, empty and error states.",
-          "analogies": [],
-          "flowcharts": [],
-          "mindMaps": [],
-          "workedExamples": [
-            {
-              "title": "Wireframe a student login",
-              "problem": "Design the minimal screen for students who may be on a 360px phone and have forgotten their password.",
-              "solution": "Header: Lernio logo + 'Sign in'. Fields: labeled email and password with a show/hide control. Primary: full-width Sign in button. Secondary: Forgot password link and Create account link. Errors appear beneath the relevant field. On success, navigate to the dashboard without changing domains.",
-              "explanation": "Every control directly supports the task. Keyboard access, clear failures and predictable navigation are more valuable than decorative effects."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "UI vs UX?",
-              "modelAnswer": "UI is what people interact with; UX is how effectively the entire journey works."
-            },
-            {
-              "marks": 2,
-              "question": "Why visible labels?",
-              "modelAnswer": "They remain understandable after input is entered and support accessible form identification."
-            }
-          ],
-          "interviewQuestions": [],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "UI vs UX?",
-              "modelAnswer": "UI is what people interact with; UX is how effectively the entire journey works."
-            },
-            {
-              "marks": 2,
-              "question": "Why visible labels?",
-              "modelAnswer": "They remain understandable after input is entered and support accessible form identification."
-            },
-            {
-              "marks": 5,
-              "question": "Design the minimal screen for students who may be on a 360px phone and have forgotten their password.",
-              "modelAnswer": "Header: Lernio logo + 'Sign in'. Fields: labeled email and password with a show/hide control. Primary: full-width Sign in button. Secondary: Forgot password link and Create account link. Errors appear beneath the relevant field. On success, navigate to the dashboard without changing domains. Every control directly supports the task. Keyboard access, clear failures and predictable navigation are more valuable than decorative effects."
-            }
-          ],
-          "revisionSummary": "UI is the visible layer—fields, buttons, typography and layout. UX includes task success, clarity, loading, errors and recovery. A user flow connects an entry point, decision and success state. Draw the shortest reliable path before styling the screen. Information hierarchy uses placement, spacing, contrast and visual weight to distinguish primary and secondary actions. Accessibility requires visible input labels, keyboard operability, perceivable feedback and sufficient readable contrast. Usability testing observes whether real students can complete a task, rather than asking only whether the page looks attractive.",
-          "cheatSheet": [
-            "Sketch a 360px login flow and mark the primary action.",
-            "Test Tab order and error recovery before visual polish."
-          ],
-          "mnemonics": [],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "For 5 marks, define UI and UX separately and illustrate the complete task flow."
-            },
-            {
-              "type": "exam-tip",
-              "content": "Show a simple wireframe with field labels and a recovery link."
-            },
-            {
-              "type": "warning",
-              "content": "Relying on placeholder text instead of persistent input labels."
-            },
-            {
-              "type": "warning",
-              "content": "Making decoration more prominent than the main action."
+              "answer": 0,
+              "explanation": "An undeclared identifier can be rejected by the compiler; the others happen during execution."
             }
           ],
           "flashcards": [
             {
-              "front": "UI vs UX?",
-              "back": "UI is what people interact with; UX is how effectively the entire journey works."
+              "front": "Which component manages managed-code execution?",
+              "back": "The CLR executes managed code and provides runtime services."
             },
             {
-              "front": "Why visible labels?",
-              "back": "They remain understandable after input is entered and support accessible form identification."
+              "front": "Which is a build-time problem?",
+              "back": "An undeclared identifier can be rejected by the compiler; the others happen during execution."
             }
           ],
-          "aiSummaries": [],
-          "recommendedNextLessons": [
-            "advanced-html5",
-            "advanced-css3-and-animations"
-          ],
-          "diagrams": [
+          "revisionSummary": "CLR runs managed code; FCL provides reusable classes.; A managed assembly includes intermediate language and metadata.; Console programs and Windows Forms are different project types.",
+          "vivaQuestions": [
             {
-              "type": "ascii",
-              "title": "Notebook-friendly concept flow",
-              "content": "STUDENT TASK: Sign in\n      ↓\n[Email label + input]\n[Password label + input + show]\n[Forgot password]\n[Sign in — primary action]\n      ↓\n[Loading] → [Success: Dashboard]\n             ↘ [Error: explain + recover]"
+              "marks": 2,
+              "question": "Which component manages managed-code execution?",
+              "modelAnswer": "The CLR executes managed code and provides runtime services."
             }
           ]
         }
@@ -162,156 +93,100 @@
     },
     {
       "number": 2,
-      "title": "HTML5",
-      "weightage": 25,
+      "title": "The Visual Basic .NET Language",
+      "weightage": null,
       "lessons": [
         {
-          "slug": "advanced-html5",
-          "title": "Advanced HTML5",
-          "durationMin": 30,
+          "slug": "vbnet-types-input-and-branching",
+          "title": "Values, input, selection and loops",
+          "durationMin": 20,
           "difficulty": "medium",
-          "overview": "HTML5 provides the semantic structure of a web page. Learn to mark up headings, sections, links, forms and media so browsers and assistive technologies understand both content and user actions.",
+          "overview": "Parse console input safely and trace a result through If, Select Case and loops.",
+          "objectives": [
+            "Parse console input safely and trace a result through If, Select Case and loops."
+          ],
+          "theory": "An identifier names an element; reserved keywords have a language meaning and apostrophe starts a comment. Declare with Dim and use Const for compile-time values. A block declaration is visible only within that scope; a module-level field is visible as allowed by its access modifier. Option Explicit requires declarations; Option Strict rejects implicit narrowing and many late-bound operations. Use Integer for whole counts, Decimal for money, Boolean for a condition and String for text. CInt and CDbl are explicit conversions, not general validation; TryParse tells you whether text is suitable before using the converted value. & concatenates text. / divides, while \\ performs integer division for integral operands; Mod returns a remainder. Use AndAlso or OrElse when an expression should short-circuit.\n\nUse If/ElseIf for ordered checks and Select Case when comparing one value to ranges or named options. For Next is a counted loop, For Each iterates elements, While … End While checks before entering, and Do can test either before or after the body. Exit For leaves the loop; Continue For skips the remainder of this iteration. A With … End With block qualifies a series of member accesses; it does not repeat. GoTo jumps to a label but structured loops and returns are usually clearer. Compiler directives such as #If are decided at build time, unlike a runtime If.",
           "keyConcepts": [
-            "Semantic tags such as main, nav, article, header and section describe meaning, not only visual appearance.",
-            "Use anchor elements for navigation and button elements for actions; native semantics provide expected keyboard behaviour.",
-            "Each form input should have a unique id, a real label, a name and an appropriate type or autocomplete value.",
-            "Built-in browser constraints such as required and minlength improve feedback, but secure server validation remains essential.",
-            "Use responsive media, meaningful image alt text and a correctly declared language and viewport."
+            "TryParse reports failure without throwing for ordinary invalid input.",
+            "Use comparisons in selection and count the loop bounds inclusively.",
+            "With is neither a loop nor an exception handler."
           ],
           "formulas": [],
           "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "vbnet",
+              "title": "VB.NET console",
+              "code": "Option Strict On\nImports System.Globalization\n\nModule Program\n    Sub Main()\n        Dim principal As Decimal\n        Dim culture = CultureInfo.InvariantCulture\n        If Not Decimal.TryParse(Console.ReadLine(), NumberStyles.Number,\n                               culture, principal) OrElse principal < 0D Then\n            Console.WriteLine(\"Enter a non-negative principal.\")\n            Return\n        End If\n\n        Const annualRate As Decimal = 0.05D\n        Const years As Integer = 2\n        Console.WriteLine((principal * annualRate * years).ToString(\"F2\", culture))\n        Dim count As Integer = 0\n        For i As Integer = 1 To 3\n            count += i\n        Next\n        Console.WriteLine(count)\n    End Sub\nEnd Module",
+              "explanation": "The principal is accepted. Interest=2000 × 0.05 × 2 = 200.00. The loop total is 1+2+3=6. Entering abc instead prints the validation message and stops."
+            }
+          ],
           "commonMistakes": [
-            "Using <div onClick> instead of a keyboard-friendly button.",
-            "Treating client-side required attributes as a security boundary.",
-            "Placing the same id on multiple inputs.",
-            "Using heading tags merely to enlarge text and breaking heading hierarchy."
+            "Using CInt on arbitrary user text or treating an invalid input as zero."
           ],
           "examTips": [
-            "Write one complete semantic form with label, input, required and submit button.",
-            "Explain the difference between a button and a link.",
-            "Mention server-side validation whenever you describe form constraints."
+            "During the practical, record the input, expected behaviour, observed behaviour and the step used to test an error."
+          ],
+          "workedExamples": [
+            {
+              "title": "Solve on paper",
+              "problem": "Input 2000. The annual percentage rate is 5 and the term is 2. Find the simple interest and the loop sum.",
+              "solution": "The principal is accepted. Interest=2000 × 0.05 × 2 = 200.00. The loop total is 1+2+3=6. Entering abc instead prints the validation message and stops."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "Which element should submit a form?",
+              "question": "What is With … End With?",
               "options": [
-                "<div>",
-                "<button type='submit'>",
-                "<span>",
-                "<meta>"
+                "A count-controlled loop",
+                "A member-access shorthand block",
+                "A conditional compiler directive"
               ],
               "answer": 1,
-              "explanation": "A native submit button invokes the form’s submit action and supports keyboard behaviour."
+              "explanation": "It gives a shared object qualifier; the body does not repeat."
             },
             {
-              "question": "Which statement about required validation is true?",
+              "question": "Which keyword starts the next iteration of a For loop?",
               "options": [
-                "It replaces backend checks",
-                "It runs only in databases",
-                "It helps in the browser but the server must validate too",
-                "It encrypts passwords"
+                "Continue For",
+                "Exit For",
+                "Return"
               ],
-              "answer": 2,
-              "explanation": "An attacker can bypass browser checks by sending a direct request."
-            }
-          ],
-          "objectives": [
-            "Explain and apply: Semantic tags such as main, nav, article, header and section describe meaning, not only visual appearance.",
-            "Explain and apply: Use anchor elements for navigation and button elements for actions; native semantics provide expected keyboard behaviour.",
-            "Explain and apply: Each form input should have a unique id, a real label, a name and an appropriate type or autocomplete value.",
-            "Explain and apply: Built-in browser constraints such as required and minlength improve feedback, but secure server validation remains essential."
-          ],
-          "prerequisites": [
-            "Ability to navigate a browser and understand a basic web page",
-            "Basic familiarity with HTML elements and user interactions"
-          ],
-          "theory": "## Learning goal\nHTML5 provides the semantic structure of a web page. Learn to mark up headings, sections, links, forms and media so browsers and assistive technologies understand both content and user actions.\n\n## Practical deep dive: Advanced HTML5\n\n## Semantic HTML is the foundation of UI\nHTML defines the meaning and order of content. Use a real `<nav>` for navigation, `<main>` for the page's primary content and `<section>` for groups with meaningful headings. A `<button>` performs an action; an `<a>` navigates somewhere. Replacing both with click handlers on `<div>` elements removes expected keyboard and assistive-technology behaviour.\n\n### Forms and validation\nEvery input needs an accessible name, normally a visible `<label for=\"...\">`. Use the correct `type` (`email`, `number`, `password`) and `autocomplete` values so browsers help students. HTML constraints such as `required`, `minlength` and `pattern` give immediate browser-side guidance. **Server-side validation is still mandatory**, because malicious requests can bypass the browser.\n\n### Responsive media and document structure\nStart each page with `<!doctype html>`, declare `lang`, set a useful page `<title>` and include the viewport meta tag. Prefer responsive images with `max-width:100%` or `srcset`/ `sizes`. Give informative images appropriate alt text; use empty alt for purely decorative images.\n\n### Accessible error messaging\nAssociate an error message with its field using `aria-describedby`, and use `aria-invalid=\"true\"` when input is wrong. Show what the student should do next. For submit status changes, use a suitable status/live region without trapping keyboard focus.\n\n### Mistakes to avoid\nDo not nest a link inside a button, duplicate element IDs or jump directly from an `<h1>` to an `<h4>` just for the font size. Avoid `<br>` tags to fake spacing—use CSS. This separation helps both browsers and humans.\n\n## Concepts to remember\n- Semantic tags such as main, nav, article, header and section describe meaning, not only visual appearance.\n- Use anchor elements for navigation and button elements for actions; native semantics provide expected keyboard behaviour.\n- Each form input should have a unique id, a real label, a name and an appropriate type or autocomplete value.\n- Built-in browser constraints such as required and minlength improve feedback, but secure server validation remains essential.\n- Use responsive media, meaningful image alt text and a correctly declared language and viewport.\n\n## Classroom exercise\n1. Confirm every form field has a visible programmatic label.\n2. Ensure one h1 then logically nested headings; no duplicate ids.\n\n## Common errors to avoid\n- Using <div onClick> instead of a keyboard-friendly button.\n- Treating client-side required attributes as a security boundary.\n- Placing the same id on multiple inputs.\n- Using heading tags merely to enlarge text and breaking heading hierarchy.",
-          "analogies": [],
-          "flowcharts": [],
-          "mindMaps": [],
-          "workedExamples": [
-            {
-              "title": "Improve a broken signup form",
-              "problem": "A form uses placeholder-only fields and a clickable div labelled Submit. What should change?",
-              "solution": "Add visible labels and unique IDs; use <button type='submit'>; add name/type/autocomplete and required constraints; show clear input errors; validate again on the server.",
-              "explanation": "Native semantic elements give keyboard and screen-reader behaviour without extra JavaScript."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "What does for/id connect?",
-              "modelAnswer": "A visible label to its input, making the field accessible."
+              "answer": 0,
+              "explanation": "Continue For moves to the next iteration; Exit For stops the loop."
             },
             {
-              "marks": 2,
-              "question": "Why semantic HTML?",
-              "modelAnswer": "It communicates purpose to browsers, screen readers and developers."
-            }
-          ],
-          "interviewQuestions": [],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "What does for/id connect?",
-              "modelAnswer": "A visible label to its input, making the field accessible."
-            },
-            {
-              "marks": 2,
-              "question": "Why semantic HTML?",
-              "modelAnswer": "It communicates purpose to browsers, screen readers and developers."
-            },
-            {
-              "marks": 5,
-              "question": "A form uses placeholder-only fields and a clickable div labelled Submit. What should change?",
-              "modelAnswer": "Add visible labels and unique IDs; use <button type='submit'>; add name/type/autocomplete and required constraints; show clear input errors; validate again on the server. Native semantic elements give keyboard and screen-reader behaviour without extra JavaScript."
-            }
-          ],
-          "revisionSummary": "Semantic tags such as main, nav, article, header and section describe meaning, not only visual appearance. Use anchor elements for navigation and button elements for actions; native semantics provide expected keyboard behaviour. Each form input should have a unique id, a real label, a name and an appropriate type or autocomplete value. Built-in browser constraints such as required and minlength improve feedback, but secure server validation remains essential. Use responsive media, meaningful image alt text and a correctly declared language and viewport.",
-          "cheatSheet": [
-            "Confirm every form field has a visible programmatic label.",
-            "Ensure one h1 then logically nested headings; no duplicate ids."
-          ],
-          "mnemonics": [],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Write one complete semantic form with label, input, required and submit button."
-            },
-            {
-              "type": "exam-tip",
-              "content": "Explain the difference between a button and a link."
-            },
-            {
-              "type": "warning",
-              "content": "Using <div onClick> instead of a keyboard-friendly button."
-            },
-            {
-              "type": "warning",
-              "content": "Treating client-side required attributes as a security boundary."
+              "question": "When is #If evaluated?",
+              "options": [
+                "Only after user input",
+                "During compilation",
+                "At the end of each loop"
+              ],
+              "answer": 1,
+              "explanation": "A compiler directive selects code during compilation."
             }
           ],
           "flashcards": [
             {
-              "front": "What does for/id connect?",
-              "back": "A visible label to its input, making the field accessible."
+              "front": "What is With … End With?",
+              "back": "It gives a shared object qualifier; the body does not repeat."
             },
             {
-              "front": "Why semantic HTML?",
-              "back": "It communicates purpose to browsers, screen readers and developers."
+              "front": "Which keyword starts the next iteration of a For loop?",
+              "back": "Continue For moves to the next iteration; Exit For stops the loop."
+            },
+            {
+              "front": "When is #If evaluated?",
+              "back": "A compiler directive selects code during compilation."
             }
           ],
-          "aiSummaries": [],
-          "recommendedNextLessons": [
-            "advanced-css3-and-animations",
-            "javascript-and-events"
-          ],
-          "codeExamples": [
+          "revisionSummary": "TryParse reports failure without throwing for ordinary invalid input.; Use comparisons in selection and count the loop bounds inclusively.; With is neither a loop nor an exception handler.",
+          "vivaQuestions": [
             {
-              "language": "html",
-              "title": "Accessible student signup form",
-              "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Student registration</title>\n</head>\n<body>\n  <main>\n    <h1>Create your student account</h1>\n    <form action=\"/register\" method=\"post\">\n      <label for=\"student-email\">Email address</label>\n      <input id=\"student-email\" name=\"email\" type=\"email\"\n        autocomplete=\"email\" required>\n      <label for=\"student-password\">Password</label>\n      <input id=\"student-password\" name=\"password\" type=\"password\"\n        minlength=\"8\" autocomplete=\"new-password\" required>\n      <button type=\"submit\">Create account</button>\n    </form>\n  </main>\n</body>\n</html>",
-              "explanation": "The browser understands labels, input types and basic constraints. The server must still validate requests and hash the password securely."
+              "marks": 2,
+              "question": "What is With … End With?",
+              "modelAnswer": "It gives a shared object qualifier; the body does not repeat."
             }
           ]
         }
@@ -319,156 +194,166 @@
     },
     {
       "number": 3,
-      "title": "CSS3",
-      "weightage": 20,
+      "title": "Arrays, Functions and Exception Handling",
+      "weightage": null,
       "lessons": [
         {
-          "slug": "advanced-css3-and-animations",
-          "title": "Advanced CSS3 and Animations",
-          "durationMin": 35,
-          "difficulty": "hard",
-          "overview": "CSS is responsible for responsive layout and visual transitions. This lesson compares Flexbox and Grid, explains media queries and shows how to animate without causing mobile overflow or unnecessary rendering work.",
+          "slug": "vbnet-arrays-strings-and-enums",
+          "title": "Arrays, strings and meaningful states",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Trace a zero-based array, keep values when resizing it and represent state with an Enum.",
+          "objectives": [
+            "Trace a zero-based array, keep values when resizing it and represent state with an Enum."
+          ],
+          "theory": "A VB declaration Dim values(2) As Integer specifies the highest index, not the element count: it has positions 0, 1 and 2. Use Length when walking a one-dimensional array and GetLength(dimensionIndex) for one dimension of a rectangular array. Dim scores(1,2) As Integer has two rows and three columns; a jagged array instead stores independent inner arrays. An array instance has fixed bounds. ReDim creates a replacement array, and Preserve keeps the overlapping data; for a multidimensional array only its last dimension may resize with Preserve. List(Of T) is often preferable when length changes frequently.\n\nStrings are immutable; Trim and Replace return new strings. Empty text differs from Nothing, so use String.IsNullOrWhiteSpace when both should be rejected. An Enum makes states understandable, but a numerical conversion does not prove a value is declared; validate outside input.",
           "keyConcepts": [
-            "Flexbox excels at one-dimensional arrangements; Grid controls two-dimensional rows and columns.",
-            "Mobile-first CSS styles narrow screens by default, then adds wider layouts through min-width media queries.",
-            "A flexible grid child often needs min-width: 0 to prevent long content from pushing the whole layout sideways.",
-            "Transform and opacity animations commonly avoid layout recalculation; animating width/left may trigger expensive work.",
-            "prefers-reduced-motion allows decorative animation to be reduced without removing important state information."
+            "VB array bounds are inclusive.",
+            "ReDim Preserve keeps existing overlapping elements.",
+            "Enum names communicate intent, not validation."
           ],
           "formulas": [],
           "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "vbnet",
+              "title": "VB.NET console",
+              "code": "Option Strict On\nModule Program\n    Enum Attendance\n        Absent\n        Present\n    End Enum\n    Sub Main()\n        Dim a() As Integer = {7, 11}\n        ReDim Preserve a(2)\n        a(2) = 13\n        Dim sum As Integer = 0\n        For Each value As Integer In a\n            sum += value\n        Next\n        Console.WriteLine(a.Length)\n        Console.WriteLine(sum)\n    End Sub\nEnd Module",
+              "explanation": "The existing two values remain. The new index 2 receives 13. Length is 3; the sum printed is 31."
+            }
+          ],
           "commonMistakes": [
-            "Fixing every overflow by hiding the entire page’s horizontal scroll.",
-            "Animating left/top instead of transforms for simple movement.",
-            "Hard-coding 900px content widths inside a 360px viewport.",
-            "Forgetting reduced-motion and keyboard-focus styling."
+            "Reading index Length; the last valid index is Length minus 1."
           ],
           "examTips": [
-            "For responsive-design questions, give a mobile-first CSS example and explain the breakpoint.",
-            "For animation performance, distinguish layout, paint and compositing.",
-            "Show how a wide table scrolls inside its own wrapper."
+            "During the practical, record the input, expected behaviour, observed behaviour and the step used to test an error."
+          ],
+          "workedExamples": [
+            {
+              "title": "Solve on paper",
+              "problem": "A(0)=7 and A(1)=11; then ReDim Preserve A(2) and A(2)=13. What prints?",
+              "solution": "The existing two values remain. The new index 2 receives 13. Length is 3; the sum printed is 31."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "Which CSS model is ideal for a sidebar and content column?",
+              "question": "How many elements does Dim marks(2) As Integer create?",
               "options": [
-                "Float-only layout",
-                "Grid with minmax(0, 1fr)",
-                "Absolute positioning for everything",
-                "Fixed 1000px width"
+                "2",
+                "3",
+                "4"
               ],
               "answer": 1,
-              "explanation": "Grid provides two flexible columns without forcing content to overflow."
+              "explanation": "The upper index is 2, so the slots are 0, 1 and 2."
             },
             {
-              "question": "Which animation is usually cheaper for the browser?",
+              "question": "What can ReDim Preserve change in a rectangular array?",
               "options": [
-                "left: 0 to 200px",
-                "height: 20px to 400px",
-                "transform: translateX(...)",
-                "width: 10px to 100px"
+                "Any dimension",
+                "Only the last dimension",
+                "Only the first dimension"
               ],
-              "answer": 2,
-              "explanation": "Transforms can be composited without repeatedly recalculating document layout."
-            }
-          ],
-          "objectives": [
-            "Explain and apply: Flexbox excels at one-dimensional arrangements; Grid controls two-dimensional rows and columns.",
-            "Explain and apply: Mobile-first CSS styles narrow screens by default, then adds wider layouts through min-width media queries.",
-            "Explain and apply: A flexible grid child often needs min-width: 0 to prevent long content from pushing the whole layout sideways.",
-            "Explain and apply: Transform and opacity animations commonly avoid layout recalculation; animating width/left may trigger expensive work."
-          ],
-          "prerequisites": [
-            "Ability to navigate a browser and understand a basic web page",
-            "Basic familiarity with HTML elements and user interactions"
-          ],
-          "theory": "## Learning goal\nCSS is responsible for responsive layout and visual transitions. This lesson compares Flexbox and Grid, explains media queries and shows how to animate without causing mobile overflow or unnecessary rendering work.\n\n## Practical deep dive: Advanced CSS3 and Animations\n\n## Make layouts resilient\nUse Flexbox to arrange items primarily along one axis (for example, icon + text + chevron in a subject card). Use CSS Grid to construct two-dimensional page layouts (for example, a 250px outline and a flexible article). Keep content columns fluid with `minmax(0, 1fr)` and cap long reading lines with `max-width`.\n\n### Mobile-first breakpoints\nStart with one column and introduce a sidebar when there is enough space. Test content at 320px, 360px, 390px, tablet and desktop widths—not only the browser's default desktop width. A responsive page needs flexible images, wrapping text, scrollable tables and tap-friendly controls.\n\n### Animation: when and why\n`transition` animates a property when a state changes (hover, focus, expanded). `@keyframes` describes a multi-step sequence. For smoothness, prefer transforms and opacity over layout-affecting properties such as `top`, `left`, `width` or large box shadows. Animations must not interfere with reading or block interaction.\n\n### Respect reduced-motion preferences\nA user may request minimal animation at OS level. The CSS media query `prefers-reduced-motion: reduce` can remove decorative movement while preserving important state feedback. Never rely on motion alone to communicate whether an action succeeded.\n\n### Layout debugging\nWhen a mobile page scrolls sideways, inspect fixed widths, long code blocks, wide tables and `min-width:auto` grid children. A correct fix addresses the overflowing element; blindly setting `overflow-x:hidden` can hide controls instead of repairing the layout.\n\n## Concepts to remember\n- Flexbox excels at one-dimensional arrangements; Grid controls two-dimensional rows and columns.\n- Mobile-first CSS styles narrow screens by default, then adds wider layouts through min-width media queries.\n- A flexible grid child often needs min-width: 0 to prevent long content from pushing the whole layout sideways.\n- Transform and opacity animations commonly avoid layout recalculation; animating width/left may trigger expensive work.\n- prefers-reduced-motion allows decorative animation to be reduced without removing important state information.\n\n## Classroom exercise\n1. Test narrow screens for overflow at 320, 360 and 390px.\n2. Animate transform/opacity and supply a reduced-motion alternative.\n\n## Common errors to avoid\n- Fixing every overflow by hiding the entire page’s horizontal scroll.\n- Animating left/top instead of transforms for simple movement.\n- Hard-coding 900px content widths inside a 360px viewport.\n- Forgetting reduced-motion and keyboard-focus styling.",
-          "analogies": [],
-          "flowcharts": [],
-          "mindMaps": [],
-          "workedExamples": [
-            {
-              "title": "Fix horizontal scrolling on a 360px screen",
-              "problem": "A notes page has a 900px-wide comparison table that makes the full website scroll horizontally.",
-              "solution": "Wrap only the table in a max-width:100%; overflow-x:auto container. Keep the main grid child min-width:0 and let the table itself scroll independently.",
-              "explanation": "This preserves every table column without making the entire page unusable."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Flexbox vs Grid?",
-              "modelAnswer": "Flexbox is mostly one-dimensional; Grid manages rows and columns."
-            },
-            {
-              "marks": 2,
-              "question": "Why prefers-reduced-motion?",
-              "modelAnswer": "It respects users who need fewer decorative animations."
-            }
-          ],
-          "interviewQuestions": [],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Flexbox vs Grid?",
-              "modelAnswer": "Flexbox is mostly one-dimensional; Grid manages rows and columns."
-            },
-            {
-              "marks": 2,
-              "question": "Why prefers-reduced-motion?",
-              "modelAnswer": "It respects users who need fewer decorative animations."
-            },
-            {
-              "marks": 5,
-              "question": "A notes page has a 900px-wide comparison table that makes the full website scroll horizontally.",
-              "modelAnswer": "Wrap only the table in a max-width:100%; overflow-x:auto container. Keep the main grid child min-width:0 and let the table itself scroll independently. This preserves every table column without making the entire page unusable."
-            }
-          ],
-          "revisionSummary": "Flexbox excels at one-dimensional arrangements; Grid controls two-dimensional rows and columns. Mobile-first CSS styles narrow screens by default, then adds wider layouts through min-width media queries. A flexible grid child often needs min-width: 0 to prevent long content from pushing the whole layout sideways. Transform and opacity animations commonly avoid layout recalculation; animating width/left may trigger expensive work. prefers-reduced-motion allows decorative animation to be reduced without removing important state information.",
-          "cheatSheet": [
-            "Test narrow screens for overflow at 320, 360 and 390px.",
-            "Animate transform/opacity and supply a reduced-motion alternative."
-          ],
-          "mnemonics": [],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "For responsive-design questions, give a mobile-first CSS example and explain the breakpoint."
-            },
-            {
-              "type": "exam-tip",
-              "content": "For animation performance, distinguish layout, paint and compositing."
-            },
-            {
-              "type": "warning",
-              "content": "Fixing every overflow by hiding the entire page’s horizontal scroll."
-            },
-            {
-              "type": "warning",
-              "content": "Animating left/top instead of transforms for simple movement."
+              "answer": 1,
+              "explanation": "With Preserve only the last dimension size can be changed."
             }
           ],
           "flashcards": [
             {
-              "front": "Flexbox vs Grid?",
-              "back": "Flexbox is mostly one-dimensional; Grid manages rows and columns."
+              "front": "How many elements does Dim marks(2) As Integer create?",
+              "back": "The upper index is 2, so the slots are 0, 1 and 2."
             },
             {
-              "front": "Why prefers-reduced-motion?",
-              "back": "It respects users who need fewer decorative animations."
+              "front": "What can ReDim Preserve change in a rectangular array?",
+              "back": "With Preserve only the last dimension size can be changed."
             }
           ],
-          "aiSummaries": [],
-          "recommendedNextLessons": [
-            "javascript-and-events",
-            "bootstrap-and-tailwind"
+          "revisionSummary": "VB array bounds are inclusive.; ReDim Preserve keeps existing overlapping elements.; Enum names communicate intent, not validation.",
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "How many elements does Dim marks(2) As Integer create?",
+              "modelAnswer": "The upper index is 2, so the slots are 0, 1 and 2."
+            }
+          ]
+        },
+        {
+          "slug": "vbnet-functions-and-exceptions",
+          "title": "Functions and recoverable errors",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Use a function result, choose ByVal or ByRef intentionally, and handle an expected I/O failure.",
+          "objectives": [
+            "Use a function result, choose ByVal or ByRef intentionally, and handle an expected I/O failure."
           ],
+          "theory": "A Function returns a value; a Sub does not. ByVal passes a copy of a value or of a reference, so changing a referenced object is still possible even though reassigning the local parameter does not reassign the caller variable. ByRef allows reassignment of an assignable caller variable and should be explicit when the caller needs that effect. Option Strict helps detect mismatched return and argument types.\n\nCatch only failures your program can handle. A missing file is a predictable I/O failure, whereas a user entering plain text in a number field is often better handled with TryParse. Catch a specific derived exception before a broad base class, use Finally for explicit cleanup when necessary, and use Using for disposable resources. A bare Throw preserves the active exception context. Avoid reporting success when a catch block only prevented the app from crashing.",
+          "keyConcepts": [
+            "Functions return a value; Subs perform an action.",
+            "ByVal of a reference does not freeze the referenced object.",
+            "Catch narrower I/O failures before their common base."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
           "codeExamples": [
             {
-              "language": "css",
-              "title": "Responsive notes layout and accessible animation",
-              "code": ".study-layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }\n.study-article { min-width: 0; max-width: 72ch; margin: auto; }\n.lesson-table { max-width: 100%; overflow-x: auto; }\n.study-card { transition: transform .2s ease, border-color .2s ease; }\n.study-card:hover { transform: translateY(-2px); }\n@media (min-width: 1024px) {\n  .study-layout { grid-template-columns: 250px minmax(0, 1fr); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .study-card { transition: none; }\n  .study-card:hover { transform: none; }\n}",
-              "explanation": "A single mobile column becomes an outline + reading area at desktop width. The table scrolls inside its own container and reduced-motion users avoid decorative translation."
+              "language": "vbnet",
+              "title": "VB.NET console",
+              "code": "Option Strict On\nImports System.IO\nModule Program\n    Function CountNotes(ByVal path As String) As Integer\n        Dim result As Integer = 0\n        For Each line As String In File.ReadLines(path)\n            If Not String.IsNullOrWhiteSpace(line) Then result += 1\n        Next\n        Return result\n    End Function\n    Sub Main()\n        Try\n            Console.WriteLine(CountNotes(\"notes.txt\"))\n        Catch ex As FileNotFoundException\n            Console.WriteLine(\"Create notes.txt and try again.\")\n        Catch ex As UnauthorizedAccessException\n            Console.WriteLine(\"The file cannot be read with current access.\")\n        Catch ex As IOException\n            Console.WriteLine(\"Could not read the file.\")\n        End Try\n    End Sub\nEnd Module",
+              "explanation": "A missing file produces the FileNotFoundException message. If the file is readable the function counts only nonblank lines, so it prints 3 in the second case."
+            }
+          ],
+          "commonMistakes": [
+            "Catching Exception, doing nothing, and displaying a success message anyway."
+          ],
+          "examTips": [
+            "During the practical, record the input, expected behaviour, observed behaviour and the step used to test an error."
+          ],
+          "workedExamples": [
+            {
+              "title": "Solve on paper",
+              "problem": "What happens when notes.txt is absent? What happens if it contains blank lines and three nonblank lines?",
+              "solution": "A missing file produces the FileNotFoundException message. If the file is readable the function counts only nonblank lines, so it prints 3 in the second case."
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which block still runs when control leaves Try normally?",
+              "options": [
+                "A matching Catch",
+                "Finally",
+                "Every Catch"
+              ],
+              "answer": 1,
+              "explanation": "Finally runs on normal exit as well as most exceptional exits."
+            },
+            {
+              "question": "Which tool suits ordinary invalid numeric input?",
+              "options": [
+                "Integer.TryParse",
+                "End to quit",
+                "A general catch without feedback"
+              ],
+              "answer": 0,
+              "explanation": "TryParse gives expected validation feedback without throwing for ordinary invalid text."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which block still runs when control leaves Try normally?",
+              "back": "Finally runs on normal exit as well as most exceptional exits."
+            },
+            {
+              "front": "Which tool suits ordinary invalid numeric input?",
+              "back": "TryParse gives expected validation feedback without throwing for ordinary invalid text."
+            }
+          ],
+          "revisionSummary": "Functions return a value; Subs perform an action.; ByVal of a reference does not freeze the referenced object.; Catch narrower I/O failures before their common base.",
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Which block still runs when control leaves Try normally?",
+              "modelAnswer": "Finally runs on normal exit as well as most exceptional exits."
             }
           ]
         }
@@ -476,155 +361,100 @@
     },
     {
       "number": 4,
-      "title": "JavaScript",
-      "weightage": 20,
+      "title": "Basic Controls and Forms",
+      "weightage": null,
       "lessons": [
         {
-          "slug": "javascript-and-events",
-          "title": "JavaScript and Events",
-          "durationMin": 40,
-          "difficulty": "hard",
-          "overview": "JavaScript adds behaviour to HTML controls. You will learn how DOM events, form submission, event delegation and asynchronous network requests work together in a responsive student-facing interface.",
+          "slug": "vbnet-winforms-controls",
+          "title": "Forms, controls and a validation handler",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Choose a Windows Forms control by its job and update labels only when input is valid.",
+          "objectives": [
+            "Choose a Windows Forms control by its job and update labels only when input is valid."
+          ],
+          "theory": "In a Windows Forms VB project on Windows, create a form with persistent labels, a logical TabIndex and an AcceptButton for the main action. A TextBox takes input, a Button triggers a command and a Label makes the result readable. ComboBox fits a compact choice; ListBox shows a list of items; radio buttons within one container represent one choice; checkboxes represent independent choices. PictureBox displays an image, ProgressBar communicates bounded progress, ScrollBar adjusts a value, and DateTimePicker produces a date/time value. TreeView represents nested relationships; ListView details mode represents rows and columns; MenuStrip names top-level actions. Prefer an error message and input focus over relying on colour alone.\n\nA click handler reads, validates, and changes the UI. WithEvents Designer controls support Handles; if a control is created at runtime, subscribe with AddHandler instead and add the control to its parent. Run these samples in a Windows Forms project with matching named controls, not in the Lernio code runner.",
           "keyConcepts": [
-            "DOM nodes represent page elements; addEventListener attaches code to a user or browser event.",
-            "The submit event covers both a button click and Enter; preventDefault stops native navigation when JavaScript handles the flow.",
-            "Event bubbling enables delegation, where a parent handles actions from its dynamic child elements.",
-            "A Promise represents asynchronous work. await makes fetch flows readable but code must handle non-OK responses and network failures.",
-            "Debouncing reduces repeated work while typing; disabled/loading states prevent accidental duplicate submissions."
+            "Radio buttons in one group are mutually exclusive.",
+            "A handler should keep the displayed state consistent after invalid input.",
+            "Control names in code must match the Designer."
           ],
           "formulas": [],
           "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "vbnet",
+              "title": "Windows Forms code-behind on Windows",
+              "code": "' Paste into Form1 in a VB Windows Forms project with the named controls.\nPrivate Sub AddButton_Click(sender As Object, e As EventArgs) Handles AddButton.Click\n    Dim quantity As Integer\n    If Not Integer.TryParse(QuantityBox.Text, quantity) OrElse\n       quantity < 1 OrElse quantity > 99 Then\n        StatusLabel.Text = \"Enter a whole quantity from 1 to 99.\"\n        QuantityBox.Focus()\n        Return\n    End If\n    StatusLabel.Text = $\"Accepted: {quantity}\"\nEnd Sub",
+              "explanation": "3 changes StatusLabel to Accepted: 3. Entering 0 subsequently replaces that success text with a helpful message and returns focus to QuantityBox."
+            }
+          ],
           "commonMistakes": [
-            "Attaching a handler to an element before checking that it exists.",
-            "Assuming fetch resolves with success when HTTP status is 400 or 500.",
-            "Forgetting to reset loading state in finally.",
-            "Using click-only divs for interactive buttons."
+            "Leaving an earlier success visible after the next submission fails validation."
           ],
           "examTips": [
-            "Use a simple DOM event example with addEventListener.",
-            "Show loading, success and failure states when describing fetch.",
-            "Mention event propagation and closest() when discussing dynamic lists."
+            "During the practical, record the input, expected behaviour, observed behaviour and the step used to test an error."
+          ],
+          "workedExamples": [
+            {
+              "title": "Solve on paper",
+              "problem": "Create QuantityBox, StatusLabel and AddButton on Form1, then try 3 and 0.",
+              "solution": "3 changes StatusLabel to Accepted: 3. Entering 0 subsequently replaces that success text with a helpful message and returns focus to QuantityBox."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "What does event.preventDefault() do during a JS-handled form submission?",
+              "question": "Which control represents independent yes/no choices?",
               "options": [
-                "Deletes the form",
-                "Stops the browser’s default form action",
-                "Encrypts input",
-                "Validates the database"
+                "CheckBox",
+                "RadioButton group",
+                "ProgressBar"
               ],
-              "answer": 1,
-              "explanation": "The handler can then validate and make its own request before navigation."
+              "answer": 0,
+              "explanation": "Each check box stores its own selected state."
             },
             {
-              "question": "What must be checked after awaiting fetch?",
+              "question": "What fits nested folders?",
               "options": [
-                "Only response time",
-                "response.ok and any relevant response body",
-                "Screen width only",
-                "CSS specificity"
+                "TreeView",
+                "ProgressBar",
+                "Label"
               ],
-              "answer": 1,
-              "explanation": "Fetch can resolve even for HTTP error statuses; the application must handle them."
-            }
-          ],
-          "objectives": [
-            "Explain and apply: DOM nodes represent page elements; addEventListener attaches code to a user or browser event.",
-            "Explain and apply: The submit event covers both a button click and Enter; preventDefault stops native navigation when JavaScript handles the flow.",
-            "Explain and apply: Event bubbling enables delegation, where a parent handles actions from its dynamic child elements.",
-            "Explain and apply: A Promise represents asynchronous work. await makes fetch flows readable but code must handle non-OK responses and network failures."
-          ],
-          "prerequisites": [
-            "Ability to navigate a browser and understand a basic web page",
-            "Basic familiarity with HTML elements and user interactions"
-          ],
-          "theory": "## Learning goal\nJavaScript adds behaviour to HTML controls. You will learn how DOM events, form submission, event delegation and asynchronous network requests work together in a responsive student-facing interface.\n\n## Practical deep dive: JavaScript and Events\n\n## Events connect a UI to behaviour\nThe DOM (Document Object Model) represents HTML as programmable nodes. JavaScript reads and updates those nodes in response to events. Common events include `click`, `input`, `change`, `submit` and `keydown`. Use `addEventListener` to attach handlers and avoid putting executable strings in HTML attributes.\n\n### Correct form handling\nA form's `submit` event runs for both a click and Enter. `event.preventDefault()` stops normal navigation when JavaScript is handling submission. Read values, validate, show error feedback and only then submit. Avoid accepting client-side validation as proof that data is safe; validate again in the API.\n\n### Bubbling and delegation\nMany events bubble from a child to its parent. For a dynamic lesson list, one handler on the parent can inspect which lesson button was activated instead of attaching dozens of handlers. `event.target.closest('button[data-lesson]')` is useful; always check for null.\n\n### Asynchronous API calls\n`fetch` returns a Promise. Use `async/await`, check `response.ok`, handle malformed/network failures and show a loading state to prevent accidental duplicate submissions. Prefer relative API URLs when browser and server share an origin to avoid cookie problems.\n\n### Keyboard and accessibility\nNative buttons already support keyboard activation. If a custom control is unavoidable, support keyboard events and correct roles, but first ask whether a semantic `<button>` can solve the problem more reliably.\n\n## Concepts to remember\n- DOM nodes represent page elements; addEventListener attaches code to a user or browser event.\n- The submit event covers both a button click and Enter; preventDefault stops native navigation when JavaScript handles the flow.\n- Event bubbling enables delegation, where a parent handles actions from its dynamic child elements.\n- A Promise represents asynchronous work. await makes fetch flows readable but code must handle non-OK responses and network failures.\n- Debouncing reduces repeated work while typing; disabled/loading states prevent accidental duplicate submissions.\n\n## Classroom exercise\n1. Trigger the submit handler with Enter as well as click.\n2. Test slow network, server error and double-click behaviour.\n\n## Common errors to avoid\n- Attaching a handler to an element before checking that it exists.\n- Assuming fetch resolves with success when HTTP status is 400 or 500.\n- Forgetting to reset loading state in finally.\n- Using click-only divs for interactive buttons.",
-          "analogies": [],
-          "flowcharts": [],
-          "mindMaps": [],
-          "workedExamples": [
-            {
-              "title": "Prevent duplicate form submissions",
-              "problem": "A user clicks Create twice on a slow connection and sees two requests.",
-              "solution": "Set a submitting flag and disable the submit button while awaiting the API. Reset the flag in finally. On success show the next step; on failure show an actionable error.",
-              "explanation": "A loading indicator without disabling the action does not fully prevent accidental duplicate requests."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "What is event delegation?",
-              "modelAnswer": "Using a parent listener to handle events from matching child controls."
+              "answer": 0,
+              "explanation": "TreeView exposes a hierarchy with parent and child nodes."
             },
             {
-              "marks": 2,
-              "question": "Why use finally in async UI code?",
-              "modelAnswer": "To restore controls and remove loading state on either success or failure."
-            }
-          ],
-          "interviewQuestions": [],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "What is event delegation?",
-              "modelAnswer": "Using a parent listener to handle events from matching child controls."
-            },
-            {
-              "marks": 2,
-              "question": "Why use finally in async UI code?",
-              "modelAnswer": "To restore controls and remove loading state on either success or failure."
-            },
-            {
-              "marks": 5,
-              "question": "A user clicks Create twice on a slow connection and sees two requests.",
-              "modelAnswer": "Set a submitting flag and disable the submit button while awaiting the API. Reset the flag in finally. On success show the next step; on failure show an actionable error. A loading indicator without disabling the action does not fully prevent accidental duplicate requests."
-            }
-          ],
-          "revisionSummary": "DOM nodes represent page elements; addEventListener attaches code to a user or browser event. The submit event covers both a button click and Enter; preventDefault stops native navigation when JavaScript handles the flow. Event bubbling enables delegation, where a parent handles actions from its dynamic child elements. A Promise represents asynchronous work. await makes fetch flows readable but code must handle non-OK responses and network failures. Debouncing reduces repeated work while typing; disabled/loading states prevent accidental duplicate submissions.",
-          "cheatSheet": [
-            "Trigger the submit handler with Enter as well as click.",
-            "Test slow network, server error and double-click behaviour."
-          ],
-          "mnemonics": [],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Use a simple DOM event example with addEventListener."
-            },
-            {
-              "type": "exam-tip",
-              "content": "Show loading, success and failure states when describing fetch."
-            },
-            {
-              "type": "warning",
-              "content": "Attaching a handler to an element before checking that it exists."
-            },
-            {
-              "type": "warning",
-              "content": "Assuming fetch resolves with success when HTTP status is 400 or 500."
+              "question": "Which aid works without a mouse?",
+              "options": [
+                "A logical tab order and visible focus",
+                "A hover-only error",
+                "A mouse trail"
+              ],
+              "answer": 0,
+              "explanation": "Logical tab order and visible focus support keyboard operation."
             }
           ],
           "flashcards": [
             {
-              "front": "What is event delegation?",
-              "back": "Using a parent listener to handle events from matching child controls."
+              "front": "Which control represents independent yes/no choices?",
+              "back": "Each check box stores its own selected state."
             },
             {
-              "front": "Why use finally in async UI code?",
-              "back": "To restore controls and remove loading state on either success or failure."
+              "front": "What fits nested folders?",
+              "back": "TreeView exposes a hierarchy with parent and child nodes."
+            },
+            {
+              "front": "Which aid works without a mouse?",
+              "back": "Logical tab order and visible focus support keyboard operation."
             }
           ],
-          "aiSummaries": [],
-          "recommendedNextLessons": [
-            "bootstrap-and-tailwind"
-          ],
-          "codeExamples": [
+          "revisionSummary": "Radio buttons in one group are mutually exclusive.; A handler should keep the displayed state consistent after invalid input.; Control names in code must match the Designer.",
+          "vivaQuestions": [
             {
-              "language": "javascript",
-              "title": "Accessible live lesson filter",
-              "code": "const input = document.querySelector('#lesson-search');\nconst list = document.querySelector('#lesson-list');\nconst count = document.querySelector('#results-count');\n\ninput.addEventListener('input', () => {\n  const term = input.value.trim().toLowerCase();\n  let visible = 0;\n  for (const lesson of list.querySelectorAll('[data-lesson-title]')) {\n    const matches = lesson.dataset.lessonTitle.toLowerCase().includes(term);\n    lesson.hidden = !matches;\n    if (matches) visible++;\n  }\n  count.textContent = visible + ' lessons found';\n});",
-              "explanation": "The filter updates as the user types. Using the hidden property removes nonmatching items from visual and keyboard navigation, and the count provides readable feedback."
+              "marks": 2,
+              "question": "Which control represents independent yes/no choices?",
+              "modelAnswer": "Each check box stores its own selected state."
             }
           ]
         }
@@ -632,319 +462,306 @@
     },
     {
       "number": 5,
-      "title": "UI Frameworks",
-      "weightage": 15,
+      "title": "Dialog Boxes and Event Handling",
+      "weightage": null,
       "lessons": [
         {
-          "slug": "bootstrap-and-tailwind",
-          "title": "Bootstrap and Tailwind",
-          "durationMin": 45,
-          "difficulty": "hard",
-          "overview": "Bootstrap provides predefined grid/components, while Tailwind provides low-level utility classes for composing a custom design system. This lesson shows when to use each approach and how to avoid inconsistent production interfaces.",
+          "slug": "vbnet-dialogs-mdi-and-events",
+          "title": "MDI, modal dialogs, menus and timers",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Keep one document action focused and handle cancel, timer ticks and dynamically added controls.",
+          "objectives": [
+            "Keep one document action focused and handle cancel, timer ticks and dynamically added controls."
+          ],
+          "theory": "An MDI parent sets IsMdiContainer; a modeless child gets MdiParent before Show. A modal dialog uses ShowDialog(owner) and keeps the owner unavailable until the dialog closes. Use the result to branch: OK applies the choice, Cancel and window close preserve prior state. OpenFileDialog selects an existing file; SaveFileDialog requests a destination; neither opens or saves file content by itself. ColorDialog and FontDialog return the chosen properties, and PrintDialog configures a PrintDocument; printing needs a call and page handling after confirmation. Dispose dialogs created in code.\n\nFor a MenuStrip, connect actions to the appropriate Click events. A dynamic control needs to be added to the form or panel and paired with AddHandler; remove the handler when keeping the control around after detaching it. A Windows Forms Timer Tick runs on the UI thread, so long handlers delay both input and ticks. Stop a timer when the form closes or the operation ends. Use elapsed measured time rather than assuming a fixed tick count is a precise clock.",
           "keyConcepts": [
-            "Bootstrap supplies conventional components and breakpoint-driven grid classes with consistent default styling.",
-            "Tailwind composes utilities for spacing, typography, colour and responsive layouts directly in markup.",
-            "A design system centralizes repeated tokens and components so screens share consistent hierarchy and controls.",
-            "Responsive utility classes can change a layout from one column on phones to two columns on wider screens.",
-            "Mixing multiple CSS frameworks without a plan can cause conflicting resets, extra bundle size and hard-to-debug overrides."
+            "Show is modeless; ShowDialog is modal.",
+            "Check DialogResult.OK before applying an effect.",
+            "A Timer Tick handler belongs on the UI thread and should remain short."
           ],
           "formulas": [],
           "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "vbnet",
+              "title": "Windows Forms code-behind on Windows",
+              "code": "' In Form1 with ChooseColorButton and PreviewPanel.\nPrivate Sub ChooseColorButton_Click(sender As Object, e As EventArgs) Handles ChooseColorButton.Click\n    Using picker As New ColorDialog()\n        picker.Color = PreviewPanel.BackColor\n        If picker.ShowDialog(Me) = DialogResult.OK Then\n            PreviewPanel.BackColor = picker.Color\n        End If\n    End Using\nEnd Sub",
+              "explanation": "OK sets the panel background. Cancel does not change it; the previous selection remains. All controls stay available when the modal dialog has closed."
+            }
+          ],
           "commonMistakes": [
-            "Mixing Bootstrap and Tailwind classes without controlling CSS specificity.",
-            "Copying the same card markup repeatedly instead of making a reusable component.",
-            "Treating a framework as a replacement for proper labels and errors.",
-            "Ignoring keyboard/focus/mobile testing because the component looked correct on desktop."
+            "Applying a dialog value when the result was Cancel or the dialog was closed."
           ],
           "examTips": [
-            "Compare Bootstrap and Tailwind using development style, customization and default components.",
-            "Write a responsive card example and explain the md breakpoint.",
-            "Explain why shared tokens and components reduce inconsistency."
+            "During the practical, record the input, expected behaviour, observed behaviour and the step used to test an error."
+          ],
+          "workedExamples": [
+            {
+              "title": "Solve on paper",
+              "problem": "Create ChooseColorButton and PreviewPanel. Start with a neutral preview. Pick blue and click OK, then reopen and cancel.",
+              "solution": "OK sets the panel background. Cancel does not change it; the previous selection remains. All controls stay available when the modal dialog has closed."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "Which statement best describes Tailwind?",
+              "question": "When should an MDI child get its MdiParent?",
               "options": [
-                "A database framework",
-                "A utility-first CSS framework",
-                "A video codec",
-                "A browser engine"
+                "Before Show",
+                "After Close",
+                "Only after its third Timer Tick"
               ],
-              "answer": 1,
-              "explanation": "Tailwind combines small styling utilities to create bespoke interfaces."
+              "answer": 0,
+              "explanation": "Set MdiParent before showing the child in the container."
             },
             {
-              "question": "Why should a project standardize on a primary component/style system?",
+              "question": "Does OpenFileDialog read the selected file contents?",
               "options": [
-                "To ban responsive styles",
-                "To improve consistency and avoid conflicting overrides",
-                "To remove all CSS",
-                "To replace accessibility checks"
+                "Yes always",
+                "Only if a filter is set",
+                "No"
               ],
-              "answer": 1,
-              "explanation": "Consistent tokens and components make maintenance and usability more reliable."
-            }
-          ],
-          "objectives": [
-            "Explain and apply: Bootstrap supplies conventional components and breakpoint-driven grid classes with consistent default styling.",
-            "Explain and apply: Tailwind composes utilities for spacing, typography, colour and responsive layouts directly in markup.",
-            "Explain and apply: A design system centralizes repeated tokens and components so screens share consistent hierarchy and controls.",
-            "Explain and apply: Responsive utility classes can change a layout from one column on phones to two columns on wider screens."
-          ],
-          "prerequisites": [
-            "Ability to navigate a browser and understand a basic web page",
-            "Basic familiarity with HTML elements and user interactions"
-          ],
-          "theory": "## Learning goal\nBootstrap provides predefined grid/components, while Tailwind provides low-level utility classes for composing a custom design system. This lesson shows when to use each approach and how to avoid inconsistent production interfaces.\n\n## Practical deep dive: Bootstrap and Tailwind\n\n## Utility classes and component libraries\nBootstrap offers a predefined grid, components and behaviour conventions. Tailwind supplies composable utility classes, leaving the team to design and assemble components. Neither makes an interface usable automatically: labels, responsive layout, errors and accessibility still need deliberate thought.\n\n### Bootstrap layout\nA responsive container and row/column system can place two cards side by side at the medium breakpoint and stack them on a smaller phone. Always check required JavaScript for interactive Bootstrap components and avoid mixing conflicting versions.\n\n### Tailwind layout\nClasses such as `grid`, `grid-cols-1`, `md:grid-cols-2` and `gap-4` build responsive layouts in markup. Use design tokens or shared components for repeated colours, spacing and type styles so the product feels consistent.\n\n### Which to choose?\nUse Bootstrap when fast conventional components with little custom branding are enough. Use Tailwind when a distinct design system and flexible component architecture matter. A project should normally have **one primary system** to avoid conflicting resets, duplicated CSS and unpredictable specificity.\n\n### Production checks\nTest both light/dark themes if supported, narrow viewports, loading/error states and keyboard flows. Reuse a card component rather than copying a dozen slightly different class lists. Remove unused styles through the build pipeline.\n\n## Concepts to remember\n- Bootstrap supplies conventional components and breakpoint-driven grid classes with consistent default styling.\n- Tailwind composes utilities for spacing, typography, colour and responsive layouts directly in markup.\n- A design system centralizes repeated tokens and components so screens share consistent hierarchy and controls.\n- Responsive utility classes can change a layout from one column on phones to two columns on wider screens.\n- Mixing multiple CSS frameworks without a plan can cause conflicting resets, extra bundle size and hard-to-debug overrides.\n\n## Classroom exercise\n1. Use reusable card components and central spacing/colour tokens.\n2. Verify mobile, light/dark, loading/error and keyboard states.\n\n## Common errors to avoid\n- Mixing Bootstrap and Tailwind classes without controlling CSS specificity.\n- Copying the same card markup repeatedly instead of making a reusable component.\n- Treating a framework as a replacement for proper labels and errors.\n- Ignoring keyboard/focus/mobile testing because the component looked correct on desktop.",
-          "analogies": [],
-          "flowcharts": [],
-          "mindMaps": [],
-          "workedExamples": [
-            {
-              "title": "Pick the UI framework",
-              "problem": "A student dashboard needs highly branded study cards, colour modes and custom layouts.",
-              "solution": "Choose one design system, for example Tailwind plus reusable accessible components, and encode spacing, colours and card behaviour centrally.",
-              "explanation": "This avoids styling conflicts and makes future improvements consistent across Notes, Quizzes and Analytics."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Bootstrap's main strength?",
-              "modelAnswer": "Predefined components and layout conventions for rapid conventional interfaces."
+              "answer": 2,
+              "explanation": "It chooses a path; your own code has to open and handle the contents."
             },
             {
-              "marks": 2,
-              "question": "Tailwind's main strength?",
-              "modelAnswer": "Flexible utility classes for building custom visual systems."
-            }
-          ],
-          "interviewQuestions": [],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Bootstrap's main strength?",
-              "modelAnswer": "Predefined components and layout conventions for rapid conventional interfaces."
-            },
-            {
-              "marks": 2,
-              "question": "Tailwind's main strength?",
-              "modelAnswer": "Flexible utility classes for building custom visual systems."
-            },
-            {
-              "marks": 5,
-              "question": "A student dashboard needs highly branded study cards, colour modes and custom layouts.",
-              "modelAnswer": "Choose one design system, for example Tailwind plus reusable accessible components, and encode spacing, colours and card behaviour centrally. This avoids styling conflicts and makes future improvements consistent across Notes, Quizzes and Analytics."
-            }
-          ],
-          "revisionSummary": "Bootstrap supplies conventional components and breakpoint-driven grid classes with consistent default styling. Tailwind composes utilities for spacing, typography, colour and responsive layouts directly in markup. A design system centralizes repeated tokens and components so screens share consistent hierarchy and controls. Responsive utility classes can change a layout from one column on phones to two columns on wider screens. Mixing multiple CSS frameworks without a plan can cause conflicting resets, extra bundle size and hard-to-debug overrides.",
-          "cheatSheet": [
-            "Use reusable card components and central spacing/colour tokens.",
-            "Verify mobile, light/dark, loading/error and keyboard states."
-          ],
-          "mnemonics": [],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Compare Bootstrap and Tailwind using development style, customization and default components."
-            },
-            {
-              "type": "exam-tip",
-              "content": "Write a responsive card example and explain the md breakpoint."
-            },
-            {
-              "type": "warning",
-              "content": "Mixing Bootstrap and Tailwind classes without controlling CSS specificity."
-            },
-            {
-              "type": "warning",
-              "content": "Copying the same card markup repeatedly instead of making a reusable component."
+              "question": "What happens if a Tick event blocks for several seconds?",
+              "options": [
+                "UI and other ticks can be delayed",
+                "It creates another UI thread",
+                "The Tick is automatically parallel"
+              ],
+              "answer": 0,
+              "explanation": "Windows Forms Timer dispatches on the UI thread."
             }
           ],
           "flashcards": [
             {
-              "front": "Bootstrap's main strength?",
-              "back": "Predefined components and layout conventions for rapid conventional interfaces."
+              "front": "When should an MDI child get its MdiParent?",
+              "back": "Set MdiParent before showing the child in the container."
             },
             {
-              "front": "Tailwind's main strength?",
-              "back": "Flexible utility classes for building custom visual systems."
+              "front": "Does OpenFileDialog read the selected file contents?",
+              "back": "It chooses a path; your own code has to open and handle the contents."
+            },
+            {
+              "front": "What happens if a Tick event blocks for several seconds?",
+              "back": "Windows Forms Timer dispatches on the UI thread."
             }
           ],
-          "aiSummaries": [],
-          "recommendedNextLessons": [],
+          "revisionSummary": "Show is modeless; ShowDialog is modal.; Check DialogResult.OK before applying an effect.; A Timer Tick handler belongs on the UI thread and should remain short.",
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "When should an MDI child get its MdiParent?",
+              "modelAnswer": "Set MdiParent before showing the child in the container."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Graphics and Database Access",
+      "weightage": null,
+      "lessons": [
+        {
+          "slug": "vbnet-gdi-paint-and-shapes",
+          "title": "Drawing and filling shapes in Paint",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Draw a durable diagram with Graphics, Pen and Brush, then refresh it after a state change.",
+          "objectives": [
+            "Draw a durable diagram with Graphics, Pen and Brush, then refresh it after a state change."
+          ],
+          "theory": "Use e.Graphics in a Paint handler. Graphics is a drawing context; a Pen strokes lines and edges, while a Brush fills areas or paints text. The drawing surface uses coordinates that typically start at the top-left, with y increasing downwards. A circle is an ellipse in a square bounding box. A polygon uses a list of points, and pie methods use a bounding rectangle plus start and sweep angles. Paint is called more than once; store model values in fields and request Invalidate after changing them rather than drawing only in a Click handler.\n\nDispose pens and brushes you create with Using, but never dispose e.Graphics supplied by the framework or shared stock brushes. DrawString uses a Font and Brush. Repaint after resize, expose, or a display-property change; calculate safe dimensions from the ClientRectangle.",
+          "keyConcepts": [
+            "Pen = outline; Brush = fill.",
+            "A square bounding rectangle makes an ellipse a circle.",
+            "Invalidate requests repaint; the Paint event does the drawing."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
           "codeExamples": [
             {
-              "language": "html",
-              "title": "Tailwind responsive subject cards",
-              "code": "<section class=\"grid grid-cols-1 gap-4 md:grid-cols-2\">\n  <a class=\"rounded-xl border p-5 transition hover:shadow-md\"\n     href=\"/materials/lesson/topic-a\">\n    <h2 class=\"text-lg font-semibold\">Topic A</h2>\n    <p class=\"mt-2 text-sm\">Read notes and practise</p>\n  </a>\n  <a class=\"rounded-xl border p-5 transition hover:shadow-md\"\n     href=\"/materials/lesson/topic-b\">\n    <h2 class=\"text-lg font-semibold\">Topic B</h2>\n    <p class=\"mt-2 text-sm\">Revision summary</p>\n  </a>\n</section>",
-              "explanation": "The cards form one column on mobile and two on medium+ widths. Reusable semantic links navigate to details, while styling remains configurable."
+              "language": "vbnet",
+              "title": "Windows Forms Paint handler on Windows",
+              "code": "' In a Windows Forms Form1 code-behind file.\nPrivate Sub Form1_Paint(sender As Object, e As PaintEventArgs) Handles MyBase.Paint\n    Using outline As New System.Drawing.Pen(System.Drawing.Color.DarkGreen, 2)\n        e.Graphics.FillRectangle(System.Drawing.Brushes.LightGreen, 20, 20, 120, 60)\n        e.Graphics.DrawRectangle(outline, 20, 20, 120, 60)\n        e.Graphics.DrawEllipse(outline, 160, 20, 60, 60)\n        e.Graphics.DrawString(\"Preview\", Me.Font, System.Drawing.Brushes.Black, 26, 32)\n    End Using\nEnd Sub",
+              "explanation": "The 60×60 outline is circular, the filled rectangle remains visible and the labels are rebuilt when the framework raises Paint again."
+            }
+          ],
+          "commonMistakes": [
+            "Drawing once with CreateGraphics and then expecting the pixels to survive future repaints."
+          ],
+          "examTips": [
+            "During the practical, record the input, expected behaviour, observed behaviour and the step used to test an error."
+          ],
+          "workedExamples": [
+            {
+              "title": "Solve on paper",
+              "problem": "Paint a 60×60 ellipse, text and a border on Form1; cover and uncover part of the window.",
+              "solution": "The 60×60 outline is circular, the filled rectangle remains visible and the labels are rebuilt when the framework raises Paint again."
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which object fills a rectangle?",
+              "options": [
+                "Pen",
+                "Brush",
+                "Timer"
+              ],
+              "answer": 1,
+              "explanation": "FillRectangle uses a brush for the interior."
+            },
+            {
+              "question": "Should the Paint handler dispose e.Graphics?",
+              "options": [
+                "No, the framework owns it",
+                "Yes every time",
+                "Only on Windows"
+              ],
+              "answer": 0,
+              "explanation": "Dispose only drawing resources you create, not the event-owned graphics context."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which object fills a rectangle?",
+              "back": "FillRectangle uses a brush for the interior."
+            },
+            {
+              "front": "Should the Paint handler dispose e.Graphics?",
+              "back": "Dispose only drawing resources you create, not the event-owned graphics context."
+            }
+          ],
+          "revisionSummary": "Pen = outline; Brush = fill.; A square bounding rectangle makes an ellipse a circle.; Invalidate requests repaint; the Paint event does the drawing.",
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Which object fills a rectangle?",
+              "modelAnswer": "FillRectangle uses a brush for the interior."
+            }
+          ]
+        },
+        {
+          "slug": "vbnet-adonet-and-local-data",
+          "title": "ADO.NET connections, readers and datasets",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Separate persistence from the form, writing one parameterized row and reading it back.",
+          "objectives": [
+            "Separate persistence from the form, writing one parameterized row and reading it back."
+          ],
+          "theory": "ADO.NET providers expose connections, commands, parameters and readers. A Connection opens access to a store; Command executes SQL or a stored procedure; a forward-only DataReader works while its connection is open. DataAdapter can fill a DataSet, an in-memory collection of tables and relations usable after the connection closes. Editing a DataSet does not by itself save the database. Use an explicit write command or configured adapter and check the affected rows.\n\nUse a local practice database, never real student data. Bind values to typed parameters instead of constructing SQL with string concatenation. Using blocks release the connection, command and reader even if an exception occurs. Open the connection late and close it promptly. This modern VB console variant uses the Microsoft.Data.Sqlite package and an in-memory connection to demonstrate the ADO.NET pattern; a college .NET Framework project may use a different provider, so adapt types and setup to the lab instructions without exposing credentials.",
+          "keyConcepts": [
+            "ExecuteNonQuery returns affected-row count; ExecuteScalar returns one value.",
+            "A DataSet can be used disconnected; a DataReader reads from an open command.",
+            "Parameterize values and use disposable provider classes in Using blocks."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "vbnet",
+              "title": "Modern VB console project with Microsoft.Data.Sqlite",
+              "code": "Option Strict On\nImports Microsoft.Data.Sqlite\nModule Program\n    Sub Main()\n        Using connection As New SqliteConnection(\"Data Source=:memory:\")\n            connection.Open()\n            Using command As SqliteCommand = connection.CreateCommand()\n                command.CommandText = \"CREATE TABLE Item (Name TEXT NOT NULL)\"\n                command.ExecuteNonQuery()\n                command.CommandText = \"INSERT INTO Item (Name) VALUES ($name)\"\n                command.Parameters.Add(\"$name\", SqliteType.Text).Value = \"Demo card\"\n                Console.WriteLine(command.ExecuteNonQuery())\n                command.Parameters.Clear()\n                command.CommandText = \"SELECT COUNT(*) FROM Item\"\n                Console.WriteLine(command.ExecuteScalar())\n            End Using\n        End Using\n    End Sub\nEnd Module",
+              "explanation": "The insert affects 1 row and SELECT COUNT(*) returns 1. The database disappears when the connection closes; no permanent data is written."
+            }
+          ],
+          "commonMistakes": [
+            "Opening a new in-memory connection for each step and expecting it to have the previous table."
+          ],
+          "examTips": [
+            "During the practical, record the input, expected behaviour, observed behaviour and the step used to test an error."
+          ],
+          "workedExamples": [
+            {
+              "title": "Solve on paper",
+              "problem": "Keep the same open in-memory connection, create Item, insert one name and count the rows.",
+              "solution": "The insert affects 1 row and SELECT COUNT(*) returns 1. The database disappears when the connection closes; no permanent data is written."
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which object is suited to disconnected in-memory tables?",
+              "options": [
+                "DataReader",
+                "DataSet",
+                "DbConnection"
+              ],
+              "answer": 1,
+              "explanation": "A DataSet holds its own in-memory tables after disconnection."
+            },
+            {
+              "question": "Which API is appropriate for SELECT COUNT(*)?",
+              "options": [
+                "ExecuteScalar",
+                "ExecuteNonQuery",
+                "Close"
+              ],
+              "answer": 0,
+              "explanation": "ExecuteScalar returns the first column in the first returned row."
+            },
+            {
+              "question": "Where should a user-entered item name go?",
+              "options": [
+                "Inside a SQL string by concatenation",
+                "A typed command parameter",
+                "A connection string"
+              ],
+              "answer": 1,
+              "explanation": "Use a typed parameter for the value, leaving the SQL structure constant."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which object is suited to disconnected in-memory tables?",
+              "back": "A DataSet holds its own in-memory tables after disconnection."
+            },
+            {
+              "front": "Which API is appropriate for SELECT COUNT(*)?",
+              "back": "ExecuteScalar returns the first column in the first returned row."
+            },
+            {
+              "front": "Where should a user-entered item name go?",
+              "back": "Use a typed parameter for the value, leaving the SQL structure constant."
+            }
+          ],
+          "revisionSummary": "ExecuteNonQuery returns affected-row count; ExecuteScalar returns one value.; A DataSet can be used disconnected; a DataReader reads from an open command.; Parameterize values and use disposable provider classes in Using blocks.",
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Which object is suited to disconnected in-memory tables?",
+              "modelAnswer": "A DataSet holds its own in-memory tables after disconnection."
             }
           ]
         }
       ]
     }
   ],
-  "revisionNotes": "# User Interface Programming — Quick Revision\n\n**Subject code:** R23CP2405  \n**Semester:** 3  \n**Credits:** 4  \n\n## Unit 1: UI Design Principles (20%)\n### UI/UX Fundamentals\nUI/UX Fundamentals is a key topic in User Interface Programming, covered under UI Design Principles. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n## Unit 2: HTML5 (25%)\n### Advanced HTML5\nAdvanced HTML5 is a key topic in User Interface Programming, covered under HTML5. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n## Unit 3: CSS3 (20%)\n### Advanced CSS3 and Animations\nAdvanced CSS3 and Animations is a key topic in User Interface Programming, covered under CSS3. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n## Unit 4: JavaScript (20%)\n### JavaScript and Events\nJavaScript and Events is a key topic in User Interface Programming, covered under JavaScript. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n## Unit 5: UI Frameworks (15%)\n### Bootstrap and Tailwind\nBootstrap and Tailwind is a key topic in User Interface Programming, covered under UI Frameworks. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n",
-  "interviewBank": [
+  "sourceReferences": [
     {
-      "marks": 5,
-      "question": "Explain: Core formula: depends on specific topic within UI/UX Fundamentals",
-      "modelAnswer": "Define each term, give an example, and state when it is used."
+      "localPath": "content-import/official/COMP_R23_curriculum.pdf",
+      "pages": [
+        147,
+        148,
+        149,
+        150
+      ]
     },
     {
-      "marks": 10,
-      "question": "Explain the key concepts from this lesson with examples.",
-      "modelAnswer": "Cover: definition, working principle, real-world example, advantages, and limitations. Structure your answer clearly with headings."
-    },
-    {
-      "marks": 5,
-      "question": "What are the practical applications of this topic?",
-      "modelAnswer": "List 3-4 real-world applications with brief explanations of how the concept is used in each."
-    },
-    {
-      "marks": 5,
-      "question": "Explain: Core formula: depends on specific topic within Advanced HTML5",
-      "modelAnswer": "Define each term, give an example, and state when it is used."
-    },
-    {
-      "marks": 5,
-      "question": "Explain: Core formula: depends on specific topic within Advanced CSS3 and Animations",
-      "modelAnswer": "Define each term, give an example, and state when it is used."
-    },
-    {
-      "marks": 5,
-      "question": "Explain: Core formula: depends on specific topic within JavaScript and Events",
-      "modelAnswer": "Define each term, give an example, and state when it is used."
-    },
-    {
-      "marks": 5,
-      "question": "Explain: Core formula: depends on specific topic within Bootstrap and Tailwind",
-      "modelAnswer": "Define each term, give an example, and state when it is used."
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        148,
+        149,
+        150,
+        151
+      ]
     }
   ],
-  "vivaBank": [
-    {
-      "marks": 2,
-      "question": "Define UI/UX Fundamentals.",
-      "modelAnswer": "Core concept in User Interface Programming"
-    },
-    {
-      "marks": 2,
-      "question": "Define Definition.",
-      "modelAnswer": "The formal definition and scope of ui/ux fundamentals"
-    },
-    {
-      "marks": 2,
-      "question": "Define Key principles.",
-      "modelAnswer": "Fundamental rules and properties"
-    },
-    {
-      "marks": 2,
-      "question": "Define the main concept from this lesson.",
-      "modelAnswer": "The main concept is the fundamental definition covered in the overview section."
-    },
-    {
-      "marks": 2,
-      "question": "What is the practical importance of this topic?",
-      "modelAnswer": "This topic is important because it forms the foundation for advanced concepts and has direct real-world applications."
-    },
-    {
-      "marks": 2,
-      "question": "Define Advanced HTML5.",
-      "modelAnswer": "Core concept in User Interface Programming"
-    },
-    {
-      "marks": 2,
-      "question": "Define Advanced CSS3 and Animations.",
-      "modelAnswer": "Core concept in User Interface Programming"
-    },
-    {
-      "marks": 2,
-      "question": "Define JavaScript and Events.",
-      "modelAnswer": "Core concept in User Interface Programming"
-    },
-    {
-      "marks": 2,
-      "question": "Define Bootstrap and Tailwind.",
-      "modelAnswer": "Core concept in User Interface Programming"
-    }
-  ],
-  "pyqBank": [
-    {
-      "marks": 10,
-      "question": "Explain UI/UX Fundamentals in detail with a diagram.",
-      "modelAnswer": "UI/UX Fundamentals is a key topic in User Interface Programming, covered under UI Design Principles. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss UI/UX Fundamentals with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use examples",
-        "Mention real-world use case"
-      ]
-    },
-    {
-      "marks": 10,
-      "question": "Explain Advanced HTML5 in detail with a diagram.",
-      "modelAnswer": "Advanced HTML5 is a key topic in User Interface Programming, covered under HTML5. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss Advanced HTML5 with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use examples",
-        "Mention real-world use case"
-      ]
-    },
-    {
-      "marks": 10,
-      "question": "Explain Advanced CSS3 and Animations in detail with a diagram.",
-      "modelAnswer": "Advanced CSS3 and Animations is a key topic in User Interface Programming, covered under CSS3. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss Advanced CSS3 and Animations with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use examples",
-        "Mention real-world use case"
-      ]
-    },
-    {
-      "marks": 10,
-      "question": "Explain JavaScript and Events in detail with a diagram.",
-      "modelAnswer": "JavaScript and Events is a key topic in User Interface Programming, covered under JavaScript. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss JavaScript and Events with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use examples",
-        "Mention real-world use case"
-      ]
-    },
-    {
-      "marks": 10,
-      "question": "Explain Bootstrap and Tailwind in detail with a diagram.",
-      "modelAnswer": "Bootstrap and Tailwind is a key topic in User Interface Programming, covered under UI Frameworks. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss Bootstrap and Tailwind with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use examples",
-        "Mention real-world use case"
-      ]
-    }
-  ]
+  "revisionNotes": "Separate build from run, trace loops and arrays, label forms, validate before updating, keep Paint repeatable, and use parameterized commands and short-lived connections."
 }

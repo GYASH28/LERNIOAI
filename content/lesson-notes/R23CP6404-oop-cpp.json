@@ -2,12 +2,12 @@
   "subjectCode": "R23CP6404",
   "subjectName": "Object Oriented Programming with C++",
   "semester": 3,
-  "credits": 5,
+  "credits": 3,
   "units": [
     {
       "number": 1,
-      "title": "Introduction to OOP and C++",
-      "weightage": 15,
+      "title": "Principles of Object-Oriented Programming",
+      "weightage": 10,
       "lessons": [
         {
           "slug": "oop-concepts",
@@ -381,6 +381,186 @@
           ]
         },
         {
+          "slug": "cpp-tokens-and-control",
+          "title": "Tokens, expressions and control flow",
+          "durationMin": 18,
+          "difficulty": "medium",
+          "overview": "Trace a C++ expression and select a loop or branch that matches its job.",
+          "objectives": [
+            "Trace a C++ expression and select a loop or branch that matches its job."
+          ],
+          "theory": "Keywords are reserved by the language; identifiers name declarations; literals supply values of a specific type. Punctuation terminates and groups instructions. In 7 / 2 both operands are integers, so the result is 3. Use 7.0 / 2 if you want a floating-point result. Expression types affect what an assignment receives before it converts the value.\n\nA for loop works well when the number of steps is known. A while checks before the body; a do-while checks after it. Use switch for discrete integral cases and break to prevent accidental fall-through. Use braces for multi-step branches. Scope determines which declaration a name refers to: a local total can hide ::total in the global namespace. Reference access uses dot; an object pointer uses arrow. Ordinary automatic objects are safer than manual new/delete unless explicit dynamic lifetime is needed.",
+          "keyConcepts": [
+            "Operator precedence controls grouping, not arbitrary evaluation order.",
+            "Integer division discards a fractional part toward zero.",
+            "Use parentheses and explicit casts when your expression depends on grouping or conversion."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "cpp",
+              "title": "Run the worked example",
+              "code": "#include <iostream>\nint main() {\n    int total = 0;\n    for (int i = 1; i <= 5; ++i) {\n        if (i % 2 != 0) total += i;\n    }\n    std::cout << total << '\\n' << static_cast<double>(total) / 2 << '\\n';\n}",
+              "explanation": "Expected output:\n9\n4.5\n"
+            }
+          ],
+          "commonMistakes": [
+            "Writing = when the condition needs ==.",
+            "Assuming conversion after division recovers the lost fraction."
+          ],
+          "examTips": [
+            "Trace state in order, then explain why each output line appears.",
+            "Use parentheses and explicit casts when your expression depends on grouping or conversion."
+          ],
+          "workedExamples": [
+            {
+              "title": "Trace before running",
+              "problem": "Predict the exact console output of the example.",
+              "solution": "Only i=1,3,5 pass the remainder check.\nThe total becomes 9, then the cast makes the final division floating point.",
+              "explanation": "Output:\n9\n4.5\n"
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What is 9 / 2 with two int operands?",
+              "options": [
+                "4",
+                "4.5",
+                "5"
+              ],
+              "answer": 0,
+              "explanation": "The integral quotient is 4; the fractional part is discarded."
+            },
+            {
+              "question": "Which loop always evaluates the body at least once?",
+              "options": [
+                "while",
+                "for",
+                "do-while"
+              ],
+              "answer": 2,
+              "explanation": "A do-while checks its condition after the first body execution."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What is 9 / 2 with two int operands?",
+              "back": "The integral quotient is 4; the fractional part is discarded."
+            },
+            {
+              "front": "Which loop always evaluates the body at least once?",
+              "back": "A do-while checks its condition after the first body execution."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "What is 9 / 2 with two int operands?",
+              "modelAnswer": "The integral quotient is 4; the fractional part is discarded."
+            }
+          ],
+          "revisionSummary": "Operator precedence controls grouping, not arbitrary evaluation order. Integer division discards a fractional part toward zero. Use parentheses and explicit casts when your expression depends on grouping or conversion."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Functions in C++, Classes and Objects",
+      "weightage": 15,
+      "lessons": [
+        {
+          "slug": "cpp-functions-and-objects",
+          "title": "Functions, classes and object lifetime",
+          "durationMin": 18,
+          "difficulty": "medium",
+          "overview": "Write a function prototype, pass an object without copying and separate per-object from shared state.",
+          "objectives": [
+            "Write a function prototype, pass an object without copying and separate per-object from shared state."
+          ],
+          "theory": "A prototype gives the compiler a function name, parameter types and return type before a call. Pass by value when the function should work on a copy; pass by reference to change the caller’s object; take const T& to avoid copying without allowing edits through that reference. Parameter signatures distinguish overloads; return type alone cannot. Put default arguments on trailing parameters and declare a default only once in the visible scope. An inline hint does not guarantee physical inlining.\n\nPublic operations should preserve invariants of private state. Each instance gets its own non-static members, while a static member belongs to the class. A static member function has no this pointer. A const member promises not to modify ordinary members. A friend can read private state without being a member; use it when a narrow helper needs privileged access. Arrays hold objects side by side and initialize each element; returning a local object by value is safe, but returning a reference to it is not.",
+          "keyConcepts": [
+            "The scope operator :: defines a member outside the class.",
+            "A const reference avoids a copy but does not own the object.",
+            "A static data member is shared by every instance."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "cpp",
+              "title": "Run the worked example",
+              "code": "#include <iostream>\nclass Counter {\n    int value = 0;\n    inline static int updates = 0;\npublic:\n    void add(int step = 1);\n    int current() const { return value; }\n    static int changes() { return updates; }\n};\nvoid Counter::add(int step) { value += step; ++updates; }\nvoid print(const Counter& c) { std::cout << c.current() << ' '; }\nint main() {\n    Counter items[2];\n    items[0].add();\n    items[1].add(4);\n    print(items[0]); print(items[1]);\n    std::cout << Counter::changes() << '\\n';\n}",
+              "explanation": "Expected output:\n1 4 2\n"
+            }
+          ],
+          "commonMistakes": [
+            "Accessing an instance member directly in a static function.",
+            "Using a reference after the referenced local object is destroyed."
+          ],
+          "examTips": [
+            "Trace state in order, then explain why each output line appears.",
+            "A static data member is shared by every instance."
+          ],
+          "workedExamples": [
+            {
+              "title": "Trace before running",
+              "problem": "Predict the exact console output of the example.",
+              "solution": "Each object starts with value zero.\nThe default step adds 1 to the first object; the second receives 4.\nBoth calls increment the same static updates counter.",
+              "explanation": "Output:\n1 4 2\n"
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What changes if print takes Counter c instead?",
+              "options": [
+                "The argument is passed by value",
+                "It can never be called",
+                "A new static counter is created"
+              ],
+              "answer": 0,
+              "explanation": "The parameter is a value copy; static data remains shared by the class."
+            },
+            {
+              "question": "Which call uses the default parameter?",
+              "options": [
+                "items[1].add(4)",
+                "Counter::changes()",
+                "items[0].add()"
+              ],
+              "answer": 2,
+              "explanation": "The omitted trailing argument takes the default value 1."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What changes if print takes Counter c instead?",
+              "back": "The parameter is a value copy; static data remains shared by the class."
+            },
+            {
+              "front": "Which call uses the default parameter?",
+              "back": "The omitted trailing argument takes the default value 1."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "What changes if print takes Counter c instead?",
+              "modelAnswer": "The parameter is a value copy; static data remains shared by the class."
+            }
+          ],
+          "revisionSummary": "The scope operator :: defines a member outside the class. A const reference avoids a copy but does not own the object. A static data member is shared by every instance."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Constructors, Destructors and Operator Overloading",
+      "weightage": 10,
+      "lessons": [
+        {
           "slug": "constructors-and-destructors",
           "title": "Constructors and Destructors",
           "durationMin": 25,
@@ -748,13 +928,96 @@
             "inheritance",
             "polymorphism"
           ]
+        },
+        {
+          "slug": "cpp-unary-and-binary-operators",
+          "title": "Unary and binary operator overloading",
+          "durationMin": 18,
+          "difficulty": "medium",
+          "overview": "Give a small value type readable arithmetic without modifying its operands unexpectedly.",
+          "objectives": [
+            "Give a small value type readable arithmetic without modifying its operands unexpectedly."
+          ],
+          "theory": "A unary operator uses one operand; binary uses two. For a non-static member overload, the left operand is the object itself, so unary minus needs no explicit arguments and binary + needs one. A free function takes all operands as arguments. An overloaded operator must involve a class or enumeration operand. You cannot create new operator tokens or change precedence, arity, or grouping. The scope operator ::, member access dot, and ?: cannot be overloaded.\n\nReturn by value for a new arithmetic result. Make read-only member overloads const. Prefer operator+= for deliberate mutation and define + in terms of it in larger types. A copy constructor builds a new object from an existing value; assignment updates an existing one. When constructors build dynamic members, prefer a standard owner like vector instead of copying a raw owning pointer.",
+          "keyConcepts": [
+            "Unary member operator- has no explicit argument.",
+            "Binary member operator+ receives the right operand.",
+            "An overloaded + should normally produce a value without altering its operands."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "cpp",
+              "title": "Run the worked example",
+              "code": "#include <iostream>\nstruct Shift {\n    int steps;\n    Shift operator-() const { return {-steps}; }\n    Shift operator+(const Shift& rhs) const { return {steps + rhs.steps}; }\n};\nint main() {\n    const Shift left{5}, right{2};\n    const Shift delta = left + (-right);\n    std::cout << delta.steps << ' ' << left.steps << '\\n';\n}",
+              "explanation": "Expected output:\n3 5\n"
+            }
+          ],
+          "commonMistakes": [
+            "Giving a binary member overload two explicit parameters.",
+            "Expecting the overload to change what binds first."
+          ],
+          "examTips": [
+            "Trace state in order, then explain why each output line appears.",
+            "An overloaded + should normally produce a value without altering its operands."
+          ],
+          "workedExamples": [
+            {
+              "title": "Trace before running",
+              "problem": "Predict the exact console output of the example.",
+              "solution": "Unary minus changes the right value to -2 without modifying right.\nBinary plus combines 5 and -2 into a new value of 3.\nleft still contains 5.",
+              "explanation": "Output:\n3 5\n"
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "How many explicit parameters does binary member operator+ take?",
+              "options": [
+                "Zero",
+                "One",
+                "Two"
+              ],
+              "answer": 1,
+              "explanation": "The object is already the left operand; only rhs is explicit."
+            },
+            {
+              "question": "Which token cannot be overloaded?",
+              "options": [
+                "+",
+                "-",
+                "::"
+              ],
+              "answer": 2,
+              "explanation": "Scope resolution is built into the language and cannot be overloaded."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "How many explicit parameters does binary member operator+ take?",
+              "back": "The object is already the left operand; only rhs is explicit."
+            },
+            {
+              "front": "Which token cannot be overloaded?",
+              "back": "Scope resolution is built into the language and cannot be overloaded."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "How many explicit parameters does binary member operator+ take?",
+              "modelAnswer": "The object is already the left operand; only rhs is explicit."
+            }
+          ],
+          "revisionSummary": "Unary member operator- has no explicit argument. Binary member operator+ receives the right operand. An overloaded + should normally produce a value without altering its operands."
         }
       ]
     },
     {
-      "number": 2,
-      "title": "Inheritance and Polymorphism",
-      "weightage": 25,
+      "number": 4,
+      "title": "Inheritance and Exception Handling",
+      "weightage": 15,
       "lessons": [
         {
           "slug": "inheritance",
@@ -1120,6 +1383,179 @@
           ]
         },
         {
+          "slug": "cpp-diamond-and-exceptions",
+          "title": "Virtual bases and exception handling",
+          "durationMin": 18,
+          "difficulty": "medium",
+          "overview": "Trace a shared base in a diamond, then handle an invalid value without hiding its cause.",
+          "objectives": [
+            "Trace a shared base in a diamond, then handle an invalid value without hiding its cause."
+          ],
+          "theory": "Single inheritance has one direct base; multilevel uses a chain; multiple has more than one direct base; hierarchical has siblings with the same base; hybrid combines patterns. A normal diamond can create two root subobjects in one object. Virtual inheritance gives the most-derived object one shared virtual base, initialized by the most-derived constructor. Other direct bases initialize in declaration order, not the order typed in the initializer list. Public inheritance keeps public/protected access; private inheritance makes both private in the child interface. The base’s own private members still require its methods.\n\nThrow an exception when the operation cannot fulfil its contract. Stack unwinding destroys already-constructed local owners. Catch derived exception types before their base type and prefer const reference; place catch (...) last. Use throw; inside a handler to propagate the original exception, rather than throw e; which may copy or slice. Do not use exceptions for the expected path of a small input loop.",
+          "keyConcepts": [
+            "A virtual base solves duplicate-base identity, not runtime dispatch.",
+            "A virtual base is constructed by the most-derived class.",
+            "Use throw; to rethrow the original exception."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "cpp",
+              "title": "Run the worked example",
+              "code": "#include <iostream>\n#include <stdexcept>\nstruct Asset { explicit Asset(int id) : label(id) {} int label; };\nstruct Camera : virtual Asset { Camera() : Asset(0) {} };\nstruct Meter : virtual Asset { Meter() : Asset(0) {} };\nstruct Station : Camera, Meter { Station() : Asset(7) {} };\nint main() {\n    Station s;\n    std::cout << s.label << '\\n';\n    try {\n        try { throw std::out_of_range(\"channel\"); }\n        catch (const std::logic_error&) { throw; }\n    } catch (const std::out_of_range& e) {\n        std::cout << e.what() << '\\n';\n    }\n}",
+              "explanation": "Expected output:\n7\nchannel\n"
+            }
+          ],
+          "commonMistakes": [
+            "Putting catch (...) before a typed handler.",
+            "Assuming a virtual base constructor argument in a direct base wins when a Station is constructed."
+          ],
+          "examTips": [
+            "Trace state in order, then explain why each output line appears.",
+            "Use throw; to rethrow the original exception."
+          ],
+          "workedExamples": [
+            {
+              "title": "Trace before running",
+              "problem": "Predict the exact console output of the example.",
+              "solution": "Camera and Meter share Asset; Station sets its label to 7.\nThe logic_error handler sees the derived out_of_range and rethrows it.\nThe outer handler receives the original exception and prints its message.",
+              "explanation": "Output:\n7\nchannel\n"
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "How many Asset subobjects does Station contain?",
+              "options": [
+                "One",
+                "Two",
+                "Three"
+              ],
+              "answer": 0,
+              "explanation": "Both paths inherit Asset virtually, so the most-derived Station has one shared Asset."
+            },
+            {
+              "question": "Which statement preserves the current exception?",
+              "options": [
+                "throw e;",
+                "return;",
+                "throw;"
+              ],
+              "answer": 2,
+              "explanation": "A bare rethrow preserves the original exception object and dynamic type."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "How many Asset subobjects does Station contain?",
+              "back": "Both paths inherit Asset virtually, so the most-derived Station has one shared Asset."
+            },
+            {
+              "front": "Which statement preserves the current exception?",
+              "back": "A bare rethrow preserves the original exception object and dynamic type."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "How many Asset subobjects does Station contain?",
+              "modelAnswer": "Both paths inherit Asset virtually, so the most-derived Station has one shared Asset."
+            }
+          ],
+          "revisionSummary": "A virtual base solves duplicate-base identity, not runtime dispatch. A virtual base is constructed by the most-derived class. Use throw; to rethrow the original exception."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Pointers and Polymorphism",
+      "weightage": 10,
+      "lessons": [
+        {
+          "slug": "cpp-object-pointers-and-dispatch",
+          "title": "Object pointers, this and virtual dispatch",
+          "durationMin": 18,
+          "difficulty": "medium",
+          "overview": "Use object pointers without stepping outside their lifetime and contrast static overloads with virtual dispatch.",
+          "objectives": [
+            "Use object pointers without stepping outside their lifetime and contrast static overloads with virtual dispatch."
+          ],
+          "theory": "A pointer may be null or point at a valid object. Use &object to take an address, *p to dereference and p->member for member access. Pointer arithmetic is only defined within the same array or one past it; never dereference the one-past pointer. The non-static member function this points to the current object; returning *this as a reference supports chaining. An ordinary pointer does not prolong any object’s lifetime.\n\nA derived object can be used through a pointer or reference to an accessible base. Without virtual, the static type selects the member; with virtual, the object’s dynamic type selects the override. A pure virtual function makes the base abstract while still allowing pointers and references to it. If objects will be destroyed through a base pointer, the base needs a virtual destructor. Constructors themselves are not virtual in standard C++; a factory that chooses the concrete type provides the desired creation behaviour. Copying a derived object into a concrete base value may slice away derived state.",
+          "keyConcepts": [
+            "nullptr is not a valid object to dereference.",
+            "override lets the compiler check a matching virtual base signature.",
+            "Virtual dispatch through a base reference preserves the identity of the derived object."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "cpp",
+              "title": "Run the worked example",
+              "code": "#include <iostream>\nstruct Probe {\n    virtual int read() const = 0;\n    virtual ~Probe() = default;\n};\nstruct OffsetProbe final : Probe {\n    int offset = 0;\n    OffsetProbe& configure(int offset) {\n        this->offset = offset;\n        return *this;\n    }\n    int read() const override { return 10 + offset; }\n};\nint main() {\n    OffsetProbe sensor;\n    Probe* probe = &sensor.configure(3);\n    if (probe != nullptr) std::cout << probe->read() << '\\n';\n}",
+              "explanation": "Expected output:\n13\n"
+            }
+          ],
+          "commonMistakes": [
+            "Confusing a null check with proof that an old pointer is still alive.",
+            "Deleting a derived object through a base lacking a virtual destructor."
+          ],
+          "examTips": [
+            "Trace state in order, then explain why each output line appears.",
+            "Virtual dispatch through a base reference preserves the identity of the derived object."
+          ],
+          "workedExamples": [
+            {
+              "title": "Trace before running",
+              "problem": "Predict the exact console output of the example.",
+              "solution": "configure updates the specific sensor and returns its reference.\nprobe points at that live object through the base interface.\nThe call reaches OffsetProbe::read, yielding 10 + 3.",
+              "explanation": "Output:\n13\n"
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which read implementation runs?",
+              "options": [
+                "Probe::read",
+                "OffsetProbe::read",
+                "No virtual call is possible"
+              ],
+              "answer": 1,
+              "explanation": "The real object is an OffsetProbe and read is virtual."
+            },
+            {
+              "question": "Can a standard C++ constructor be declared virtual?",
+              "options": [
+                "Yes",
+                "Only if public",
+                "No"
+              ],
+              "answer": 2,
+              "explanation": "Constructors cannot be virtual. A factory chooses the type before construction."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which read implementation runs?",
+              "back": "The real object is an OffsetProbe and read is virtual."
+            },
+            {
+              "front": "Can a standard C++ constructor be declared virtual?",
+              "back": "Constructors cannot be virtual. A factory chooses the type before construction."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Which read implementation runs?",
+              "modelAnswer": "The real object is an OffsetProbe and read is virtual."
+            }
+          ],
+          "revisionSummary": "nullptr is not a valid object to dereference. override lets the compiler check a matching virtual base signature. Virtual dispatch through a base reference preserves the identity of the derived object."
+        },
+        {
           "slug": "polymorphism",
           "title": "Polymorphism — Function Overloading and Virtual Functions",
           "durationMin": 30,
@@ -1480,9 +1916,182 @@
           "recommendedNextLessons": []
         }
       ]
+    },
+    {
+      "number": 6,
+      "title": "Console I/O Operations and File Handling",
+      "weightage": 10,
+      "lessons": [
+        {
+          "slug": "cpp-console-streams",
+          "title": "Formatted and unformatted console streams",
+          "durationMin": 18,
+          "difficulty": "medium",
+          "overview": "Choose the right input function for a token, a character or a complete line.",
+          "objectives": [
+            "Choose the right input function for a token, a character or a complete line."
+          ],
+          "theory": "istream and ostream represent input and output, while iostream supports both. Operator >> generally skips leading whitespace for formatted extraction; >> into an integer parses digits and leaves the next delimiter in the stream. get reads a raw character including whitespace, and std::getline reads through its delimiter and discards it. put emits a character; write emits an explicit number of bytes. The member getline can fill a fixed buffer but needs enough space and careful error handling.\n\nios flags and manipulators control representation. With fixed and setprecision(2), output includes two digits after the decimal; without fixed, precision controls significant digits. setw normally applies only to the next field. On invalid extraction check the stream state, and clear before discarding an invalid line for retry. Use std::ws after formatted input only when intentionally discarding any leading whitespace, including blank lines.",
+          "keyConcepts": [
+            "Formatted extraction converts text into a typed value.",
+            "getline can keep spaces inside a name or sentence.",
+            "With fixed, setprecision(n) sets the number of decimal places."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "cpp",
+              "title": "Run the worked example",
+              "code": "#include <iomanip>\n#include <iostream>\n#include <sstream>\n#include <string>\nint main() {\n    std::istringstream input(\"5\\nBoard A\\n\");\n    int size = 0;\n    std::string name;\n    if (!(input >> size) || !std::getline(input >> std::ws, name)) return 1;\n    std::cout << name << \": \" << std::fixed << std::setprecision(2)\n              << size / 4.0 << '\\n';\n}",
+              "explanation": "Expected output:\nBoard A: 1.25\n"
+            }
+          ],
+          "commonMistakes": [
+            "Using >> into a string when a full phrase is needed.",
+            "Expecting setprecision(2) alone to mean two decimal places."
+          ],
+          "examTips": [
+            "Trace state in order, then explain why each output line appears.",
+            "With fixed, setprecision(n) sets the number of decimal places."
+          ],
+          "workedExamples": [
+            {
+              "title": "Trace before running",
+              "problem": "Predict the exact console output of the example.",
+              "solution": "The first extraction reads size=5 and leaves a newline.\nstd::ws skips the newline, then getline keeps the internal space in Board A.\n5/4.0 is printed using fixed two-place formatting.",
+              "explanation": "Output:\nBoard A: 1.25\n"
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which call can keep an internal space in Board A?",
+              "options": [
+                "input >> name",
+                "std::getline(input, name)",
+                "input.get()"
+              ],
+              "answer": 1,
+              "explanation": "getline reads the whole line, unlike a token or a single character."
+            },
+            {
+              "question": "Why use 4.0 instead of 4?",
+              "options": [
+                "To get floating-point division",
+                "To add a trailing space",
+                "To reset precision"
+              ],
+              "answer": 0,
+              "explanation": "A floating-point operand makes the division produce 1.25, not 1."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which call can keep an internal space in Board A?",
+              "back": "getline reads the whole line, unlike a token or a single character."
+            },
+            {
+              "front": "Why use 4.0 instead of 4?",
+              "back": "A floating-point operand makes the division produce 1.25, not 1."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Which call can keep an internal space in Board A?",
+              "modelAnswer": "getline reads the whole line, unlike a token or a single character."
+            }
+          ],
+          "revisionSummary": "Formatted extraction converts text into a typed value. getline can keep spaces inside a name or sentence. With fixed, setprecision(n) sets the number of decimal places."
+        },
+        {
+          "slug": "cpp-file-streams",
+          "title": "File modes, stream positions and errors",
+          "durationMin": 18,
+          "difficulty": "medium",
+          "overview": "Write and read a local sample file, distinguish EOF from I/O failure and use byte positions safely.",
+          "objectives": [
+            "Write and read a local sample file, distinguish EOF from I/O failure and use byte positions safely."
+          ],
+          "theory": "ifstream reads; ofstream writes; fstream can do both. Opening with trunc discards prior contents; app writes at the end regardless of the current position; ate starts at the end but permits seeking afterward. Use binary for byte-exact data and text for lines. Check open, write, close and read operations: storage failures can show up at close after buffered output flushes. Use while (getline(in, line)) to process only successful records; never loop on !eof() before reading.\n\nseekg/tellg move/query the get position; seekp/tellp operate on the put position. After a failed read, clear the appropriate state before repositioning. Do not assume text offsets map to the same bytes on every platform. read/write use an explicit byte count; gcount reports how many were obtained. Avoid writing a raw C++ object as a portable file format because alignment, byte order, and layout can differ.",
+          "keyConcepts": [
+            "app and ate both involve the end, but only app forces each write there.",
+            "seekg is for reading; seekp is for writing.",
+            "Check the result of the read itself, then distinguish normal EOF from a bad stream."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "cpp",
+              "title": "Run the worked example",
+              "code": "#include <fstream>\n#include <iostream>\nint main() {\n    const char* path = \"lernio-example.dat\";\n    std::ofstream out(path, std::ios::binary | std::ios::trunc);\n    if (!out.write(\"ABCD\", 4)) return 1;\n    out.close();\n    if (!out) return 1;\n    std::ifstream in(path, std::ios::binary);\n    char pair[2];\n    if (!in.seekg(1) || !in.read(pair, sizeof pair)) return 1;\n    std::cout.write(pair, sizeof pair);\n    std::cout << '\\n';\n}",
+              "explanation": "Expected output:\nBC\n"
+            }
+          ],
+          "commonMistakes": [
+            "Reusing a file containing student data for a truncation example.",
+            "Printing a raw two-byte array as if it were a null-terminated string."
+          ],
+          "examTips": [
+            "Trace state in order, then explain why each output line appears.",
+            "Check the result of the read itself, then distinguish normal EOF from a bad stream."
+          ],
+          "workedExamples": [
+            {
+              "title": "Trace before running",
+              "problem": "Predict the exact console output of the example.",
+              "solution": "The file holds A, B, C and D at byte positions 0, 1, 2, 3.\nSeeking to byte 1 and reading two bytes gets B and C.\nwrite receives a length, so no null terminator is needed.",
+              "explanation": "Output:\nBC\n"
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which operation seeks the next input position?",
+              "options": [
+                "seekp",
+                "tellg",
+                "seekg"
+              ],
+              "answer": 2,
+              "explanation": "seekg sets the get position; tellg reports it."
+            },
+            {
+              "question": "Which mode appends every write to the end?",
+              "options": [
+                "ate",
+                "app",
+                "trunc"
+              ],
+              "answer": 1,
+              "explanation": "app forces output to the end. ate only sets the starting position."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which operation seeks the next input position?",
+              "back": "seekg sets the get position; tellg reports it."
+            },
+            {
+              "front": "Which mode appends every write to the end?",
+              "back": "app forces output to the end. ate only sets the starting position."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Which operation seeks the next input position?",
+              "modelAnswer": "seekg sets the get position; tellg reports it."
+            }
+          ],
+          "revisionSummary": "app and ate both involve the end, but only app forces each write there. seekg is for reading; seekp is for writing. Check the result of the read itself, then distinguish normal EOF from a bad stream."
+        }
+      ]
     }
   ],
-  "revisionNotes": "# Object Oriented Programming with C++ — Quick Revision\n\n**Subject code:** R23CP6404  \n**Semester:** 3  \n**Credits:** 5  \n\n## Unit 1: Introduction to OOP and C++ (15%)\n### OOP Concepts and Principles\nObject-Oriented Programming (OOP) is a programming paradigm based on the concept of 'objects' that contain data (attributes) and code (methods). C++ supports OOP through classes, objects, encapsulation, inheritance, and polymorphism. OOP makes code more modular, reusable, and eas...\n\n**Formulas:**\n- `Access specifiers: public (accessible anywhere), private (class only), protected (class + derived classes)`\n- `Class definition: class ClassName { access: members; };  (note the semicolon)`\n- `Object creation: ClassName obj; or ClassName obj(params);`\n\n### Constructors and Destructors\nA constructor is a special member function that is automatically called when an object is created. It initializes the object's data members. A destructor is called automatically when an object is destroyed (goes out of scope). Constructors have the same name as the class; destruc...\n\n**Formulas:**\n- `Constructor: ClassName() { /* init */ }`\n- `Parameterized: ClassName(type param) { /* init */ }`\n- `Copy: ClassName(const ClassName& other) { /* copy */ }`\n\n## Unit 2: Inheritance and Polymorphism (25%)\n### Inheritance — Code Reuse and Hierarchy\nInheritance is a mechanism where a new class (derived/child class) acquires the properties and behaviors of an existing class (base/parent class). It enables code reuse, hierarchical classification, and extensibility. The derived class can add new members or override existing one...\n\n**Formulas:**\n- `Syntax: class Derived : access_mode Base { /* ... */ };`\n- `Public inheritance: class Student : public Person { };`\n- `Constructor call order: Base constructor → Derived constructor`\n\n### Polymorphism — Function Overloading and Virtual Functions\nPolymorphism means 'many forms' — the same function name or operator can behave differently depending on the context. In C++, polymorphism is achieved through function overloading (compile-time), operator overloading (compile-time), and virtual functions (runtime). Runtime polymo...\n\n**Formulas:**\n- `Virtual: virtual returnType funcName(params) { }`\n- `Pure virtual: virtual returnType funcName(params) = 0;`\n- `Function overloading: void print(int); void print(float); void print(string);`\n",
+  "revisionNotes": "Trace expressions; distinguish values from references; predict object lifetimes; compare virtual bases and virtual methods; and always check the result of a stream operation.",
   "interviewBank": [
     {
       "marks": 5,
@@ -1577,76 +2186,27 @@
       "modelAnswer": "resolved at compile time — function overloading and operator overloading"
     }
   ],
-  "pyqBank": [
+  "sourceReferences": [
     {
-      "marks": 10,
-      "question": "Explain OOP Concepts and Principles in detail with a diagram.",
-      "modelAnswer": "Object-Oriented Programming (OOP) is a programming paradigm based on the concept of 'objects' that contain data (attributes) and code (methods). C++ supports OOP through classes, objects, encapsulation, inheritance, and polymorphism. OOP makes code more modular, reusable, and easier to maintain."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss OOP Concepts and Principles with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use at least one code example",
-        "Mention real-world use case"
+      "localPath": "content-import/official/COMP_R23_curriculum.pdf",
+      "pages": [
+        125,
+        126,
+        127,
+        128,
+        129,
+        132
       ]
     },
     {
-      "marks": 10,
-      "question": "Explain Constructors and Destructors in detail with a diagram.",
-      "modelAnswer": "A constructor is a special member function that is automatically called when an object is created. It initializes the object's data members. A destructor is called automatically when an object is destroyed (goes out of scope). Constructors have the same name as the class; destructors have a ~ prefix."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss Constructors and Destructors with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use at least one code example",
-        "Mention real-world use case"
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        101,
+        102,
+        103,
+        104,
+        105
       ]
-    },
-    {
-      "marks": 10,
-      "question": "Explain Inheritance — Code Reuse and Hierarchy in detail with a diagram.",
-      "modelAnswer": "Inheritance is a mechanism where a new class (derived/child class) acquires the properties and behaviors of an existing class (base/parent class). It enables code reuse, hierarchical classification, and extensibility. The derived class can add new members or override existing ones."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss Inheritance — Code Reuse and Hierarchy with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use at least one code example",
-        "Mention real-world use case"
-      ]
-    },
-    {
-      "marks": 10,
-      "question": "Explain Polymorphism — Function Overloading and Virtual Functions in detail with a diagram.",
-      "modelAnswer": "Polymorphism means 'many forms' — the same function name or operator can behave differently depending on the context. In C++, polymorphism is achieved through function overloading (compile-time), operator overloading (compile-time), and virtual functions (runtime). Runtime polymorphism uses a base class pointer to call derived class methods."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss Polymorphism — Function Overloading and Virtual Functions with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use at least one code example",
-        "Mention real-world use case"
-      ]
-    },
-    {
-      "marks": 15,
-      "question": "Explain the architecture of Object Oriented Programming with C++ with a neat diagram. List its advantages and limitations.",
-      "modelAnswer": "Draw the architecture diagram, label each component, explain data/control flow, then list 3 advantages and 2 limitations."
-    },
-    {
-      "marks": 10,
-      "question": "Compare any two major concepts from Object Oriented Programming with C++ in tabular form.",
-      "modelAnswer": "Pick the two most important concepts (see lesson notes), build a 6-row comparison table covering meaning, working, advantages, limitations, complexity, and use case."
     }
   ]
 }

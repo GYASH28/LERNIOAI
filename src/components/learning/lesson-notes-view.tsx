@@ -11,6 +11,7 @@ import type { Lesson, SubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
 import { MaterialsLessonRenderer } from '@/components/learning/materials-lesson-renderer'
 import { PresentationDeck } from '@/components/learning/presentation-deck'
 import { MarkdownRenderer } from '@/components/learning/markdown-renderer'
+import { useLessonCompletion } from './lesson-completion'
 import { LessonRecall } from './lesson-recall'
 import { studyLink } from '@/app/materials/study-links'
 import { LessonVideos } from '@/components/learning/lesson-videos'
@@ -57,6 +58,9 @@ export function LessonNotesView({
   const [focusMode, setFocusMode] = useState(false)
   const [largeText, setLargeText] = useState(false)
   const [showMobileOutline, setShowMobileOutline] = useState(false)
+  const [completionError, setCompletionError] = useState('')
+  const completion = useLessonCompletion(studentId)
+  const finished = completion.isComplete(subject.subjectCode, lesson.slug)
   const lessons = useMemo(
     () => subject.units.flatMap((unit) => unit.lessons.map((entry) => ({ ...entry, unitNumber: unit.number }))),
     [subject],
@@ -64,7 +68,8 @@ export function LessonNotesView({
   const currentIndex = lessons.findIndex((entry) => entry.slug === lesson.slug)
   const currentNumber = Math.max(0, currentIndex) + 1
   const lessonCount = lessons.length
-  const percentage = lessonCount ? Math.round((currentNumber / lessonCount) * 100) : 0
+  const completedCount = lessons.filter(item => completion.isComplete(subject.subjectCode, item.slug)).length
+  const percentage = lessonCount ? Math.round((completedCount / lessonCount) * 100) : 0
 
   // Persist reader preferences; defer localStorage reads until after hydration.
   useEffect(() => {
@@ -115,7 +120,7 @@ export function LessonNotesView({
                   )}
                 >
                   <span className={cn('mt-0.5 h-2 w-2 shrink-0 rounded-full', active ? 'bg-primary' : 'bg-border')} />
-                  <span>{item.title}</span>
+                  <span>{item.title}{completion.isComplete(subject.subjectCode, item.slug) && <span className="sr-only"> (complete)</span>}</span>
                 </Link>
               )
             })}
@@ -158,11 +163,18 @@ export function LessonNotesView({
             </div>
           </div>
           <div className="mt-4 flex items-center justify-between gap-4 text-xs text-muted-foreground">
-            <span>Position in course</span>
-            <span>{percentage}% · {lessonCount - currentNumber} lessons after this</span>
+            <span>Completed on this browser</span>
+            <span>{completedCount} of {lessonCount} · {percentage}%</span>
           </div>
           <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
             <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${percentage}%` }} />
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <button type="button" aria-pressed={finished} onClick={() => setCompletionError(completion.toggle(subject.subjectCode, lesson.slug) ? '' : 'This browser did not save your progress.')}
+              className="inline-flex min-h-11 items-center gap-2 rounded-md border px-3 text-sm font-semibold aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+              <CheckCircle2 className="h-4 w-4" />{finished ? 'Completed · undo' : 'Mark lesson complete'}
+            </button>
+            {completionError && <span role="status">{completionError}</span>}
           </div>
         </div>
         <div className="grid grid-cols-4 gap-1 border-t border-border p-1.5 sm:gap-2 sm:p-2" role="tablist" aria-label="Study format">

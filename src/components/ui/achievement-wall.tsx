@@ -57,6 +57,7 @@ import {
   AlertCircle,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import wall from './achievement-wall.module.css'
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
@@ -256,6 +257,25 @@ function AchievementTile({ achievement, earnedAt, index, reduced, size }: TilePr
 
   const isCompact = size === 'compact'
 
+  if (!isCompact) {
+    return (
+      <article className={wall.tile} data-earned={earned}>
+        <div className={wall.stamp} aria-hidden="true">
+          <svg viewBox="0 0 72 72" className={wall.frame} fill="none" focusable="false">
+            <path d="M36 3l8 5 9 1 4 8 8 4-1 9 5 6-5 7 1 8-8 4-4 8-9 1-8 5-8-5-9-1-4-8-8-4 1-8-5-7 5-6-1-9 8-4 4-8 9-1z" stroke="currentColor" strokeWidth="1.5" />
+            <circle cx="36" cy="36" r="24" stroke="currentColor" strokeDasharray="1 3" />
+          </svg>
+          {earned ? <Icon className={wall.symbol} /> : <Lock className={wall.symbol} />}
+        </div>
+        <h3 className="mt-2 text-sm font-semibold break-words">{achievement.name}</h3>
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground break-words">{achievement.description}</p>
+        <p className={wall.state}>
+          {earned ? (earnedAt ? `Earned ${formatDate(earnedAt)}` : 'Earned') : 'Locked'} · {achievement.xpReward} XP
+        </p>
+      </article>
+    )
+  }
+
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -315,22 +335,6 @@ function AchievementTile({ achievement, earnedAt, index, reduced, size }: TilePr
             )}
           </div>
 
-          {/* Full variant: name + description + footer below the icon */}
-          {!isCompact && (
-            <div className="mt-2.5 text-center">
-              <p className="text-xs font-semibold leading-tight line-clamp-1">
-                {achievement.name}
-              </p>
-              <p className="mt-0.5 text-[10px] text-muted-foreground leading-snug line-clamp-2 min-h-[2.4em]">
-                {achievement.description}
-              </p>
-              <p className="mt-1.5 text-[9px] text-muted-foreground/80">
-                {earned && earnedAt
-                  ? `Earned ${formatDate(earnedAt)}`
-                  : `Locked · ${achievement.xpReward} XP reward`}
-              </p>
-            </div>
-          )}
         </motion.div>
       </TooltipTrigger>
       <TooltipContent side="top" className="max-w-[220px] text-left">
@@ -500,7 +504,7 @@ export function AchievementWall({ variant = 'compact', className }: AchievementW
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3">
               {Array.from({ length: 8 }).map((_, i) => (
                 <SkeletonTile key={i} size="full" />
               ))}
@@ -671,7 +675,7 @@ export function AchievementWall({ variant = 'compact', className }: AchievementW
               {pct}% complete
             </Badge>
           </div>
-          <Progress value={pct} className="h-1.5" />
+          <Progress value={pct} aria-label="Achievements unlocked" className="h-1.5" />
         </div>
 
         {/* Category filter pills */}
@@ -685,7 +689,7 @@ export function AchievementWall({ variant = 'compact', className }: AchievementW
                 onClick={() => setActiveFilter(f.key)}
                 aria-pressed={isActive}
                 className={cn(
-                  'mode-chip h-7 px-3 text-xs rounded-full border font-medium transition-colors',
+                  'mode-chip min-h-11 px-3 text-xs rounded-full border font-medium transition-colors',
                   isActive
                     ? 'bg-primary text-primary-foreground border-primary'
                     : 'bg-transparent text-muted-foreground border-border hover:bg-accent hover:text-accent-foreground',
@@ -722,7 +726,7 @@ export function AchievementWall({ variant = 'compact', className }: AchievementW
             No achievements in this category yet.
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3">
             {fullList.map((a, i) => (
               <AchievementTile
                 key={a.id}

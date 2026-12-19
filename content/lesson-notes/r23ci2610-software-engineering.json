@@ -5,55 +5,450 @@
   "credits": 2,
   "units": [
     {
-      "number": 2,
-      "title": "Requirement Engineering",
-      "weightage": 0,
+      "number": 1,
+      "title": "Introduction to Software Engineering",
+      "weightage": null,
+      "theoryMarks": 10,
       "lessons": [
         {
-          "slug": "use-cases-and-acceptance-tests",
-          "title": "Requirements, use cases and acceptance tests",
+          "slug": "se-ci-process",
+          "title": "Choose a development process",
           "durationMin": 15,
           "difficulty": "medium",
-          "overview": "A functional requirement specifies behavior. A quality requirement constrains how the system performs.",
-          "keyConcepts": [
-            "A functional requirement specifies behavior. A quality requirement constrains how the system performs.",
-            "A use case describes how an actor achieves a goal under stated conditions.",
-            "An acceptance test gives inputs, steps and observable expected outputs."
+          "overview": "Name the smallest usable outcome: mark a practical done.",
+          "objectives": [
+            "Explain Waterfall in a worked software example.",
+            "Apply Agile and XP to a student notebook."
           ],
-          "theory": "For a workshop inventory app, “record a return” is a function. “A record lookup completes within two seconds for the agreed fixture” is a measurable performance requirement. The primary actor for returning equipment could be a lab assistant. Record the normal flow and exceptions for unknown asset IDs and already-returned records.\n\nA requirement should trace to evidence. Pick the cases that show each branch: valid return, unknown ID and duplicate return. Confirm the expected stored record as well as the visible message.",
+          "theory": "A process model decides when a team discovers requirements, designs, implements and checks work. Sequential models fit a stable contract with formal sign-offs; incremental delivery puts usable slices in front of learners early.\n\nA spiral adds a deliberate risk check to each loop. An agile iteration still has planning and verification, but shows small working increments and adapts the backlog from evidence. XP practices such as test-first development and continuous integration make change safer; they don't replace acceptance criteria.\n\nFor a practical notebook, implement marking a practical as done before adding reminders or dashboards. Let a class try the first slice, record what breaks, then decide what the next slice must prove.",
+          "keyConcepts": [
+            "Waterfall",
+            "Incremental delivery",
+            "Spiral",
+            "Agile and XP"
+          ],
           "formulas": [],
           "tables": [],
           "diagrams": [],
           "codeExamples": [],
-          "workedExamples": [
-            {
-              "title": "Worked example",
-              "problem": "A user returns an item already marked Available. Write an acceptance case for the exception.",
-              "solution": "Given an Available item, submit a return for its ID. Expect a message that it has already been returned and verify the state and record count remain unchanged."
-            }
-          ],
           "commonMistakes": [
-            "Treating a proposed screen or database table as the whole requirement."
+            "Naming a method without showing how it changes the result or decision."
           ],
           "examTips": [
-            "Name the actor, goal, precondition, normal flow and one exception."
+            "State the required inputs, assumptions and your expected result."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked walkthrough",
+              "problem": "Name the smallest usable outcome: mark a practical done.",
+              "solution": "Identify uncertain behaviour: should completion persist after reopening? Deliver one testable slice with the required persistence. Gather feedback, then reorder the next work rather than freezing guesses."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "Which statement is directly testable?",
+              "question": "Which approach best tests uncertain usage with working slices?",
               "options": [
-                "The app is modern",
-                "The app leaves an Available item unchanged when a duplicate return is submitted",
-                "The app is professional"
+                "Skipping all testing",
+                "Incremental delivery",
+                "A single final handoff"
               ],
               "answer": 1,
-              "explanation": "The explicit initial state, action and expected outcome support a repeatable test."
+              "explanation": "A small release gives observable feedback while changes are still cheap."
+            },
+            {
+              "question": "What distinguishes each spiral loop?",
+              "options": [
+                "A ban on prototypes",
+                "A guarantee of no changes",
+                "An explicit risk analysis"
+              ],
+              "answer": 2,
+              "explanation": "The next experiment or prototype is chosen using the risks identified."
             }
           ],
           "flashcards": [
             {
-              "front": "Which statement is directly testable?",
-              "back": "The app leaves an Available item unchanged when a duplicate return is submitted\n\nThe explicit initial state, action and expected outcome support a repeatable test."
+              "front": "Which approach best tests uncertain usage with working slices?",
+              "back": "Incremental delivery — A small release gives observable feedback while changes are still cheap."
+            },
+            {
+              "front": "What distinguishes each spiral loop?",
+              "back": "An explicit risk analysis — The next experiment or prototype is chosen using the risks identified."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Requirement Engineering",
+      "weightage": null,
+      "theoryMarks": 10,
+      "lessons": [
+        {
+          "slug": "use-cases-and-acceptance-tests",
+          "title": "Write measurable requirements and an SRS",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "Replace ‘keep my work’ with a named actor and action.",
+          "objectives": [
+            "Explain Elicitation in a worked software example.",
+            "Apply Traceability to a student notebook."
+          ],
+          "theory": "Interview students and teachers separately, observe their existing workflow, then resolve conflicts before making the requirements baseline. A functional requirement describes behaviour; a quality requirement states a measurable condition such as responsiveness or accessibility.\n\nAn SRS should make scope, actors, interfaces, constraints and acceptance criteria findable. Give each requirement a stable ID and record its origin and verification method. A statement like ‘easy to use’ is not verifiable until you specify task, users and success criteria.\n\nR-03: a signed-in student can save one completed practical and see the same state after refresh. Include failure behaviour: an unavailable service must not display a confirmed save. T-03 checks both the successful path and error path.",
+          "keyConcepts": [
+            "Elicitation",
+            "Functional requirement",
+            "Quality requirement",
+            "Traceability"
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "commonMistakes": [
+            "Naming a method without showing how it changes the result or decision."
+          ],
+          "examTips": [
+            "State the required inputs, assumptions and your expected result."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked walkthrough",
+              "problem": "Replace ‘keep my work’ with a named actor and action.",
+              "solution": "State what a student must observe after refreshing. Name a failure outcome that can be tested. Map requirement R-03 to acceptance checks T-03a and T-03b."
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which requirement can a tester verify directly?",
+              "options": [
+                "Make the app awesome",
+                "Improve things everywhere",
+                "Saved completion remains visible after refresh"
+              ],
+              "answer": 2,
+              "explanation": "The action, condition and result are all observable."
+            },
+            {
+              "question": "What connects requirement R-03 to test T-03?",
+              "options": [
+                "Traceability",
+                "A graphical theme",
+                "An implementation language"
+              ],
+              "answer": 0,
+              "explanation": "A trace link helps find verification gaps and change impact."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which requirement can a tester verify directly?",
+              "back": "Saved completion remains visible after refresh — The action, condition and result are all observable."
+            },
+            {
+              "front": "What connects requirement R-03 to test T-03?",
+              "back": "Traceability — A trace link helps find verification gaps and change impact."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Design Engineering",
+      "weightage": null,
+      "theoryMarks": 15,
+      "lessons": [
+        {
+          "slug": "se-ci-design",
+          "title": "Turn requirements into models and modules",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "Draw Student and ‘Record completion’ as actor and use case.",
+          "objectives": [
+            "Explain Architecture in a worked software example.",
+            "Apply Use case to a student notebook."
+          ],
+          "theory": "Architecture partitions the system into units with defined responsibilities and interfaces. Keep related operations together (high cohesion) and limit cross-module dependencies (low coupling). The view should ask a notebook service for completion rather than manipulate storage details.\n\nA use-case diagram answers who requests which goals. A DFD answers how data travels among actors, processes and stores. In a level-0 context diagram the whole app can be one process; a child decomposition must preserve the external flows from its parent.\n\nAn ER model answers what facts are stored. A Student and a Practical have a many-to-many relationship; Completion links them, storing status and timestamp with a uniqueness rule for each student/practical pair.\n\nA class diagram shows fields, methods and relationships. A sequence diagram shows the order of messages across the view, service and store. Draw both for Record Completion and check whether each call has a class or interface that can receive it.",
+          "keyConcepts": [
+            "Architecture",
+            "Coupling and cohesion",
+            "Data flow diagram",
+            "Use case"
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "commonMistakes": [
+            "Naming a method without showing how it changes the result or decision."
+          ],
+          "examTips": [
+            "State the required inputs, assumptions and your expected result."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked walkthrough",
+              "problem": "Draw Student and ‘Record completion’ as actor and use case.",
+              "solution": "Show completion input and confirmation output in the context DFD. Decompose into validate, update and confirm processes. Model student/practical pairs with a Completion relationship table."
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which diagram represents movement of completion data?",
+              "options": [
+                "Data flow diagram",
+                "Use-case diagram",
+                "Gantt chart"
+              ],
+              "answer": 0,
+              "explanation": "A DFD shows processes, stores, actors and the flows between them."
+            },
+            {
+              "question": "What does high cohesion mean?",
+              "options": [
+                "One diagram represents everything",
+                "One module has closely related responsibilities",
+                "Every module depends on every other"
+              ],
+              "answer": 1,
+              "explanation": "Cohesion measures the affinity of responsibilities inside a module."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which diagram represents movement of completion data?",
+              "back": "Data flow diagram — A DFD shows processes, stores, actors and the flows between them."
+            },
+            {
+              "front": "What does high cohesion mean?",
+              "back": "One module has closely related responsibilities — Cohesion measures the affinity of responsibilities inside a module."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Software Project Cost Estimation",
+      "weightage": null,
+      "theoryMarks": 10,
+      "lessons": [
+        {
+          "slug": "se-ci-cost-risk",
+          "title": "Estimate effort, cost and delivery risk",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "Choose and state the estimation model and assumptions.",
+          "objectives": [
+            "Explain Size vs effort in a worked software example.",
+            "Apply Risk exposure to a student notebook."
+          ],
+          "theory": "Software size, effort, elapsed duration and cost are distinct. Basic COCOMO models effort as a × KLOC to the power b; the coefficients depend on the project category. It is an estimate to calibrate, not a promise or a way to infer real project productivity from one example.\n\nProject risks have a probability, impact, owner, planned response and trigger. Expected exposure can help order comparable financial risks, but a low-probability severe risk might still need contingency. Record estimate assumptions before comparing approaches.\n\nFor a classroom calculation with a=2.4, b=1.05 and size 5 KLOC, effort is approximately 13.0 person-months. Do not translate that into 13 calendar months or divide it mechanically by 13 people.\n\nThe 4 Ps are people, product, process and project. A project risk register connects a risk to actions; for a delayed classroom approval, mitigate by requesting feedback early, monitor the approved date and switch to the agreed fixture if the deadline is missed.",
+          "keyConcepts": [
+            "Size vs effort",
+            "Basic COCOMO",
+            "Person-month",
+            "Risk exposure"
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "commonMistakes": [
+            "Naming a method without showing how it changes the result or decision."
+          ],
+          "examTips": [
+            "State the required inputs, assumptions and your expected result."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked walkthrough",
+              "problem": "Choose and state the estimation model and assumptions.",
+              "solution": "Convert 5,000 lines to 5 KLOC. Compute 2.4 × 5^1.05 ≈ 13.0 person-months. Record separately what could shift size, effort or elapsed time."
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What does COCOMO effort measure in this example?",
+              "options": [
+                "Calendar days",
+                "Person-months",
+                "KLOC"
+              ],
+              "answer": 1,
+              "explanation": "Size is the input; person-months are the estimated effort output."
+            },
+            {
+              "question": "A risk has probability 0.25 and loss ₹8,000. Its expected exposure is?",
+              "options": [
+                "₹8,250",
+                "₹32,000",
+                "₹2,000"
+              ],
+              "answer": 2,
+              "explanation": "Multiply the probability by the estimated impact."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What does COCOMO effort measure in this example?",
+              "back": "Person-months — Size is the input; person-months are the estimated effort output."
+            },
+            {
+              "front": "A risk has probability 0.25 and loss ₹8,000. Its expected exposure is?",
+              "back": "₹2,000 — Multiply the probability by the estimated impact."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Software Project Management",
+      "weightage": null,
+      "theoryMarks": 15,
+      "lessons": [
+        {
+          "slug": "se-ci-scheduling",
+          "title": "Schedule dependencies and control changes",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "Start A at 0 and finish at day 2.",
+          "objectives": [
+            "Explain Critical path in a worked software example.",
+            "Apply Configuration baseline to a student notebook."
+          ],
+          "theory": "Break a deliverable into identifiable tasks, estimate duration and list dependencies. A forward pass calculates earliest starts and finishes. A backward pass from project finish computes latest dates; slack is latest start minus earliest start. A zero-slack path controls the earliest finish with the given constraints.\n\nA Gantt chart communicates timing, while a dependency network makes ordering constraints visible. With uncertain durations, PERT can use optimistic, likely and pessimistic inputs; document assumptions rather than presenting the expected value as a guarantee.\n\nIf A takes 2 days, B and C depend on A and take 4 and 3 days, and D depends on both and takes 2, the earliest finish is 8 days. A→B→D is critical; C has one day of slack. Baseline changes should record requester, impact, decision and verified version.\n\nFor PERT estimates 2, 4 and 9 days, expected duration is (2 + 4×4 + 9)/6 = 4.5 days. In earned value analysis, earned value uses the budgeted value of finished work; it differs from actual cost. If EV=40 and AC=50 in the same units, cost variance is −10.",
+          "keyConcepts": [
+            "Critical path",
+            "Slack",
+            "Gantt",
+            "Configuration baseline"
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "commonMistakes": [
+            "Naming a method without showing how it changes the result or decision."
+          ],
+          "examTips": [
+            "State the required inputs, assumptions and your expected result."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked walkthrough",
+              "problem": "Start A at 0 and finish at day 2.",
+              "solution": "Run B and C after A; they finish at 6 and 5. Start D only after both finish, at day 6. Finish at day 8; the shorter C branch has one day of slack."
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "When should D start in the example?",
+              "options": [
+                "Day 5",
+                "Day 2",
+                "Day 6"
+              ],
+              "answer": 2,
+              "explanation": "D waits for both predecessors, so use their maximum finish."
+            },
+            {
+              "question": "How much slack does C have?",
+              "options": [
+                "One day",
+                "Two days",
+                "Zero days"
+              ],
+              "answer": 0,
+              "explanation": "C may finish at day 6 rather than day 5 without changing the project finish."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "When should D start in the example?",
+              "back": "Day 6 — D waits for both predecessors, so use their maximum finish."
+            },
+            {
+              "front": "How much slack does C have?",
+              "back": "One day — C may finish at day 6 rather than day 5 without changing the project finish."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Software Quality Assurance",
+      "weightage": null,
+      "theoryMarks": 10,
+      "lessons": [
+        {
+          "slug": "se-ci-quality",
+          "title": "Build a quality assurance plan",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "Select the release risk: students lose recorded work.",
+          "objectives": [
+            "Explain SQA in a worked software example.",
+            "Apply Corrective action to a student notebook."
+          ],
+          "theory": "Testing is one product check; software quality assurance also examines how teams specify, review, build and release. A quality plan names standards, review points, responsibilities, evidence and follow-up processes.\n\nDefine meaningful metrics with units and denominator. An example defect density is 8 confirmed defects divided by 4 KLOC = 2 defects/KLOC. Compare numbers only across compatible scope and collection windows; fewer reported defects can also mean weaker sampling.\n\nA formal review should leave actionable records. A release gate for the notebook could require traceability of key flows, no unresolved critical defects, and repeatable save-and-refresh evidence; a criteria exception needs a named owner and decision.\n\nQuality management sets direction and responsibilities; SQA supplies evidence that work follows the plan and identifies improvements. Six Sigma targets variation through measured process improvements. CMMI describes organizational practice maturity; neither label alone proves a release is free of defects.",
+          "keyConcepts": [
+            "SQA",
+            "Review",
+            "Quality metrics",
+            "Corrective action"
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "commonMistakes": [
+            "Naming a method without showing how it changes the result or decision."
+          ],
+          "examTips": [
+            "State the required inputs, assumptions and your expected result."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked walkthrough",
+              "problem": "Select the release risk: students lose recorded work.",
+              "solution": "Set pre-release review and runtime test evidence. Assign a reviewer separate from the author where possible. Record the decision, unresolved risk and retest after a fix."
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which action is part of SQA but not itself runtime testing?",
+              "options": [
+                "Reviewing traceability and sign-off",
+                "Executing an input boundary case",
+                "Timing a page load"
+              ],
+              "answer": 0,
+              "explanation": "Process evidence is part of assurance even before the program runs."
+            },
+            {
+              "question": "Eight confirmed defects across 4 KLOC gives which rate?",
+              "options": [
+                "32 defects/KLOC",
+                "2 defects/KLOC",
+                "0.5 defects/KLOC"
+              ],
+              "answer": 1,
+              "explanation": "Divide matched-scope defects by thousands of source lines."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which action is part of SQA but not itself runtime testing?",
+              "back": "Reviewing traceability and sign-off — Process evidence is part of assurance even before the program runs."
+            },
+            {
+              "front": "Eight confirmed defects across 4 KLOC gives which rate?",
+              "back": "2 defects/KLOC — Divide matched-scope defects by thousands of source lines."
             }
           ]
         }
@@ -65,7 +460,12 @@
       "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
       "pages": [
         208,
-        209
+        209,
+        210,
+        211,
+        212,
+        213,
+        214
       ]
     }
   ]

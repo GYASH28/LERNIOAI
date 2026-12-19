@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAppStore } from '@/store/app-store'
+import { completedScoreTrend } from '@/lib/quiz/score-trend'
 import { RecentResults } from '@/components/learning/study-results'
 import { Mascot } from '@/components/mascots/mascot'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -81,9 +82,7 @@ export function AnalyticsView() {
     name: state, value: mastery.filter((m: any) => m.state === state).length, color: STATE_COLORS[state],
   })).filter((d) => d.value > 0)
 
-  const scoreTrend = quizAttempts.slice(0, 10).reverse().map((q: any, i: number) => ({
-    name: `Q${i + 1}`, score: q.maxScore > 0 ? Math.round((q.score / q.maxScore) * 100) : 0,
-  }))
+  const scoreTrend = completedScoreTrend(quizAttempts)
 
   const subjectProgress = subjects.map((s) => {
     const sl = s.units.flatMap((u) => u.lessons)
@@ -184,7 +183,7 @@ export function AnalyticsView() {
           </div>
         </ChartCard>}
 
-        {scoreTrend.length > 0 && <ChartCard title="Quiz Score Trend" icon={<Award className="h-4 w-4 text-primary" />}>
+        {scoreTrend.length > 0 && <ChartCard title="Completed quiz scores (synced)" icon={<Award className="h-4 w-4 text-primary" />}>
           <div className="h-56">
             {scoreTrend.length > 0 ? (
               <ResponsiveContainer width="100%" height="100%">

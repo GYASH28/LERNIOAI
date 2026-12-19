@@ -6,7 +6,7 @@ import { Footer } from "@/components/layout/footer"
 import { getCurrentUser } from '@/lib/auth'
 import { db } from '@/lib/db'
 import { getManifestSubjectsForSemester, resolvePracticeCode } from '@/lib/curriculum/manifest-data'
-import { getSubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
+import { questionCoverage, questionPool } from '@/lib/quiz/pool'
 import { PracticeClient } from './practice-client'
 
 export const dynamic = 'force-dynamic'
@@ -48,9 +48,7 @@ export default async function PracticePage({ searchParams }: {
   semesterNumber = requestedTerm?.semesterNumber ?? semesterNumber
   const subjects = getManifestSubjectsForSemester(programmeCode, semesterNumber)
   const subjectsWithQuizCount = subjects.map(s => {
-    const notes = getSubjectNotes(s.code)
-    const quizCount = new Set(notes?.units.flatMap(u=>u.lessons.flatMap(l=>l.practiceQuestions?.map(q=>q.question.trim()) ?? []))).size
-    return { code: s.code, name: s.name, quizCount, coverageFocus: s.coverageFocus }
+    return { code: s.code, name: s.name, ...questionCoverage(s.code), coverageFocus: s.coverageFocus }
   })
 
   return (
@@ -63,7 +61,7 @@ export default async function PracticePage({ searchParams }: {
         <h1 className="text-2xl font-bold">Practice</h1>
         <p className="mt-1 text-sm text-muted-foreground">Quick practice quizzes with instant feedback. Choose a subject to start.</p>
         <div className="mt-6">
-          <PracticeClient requested={code} student={user.id} subjects={subjectsWithQuizCount} />
+          <PracticeClient requested={code} student={user.id} subjects={subjectsWithQuizCount} programme={programmeCode} semester={semesterNumber} mixedCount={questionPool(subjects.map(s => s.code)).length} />
         </div>
       </div>
     </main>

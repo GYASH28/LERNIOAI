@@ -2,6 +2,7 @@
 
 import { SemesterField, useProfileSave } from '@/components/learning/semester-field'
 import { useState } from 'react'
+import scrapbook from './profile-scrapbook.module.css'
 import { signOut } from 'next-auth/react'
 import { useAppStore } from '@/store/app-store'
 import { usePrefs } from '@/components/theme-provider'
@@ -20,7 +21,7 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter,
 } from '@/components/ui/dialog'
 import {
-  User as UserIcon, Settings, Shield, Info, Zap, Flame,
+  User as UserIcon, Settings, Shield, Info, Zap,
   Moon, Sun, Monitor, Sparkles, Volume2, Eye, Battery, Download, Trash2, AlertTriangle,
   Palette, Layers, Contrast, Gauge, Sparkle, Move3D, GraduationCap, Cpu, BookOpen,
   Building2, CircuitBoard, Hammer, RadioTower, Landmark, ExternalLink,
@@ -33,6 +34,7 @@ import { CWIT_DEPARTMENTS } from '@/lib/cwit-departments'
 import { toast } from 'sonner'
 import { StreakFreezeWidget } from '@/components/ui/streak-freeze-widget'
 import { AchievementWall } from '@/components/ui/achievement-wall'
+import { LocalStudyProgress } from '@/components/learning/browser-study-progress'
 import { StudyCalendarHeatmap } from '@/components/ui/study-calendar-heatmap'
 import { ThemeStudio } from '@/components/theme/theme-studio'
 
@@ -144,73 +146,49 @@ export function ProfileView() {
 
   const level = Math.floor((user?.xp || 0) / 200) + 1
   const xpInLevel = (user?.xp || 0) % 200
-  const xpPercent = (xpInLevel / 200) * 100
+  const initials = user?.name?.trim().split(/\s+/).slice(0, 2).map(part => Array.from(part)[0]).join('').toLocaleUpperCase() || 'L'
 
   return (
     <div className="space-y-6">
-      {/* Profile Header — premium gradient hero */}
-      <Card className="overflow-hidden card-lift">
-        <div
-          className="h-28 relative"
-          style={{
-            background: 'linear-gradient(120deg, color-mix(in oklch, var(--primary) 28%, transparent), color-mix(in oklch, oklch(0.65 0.22 340) 22%, transparent), color-mix(in oklch, oklch(0.62 0.17 195) 18%, transparent))',
-          }}
-        >
-          <div className="absolute inset-0 bg-grid opacity-25" />
-          <div className="absolute -bottom-2 -right-2 h-32 w-32 rounded-full bg-card/30 blur-2xl" />
+      <section className={scrapbook.cover} aria-labelledby="profile-scrapbook-name">
+        <div>
+          <p className={scrapbook.eyebrow}><span className={scrapbook.mobileStamp} aria-hidden="true">{initials}</span>Personal study record</p>
+          <h2 id="profile-scrapbook-name" className={scrapbook.name}>{user?.name || 'Study scrapbook'}</h2>
+          <p className={scrapbook.metadata}>
+            {[user?.departmentName || user?.departmentCode, user?.semesterNumber && `Semester ${user.semesterNumber}`, user?.division && `Division ${user.division}`].filter(Boolean).join(' · ') || 'No class details set'}
+          </p>
+          {user?.email && <p className={scrapbook.metadata}>{user.email}</p>}
+          {user && <>
+            <dl className={scrapbook.metrics}>
+              <div><dt>Level</dt><dd>{level}</dd></div>
+              <div><dt>Total XP</dt><dd>{user.xp.toLocaleString()}</dd></div>
+              <div><dt>Streak</dt><dd>{user.streak} {user.streak === 1 ? 'day' : 'days'}</dd></div>
+            </dl>
+            <label htmlFor="scrapbook-level-progress" className={scrapbook.metadata}>
+              {xpInLevel} of 200 XP toward Level {level + 1}
+            </label>
+            <progress id="scrapbook-level-progress" className={scrapbook.progress} max={200} value={xpInLevel} />
+          </>}
         </div>
-        <CardContent className="p-5 -mt-14 relative">
-          <div className="flex items-end gap-4">
-            <div className="relative shrink-0">
-              {/* Gradient ring around avatar */}
-              <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-primary via-fuchsia-500 to-violet-500 blur-sm opacity-60" />
-              <div className="relative h-20 w-20 rounded-2xl bg-gradient-to-br from-primary to-violet-600 flex items-center justify-center text-2xl font-bold text-primary-foreground border-4 border-background">
-                {user?.name?.charAt(0) || 'S'}
-              </div>
-              <div className="absolute -bottom-1.5 -right-1.5 h-7 w-7 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 border-2 border-background flex items-center justify-center text-meta font-bold text-white shadow-soft">
-                {level}
-              </div>
-            </div>
-            <div className="flex-1 mb-1">
-              <h2 className="text-lg font-bold">{user?.name}</h2>
-              <p className="text-sm text-muted-foreground">{user?.email}</p>
-              <div className="flex items-center gap-2 mt-1 flex-wrap">
-                <Badge className="bg-primary/10 text-primary border-primary/20 gap-1">
-                  <Sparkles className="h-3 w-3" /> Level {level}
-                </Badge>
-                <Badge variant="outline" className="gap-1 bg-amber-500/5">
-                  <Flame className="h-3 w-3 text-amber-500 flame-flicker" /> {user?.streak} days
-                </Badge>
-                <Badge variant="outline" className="gap-1 bg-primary/5">
-                  <Zap className="h-3 w-3 text-primary" /> {user?.xp} XP
-                </Badge>
-              </div>
-            </div>
-          </div>
-          {/* XP Progress — animated shimmer */}
-          <div className="mt-4">
-            <div className="flex justify-between text-xs text-muted-foreground mb-1.5">
-              <span className="flex items-center gap-1.5">
-                <span className="step-dot" data-state="active">{level}</span>
-                Level {level}
-              </span>
-              <span className="tabular-nums">{xpInLevel} / 200 XP → Level {level + 1}</span>
-            </div>
-            <div className="relative h-2.5 rounded-full bg-muted overflow-hidden">
-              <div
-                className="absolute inset-y-0 left-0 rounded-full progress-shimmer"
-                style={{ width: `${xpPercent}%`, transitionDuration: pref.lowPower ? '0ms' : '600ms' }}
-              />
-            </div>
-            <p className="text-meta text-muted-foreground mt-1 text-center">
-              {200 - xpInLevel} XP until your next level
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+        <svg className={scrapbook.art} viewBox="0 0 260 186" aria-hidden="true" focusable="false">
+          <path d="M25 157C48 38 183 6 244 106M30 161C109 199 236 85 246 32" fill="none" stroke="currentColor" strokeDasharray="2 7" opacity=".5" />
+          <g transform="rotate(8 161 96)">
+            <rect x="112" y="45" width="99" height="116" rx="7" fill="var(--muted)" stroke="var(--border)" />
+            <path d="M174 133h20m-20 7h20m-20 7h12" stroke="currentColor" opacity=".65" />
+          </g>
+          <g transform="rotate(-10 115 92)">
+            <rect x="64" y="30" width="102" height="124" rx="7" fill="var(--card)" stroke="currentColor" />
+            <rect x="73" y="40" width="84" height="84" rx="42" fill="var(--muted)" stroke="currentColor" strokeDasharray="1 4" />
+            <text x="115" y="94" textAnchor="middle" fill="var(--foreground)" fontSize="34" fontFamily="Georgia, serif" fontWeight="700">{initials}</text>
+            <path d="M88 135h54m-43 7h32" stroke="currentColor" opacity=".65" />
+          </g>
+          <path d="M202 25v22m-11-11h22M44 112v14m-7-7h14" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+      </section>
 
-      <Tabs defaultValue="profile">
-        <TabsList className="grid h-auto w-full grid-cols-2 sm:grid-cols-3 xl:grid-cols-6">
+      <Tabs defaultValue="scrapbook">
+        <TabsList className="grid h-auto w-full grid-cols-2 sm:grid-cols-3 xl:grid-cols-7">
+          <TabsTrigger value="scrapbook" className="gap-1.5"><BookOpen className="h-3.5 w-3.5" /> Scrapbook</TabsTrigger>
           <TabsTrigger value="profile" className="gap-1.5"><UserIcon className="h-3.5 w-3.5" /> Profile</TabsTrigger>
           <TabsTrigger value="theme" className="gap-1.5"><Palette className="h-3.5 w-3.5" /> Theme</TabsTrigger>
           <TabsTrigger value="prefs" className="gap-1.5"><Settings className="h-3.5 w-3.5" /> Prefs</TabsTrigger>
@@ -233,8 +211,8 @@ export function ProfileView() {
               <p className="text-sm text-muted-foreground">Your dashboard and practice subjects follow the saved semester.</p>
               <div className="text-sm">Cusrow Wadia Institute of Technology · {user?.departmentName || user?.departmentCode || 'CWIT'}</div>
               <div>
-                <Label className="text-xs">Preferred Language</Label>
-                <RadioGroup value={preferredLang} onValueChange={setPreferredLang} className="flex flex-wrap gap-4 mt-1">
+                <p id="profile-language-label" className="text-xs font-medium">Preferred Language</p>
+                <RadioGroup aria-labelledby="profile-language-label" value={preferredLang} onValueChange={setPreferredLang} className="flex flex-wrap gap-4 mt-1">
                   <label className="flex items-center gap-1.5 text-sm"><RadioGroupItem value="en" /> English</label>
                   <label className="flex items-center gap-1.5 text-sm"><RadioGroupItem value="hi" /> Hindi</label>
                   <label className="flex items-center gap-1.5 text-sm"><RadioGroupItem value="mr" /> Marathi</label>
@@ -242,8 +220,8 @@ export function ProfileView() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label className="text-xs">Exam Date</Label>
-                  <Input type="date" value={examDate} onChange={(e) => setExamDate(e.target.value)} className="mt-1" />
+                  <Label htmlFor="profile-exam-date" className="text-xs">Exam Date</Label>
+                  <Input id="profile-exam-date" type="date" value={examDate} onChange={(e) => setExamDate(e.target.value)} className="mt-1" />
                 </div>
                 <div>
                   <Label className="text-xs">Daily Study Time: {dailyMins} min</Label>
@@ -256,14 +234,13 @@ export function ProfileView() {
             </CardContent>
           </Card>
 
-          {/* Streak Freeze — full-variant widget */}
-          <StreakFreezeWidget variant="full" />
+        </TabsContent>
 
-          {/* Achievement Wall — full-variant widget */}
-          <AchievementWall variant="full" />
-
-          {/* Study Calendar Heatmap — year-at-a-glance */}
+        <TabsContent value="scrapbook" className="space-y-4">
+          <LocalStudyProgress student={user?.id} />
           <StudyCalendarHeatmap />
+          <AchievementWall variant="full" />
+          <StreakFreezeWidget variant="full" />
         </TabsContent>
 
         {/* THEME */}
@@ -698,8 +675,9 @@ export function ProfileView() {
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2 py-2">
-            <Label className="text-xs">Type DELETE to confirm</Label>
+            <Label htmlFor="profile-delete-confirm" className="text-xs">Type DELETE to confirm</Label>
             <Input
+              id="profile-delete-confirm"
               value={deleteConfirmText}
               onChange={(e) => setDeleteConfirmText(e.target.value)}
               placeholder="DELETE"

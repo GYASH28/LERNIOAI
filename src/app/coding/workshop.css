@@ -51,3 +51,28 @@
 @media(prefers-reduced-motion:no-preference) {
   html[data-motion=full][data-low-power=false] :is(.code-goal,.code-console pre,.code-stdin,.example-list) { animation:embark .32s var(--coast) }
 }
+
+/* One real text input layers over a decorative, scroll-synced syntax view. */
+.code-editor { display:grid; grid-template-columns:3.15rem minmax(0,1fr); background:#041c29; border-block:1px solid #285568 }
+.code-editor-body {position:relative; min-width:0}
+.code-gutter,.code-highlight,.code-bench .code-source {font:450 max(.92rem,16px)/1.7 var(--font-geist-mono),monospace; tab-size:4; letter-spacing:0; font-variant-ligatures:none; margin:0}
+.code-gutter {overflow:hidden; max-height:clamp(230px,35vh,410px); padding:16px .6rem; color:#9bc5cc; background:#092e40; text-align:right; user-select:none}
+.code-bench:fullscreen .code-gutter {max-height:50vh}
+.code-highlight,.code-bench .code-source {padding:16px clamp(10px,2vw,22px); border:0; white-space:pre; overflow:auto; scrollbar-width:thin}
+.code-highlight {position:absolute; inset:0; color:#f6fffa; pointer-events:none; scrollbar-width:none}
+.code-bench .code-source {position:relative; z-index:1; color:transparent; caret-color:#fff4d8; background:transparent; resize:none; box-shadow:none}
+.code-bench .code-source::selection {background:#97e0cc50; color:transparent}
+.code-highlight [data-token=comment] {color:#92b8bc}
+.code-highlight [data-token=keyword] {color:#9fe8d5}
+.code-highlight [data-token=number] {color:#ffd17a}
+.code-highlight [data-token=string] {color:#fcc3a4}
+.code-highlight [data-token=directive] {color:#c9bbf9}
+.code-editor-meta {display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; padding:9px 15px; font:500 .72rem var(--font-geist-mono),monospace; color:#b7d9de}
+.code-editor-meta kbd {margin-inline-start:auto; font:inherit}
+.editor-kicker,.editor-topic {font-family:var(--font-geist-mono),monospace; text-transform:uppercase; letter-spacing:.07em}
+.editor-expected {margin-block:9px; color:#fff1cf; font-size:.85rem}
+.editor-expected summary {cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+.editor-expected pre {max-height:160px; overflow:auto; margin-top:8px; color:#fff9ea}
+.code-check {margin:0 0 10px;color:#c0dce1;font-size:.875rem}
+@media(max-width:480px) {.code-editor {grid-template-columns:2.35rem minmax(0,1fr)} .code-editor-meta {gap:4px 8px}}
+@media(forced-colors:active) {.code-highlight {visibility:hidden}.code-bench .code-source{color:CanvasText;background:Canvas;caret-color:CanvasText}.code-bench .code-source::selection{color:HighlightText;background:Highlight}}

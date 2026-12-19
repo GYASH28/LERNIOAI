@@ -1,5 +1,6 @@
 'use client'
 
+import { SamplingModule } from './sampling-module'
 import { useMemo, useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
@@ -737,15 +738,17 @@ function posAlong(path: Node[], t: number): { x: number; y: number } {
 // Main DC Lab component
 // ===========================================================================
 const MODULES = [
+  { key: 'sampling', label: 'Sampling & PCM', icon: Activity, desc: 'Sampling, encoding and aliasing' },
   { key: 'signal', label: 'Signal Types', icon: Waves, desc: 'Analog & digital waves' },
   { key: 'osi', label: 'OSI Model', icon: Layers, desc: '7-layer stack + game' },
   { key: 'modulation', label: 'Modulation', icon: Radio, desc: 'AM, FM, PM' },
   { key: 'switching', label: 'Switching', icon: Network, desc: 'Packet vs Circuit' },
 ] as const
 
-export function DataCommunicationLab() {
-  const [active, setActive] = useState<string>('signal')
+export function DataCommunicationLab({ initialExperiment }: { initialExperiment?: string } = {}) {
+  const [active, setActive] = useState<string>(initialExperiment === 'sampling' ? 'sampling' : 'signal')
   const mascotMsg: Record<string, string> = {
+    sampling: 'What do the samples tell us about the original? Lower the sampling rate, then test your prediction.',
     signal: "I'm Nova! Adjust the sliders and watch the waveform change in real time. Try toggling analog ↔ digital!",
     osi: 'The OSI model has 7 layers — each with a job. Click a layer to learn it, then play the matching game.',
     modulation: 'Modulation lets us ride a message signal on a carrier wave. Compare AM, FM and PM here.',
@@ -760,7 +763,7 @@ export function DataCommunicationLab() {
             <Activity className="h-4 w-4 text-emerald-500" />
             Data Communication Visual Lab
           </CardTitle>
-          <CardDescription>Four interactive modules covering signals, OSI, modulation, and switching.</CardDescription>
+          <CardDescription>Compare signals, sampling and PCM, OSI, modulation, and switching.</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
@@ -770,6 +773,7 @@ export function DataCommunicationLab() {
                 <button
                   key={m.key}
                   onClick={() => setActive(m.key)}
+                  aria-pressed={active === m.key}
                   className={cn(
                     'flex flex-col items-start gap-1.5 rounded-lg border p-3 text-left transition-all',
                     active === m.key
@@ -797,6 +801,7 @@ export function DataCommunicationLab() {
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.2 }}
         >
+          {active === 'sampling' && <SamplingModule />}
           {active === 'signal' && <SignalTypesModule />}
           {active === 'osi' && <OSIModelModule />}
           {active === 'modulation' && <ModulationModule />}

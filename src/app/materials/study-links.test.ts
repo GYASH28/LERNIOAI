@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { libraryFilters, studyLink } from './study-links'
+import { libraryFilters, relocatedNote, studyLink } from './study-links'
 
 it('preserves a filtered subject search across lesson modes and sign-in', () => {
   const filters = libraryFilters({ q: 'A & B + C++', kind: 'notes', semester: '3', subject: 'old', mode: 'quick' })
@@ -19,4 +19,10 @@ it('updates a prefiltered adjacent lesson without duplicating the query string',
   expect(studyLink(link, libraryFilters({ semester: '4', q: 'A&B' }), 'quick'))
     .toBe('/materials/lesson/CP/unit?mode=quick&q=A%26B&semester=4')
   expect(studyLink(link, new URLSearchParams(), 'read')).toBe('/materials/lesson/CP/unit')
+})
+
+it('routes old Basic Mathematics bookmarks to the corrected lesson without confusing course codes', () => {
+  expect(relocatedNote('R23CP1701', 'trigonometric-ratios')).toBe('trigonometry')
+  expect(relocatedNote('r23ci1701', 'spread-and-coefficient-of-variation')).toBe('dispersion-and-consistency')
+  expect(relocatedNote('R23CP1703', 'trigonometric-ratios')).toBeNull()
 })

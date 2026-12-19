@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { PlayCircle, CheckCircle2, XCircle, RotateCw, ChevronRight, Zap, ArrowLeft, BookOpen } from 'lucide-react'
 
-interface SubjectInfo { code: string; name: string; quizCount: number; coverageFocus: string }
+interface SubjectInfo { code: string; name: string; quizCount: number; coverageFocus: string; units: {number:number; title:string; count:number}[] }
 
 const PRESETS = [
   { key: 'quick', label: 'Quick (5Q)', count: 5 },
@@ -14,10 +14,11 @@ const PRESETS = [
   { key: 'medium', label: 'Medium (20Q)', count: 20 },
   { key: 'long', label: 'Long (35Q)', count: 35 },
   { key: 'full', label: 'Full (50Q)', count: 50 },
-  { key: 'marathon', label: 'Marathon (70Q)', count: 70 },
+  { key: 'marathon', label: 'Marathon (up to 70)', count: 70 },
 ]
 
-export function PracticeClient({ student, subjects, requested }: { student: string; subjects: SubjectInfo[]; requested?: string }) {
+export function PracticeClient({ student, subjects, requested, programme, semester, mixedCount }: { student: string; subjects: SubjectInfo[]; programme: string; semester: number; mixedCount: number; requested?: string }) {
+  const [scopeUnits, setScopeUnits] = useState<Record<string, number>>({})
   const target = useSearchParams().get('subject')?.trim().toLowerCase()
   const [selected, setSelected] = useState<string | null>(null)
   const [questions, setQuestions] = useState<any[]>([])
@@ -35,8 +36,10 @@ export function PracticeClient({ student, subjects, requested }: { student: stri
   const start = async (code: string) => {
     setLoading(true); setLoadingCode(code); setError('')
     try {
-      const subject = subjects.find(s => s.code === code)
-      const res = await fetch(`/api/quiz/generate?subject=${code}&count=${presetCount}&name=${encodeURIComponent(subject?.name ?? code)}&coverage=${encodeURIComponent(subject?.coverageFocus ?? '')}`)
+      const scope = code === 'semester' ? new URLSearchParams({ programme, semester: String(semester) }) : new URLSearchParams({ subject: code })
+      if (code !== 'semester' && scopeUnits[code]) scope.set('unit', String(scopeUnits[code]))
+      scope.set('count', String(presetCount))
+      const res = await fetch('/api/quiz/generate?' + scope)
       const data = await res.json()
       const qs = data?.data?.questions ?? data?.questions ?? []
       if (!res.ok || qs.length === 0) { setError(data?.error?.message ?? data?.error ?? 'No questions available.'); setLoading(false); setLoadingCode(null); return }
@@ -73,8 +76,8 @@ export function PracticeClient({ student, subjects, requested }: { student: stri
       <h2 className="mt-3 text-xl font-bold">Practice Complete!</h2>
       <p className="text-4xl font-bold text-primary">{score}/{questions.length}</p>
       <p className="text-sm text-muted-foreground">{Math.round((score / questions.length) * 100)}% correct</p>
-      {selected && <SaveStudyResult student={student} mode="practice" code={selected}
-        name={subjects.find(s => s.code === selected)?.name ?? selected} score={score} total={questions.length} />}
+      {selected && selected !== 'semester' && <SaveStudyResult student={student} mode="practice" code={selected}
+        name={(selected === 'semester' ? 'Semester mix' : subjects.find(s => s.code === selected)?.name) ?? selected} score={score} total={questions.length} />}
       <div className="mt-4 flex flex-wrap justify-center gap-2">
         {missed.length > 0 && <button onClick={retryMissed} className="rounded-md border border-primary px-4 py-2 text-sm font-bold text-primary">Retry missed ({missed.length})</button>}
         <button onClick={reset} className="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-accent">Back to Subjects</button>
@@ -100,7 +103,7 @@ export function PracticeClient({ student, subjects, requested }: { student: stri
         </div>
         <div className="mb-3 flex items-center justify-between">
           <span className="text-xs text-muted-foreground">Question {current + 1} / {questions.length}</span>
-          <span className="text-xs text-muted-foreground">{subjects.find(s => s.code === selected)?.name}</span>
+          <span className="text-xs text-muted-foreground">{(selected === 'semester' ? 'Semester mix' : subjects.find(s => s.code === selected)?.name)}</span>
         </div>
         <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full bg-primary transition-all" style={{ width: `${((current + 1) / questions.length) * 100}%` }} /></div>
         <p className="mb-4 text-sm font-medium whitespace-pre-line">{q.question}</p>
@@ -159,6 +162,7 @@ export function PracticeClient({ student, subjects, requested }: { student: stri
       )}
       {/* Subject list */}
       <h2 className="mb-3 text-sm font-semibold uppercase text-muted-foreground">Choose a subject · Up to {presetCount} questions</h2>
+      {mixedCount > 0 && <button disabled={loading} onClick={() => start('semester')} className="mb-3 w-full rounded-md border p-3 text-left font-medium">Semester mix · {Math.min(mixedCount, presetCount)} questions</button>}
       {subjects.length === 0 ? (
         <div className="rounded-lg border border-dashed border-border bg-card p-8 text-center">
           <BookOpen className="mx-auto h-10 w-10 text-muted-foreground mb-2" />
@@ -169,17 +173,21 @@ export function PracticeClient({ student, subjects, requested }: { student: stri
         <div className="question-bank divide-y border-y">
           {subjects.slice().sort((a,b)=>Number(b.code===requested)-Number(a.code===requested)).map(s => {
             const isLoadingThis = loading && loadingCode === s.code
+            const available = scopeUnits[s.code] ? s.units.find(u => u.number === scopeUnits[s.code])?.count ?? 0 : s.quizCount
             return (
-              <button key={s.code} data-requested={requested===s.code} onClick={() => start(s.code)} disabled={loading || !s.quizCount} className="question-subject flex items-center justify-between rounded-lg border border-border bg-card p-4 text-left transition-colors hover:border-primary/40 hover:bg-accent/5 disabled:opacity-50">
+              <div key={s.code} className="grid gap-2 py-2">
+                {s.units.length > 0 && <label className="grid gap-1 text-xs sm:flex sm:items-center">Unit for {s.name} <select disabled={loading} value={scopeUnits[s.code] ?? 0} onChange={e => setScopeUnits(prev => ({ ...prev, [s.code]: Number(e.target.value) }))} className="min-w-0 max-w-full rounded-md border bg-background p-2"><option value={0}>All units</option>{s.units.map(u => <option key={u.number} value={u.number} disabled={!u.count}>Unit {u.number}: {u.title} ({u.count})</option>)}</select></label>}
+              <button data-requested={requested===s.code} onClick={() => start(s.code)} disabled={loading || !available} className="question-subject flex items-center justify-between rounded-lg border border-border bg-card p-4 text-left transition-colors hover:border-primary/40 hover:bg-accent/5 disabled:opacity-50">
                 <div className="min-w-0">
                   <p className="text-[10px] font-semibold uppercase text-muted-foreground">{s.code}</p>
                   <h3 className="mt-1 text-sm font-medium">{s.name}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">{s.quizCount > 0 ? `${Math.min(s.quizCount,presetCount)} questions this round` : "No questions available"}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{available > 0 ? `${Math.min(available,presetCount)} questions this round` : "No questions available"}</p>
                 </div>
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10">
                   {isLoadingThis ? <RotateCw className="h-4 w-4 animate-spin text-primary" /> : <PlayCircle className="h-4 w-4 text-primary" />}
                 </div>
               </button>
+              </div>
             )
           })}
         </div>

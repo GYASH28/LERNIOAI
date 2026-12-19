@@ -6,2658 +6,733 @@
   "units": [
     {
       "number": 1,
-      "title": "Data Communication Basics",
-      "weightage": 20,
+      "title": "Introduction to Communication",
+      "weightage": null,
+      "theoryMarks": 10,
       "lessons": [
         {
           "slug": "introduction-to-data-communication",
-          "title": "Introduction to Data Communication",
-          "durationMin": 25,
-          "difficulty": "easy",
-          "overview": "Introduction to Data Communication is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.",
+          "title": "Signals, rates and communication models",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Map a transfer from source to destination and keep bit rate, symbol rate, frequency and bandwidth separate.",
+          "objectives": [
+            "Map a transfer from source to destination and keep bit rate, symbol rate, frequency and bandwidth separate."
+          ],
+          "theory": "A source supplies a message. A transmitter encodes it into a signal the channel can carry. A receiver reconstructs an estimate of the symbols and gives the message to its destination. Noise and distortion can make that estimate imperfect. A continuous waveform may carry discrete symbols: analog versus digital can refer either to the message or the representation, so identify which one you mean. A time-domain plot gives amplitude versus time; a frequency-domain description separates frequency components. A sine wave with period 1 ms has frequency 1 kHz. Channel bandwidth is a usable frequency range measured in hertz, not the count of bits delivered per second. With M = 2ᵏ distinct symbols and no overhead, each symbol may represent k bits.",
           "keyConcepts": [
-            "Introduction to Data Communication: Core concept in Data Communication",
-            "Definition: The formal definition and scope of introduction to data communication",
-            "Key principles: Fundamental rules and properties",
-            "Working: How introduction to data communication operates in practice",
-            "Applications: Real-world uses in engineering and technology",
-            "Advantages: Benefits of using this approach",
-            "Limitations: Constraints and drawbacks",
-            "Exam relevance: Important for university examinations"
+            "frequency = 1 / period",
+            "Raw bit rate = symbol rate × log₂(M) for fixed-length labels",
+            "Actual useful throughput is lower if framing or retransmission consumes capacity."
           ],
-          "formulas": [
-            "Core formula: depends on specific topic within Introduction to Data Communication",
-            "Relationship: connects to Data Communication Basics",
-            "Result: output depends on input parameters"
-          ],
-          "tables": [
-            {
-              "title": "Introduction to Data Communication — Key Aspects",
-              "headers": [
-                "Aspect",
-                "Description"
-              ],
-              "rows": [
-                [
-                  "Definition",
-                  "Fundamental concept in Data Communication"
-                ],
-                [
-                  "Importance",
-                  "Essential for understanding Data Communication Basics"
-                ],
-                [
-                  "Application",
-                  "Used in real-world engineering scenarios"
-                ],
-                [
-                  "Exam Weight",
-                  "Frequently asked in diploma examinations"
-                ],
-                [
-                  "Difficulty",
-                  "Medium — requires conceptual understanding"
-                ]
-              ]
-            }
-          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
           "commonMistakes": [
-            "Not understanding the basic definition of Introduction to Data Communication",
-            "Confusing related concepts with each other",
-            "Forgetting to state assumptions before solving",
-            "Not drawing diagrams where required"
+            "Multiplying by the symbol count M instead of the bits represented per symbol."
           ],
           "examTips": [
-            "Always start with a clear definition",
-            "Draw a labelled diagram where applicable",
-            "Give at least one real-world example",
-            "End with a brief summary of key points"
+            "Name the assumption before you calculate or draw the diagram.",
+            "Actual useful throughput is lower if framing or retransmission consumes capacity."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A raw four-symbol link transmits 2400 symbols/s. If exactly eight transmitted bits out of every ten carry payload, find raw and useful rates.",
+              "solution": "Four symbols represent two bits each. Raw rate is 4800 bits/s, and payload rate is 0.8 × 4800 = 3840 bits/s."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "What is Introduction to Data Communication?",
+              "question": "How many bits do eight equally assigned symbols represent?",
               "options": [
-                "A core concept in Data Communication",
-                "A type of hardware",
-                "A programming language",
-                "A network protocol"
-              ],
-              "answer": 0,
-              "explanation": "Introduction to Data Communication is a fundamental concept in Data Communication."
-            },
-            {
-              "question": "Introduction to Data Communication is studied under which unit?",
-              "options": [
-                "Data Communication Basics",
-                "Not applicable",
-                "All units",
-                "None"
-              ],
-              "answer": 0,
-              "explanation": "Introduction to Data Communication belongs to the Data Communication Basics unit."
-            },
-            {
-              "question": "Which is MOST important when answering exam questions?",
-              "options": [
-                "Writing only the final answer",
-                "Starting with a clear definition",
-                "Using only bullet points",
-                "Writing as much as possible"
+                "2",
+                "3",
+                "8"
               ],
               "answer": 1,
-              "explanation": "Always start with a clear definition for maximum marks."
+              "explanation": "There are 2³=8 distinct three-bit groups."
             },
             {
-              "question": "Real-world application of Introduction to Data Communication?",
+              "question": "Which measurement takes units of hertz?",
               "options": [
-                "Used in engineering practice",
-                "Only theoretical",
-                "Not used anywhere",
-                "Only in research"
+                "Number of delivered bits",
+                "Bandwidth",
+                "Payload mass"
               ],
-              "answer": 0,
-              "explanation": "Introduction to Data Communication has practical applications in engineering."
-            }
-          ],
-          "objectives": [
-            "Understand Introduction to Data Communication and explain its significance",
-            "Understand Definition and explain its significance",
-            "Understand Key principles and explain its significance",
-            "Understand Working and explain its significance",
-            "Understand Applications and explain its significance",
-            "Attempt the practice quiz and viva questions on Introduction to Data Communication"
-          ],
-          "prerequisites": [
-            "Basic understanding of the subject prerequisites",
-            "Familiarity with fundamental concepts",
-            "Study of previous unit material"
-          ],
-          "theory": "## Introduction\n\nIntroduction to Data Communication is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n## Key Concepts\n\n- Introduction to Data Communication: Core concept in Data Communication\n- Definition: The formal definition and scope of introduction to data communication\n- Key principles: Fundamental rules and properties\n- Working: How introduction to data communication operates in practice\n- Applications: Real-world uses in engineering and technology\n- Advantages: Benefits of using this approach\n- Limitations: Constraints and drawbacks\n- Exam relevance: Important for university examinations\n\n## Important Formulas\n\n- `Core formula: depends on specific topic within Introduction to Data Communication`\n- `Relationship: connects to Data Communication Basics`\n- `Result: output depends on input parameters`\n\n## Comparison Tables\n\n### Introduction to Data Communication — Key Aspects\n\n| Aspect | Description |\n| --- | --- |\n| Definition | Fundamental concept in Data Communication |\n| Importance | Essential for understanding Data Communication Basics |\n| Application | Used in real-world engineering scenarios |\n| Exam Weight | Frequently asked in diploma examinations |\n| Difficulty | Medium — requires conceptual understanding |\n\n\n## Summary\n\nIntroduction to Data Communication is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.",
-          "analogies": [
-            {
-              "scenario": "Concept like building blocks",
-              "mapping": "Each concept builds on the previous one. Start with the foundation (definition), add walls (principles), and roof (applications)."
-            }
-          ],
-          "flowcharts": [
-            {
-              "type": "mermaid",
-              "title": "Introduction to Data Communication — Process Flow",
-              "content": "flowchart TD\n    A[Start] --> B[Input]\n    B --> C[Process]\n    C --> D[Output]\n    D --> E[End]"
-            }
-          ],
-          "mindMaps": [
-            {
-              "type": "mermaid",
-              "title": "Introduction to Data Communication — Concept Map",
-              "content": "mindmap\n  root((Introduction to Data Communica))\n    Definition\n      Meaning\n      Purpose\n    Key Points\n      Principle 1\n      Principle 2\n    Applications\n      Real-world use\n    Exam Tips\n      Important areas"
-            }
-          ],
-          "complexity": {
-            "time": "O(1) to O(n) depending on operation",
-            "space": "O(1) to O(n) depending on data"
-          },
-          "workedExamples": [
-            {
-              "title": "Worked example: MCQ walkthrough",
-              "problem": "What is Introduction to Data Communication?",
-              "solution": "Correct answer: A core concept in Data Communication",
-              "explanation": "Introduction to Data Communication is a fundamental concept in Data Communication."
-            },
-            {
-              "title": "Exam-style worked example",
-              "problem": "Explain Introduction to Data Communication with reference to the key concepts.",
-              "solution": "Always start with a clear definition → Draw a labelled diagram where applicable → Give at least one real-world example",
-              "explanation": "Use these tips to structure your answer."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Introduction to Data Communication.",
-              "modelAnswer": "Core concept in Data Communication"
-            },
-            {
-              "marks": 2,
-              "question": "Define Definition.",
-              "modelAnswer": "The formal definition and scope of introduction to data communication"
-            },
-            {
-              "marks": 2,
-              "question": "Define Key principles.",
-              "modelAnswer": "Fundamental rules and properties"
-            },
-            {
-              "marks": 2,
-              "question": "Define the main concept from this lesson.",
-              "modelAnswer": "The main concept is the fundamental definition covered in the overview section."
-            },
-            {
-              "marks": 2,
-              "question": "What is the practical importance of this topic?",
-              "modelAnswer": "This topic is important because it forms the foundation for advanced concepts and has direct real-world applications."
-            }
-          ],
-          "interviewQuestions": [
-            {
-              "marks": 5,
-              "question": "Explain: Core formula: depends on specific topic within Introduction to Data Communication",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain the key concepts from this lesson with examples.",
-              "modelAnswer": "Cover: definition, working principle, real-world example, advantages, and limitations. Structure your answer clearly with headings."
-            },
-            {
-              "marks": 5,
-              "question": "What are the practical applications of this topic?",
-              "modelAnswer": "List 3-4 real-world applications with brief explanations of how the concept is used in each."
-            }
-          ],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Introduction to Data Communication.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 2,
-              "question": "Define Definition.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Core formula: depends on specific topic within Introduction to Data Communication",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Relationship: connects to Data Communication Basics",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain Introduction to Data Communication in detail with a diagram.",
-              "modelAnswer": "Introduction to Data Communication is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "marks": 15,
-              "question": "Discuss Introduction to Data Communication with examples, advantages, and applications.",
-              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-              "tips": [
-                "Draw a diagram",
-                "Use examples",
-                "Mention real-world use case"
-              ]
-            }
-          ],
-          "revisionSummary": "# Revision Summary — Introduction to Data Communication\n\n**One-line definition:** Introduction to Data Communication is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, princi\n\n**Key points:**\n\n- Introduction to Data Communication: Core concept in Data Communication\n- Definition: The formal definition and scope of introduction to data communication\n- Key principles: Fundamental rules and properties\n- Working: How introduction to data communication operates in practice\n- Applications: Real-world uses in engineering and technology\n\n**Important formulas:**\n\n- `Core formula: depends on specific topic within Introduction to Data Communication`\n- `Relationship: connects to Data Communication Basics`\n- `Result: output depends on input parameters`\n\n**Common mistake to avoid:** Not understanding the basic definition of Introduction to Data Communication\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
-          "cheatSheet": [
-            "Introduction to Data Communication: Core concept in Data Communication",
-            "Definition: The formal definition and scope of introduction to data communication",
-            "Key principles: Fundamental rules and properties",
-            "Working: How introduction to data communication operates in practice",
-            "Applications: Real-world uses in engineering and technology",
-            "Formula: Core formula: depends on specific topic within Introduction to Data Communication",
-            "Formula: Relationship: connects to Data Communication Basics",
-            "Formula: Result: output depends on input parameters",
-            "Definition is crucial",
-            "Draw diagrams",
-            "Give examples",
-            "State assumptions"
-          ],
-          "mnemonics": [
-            {
-              "phrase": "DRY",
-              "expansion": "Don't Repeat Yourself",
-              "meaning": "Avoid duplication in both code and study notes."
-            }
-          ],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Always start with a clear definition"
-            },
-            {
-              "type": "exam-tip",
-              "content": "Draw a labelled diagram where applicable"
-            },
-            {
-              "type": "warning",
-              "content": "Not understanding the basic definition of Introduction to Data Communication"
-            },
-            {
-              "type": "warning",
-              "content": "Confusing related concepts with each other"
-            },
-            {
-              "type": "info",
-              "title": "Why this matters",
-              "content": "Introduction to Data Communication is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "type": "definition",
-              "content": "Introduction to Data Communication: Core concept in Data Communication"
+              "answer": 1,
+              "explanation": "Bandwidth measures a frequency range in hertz."
             }
           ],
           "flashcards": [
             {
-              "front": "What is Introduction to Data Communication?",
-              "back": "Core concept in Data Communication",
-              "hint": "Refer to key concepts."
+              "front": "How many bits do eight equally assigned symbols represent?",
+              "back": "There are 2³=8 distinct three-bit groups."
             },
             {
-              "front": "What is Definition?",
-              "back": "The formal definition and scope of introduction to data communication",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Key principles?",
-              "back": "Fundamental rules and properties",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Working?",
-              "back": "How introduction to data communication operates in practice",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Applications?",
-              "back": "Real-world uses in engineering and technology",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Advantages?",
-              "back": "Benefits of using this approach",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Limitations?",
-              "back": "Constraints and drawbacks",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Exam relevance?",
-              "back": "Important for university examinations",
-              "hint": "Refer to key concepts."
+              "front": "Which measurement takes units of hertz?",
+              "back": "Bandwidth measures a frequency range in hertz."
             }
           ],
-          "aiSummaries": [
-            {
-              "style": "short",
-              "content": "Introduction to Data Communication is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "style": "detailed",
-              "content": "Introduction to Data Communication is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\nKey concepts: Introduction to Data Communication: Core concept in Data Communication, Definition: The formal definition and scope of introduction to data communicatio, Key principles: Fundamental rules and properties."
-            }
-          ],
-          "recommendedNextLessons": [
-            "transmission-modes",
-            "guided-media"
-          ]
+          "revisionSummary": "frequency = 1 / period Raw bit rate = symbol rate × log₂(M) for fixed-length labels Actual useful throughput is lower if framing or retransmission consumes capacity."
         },
         {
           "slug": "transmission-modes",
-          "title": "Transmission Modes",
-          "durationMin": 30,
+          "title": "Timing, flow direction and network organization",
+          "durationMin": 20,
           "difficulty": "medium",
-          "overview": "Transmission Modes is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.",
+          "overview": "Choose a timing and direction model, then distinguish where responsibility lives in a network.",
+          "objectives": [
+            "Choose a timing and direction model, then distinguish where responsibility lives in a network."
+          ],
+          "theory": "Parallel transmission uses multiple paths together, while serial presents bits in order on a lane. Parallel links must manage differences in timing across lanes. Asynchronous serial communication frames individual characters using start/stop bits; synchronous systems coordinate timing over a larger block. Simplex allows one-way traffic, half duplex alternates directions and full duplex permits simultaneous traffic. These are distinct from reliability and data speed. Centralized systems place key control in one place; decentralized ones distribute control among several authorities; distributed systems have work on multiple nodes. A web browser typically requests from a server. In peer-to-peer operation a participant can both request and supply resources.",
           "keyConcepts": [
-            "Transmission Modes: Core concept in Data Communication",
-            "Definition: The formal definition and scope of transmission modes",
-            "Key principles: Fundamental rules and properties",
-            "Working: How transmission modes operates in practice",
-            "Applications: Real-world uses in engineering and technology",
-            "Advantages: Benefits of using this approach",
-            "Limitations: Constraints and drawbacks",
-            "Exam relevance: Important for university examinations"
+            "A short alternating radio conversation is half duplex.",
+            "Asynchronous does not mean there are no timing rules.",
+            "Client–server and peer-to-peer describe roles, not the physical medium."
           ],
-          "formulas": [
-            "Core formula: depends on specific topic within Transmission Modes",
-            "Relationship: connects to Data Communication Basics",
-            "Result: output depends on input parameters"
-          ],
-          "tables": [
-            {
-              "title": "Transmission Modes — Key Aspects",
-              "headers": [
-                "Aspect",
-                "Description"
-              ],
-              "rows": [
-                [
-                  "Definition",
-                  "Fundamental concept in Data Communication"
-                ],
-                [
-                  "Importance",
-                  "Essential for understanding Data Communication Basics"
-                ],
-                [
-                  "Application",
-                  "Used in real-world engineering scenarios"
-                ],
-                [
-                  "Exam Weight",
-                  "Frequently asked in diploma examinations"
-                ],
-                [
-                  "Difficulty",
-                  "Medium — requires conceptual understanding"
-                ]
-              ]
-            }
-          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
           "commonMistakes": [
-            "Not understanding the basic definition of Transmission Modes",
-            "Confusing related concepts with each other",
-            "Forgetting to state assumptions before solving",
-            "Not drawing diagrams where required"
+            "Inferring full duplex just because data travels in both directions at different times."
           ],
           "examTips": [
-            "Always start with a clear definition",
-            "Draw a labelled diagram where applicable",
-            "Give at least one real-world example",
-            "End with a brief summary of key points"
+            "Name the assumption before you calculate or draw the diagram.",
+            "Client–server and peer-to-peer describe roles, not the physical medium."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "An 8N1 serial interface sends 9600 line bits/s. Each character has one start, eight data and one stop bit; find the ideal payload rate.",
+              "solution": "Each character occupies ten line bits, so 9600/10=960 characters/s. That yields 7680 payload bits/s before any higher-level overhead."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "What is Transmission Modes?",
+              "question": "Which condition defines full duplex?",
               "options": [
-                "A core concept in Data Communication",
-                "A type of hardware",
-                "A programming language",
-                "A network protocol"
-              ],
-              "answer": 0,
-              "explanation": "Transmission Modes is a fundamental concept in Data Communication."
-            },
-            {
-              "question": "Transmission Modes is studied under which unit?",
-              "options": [
-                "Data Communication Basics",
-                "Not applicable",
-                "All units",
-                "None"
-              ],
-              "answer": 0,
-              "explanation": "Transmission Modes belongs to the Data Communication Basics unit."
-            },
-            {
-              "question": "Which is MOST important when answering exam questions?",
-              "options": [
-                "Writing only the final answer",
-                "Starting with a clear definition",
-                "Using only bullet points",
-                "Writing as much as possible"
+                "No transmission delay",
+                "Both directions can carry traffic simultaneously",
+                "One node has a server role"
               ],
               "answer": 1,
-              "explanation": "Always start with a clear definition for maximum marks."
+              "explanation": "A full-duplex link can send and receive at the same time."
             },
             {
-              "question": "Real-world application of Transmission Modes?",
+              "question": "What does 8N1 specify?",
               "options": [
-                "Used in engineering practice",
-                "Only theoretical",
-                "Not used anywhere",
-                "Only in research"
+                "Eight data bits, no parity, one stop bit",
+                "An eight-lane duplex cable",
+                "A guaranteed payload of 9600 bit/s"
               ],
               "answer": 0,
-              "explanation": "Transmission Modes has practical applications in engineering."
-            }
-          ],
-          "objectives": [
-            "Understand Transmission Modes and explain its significance",
-            "Understand Definition and explain its significance",
-            "Understand Key principles and explain its significance",
-            "Understand Working and explain its significance",
-            "Understand Applications and explain its significance",
-            "Attempt the practice quiz and viva questions on Transmission Modes"
-          ],
-          "prerequisites": [
-            "Basic understanding of the subject prerequisites",
-            "Familiarity with fundamental concepts",
-            "Study of previous unit material"
-          ],
-          "theory": "## Introduction\n\nTransmission Modes is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n## Key Concepts\n\n- Transmission Modes: Core concept in Data Communication\n- Definition: The formal definition and scope of transmission modes\n- Key principles: Fundamental rules and properties\n- Working: How transmission modes operates in practice\n- Applications: Real-world uses in engineering and technology\n- Advantages: Benefits of using this approach\n- Limitations: Constraints and drawbacks\n- Exam relevance: Important for university examinations\n\n## Important Formulas\n\n- `Core formula: depends on specific topic within Transmission Modes`\n- `Relationship: connects to Data Communication Basics`\n- `Result: output depends on input parameters`\n\n## Comparison Tables\n\n### Transmission Modes — Key Aspects\n\n| Aspect | Description |\n| --- | --- |\n| Definition | Fundamental concept in Data Communication |\n| Importance | Essential for understanding Data Communication Basics |\n| Application | Used in real-world engineering scenarios |\n| Exam Weight | Frequently asked in diploma examinations |\n| Difficulty | Medium — requires conceptual understanding |\n\n\n## Summary\n\nTransmission Modes is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.",
-          "analogies": [
-            {
-              "scenario": "Concept like building blocks",
-              "mapping": "Each concept builds on the previous one. Start with the foundation (definition), add walls (principles), and roof (applications)."
-            }
-          ],
-          "flowcharts": [
-            {
-              "type": "mermaid",
-              "title": "Transmission Modes — Process Flow",
-              "content": "flowchart TD\n    A[Start] --> B[Input]\n    B --> C[Process]\n    C --> D[Output]\n    D --> E[End]"
-            }
-          ],
-          "mindMaps": [
-            {
-              "type": "mermaid",
-              "title": "Transmission Modes — Concept Map",
-              "content": "mindmap\n  root((Transmission Modes))\n    Definition\n      Meaning\n      Purpose\n    Key Points\n      Principle 1\n      Principle 2\n    Applications\n      Real-world use\n    Exam Tips\n      Important areas"
-            }
-          ],
-          "complexity": {
-            "time": "O(1) to O(n) depending on operation",
-            "space": "O(1) to O(n) depending on data"
-          },
-          "workedExamples": [
-            {
-              "title": "Worked example: MCQ walkthrough",
-              "problem": "What is Transmission Modes?",
-              "solution": "Correct answer: A core concept in Data Communication",
-              "explanation": "Transmission Modes is a fundamental concept in Data Communication."
-            },
-            {
-              "title": "Exam-style worked example",
-              "problem": "Explain Transmission Modes with reference to the key concepts.",
-              "solution": "Always start with a clear definition → Draw a labelled diagram where applicable → Give at least one real-world example",
-              "explanation": "Use these tips to structure your answer."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Transmission Modes.",
-              "modelAnswer": "Core concept in Data Communication"
-            },
-            {
-              "marks": 2,
-              "question": "Define Definition.",
-              "modelAnswer": "The formal definition and scope of transmission modes"
-            },
-            {
-              "marks": 2,
-              "question": "Define Key principles.",
-              "modelAnswer": "Fundamental rules and properties"
-            },
-            {
-              "marks": 2,
-              "question": "Define the main concept from this lesson.",
-              "modelAnswer": "The main concept is the fundamental definition covered in the overview section."
-            },
-            {
-              "marks": 2,
-              "question": "What is the practical importance of this topic?",
-              "modelAnswer": "This topic is important because it forms the foundation for advanced concepts and has direct real-world applications."
-            }
-          ],
-          "interviewQuestions": [
-            {
-              "marks": 5,
-              "question": "Explain: Core formula: depends on specific topic within Transmission Modes",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain the key concepts from this lesson with examples.",
-              "modelAnswer": "Cover: definition, working principle, real-world example, advantages, and limitations. Structure your answer clearly with headings."
-            },
-            {
-              "marks": 5,
-              "question": "What are the practical applications of this topic?",
-              "modelAnswer": "List 3-4 real-world applications with brief explanations of how the concept is used in each."
-            }
-          ],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Transmission Modes.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 2,
-              "question": "Define Definition.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Core formula: depends on specific topic within Transmission Modes",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Relationship: connects to Data Communication Basics",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain Transmission Modes in detail with a diagram.",
-              "modelAnswer": "Transmission Modes is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "marks": 15,
-              "question": "Discuss Transmission Modes with examples, advantages, and applications.",
-              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-              "tips": [
-                "Draw a diagram",
-                "Use examples",
-                "Mention real-world use case"
-              ]
-            }
-          ],
-          "revisionSummary": "# Revision Summary — Transmission Modes\n\n**One-line definition:** Transmission Modes is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practi\n\n**Key points:**\n\n- Transmission Modes: Core concept in Data Communication\n- Definition: The formal definition and scope of transmission modes\n- Key principles: Fundamental rules and properties\n- Working: How transmission modes operates in practice\n- Applications: Real-world uses in engineering and technology\n\n**Important formulas:**\n\n- `Core formula: depends on specific topic within Transmission Modes`\n- `Relationship: connects to Data Communication Basics`\n- `Result: output depends on input parameters`\n\n**Common mistake to avoid:** Not understanding the basic definition of Transmission Modes\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
-          "cheatSheet": [
-            "Transmission Modes: Core concept in Data Communication",
-            "Definition: The formal definition and scope of transmission modes",
-            "Key principles: Fundamental rules and properties",
-            "Working: How transmission modes operates in practice",
-            "Applications: Real-world uses in engineering and technology",
-            "Formula: Core formula: depends on specific topic within Transmission Modes",
-            "Formula: Relationship: connects to Data Communication Basics",
-            "Formula: Result: output depends on input parameters",
-            "Definition is crucial",
-            "Draw diagrams",
-            "Give examples",
-            "State assumptions"
-          ],
-          "mnemonics": [
-            {
-              "phrase": "DRY",
-              "expansion": "Don't Repeat Yourself",
-              "meaning": "Avoid duplication in both code and study notes."
-            }
-          ],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Always start with a clear definition"
-            },
-            {
-              "type": "exam-tip",
-              "content": "Draw a labelled diagram where applicable"
-            },
-            {
-              "type": "warning",
-              "content": "Not understanding the basic definition of Transmission Modes"
-            },
-            {
-              "type": "warning",
-              "content": "Confusing related concepts with each other"
-            },
-            {
-              "type": "info",
-              "title": "Why this matters",
-              "content": "Transmission Modes is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "type": "definition",
-              "content": "Transmission Modes: Core concept in Data Communication"
+              "explanation": "The notation describes character framing, separate from signaling rate."
             }
           ],
           "flashcards": [
             {
-              "front": "What is Transmission Modes?",
-              "back": "Core concept in Data Communication",
-              "hint": "Refer to key concepts."
+              "front": "Which condition defines full duplex?",
+              "back": "A full-duplex link can send and receive at the same time."
             },
             {
-              "front": "What is Definition?",
-              "back": "The formal definition and scope of transmission modes",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Key principles?",
-              "back": "Fundamental rules and properties",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Working?",
-              "back": "How transmission modes operates in practice",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Applications?",
-              "back": "Real-world uses in engineering and technology",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Advantages?",
-              "back": "Benefits of using this approach",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Limitations?",
-              "back": "Constraints and drawbacks",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Exam relevance?",
-              "back": "Important for university examinations",
-              "hint": "Refer to key concepts."
+              "front": "What does 8N1 specify?",
+              "back": "The notation describes character framing, separate from signaling rate."
             }
           ],
-          "aiSummaries": [
-            {
-              "style": "short",
-              "content": "Transmission Modes is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "style": "detailed",
-              "content": "Transmission Modes is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\nKey concepts: Transmission Modes: Core concept in Data Communication, Definition: The formal definition and scope of transmission modes, Key principles: Fundamental rules and properties."
-            }
-          ],
-          "recommendedNextLessons": [
-            "guided-media",
-            "unguided-media"
-          ]
+          "revisionSummary": "A short alternating radio conversation is half duplex. Asynchronous does not mean there are no timing rules. Client–server and peer-to-peer describe roles, not the physical medium."
         }
       ]
     },
     {
       "number": 2,
       "title": "Transmission Media",
-      "weightage": 25,
+      "weightage": null,
+      "theoryMarks": 10,
       "lessons": [
         {
           "slug": "guided-media",
-          "title": "Guided Media",
-          "durationMin": 35,
-          "difficulty": "hard",
-          "overview": "Guided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.",
+          "title": "Twisted pair, coax and optical fibre",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Choose a wired medium by distance and interference and explain how optical fibre guides light.",
+          "objectives": [
+            "Choose a wired medium by distance and interference and explain how optical fibre guides light."
+          ],
+          "theory": "UTP uses twists to reduce the effect of common interference; STP adds shielding with installation and grounding requirements. Coax centers a conductor inside dielectric and a shield; its geometry sets its impedance. Fibre guides light in a higher-index core surrounded by lower-index cladding. At the core–cladding interface, total internal reflection occurs above the critical angle for light arriving from the higher-index side, with angle measured from the normal. Single-mode and multimode fibres differ in supported propagation modes and typical links; use transceivers and connectors specified for the installed link. An eight-position modular plug is commonly called RJ45 on Ethernet; BNC has seen coax use and LC/SC are common optical connector families. Connectors alone do not establish speed or media compatibility.",
           "keyConcepts": [
-            "Guided Media: Core concept in Data Communication",
-            "Definition: The formal definition and scope of guided media",
-            "Key principles: Fundamental rules and properties",
-            "Working: How guided media operates in practice",
-            "Applications: Real-world uses in engineering and technology",
-            "Advantages: Benefits of using this approach",
-            "Limitations: Constraints and drawbacks",
-            "Exam relevance: Important for university examinations"
+            "Critical angle: sin θc=n₂/n₁ when n₁>n₂",
+            "Attenuation reduces amplitude or power during propagation.",
+            "Mode dispersion and attenuation are different impairments."
           ],
-          "formulas": [
-            "Core formula: depends on specific topic within Guided Media",
-            "Relationship: connects to Transmission Media",
-            "Result: output depends on input parameters"
-          ],
-          "tables": [
-            {
-              "title": "Guided Media — Key Aspects",
-              "headers": [
-                "Aspect",
-                "Description"
-              ],
-              "rows": [
-                [
-                  "Definition",
-                  "Fundamental concept in Data Communication"
-                ],
-                [
-                  "Importance",
-                  "Essential for understanding Transmission Media"
-                ],
-                [
-                  "Application",
-                  "Used in real-world engineering scenarios"
-                ],
-                [
-                  "Exam Weight",
-                  "Frequently asked in diploma examinations"
-                ],
-                [
-                  "Difficulty",
-                  "Medium — requires conceptual understanding"
-                ]
-              ]
-            }
-          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
           "commonMistakes": [
-            "Not understanding the basic definition of Guided Media",
-            "Confusing related concepts with each other",
-            "Forgetting to state assumptions before solving",
-            "Not drawing diagrams where required"
+            "Measuring the incidence angle from the interface rather than from its normal."
           ],
           "examTips": [
-            "Always start with a clear definition",
-            "Draw a labelled diagram where applicable",
-            "Give at least one real-world example",
-            "End with a brief summary of key points"
+            "Name the assumption before you calculate or draw the diagram.",
+            "Mode dispersion and attenuation are different impairments."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A fibre core index is 1.50 and the cladding index 1.45. Is a 78° incidence above the critical angle?",
+              "solution": "sin θc=1.45/1.50≈0.9667, so θc≈75.2°. 78° exceeds that angle and meets the total internal reflection condition for this idealized interface."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "What is Guided Media?",
+              "question": "Which medium is not directly affected by electromagnetic pickup in its signal path?",
               "options": [
-                "A core concept in Data Communication",
-                "A type of hardware",
-                "A programming language",
-                "A network protocol"
-              ],
-              "answer": 0,
-              "explanation": "Guided Media is a fundamental concept in Data Communication."
-            },
-            {
-              "question": "Guided Media is studied under which unit?",
-              "options": [
-                "Transmission Media",
-                "Not applicable",
-                "All units",
-                "None"
-              ],
-              "answer": 0,
-              "explanation": "Guided Media belongs to the Transmission Media unit."
-            },
-            {
-              "question": "Which is MOST important when answering exam questions?",
-              "options": [
-                "Writing only the final answer",
-                "Starting with a clear definition",
-                "Using only bullet points",
-                "Writing as much as possible"
+                "Unshielded pair",
+                "Optical fibre",
+                "Coax carrying an electrical signal"
               ],
               "answer": 1,
-              "explanation": "Always start with a clear definition for maximum marks."
+              "explanation": "The signal propagates as light, rather than an electrical current in a conductor."
             },
             {
-              "question": "Real-world application of Guided Media?",
+              "question": "What does STP add relative to UTP?",
               "options": [
-                "Used in engineering practice",
-                "Only theoretical",
-                "Not used anywhere",
-                "Only in research"
+                "A shield",
+                "A fibre cladding",
+                "An infrared transmitter"
               ],
               "answer": 0,
-              "explanation": "Guided Media has practical applications in engineering."
-            }
-          ],
-          "objectives": [
-            "Understand Guided Media and explain its significance",
-            "Understand Definition and explain its significance",
-            "Understand Key principles and explain its significance",
-            "Understand Working and explain its significance",
-            "Understand Applications and explain its significance",
-            "Attempt the practice quiz and viva questions on Guided Media"
-          ],
-          "prerequisites": [
-            "Basic understanding of the subject prerequisites",
-            "Familiarity with fundamental concepts",
-            "Study of previous unit material"
-          ],
-          "theory": "## Introduction\n\nGuided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n## Key Concepts\n\n- Guided Media: Core concept in Data Communication\n- Definition: The formal definition and scope of guided media\n- Key principles: Fundamental rules and properties\n- Working: How guided media operates in practice\n- Applications: Real-world uses in engineering and technology\n- Advantages: Benefits of using this approach\n- Limitations: Constraints and drawbacks\n- Exam relevance: Important for university examinations\n\n## Important Formulas\n\n- `Core formula: depends on specific topic within Guided Media`\n- `Relationship: connects to Transmission Media`\n- `Result: output depends on input parameters`\n\n## Comparison Tables\n\n### Guided Media — Key Aspects\n\n| Aspect | Description |\n| --- | --- |\n| Definition | Fundamental concept in Data Communication |\n| Importance | Essential for understanding Transmission Media |\n| Application | Used in real-world engineering scenarios |\n| Exam Weight | Frequently asked in diploma examinations |\n| Difficulty | Medium — requires conceptual understanding |\n\n\n## Summary\n\nGuided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.",
-          "analogies": [
-            {
-              "scenario": "Concept like building blocks",
-              "mapping": "Each concept builds on the previous one. Start with the foundation (definition), add walls (principles), and roof (applications)."
-            }
-          ],
-          "flowcharts": [
-            {
-              "type": "mermaid",
-              "title": "Guided Media — Process Flow",
-              "content": "flowchart TD\n    A[Start] --> B[Input]\n    B --> C[Process]\n    C --> D[Output]\n    D --> E[End]"
-            }
-          ],
-          "mindMaps": [
-            {
-              "type": "mermaid",
-              "title": "Guided Media — Concept Map",
-              "content": "mindmap\n  root((Guided Media))\n    Definition\n      Meaning\n      Purpose\n    Key Points\n      Principle 1\n      Principle 2\n    Applications\n      Real-world use\n    Exam Tips\n      Important areas"
-            }
-          ],
-          "complexity": {
-            "time": "O(1) to O(n) depending on operation",
-            "space": "O(1) to O(n) depending on data"
-          },
-          "workedExamples": [
-            {
-              "title": "Worked example: MCQ walkthrough",
-              "problem": "What is Guided Media?",
-              "solution": "Correct answer: A core concept in Data Communication",
-              "explanation": "Guided Media is a fundamental concept in Data Communication."
-            },
-            {
-              "title": "Exam-style worked example",
-              "problem": "Explain Guided Media with reference to the key concepts.",
-              "solution": "Always start with a clear definition → Draw a labelled diagram where applicable → Give at least one real-world example",
-              "explanation": "Use these tips to structure your answer."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Guided Media.",
-              "modelAnswer": "Core concept in Data Communication"
-            },
-            {
-              "marks": 2,
-              "question": "Define Definition.",
-              "modelAnswer": "The formal definition and scope of guided media"
-            },
-            {
-              "marks": 2,
-              "question": "Define Key principles.",
-              "modelAnswer": "Fundamental rules and properties"
-            },
-            {
-              "marks": 2,
-              "question": "Define the main concept from this lesson.",
-              "modelAnswer": "The main concept is the fundamental definition covered in the overview section."
-            },
-            {
-              "marks": 2,
-              "question": "What is the practical importance of this topic?",
-              "modelAnswer": "This topic is important because it forms the foundation for advanced concepts and has direct real-world applications."
-            }
-          ],
-          "interviewQuestions": [
-            {
-              "marks": 5,
-              "question": "Explain: Core formula: depends on specific topic within Guided Media",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain the key concepts from this lesson with examples.",
-              "modelAnswer": "Cover: definition, working principle, real-world example, advantages, and limitations. Structure your answer clearly with headings."
-            },
-            {
-              "marks": 5,
-              "question": "What are the practical applications of this topic?",
-              "modelAnswer": "List 3-4 real-world applications with brief explanations of how the concept is used in each."
-            }
-          ],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Guided Media.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 2,
-              "question": "Define Definition.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Core formula: depends on specific topic within Guided Media",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Relationship: connects to Transmission Media",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain Guided Media in detail with a diagram.",
-              "modelAnswer": "Guided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "marks": 15,
-              "question": "Discuss Guided Media with examples, advantages, and applications.",
-              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-              "tips": [
-                "Draw a diagram",
-                "Use examples",
-                "Mention real-world use case"
-              ]
-            }
-          ],
-          "revisionSummary": "# Revision Summary — Guided Media\n\n**One-line definition:** Guided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applicati\n\n**Key points:**\n\n- Guided Media: Core concept in Data Communication\n- Definition: The formal definition and scope of guided media\n- Key principles: Fundamental rules and properties\n- Working: How guided media operates in practice\n- Applications: Real-world uses in engineering and technology\n\n**Important formulas:**\n\n- `Core formula: depends on specific topic within Guided Media`\n- `Relationship: connects to Transmission Media`\n- `Result: output depends on input parameters`\n\n**Common mistake to avoid:** Not understanding the basic definition of Guided Media\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
-          "cheatSheet": [
-            "Guided Media: Core concept in Data Communication",
-            "Definition: The formal definition and scope of guided media",
-            "Key principles: Fundamental rules and properties",
-            "Working: How guided media operates in practice",
-            "Applications: Real-world uses in engineering and technology",
-            "Formula: Core formula: depends on specific topic within Guided Media",
-            "Formula: Relationship: connects to Transmission Media",
-            "Formula: Result: output depends on input parameters",
-            "Definition is crucial",
-            "Draw diagrams",
-            "Give examples",
-            "State assumptions"
-          ],
-          "mnemonics": [
-            {
-              "phrase": "DRY",
-              "expansion": "Don't Repeat Yourself",
-              "meaning": "Avoid duplication in both code and study notes."
-            }
-          ],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Always start with a clear definition"
-            },
-            {
-              "type": "exam-tip",
-              "content": "Draw a labelled diagram where applicable"
-            },
-            {
-              "type": "warning",
-              "content": "Not understanding the basic definition of Guided Media"
-            },
-            {
-              "type": "warning",
-              "content": "Confusing related concepts with each other"
-            },
-            {
-              "type": "info",
-              "title": "Why this matters",
-              "content": "Guided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "type": "definition",
-              "content": "Guided Media: Core concept in Data Communication"
+              "explanation": "STP adds conductive shielding; both use twisted conductors."
             }
           ],
           "flashcards": [
             {
-              "front": "What is Guided Media?",
-              "back": "Core concept in Data Communication",
-              "hint": "Refer to key concepts."
+              "front": "Which medium is not directly affected by electromagnetic pickup in its signal path?",
+              "back": "The signal propagates as light, rather than an electrical current in a conductor."
             },
             {
-              "front": "What is Definition?",
-              "back": "The formal definition and scope of guided media",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Key principles?",
-              "back": "Fundamental rules and properties",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Working?",
-              "back": "How guided media operates in practice",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Applications?",
-              "back": "Real-world uses in engineering and technology",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Advantages?",
-              "back": "Benefits of using this approach",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Limitations?",
-              "back": "Constraints and drawbacks",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Exam relevance?",
-              "back": "Important for university examinations",
-              "hint": "Refer to key concepts."
+              "front": "What does STP add relative to UTP?",
+              "back": "STP adds conductive shielding; both use twisted conductors."
             }
           ],
-          "aiSummaries": [
-            {
-              "style": "short",
-              "content": "Guided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "style": "detailed",
-              "content": "Guided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\nKey concepts: Guided Media: Core concept in Data Communication, Definition: The formal definition and scope of guided media, Key principles: Fundamental rules and properties."
-            }
-          ],
-          "recommendedNextLessons": [
-            "unguided-media",
-            "circuit-switching-and-packet-switching"
-          ]
+          "revisionSummary": "Critical angle: sin θc=n₂/n₁ when n₁>n₂ Attenuation reduces amplitude or power during propagation. Mode dispersion and attenuation are different impairments."
         },
         {
           "slug": "unguided-media",
-          "title": "Unguided Media",
-          "durationMin": 40,
-          "difficulty": "hard",
-          "overview": "Unguided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.",
+          "title": "Radio propagation and transmission impairments",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Distinguish propagation routes and explain the separate effects of loss, distortion and noise.",
+          "objectives": [
+            "Distinguish propagation routes and explain the separate effects of loss, distortion and noise."
+          ],
+          "theory": "Radio waves propagate without a guided conductor. Lower-frequency signals may follow the ground; some HF signals can return via the ionosphere. Microwave terrestrial links often use line-of-sight with clearance, while satellites relay a space path. Infrared typically needs a short optical path and does not readily penetrate opaque walls. Observe spectrum rules and use only classroom simulations where no licensed transmitter is needed. Attenuation reduces signal level. Frequency-dependent delay imposes different time shifts on components and may smear pulses. Noise adds unwanted energy; interference is unwanted signal from other sources. A receiver benefits from stronger signal relative to noise, not from amplify-everything alone.",
           "keyConcepts": [
-            "Unguided Media: Core concept in Data Communication",
-            "Definition: The formal definition and scope of unguided media",
-            "Key principles: Fundamental rules and properties",
-            "Working: How unguided media operates in practice",
-            "Applications: Real-world uses in engineering and technology",
-            "Advantages: Benefits of using this approach",
-            "Limitations: Constraints and drawbacks",
-            "Exam relevance: Important for university examinations"
+            "Power SNR in dB = 10 log₁₀(signal power / noise power)",
+            "Propagation delay depends on distance and speed.",
+            "Line of sight still requires suitable clearance and the right link conditions."
           ],
-          "formulas": [
-            "Core formula: depends on specific topic within Unguided Media",
-            "Relationship: connects to Transmission Media",
-            "Result: output depends on input parameters"
-          ],
-          "tables": [
-            {
-              "title": "Unguided Media — Key Aspects",
-              "headers": [
-                "Aspect",
-                "Description"
-              ],
-              "rows": [
-                [
-                  "Definition",
-                  "Fundamental concept in Data Communication"
-                ],
-                [
-                  "Importance",
-                  "Essential for understanding Transmission Media"
-                ],
-                [
-                  "Application",
-                  "Used in real-world engineering scenarios"
-                ],
-                [
-                  "Exam Weight",
-                  "Frequently asked in diploma examinations"
-                ],
-                [
-                  "Difficulty",
-                  "Medium — requires conceptual understanding"
-                ]
-              ]
-            }
-          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
           "commonMistakes": [
-            "Not understanding the basic definition of Unguided Media",
-            "Confusing related concepts with each other",
-            "Forgetting to state assumptions before solving",
-            "Not drawing diagrams where required"
+            "Using 20 log₁₀ directly on a power ratio."
           ],
           "examTips": [
-            "Always start with a clear definition",
-            "Draw a labelled diagram where applicable",
-            "Give at least one real-world example",
-            "End with a brief summary of key points"
+            "Name the assumption before you calculate or draw the diagram.",
+            "Line of sight still requires suitable clearance and the right link conditions."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Received signal is 1 mW and noise is 0.01 mW. Calculate SNR and explain what happens if both are amplified by ten.",
+              "solution": "The power ratio is 100, so SNR = 20 dB. Equal amplification gives 10 mW and 0.1 mW, still ratio 100 and 20 dB."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "What is Unguided Media?",
+              "question": "Which impairment smears components through unequal delay?",
               "options": [
-                "A core concept in Data Communication",
-                "A type of hardware",
-                "A programming language",
-                "A network protocol"
+                "Frequency-dependent delay distortion",
+                "A constant gain factor",
+                "A connector label"
               ],
               "answer": 0,
-              "explanation": "Unguided Media is a fundamental concept in Data Communication."
+              "explanation": "Distortion arises when components arrive with different changes in shape or timing."
             },
             {
-              "question": "Unguided Media is studied under which unit?",
+              "question": "What is the SNR for a power ratio of 100?",
               "options": [
-                "Transmission Media",
-                "Not applicable",
-                "All units",
-                "None"
-              ],
-              "answer": 0,
-              "explanation": "Unguided Media belongs to the Transmission Media unit."
-            },
-            {
-              "question": "Which is MOST important when answering exam questions?",
-              "options": [
-                "Writing only the final answer",
-                "Starting with a clear definition",
-                "Using only bullet points",
-                "Writing as much as possible"
+                "10 dB",
+                "20 dB",
+                "200 dB"
               ],
               "answer": 1,
-              "explanation": "Always start with a clear definition for maximum marks."
-            },
-            {
-              "question": "Real-world application of Unguided Media?",
-              "options": [
-                "Used in engineering practice",
-                "Only theoretical",
-                "Not used anywhere",
-                "Only in research"
-              ],
-              "answer": 0,
-              "explanation": "Unguided Media has practical applications in engineering."
-            }
-          ],
-          "objectives": [
-            "Understand Unguided Media and explain its significance",
-            "Understand Definition and explain its significance",
-            "Understand Key principles and explain its significance",
-            "Understand Working and explain its significance",
-            "Understand Applications and explain its significance",
-            "Attempt the practice quiz and viva questions on Unguided Media"
-          ],
-          "prerequisites": [
-            "Basic understanding of the subject prerequisites",
-            "Familiarity with fundamental concepts",
-            "Study of previous unit material"
-          ],
-          "theory": "## Introduction\n\nUnguided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n## Key Concepts\n\n- Unguided Media: Core concept in Data Communication\n- Definition: The formal definition and scope of unguided media\n- Key principles: Fundamental rules and properties\n- Working: How unguided media operates in practice\n- Applications: Real-world uses in engineering and technology\n- Advantages: Benefits of using this approach\n- Limitations: Constraints and drawbacks\n- Exam relevance: Important for university examinations\n\n## Important Formulas\n\n- `Core formula: depends on specific topic within Unguided Media`\n- `Relationship: connects to Transmission Media`\n- `Result: output depends on input parameters`\n\n## Comparison Tables\n\n### Unguided Media — Key Aspects\n\n| Aspect | Description |\n| --- | --- |\n| Definition | Fundamental concept in Data Communication |\n| Importance | Essential for understanding Transmission Media |\n| Application | Used in real-world engineering scenarios |\n| Exam Weight | Frequently asked in diploma examinations |\n| Difficulty | Medium — requires conceptual understanding |\n\n\n## Summary\n\nUnguided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.",
-          "analogies": [
-            {
-              "scenario": "Concept like building blocks",
-              "mapping": "Each concept builds on the previous one. Start with the foundation (definition), add walls (principles), and roof (applications)."
-            }
-          ],
-          "flowcharts": [
-            {
-              "type": "mermaid",
-              "title": "Unguided Media — Process Flow",
-              "content": "flowchart TD\n    A[Start] --> B[Input]\n    B --> C[Process]\n    C --> D[Output]\n    D --> E[End]"
-            }
-          ],
-          "mindMaps": [
-            {
-              "type": "mermaid",
-              "title": "Unguided Media — Concept Map",
-              "content": "mindmap\n  root((Unguided Media))\n    Definition\n      Meaning\n      Purpose\n    Key Points\n      Principle 1\n      Principle 2\n    Applications\n      Real-world use\n    Exam Tips\n      Important areas"
-            }
-          ],
-          "complexity": {
-            "time": "O(1) to O(n) depending on operation",
-            "space": "O(1) to O(n) depending on data"
-          },
-          "workedExamples": [
-            {
-              "title": "Worked example: MCQ walkthrough",
-              "problem": "What is Unguided Media?",
-              "solution": "Correct answer: A core concept in Data Communication",
-              "explanation": "Unguided Media is a fundamental concept in Data Communication."
-            },
-            {
-              "title": "Exam-style worked example",
-              "problem": "Explain Unguided Media with reference to the key concepts.",
-              "solution": "Always start with a clear definition → Draw a labelled diagram where applicable → Give at least one real-world example",
-              "explanation": "Use these tips to structure your answer."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Unguided Media.",
-              "modelAnswer": "Core concept in Data Communication"
-            },
-            {
-              "marks": 2,
-              "question": "Define Definition.",
-              "modelAnswer": "The formal definition and scope of unguided media"
-            },
-            {
-              "marks": 2,
-              "question": "Define Key principles.",
-              "modelAnswer": "Fundamental rules and properties"
-            },
-            {
-              "marks": 2,
-              "question": "Define the main concept from this lesson.",
-              "modelAnswer": "The main concept is the fundamental definition covered in the overview section."
-            },
-            {
-              "marks": 2,
-              "question": "What is the practical importance of this topic?",
-              "modelAnswer": "This topic is important because it forms the foundation for advanced concepts and has direct real-world applications."
-            }
-          ],
-          "interviewQuestions": [
-            {
-              "marks": 5,
-              "question": "Explain: Core formula: depends on specific topic within Unguided Media",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain the key concepts from this lesson with examples.",
-              "modelAnswer": "Cover: definition, working principle, real-world example, advantages, and limitations. Structure your answer clearly with headings."
-            },
-            {
-              "marks": 5,
-              "question": "What are the practical applications of this topic?",
-              "modelAnswer": "List 3-4 real-world applications with brief explanations of how the concept is used in each."
-            }
-          ],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Unguided Media.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 2,
-              "question": "Define Definition.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Core formula: depends on specific topic within Unguided Media",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Relationship: connects to Transmission Media",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain Unguided Media in detail with a diagram.",
-              "modelAnswer": "Unguided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "marks": 15,
-              "question": "Discuss Unguided Media with examples, advantages, and applications.",
-              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-              "tips": [
-                "Draw a diagram",
-                "Use examples",
-                "Mention real-world use case"
-              ]
-            }
-          ],
-          "revisionSummary": "# Revision Summary — Unguided Media\n\n**One-line definition:** Unguided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applica\n\n**Key points:**\n\n- Unguided Media: Core concept in Data Communication\n- Definition: The formal definition and scope of unguided media\n- Key principles: Fundamental rules and properties\n- Working: How unguided media operates in practice\n- Applications: Real-world uses in engineering and technology\n\n**Important formulas:**\n\n- `Core formula: depends on specific topic within Unguided Media`\n- `Relationship: connects to Transmission Media`\n- `Result: output depends on input parameters`\n\n**Common mistake to avoid:** Not understanding the basic definition of Unguided Media\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
-          "cheatSheet": [
-            "Unguided Media: Core concept in Data Communication",
-            "Definition: The formal definition and scope of unguided media",
-            "Key principles: Fundamental rules and properties",
-            "Working: How unguided media operates in practice",
-            "Applications: Real-world uses in engineering and technology",
-            "Formula: Core formula: depends on specific topic within Unguided Media",
-            "Formula: Relationship: connects to Transmission Media",
-            "Formula: Result: output depends on input parameters",
-            "Definition is crucial",
-            "Draw diagrams",
-            "Give examples",
-            "State assumptions"
-          ],
-          "mnemonics": [
-            {
-              "phrase": "DRY",
-              "expansion": "Don't Repeat Yourself",
-              "meaning": "Avoid duplication in both code and study notes."
-            }
-          ],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Always start with a clear definition"
-            },
-            {
-              "type": "exam-tip",
-              "content": "Draw a labelled diagram where applicable"
-            },
-            {
-              "type": "warning",
-              "content": "Not understanding the basic definition of Unguided Media"
-            },
-            {
-              "type": "warning",
-              "content": "Confusing related concepts with each other"
-            },
-            {
-              "type": "info",
-              "title": "Why this matters",
-              "content": "Unguided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "type": "definition",
-              "content": "Unguided Media: Core concept in Data Communication"
+              "explanation": "10 log₁₀(100)=20 dB."
             }
           ],
           "flashcards": [
             {
-              "front": "What is Unguided Media?",
-              "back": "Core concept in Data Communication",
-              "hint": "Refer to key concepts."
+              "front": "Which impairment smears components through unequal delay?",
+              "back": "Distortion arises when components arrive with different changes in shape or timing."
             },
             {
-              "front": "What is Definition?",
-              "back": "The formal definition and scope of unguided media",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Key principles?",
-              "back": "Fundamental rules and properties",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Working?",
-              "back": "How unguided media operates in practice",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Applications?",
-              "back": "Real-world uses in engineering and technology",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Advantages?",
-              "back": "Benefits of using this approach",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Limitations?",
-              "back": "Constraints and drawbacks",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Exam relevance?",
-              "back": "Important for university examinations",
-              "hint": "Refer to key concepts."
+              "front": "What is the SNR for a power ratio of 100?",
+              "back": "10 log₁₀(100)=20 dB."
             }
           ],
-          "aiSummaries": [
-            {
-              "style": "short",
-              "content": "Unguided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "style": "detailed",
-              "content": "Unguided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\nKey concepts: Unguided Media: Core concept in Data Communication, Definition: The formal definition and scope of unguided media, Key principles: Fundamental rules and properties."
-            }
-          ],
-          "recommendedNextLessons": [
-            "circuit-switching-and-packet-switching",
-            "fdm-tdm-wdm"
-          ]
+          "revisionSummary": "Power SNR in dB = 10 log₁₀(signal power / noise power) Propagation delay depends on distance and speed. Line of sight still requires suitable clearance and the right link conditions."
         }
       ]
     },
     {
       "number": 3,
-      "title": "Switching",
-      "weightage": 20,
+      "title": "Analog and Digital Communication",
+      "weightage": null,
+      "theoryMarks": 15,
       "lessons": [
         {
-          "slug": "circuit-switching-and-packet-switching",
-          "title": "Circuit Switching and Packet Switching",
-          "durationMin": 45,
-          "difficulty": "hard",
-          "overview": "Circuit Switching and Packet Switching is a key topic in Data Communication, covered under Switching. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.",
+          "slug": "line-coding-and-digital-modulation",
+          "title": "Line codes and digital modulation",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Encode a short bit sequence, explain clock recovery and compare ASK, FSK, PSK and QAM.",
+          "objectives": [
+            "Encode a short bit sequence, explain clock recovery and compare ASK, FSK, PSK and QAM."
+          ],
+          "theory": "NRZ-L maps a bit to a level; NRZ-I maps one of the bits to a transition, using a stated convention. RZ returns to a neutral level during part of the symbol. Manchester guarantees a mid-bit transition so the receiver can recover timing; the direction encodes the data under a stated convention. Differential Manchester uses a mid-bit transition for timing but uses the presence or absence of a boundary transition for data. AMI alternates levels for successive ones and represents zeros by no pulse. B8ZS and HDB3 substitute defined patterns for long zero runs in systems originally designed around bipolar coding. ASK selects carrier amplitudes, FSK frequencies and PSK phases. QAM combines two orthogonal components, yielding distinct amplitude/phase constellations. Higher-order constellations trade efficiency against receiver margin.",
           "keyConcepts": [
-            "Circuit Switching and Packet Switching: Core concept in Data Communication",
-            "Definition: The formal definition and scope of circuit switching and packet switching",
-            "Key principles: Fundamental rules and properties",
-            "Working: How circuit switching and packet switching operates in practice",
-            "Applications: Real-world uses in engineering and technology",
-            "Advantages: Benefits of using this approach",
-            "Limitations: Constraints and drawbacks",
-            "Exam relevance: Important for university examinations"
+            "State the exact line-code convention before drawing.",
+            "Manchester has a mandatory middle transition even across long data runs.",
+            "In the chosen ASK/FSK/PSK schemes, data controls amplitude/frequency/phase respectively."
           ],
-          "formulas": [
-            "Core formula: depends on specific topic within Circuit Switching and Packet Switching",
-            "Relationship: connects to Switching",
-            "Result: output depends on input parameters"
-          ],
-          "tables": [
-            {
-              "title": "Circuit Switching and Packet Switching — Key Aspects",
-              "headers": [
-                "Aspect",
-                "Description"
-              ],
-              "rows": [
-                [
-                  "Definition",
-                  "Fundamental concept in Data Communication"
-                ],
-                [
-                  "Importance",
-                  "Essential for understanding Switching"
-                ],
-                [
-                  "Application",
-                  "Used in real-world engineering scenarios"
-                ],
-                [
-                  "Exam Weight",
-                  "Frequently asked in diploma examinations"
-                ],
-                [
-                  "Difficulty",
-                  "Medium — requires conceptual understanding"
-                ]
-              ]
-            }
-          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
           "commonMistakes": [
-            "Not understanding the basic definition of Circuit Switching and Packet Switching",
-            "Confusing related concepts with each other",
-            "Forgetting to state assumptions before solving",
-            "Not drawing diagrams where required"
+            "Toggling the AMI sign on each bit instead of each 1."
           ],
           "examTips": [
-            "Always start with a clear definition",
-            "Draw a labelled diagram where applicable",
-            "Give at least one real-world example",
-            "End with a brief summary of key points"
+            "Name the assumption before you calculate or draw the diagram.",
+            "In the chosen ASK/FSK/PSK schemes, data controls amplitude/frequency/phase respectively."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "With AMI first one positive, encode 1 0 1 1 0 1.",
+              "solution": "The sequence is +, 0, −, +, 0, −. Count nonzero pulses only when alternating polarity."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "What is Circuit Switching and Packet Switching?",
+              "question": "What changes between successive 1 pulses in AMI?",
               "options": [
-                "A core concept in Data Communication",
-                "A type of hardware",
-                "A programming language",
-                "A network protocol"
+                "Polarity",
+                "Bit duration always",
+                "The receiver address"
               ],
               "answer": 0,
-              "explanation": "Circuit Switching and Packet Switching is a fundamental concept in Data Communication."
+              "explanation": "Successive marks alternate polarity; zeros do not change that alternation."
             },
             {
-              "question": "Circuit Switching and Packet Switching is studied under which unit?",
+              "question": "Which keying method selects among carrier frequencies?",
               "options": [
-                "Switching",
-                "Not applicable",
-                "All units",
-                "None"
-              ],
-              "answer": 0,
-              "explanation": "Circuit Switching and Packet Switching belongs to the Switching unit."
-            },
-            {
-              "question": "Which is MOST important when answering exam questions?",
-              "options": [
-                "Writing only the final answer",
-                "Starting with a clear definition",
-                "Using only bullet points",
-                "Writing as much as possible"
+                "ASK",
+                "FSK",
+                "PSK"
               ],
               "answer": 1,
-              "explanation": "Always start with a clear definition for maximum marks."
-            },
-            {
-              "question": "Real-world application of Circuit Switching and Packet Switching?",
-              "options": [
-                "Used in engineering practice",
-                "Only theoretical",
-                "Not used anywhere",
-                "Only in research"
-              ],
-              "answer": 0,
-              "explanation": "Circuit Switching and Packet Switching has practical applications in engineering."
-            }
-          ],
-          "objectives": [
-            "Understand Circuit Switching and Packet Switching and explain its significance",
-            "Understand Definition and explain its significance",
-            "Understand Key principles and explain its significance",
-            "Understand Working and explain its significance",
-            "Understand Applications and explain its significance",
-            "Attempt the practice quiz and viva questions on Circuit Switching and Packet Switching"
-          ],
-          "prerequisites": [
-            "Basic understanding of the subject prerequisites",
-            "Familiarity with fundamental concepts",
-            "Study of previous unit material"
-          ],
-          "theory": "## Introduction\n\nCircuit Switching and Packet Switching is a key topic in Data Communication, covered under Switching. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n## Key Concepts\n\n- Circuit Switching and Packet Switching: Core concept in Data Communication\n- Definition: The formal definition and scope of circuit switching and packet switching\n- Key principles: Fundamental rules and properties\n- Working: How circuit switching and packet switching operates in practice\n- Applications: Real-world uses in engineering and technology\n- Advantages: Benefits of using this approach\n- Limitations: Constraints and drawbacks\n- Exam relevance: Important for university examinations\n\n## Important Formulas\n\n- `Core formula: depends on specific topic within Circuit Switching and Packet Switching`\n- `Relationship: connects to Switching`\n- `Result: output depends on input parameters`\n\n## Comparison Tables\n\n### Circuit Switching and Packet Switching — Key Aspects\n\n| Aspect | Description |\n| --- | --- |\n| Definition | Fundamental concept in Data Communication |\n| Importance | Essential for understanding Switching |\n| Application | Used in real-world engineering scenarios |\n| Exam Weight | Frequently asked in diploma examinations |\n| Difficulty | Medium — requires conceptual understanding |\n\n\n## Summary\n\nCircuit Switching and Packet Switching is a key topic in Data Communication, covered under Switching. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.",
-          "analogies": [
-            {
-              "scenario": "Concept like building blocks",
-              "mapping": "Each concept builds on the previous one. Start with the foundation (definition), add walls (principles), and roof (applications)."
-            }
-          ],
-          "flowcharts": [
-            {
-              "type": "mermaid",
-              "title": "Circuit Switching and Packet Switching — Process Flow",
-              "content": "flowchart TD\n    A[Start] --> B[Input]\n    B --> C[Process]\n    C --> D[Output]\n    D --> E[End]"
-            }
-          ],
-          "mindMaps": [
-            {
-              "type": "mermaid",
-              "title": "Circuit Switching and Packet Switching — Concept Map",
-              "content": "mindmap\n  root((Circuit Switching and Packet S))\n    Definition\n      Meaning\n      Purpose\n    Key Points\n      Principle 1\n      Principle 2\n    Applications\n      Real-world use\n    Exam Tips\n      Important areas"
-            }
-          ],
-          "complexity": {
-            "time": "O(1) to O(n) depending on operation",
-            "space": "O(1) to O(n) depending on data"
-          },
-          "workedExamples": [
-            {
-              "title": "Worked example: MCQ walkthrough",
-              "problem": "What is Circuit Switching and Packet Switching?",
-              "solution": "Correct answer: A core concept in Data Communication",
-              "explanation": "Circuit Switching and Packet Switching is a fundamental concept in Data Communication."
-            },
-            {
-              "title": "Exam-style worked example",
-              "problem": "Explain Circuit Switching and Packet Switching with reference to the key concepts.",
-              "solution": "Always start with a clear definition → Draw a labelled diagram where applicable → Give at least one real-world example",
-              "explanation": "Use these tips to structure your answer."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Circuit Switching and Packet Switching.",
-              "modelAnswer": "Core concept in Data Communication"
-            },
-            {
-              "marks": 2,
-              "question": "Define Definition.",
-              "modelAnswer": "The formal definition and scope of circuit switching and packet switching"
-            },
-            {
-              "marks": 2,
-              "question": "Define Key principles.",
-              "modelAnswer": "Fundamental rules and properties"
-            },
-            {
-              "marks": 2,
-              "question": "Define the main concept from this lesson.",
-              "modelAnswer": "The main concept is the fundamental definition covered in the overview section."
-            },
-            {
-              "marks": 2,
-              "question": "What is the practical importance of this topic?",
-              "modelAnswer": "This topic is important because it forms the foundation for advanced concepts and has direct real-world applications."
-            }
-          ],
-          "interviewQuestions": [
-            {
-              "marks": 5,
-              "question": "Explain: Core formula: depends on specific topic within Circuit Switching and Packet Switching",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain the key concepts from this lesson with examples.",
-              "modelAnswer": "Cover: definition, working principle, real-world example, advantages, and limitations. Structure your answer clearly with headings."
-            },
-            {
-              "marks": 5,
-              "question": "What are the practical applications of this topic?",
-              "modelAnswer": "List 3-4 real-world applications with brief explanations of how the concept is used in each."
-            }
-          ],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Circuit Switching and Packet Switching.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 2,
-              "question": "Define Definition.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Core formula: depends on specific topic within Circuit Switching and Packet Switching",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Relationship: connects to Switching",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain Circuit Switching and Packet Switching in detail with a diagram.",
-              "modelAnswer": "Circuit Switching and Packet Switching is a key topic in Data Communication, covered under Switching. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "marks": 15,
-              "question": "Discuss Circuit Switching and Packet Switching with examples, advantages, and applications.",
-              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-              "tips": [
-                "Draw a diagram",
-                "Use examples",
-                "Mention real-world use case"
-              ]
-            }
-          ],
-          "revisionSummary": "# Revision Summary — Circuit Switching and Packet Switching\n\n**One-line definition:** Circuit Switching and Packet Switching is a key topic in Data Communication, covered under Switching. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and pr\n\n**Key points:**\n\n- Circuit Switching and Packet Switching: Core concept in Data Communication\n- Definition: The formal definition and scope of circuit switching and packet switching\n- Key principles: Fundamental rules and properties\n- Working: How circuit switching and packet switching operates in practice\n- Applications: Real-world uses in engineering and technology\n\n**Important formulas:**\n\n- `Core formula: depends on specific topic within Circuit Switching and Packet Switching`\n- `Relationship: connects to Switching`\n- `Result: output depends on input parameters`\n\n**Common mistake to avoid:** Not understanding the basic definition of Circuit Switching and Packet Switching\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
-          "cheatSheet": [
-            "Circuit Switching and Packet Switching: Core concept in Data Communication",
-            "Definition: The formal definition and scope of circuit switching and packet switching",
-            "Key principles: Fundamental rules and properties",
-            "Working: How circuit switching and packet switching operates in practice",
-            "Applications: Real-world uses in engineering and technology",
-            "Formula: Core formula: depends on specific topic within Circuit Switching and Packet Switching",
-            "Formula: Relationship: connects to Switching",
-            "Formula: Result: output depends on input parameters",
-            "Definition is crucial",
-            "Draw diagrams",
-            "Give examples",
-            "State assumptions"
-          ],
-          "mnemonics": [
-            {
-              "phrase": "DRY",
-              "expansion": "Don't Repeat Yourself",
-              "meaning": "Avoid duplication in both code and study notes."
-            }
-          ],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Always start with a clear definition"
-            },
-            {
-              "type": "exam-tip",
-              "content": "Draw a labelled diagram where applicable"
-            },
-            {
-              "type": "warning",
-              "content": "Not understanding the basic definition of Circuit Switching and Packet Switching"
-            },
-            {
-              "type": "warning",
-              "content": "Confusing related concepts with each other"
-            },
-            {
-              "type": "info",
-              "title": "Why this matters",
-              "content": "Circuit Switching and Packet Switching is a key topic in Data Communication, covered under Switching. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "type": "definition",
-              "content": "Circuit Switching and Packet Switching: Core concept in Data Communication"
+              "explanation": "Frequency shift keying changes the chosen carrier frequency."
             }
           ],
           "flashcards": [
             {
-              "front": "What is Circuit Switching and Packet Switching?",
-              "back": "Core concept in Data Communication",
-              "hint": "Refer to key concepts."
+              "front": "What changes between successive 1 pulses in AMI?",
+              "back": "Successive marks alternate polarity; zeros do not change that alternation."
             },
             {
-              "front": "What is Definition?",
-              "back": "The formal definition and scope of circuit switching and packet switching",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Key principles?",
-              "back": "Fundamental rules and properties",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Working?",
-              "back": "How circuit switching and packet switching operates in practice",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Applications?",
-              "back": "Real-world uses in engineering and technology",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Advantages?",
-              "back": "Benefits of using this approach",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Limitations?",
-              "back": "Constraints and drawbacks",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Exam relevance?",
-              "back": "Important for university examinations",
-              "hint": "Refer to key concepts."
+              "front": "Which keying method selects among carrier frequencies?",
+              "back": "Frequency shift keying changes the chosen carrier frequency."
             }
           ],
-          "aiSummaries": [
+          "revisionSummary": "State the exact line-code convention before drawing. Manchester has a mandatory middle transition even across long data runs. In the chosen ASK/FSK/PSK schemes, data controls amplitude/frequency/phase respectively."
+        },
+        {
+          "slug": "sampling-pcm-and-analog-modulation",
+          "title": "Sampling, PCM and analog modulation",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Predict the effect of sampling and quantization and compare carrier amplitude, frequency and phase.",
+          "objectives": [
+            "Predict the effect of sampling and quantization and compare carrier amplitude, frequency and phase."
+          ],
+          "theory": "Sampling measures a waveform at evenly spaced times. For a baseband signal band-limited to B hertz, sampling strictly above 2B leaves a practical transition band for a low-pass anti-alias filter. Sampling too slowly folds higher frequencies into falsely low components. PAM encodes amplitude in pulses; PCM samples, quantizes to a finite set of levels and encodes a level index as a word. More bits increase quantization resolution and raw rate. Delta modulation sends a one-step up/down difference; too small a step cannot follow a fast slope and too large a step is noisy in quiet sections. Analog AM varies carrier amplitude, FM instantaneous frequency and PM phase with the message.",
+          "keyConcepts": [
+            "PCM raw bit rate = sample rate × bits/sample",
+            "A b-bit quantizer has 2ᵇ indexes.",
+            "Sampling, quantization and binary coding solve different jobs."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "commonMistakes": [
+            "Treating the number of quantizer levels as the number of bits transmitted per sample."
+          ],
+          "examTips": [
+            "Name the assumption before you calculate or draw the diagram.",
+            "Sampling, quantization and binary coding solve different jobs."
+          ],
+          "workedExamples": [
             {
-              "style": "short",
-              "content": "Circuit Switching and Packet Switching is a key topic in Data Communication, covered under Switching. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "style": "detailed",
-              "content": "Circuit Switching and Packet Switching is a key topic in Data Communication, covered under Switching. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\nKey concepts: Circuit Switching and Packet Switching: Core concept in Data Communication, Definition: The formal definition and scope of circuit switching and packet swit, Key principles: Fundamental rules and properties."
+              "title": "Worked example",
+              "problem": "Estimate the PCM rate at 8 kHz × 8 bits per sample. Then change only word length to 12 bits.",
+              "solution": "Original raw rate: 8000×8=64000 bits/s. With 12-bit words: 96000 bits/s. No framing or channel-coding overhead is included."
             }
           ],
-          "recommendedNextLessons": [
-            "fdm-tdm-wdm",
-            "error-control"
-          ]
+          "practiceQuestions": [
+            {
+              "question": "Which PCM step rounds a sample to an allowed level?",
+              "options": [
+                "Propagation",
+                "Quantization",
+                "File transfer"
+              ],
+              "answer": 1,
+              "explanation": "Quantization maps the sampled value to one of finitely many indexes."
+            },
+            {
+              "question": "At 8 kHz and 8 bits/sample, what is the PCM payload rate?",
+              "options": [
+                "8 kbit/s",
+                "64 kbit/s",
+                "2048 kbit/s"
+              ],
+              "answer": 1,
+              "explanation": "Multiply samples per second by bits per sample."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which PCM step rounds a sample to an allowed level?",
+              "back": "Quantization maps the sampled value to one of finitely many indexes."
+            },
+            {
+              "front": "At 8 kHz and 8 bits/sample, what is the PCM payload rate?",
+              "back": "Multiply samples per second by bits per sample."
+            }
+          ],
+          "revisionSummary": "PCM raw bit rate = sample rate × bits/sample A b-bit quantizer has 2ᵇ indexes. Sampling, quantization and binary coding solve different jobs."
         }
       ]
     },
     {
       "number": 4,
-      "title": "Multiplexing",
-      "weightage": 20,
+      "title": "Multiplexing and Switching",
+      "weightage": null,
+      "theoryMarks": 15,
       "lessons": [
         {
           "slug": "fdm-tdm-wdm",
-          "title": "FDM, TDM, WDM",
-          "durationMin": 50,
-          "difficulty": "hard",
-          "overview": "FDM, TDM, WDM is a key topic in Data Communication, covered under Multiplexing. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.",
+          "title": "Multiplexing several streams",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Choose frequency, time or wavelength separation and trace what happens on a quiet input channel.",
+          "objectives": [
+            "Choose frequency, time or wavelength separation and trace what happens on a quiet input channel."
+          ],
+          "theory": "FDM shares spectrum by assigning distinct bands, with guard space where needed to limit overlap. WDM is a corresponding optical technique using wavelengths. Synchronous TDM assigns a repeating slot even when a source is idle; statistical TDM schedules active sources and labels slots or packets so the receiver can route them. Inverse multiplexing splits one fast stream across multiple lower-rate links and recombines its order. FHSS changes carrier channels according to a schedule; DSSS spreads a signal using a higher-rate sequence. Spread spectrum is a signaling technique, not cryptographic confidentiality.",
           "keyConcepts": [
-            "FDM, TDM, WDM: Core concept in Data Communication",
-            "Definition: The formal definition and scope of fdm, tdm, wdm",
-            "Key principles: Fundamental rules and properties",
-            "Working: How fdm, tdm, wdm operates in practice",
-            "Applications: Real-world uses in engineering and technology",
-            "Advantages: Benefits of using this approach",
-            "Limitations: Constraints and drawbacks",
-            "Exam relevance: Important for university examinations"
+            "Frequency separation uses band allocation; time separation uses slots.",
+            "Statistical scheduling needs identification and may queue bursts.",
+            "Inverse multiplexing is one input spread over several paths."
           ],
-          "formulas": [
-            "Core formula: depends on specific topic within FDM, TDM, WDM",
-            "Relationship: connects to Multiplexing",
-            "Result: output depends on input parameters"
-          ],
-          "tables": [
-            {
-              "title": "FDM, TDM, WDM — Key Aspects",
-              "headers": [
-                "Aspect",
-                "Description"
-              ],
-              "rows": [
-                [
-                  "Definition",
-                  "Fundamental concept in Data Communication"
-                ],
-                [
-                  "Importance",
-                  "Essential for understanding Multiplexing"
-                ],
-                [
-                  "Application",
-                  "Used in real-world engineering scenarios"
-                ],
-                [
-                  "Exam Weight",
-                  "Frequently asked in diploma examinations"
-                ],
-                [
-                  "Difficulty",
-                  "Medium — requires conceptual understanding"
-                ]
-              ]
-            }
-          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
           "commonMistakes": [
-            "Not understanding the basic definition of FDM, TDM, WDM",
-            "Confusing related concepts with each other",
-            "Forgetting to state assumptions before solving",
-            "Not drawing diagrams where required"
+            "Assuming an unused synchronous slot is automatically borrowed by another source."
           ],
           "examTips": [
-            "Always start with a clear definition",
-            "Draw a labelled diagram where applicable",
-            "Give at least one real-world example",
-            "End with a brief summary of key points"
+            "Name the assumption before you calculate or draw the diagram.",
+            "Inverse multiplexing is one input spread over several paths."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "In a synchronous TDM cycle with slots A, B and C, A and C have data while B is quiet.",
+              "solution": "A and C retain their assigned slots; the B slot is idle or padded. In a simple statistical scheduler active A/C traffic can instead use available slots with source identification."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "What is FDM, TDM, WDM?",
+              "question": "Which method assigns different wavelengths?",
               "options": [
-                "A core concept in Data Communication",
-                "A type of hardware",
-                "A programming language",
-                "A network protocol"
+                "WDM",
+                "Packet switching",
+                "Statistical TDM"
               ],
               "answer": 0,
-              "explanation": "FDM, TDM, WDM is a fundamental concept in Data Communication."
+              "explanation": "WDM divides an optical channel by wavelength."
             },
             {
-              "question": "FDM, TDM, WDM is studied under which unit?",
+              "question": "What happens to an idle user’s allocated synchronous TDM slot?",
               "options": [
-                "Multiplexing",
-                "Not applicable",
-                "All units",
-                "None"
+                "Often remains vacant or padded",
+                "Always transfers to the fastest user",
+                "Changes the cable’s optical index"
               ],
               "answer": 0,
-              "explanation": "FDM, TDM, WDM belongs to the Multiplexing unit."
-            },
-            {
-              "question": "Which is MOST important when answering exam questions?",
-              "options": [
-                "Writing only the final answer",
-                "Starting with a clear definition",
-                "Using only bullet points",
-                "Writing as much as possible"
-              ],
-              "answer": 1,
-              "explanation": "Always start with a clear definition for maximum marks."
-            },
-            {
-              "question": "Real-world application of FDM, TDM, WDM?",
-              "options": [
-                "Used in engineering practice",
-                "Only theoretical",
-                "Not used anywhere",
-                "Only in research"
-              ],
-              "answer": 0,
-              "explanation": "FDM, TDM, WDM has practical applications in engineering."
-            }
-          ],
-          "objectives": [
-            "Understand FDM, TDM, WDM and explain its significance",
-            "Understand Definition and explain its significance",
-            "Understand Key principles and explain its significance",
-            "Understand Working and explain its significance",
-            "Understand Applications and explain its significance",
-            "Attempt the practice quiz and viva questions on FDM, TDM, WDM"
-          ],
-          "prerequisites": [
-            "Basic understanding of the subject prerequisites",
-            "Familiarity with fundamental concepts",
-            "Study of previous unit material"
-          ],
-          "theory": "## Introduction\n\nFDM, TDM, WDM is a key topic in Data Communication, covered under Multiplexing. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n## Key Concepts\n\n- FDM, TDM, WDM: Core concept in Data Communication\n- Definition: The formal definition and scope of fdm, tdm, wdm\n- Key principles: Fundamental rules and properties\n- Working: How fdm, tdm, wdm operates in practice\n- Applications: Real-world uses in engineering and technology\n- Advantages: Benefits of using this approach\n- Limitations: Constraints and drawbacks\n- Exam relevance: Important for university examinations\n\n## Important Formulas\n\n- `Core formula: depends on specific topic within FDM, TDM, WDM`\n- `Relationship: connects to Multiplexing`\n- `Result: output depends on input parameters`\n\n## Comparison Tables\n\n### FDM, TDM, WDM — Key Aspects\n\n| Aspect | Description |\n| --- | --- |\n| Definition | Fundamental concept in Data Communication |\n| Importance | Essential for understanding Multiplexing |\n| Application | Used in real-world engineering scenarios |\n| Exam Weight | Frequently asked in diploma examinations |\n| Difficulty | Medium — requires conceptual understanding |\n\n\n## Summary\n\nFDM, TDM, WDM is a key topic in Data Communication, covered under Multiplexing. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.",
-          "analogies": [
-            {
-              "scenario": "Concept like building blocks",
-              "mapping": "Each concept builds on the previous one. Start with the foundation (definition), add walls (principles), and roof (applications)."
-            }
-          ],
-          "flowcharts": [
-            {
-              "type": "mermaid",
-              "title": "FDM, TDM, WDM — Process Flow",
-              "content": "flowchart TD\n    A[Start] --> B[Input]\n    B --> C[Process]\n    C --> D[Output]\n    D --> E[End]"
-            }
-          ],
-          "mindMaps": [
-            {
-              "type": "mermaid",
-              "title": "FDM, TDM, WDM — Concept Map",
-              "content": "mindmap\n  root((FDM, TDM, WDM))\n    Definition\n      Meaning\n      Purpose\n    Key Points\n      Principle 1\n      Principle 2\n    Applications\n      Real-world use\n    Exam Tips\n      Important areas"
-            }
-          ],
-          "complexity": {
-            "time": "O(1) to O(n) depending on operation",
-            "space": "O(1) to O(n) depending on data"
-          },
-          "workedExamples": [
-            {
-              "title": "Worked example: MCQ walkthrough",
-              "problem": "What is FDM, TDM, WDM?",
-              "solution": "Correct answer: A core concept in Data Communication",
-              "explanation": "FDM, TDM, WDM is a fundamental concept in Data Communication."
-            },
-            {
-              "title": "Exam-style worked example",
-              "problem": "Explain FDM, TDM, WDM with reference to the key concepts.",
-              "solution": "Always start with a clear definition → Draw a labelled diagram where applicable → Give at least one real-world example",
-              "explanation": "Use these tips to structure your answer."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Define FDM, TDM, WDM.",
-              "modelAnswer": "Core concept in Data Communication"
-            },
-            {
-              "marks": 2,
-              "question": "Define Definition.",
-              "modelAnswer": "The formal definition and scope of fdm, tdm, wdm"
-            },
-            {
-              "marks": 2,
-              "question": "Define Key principles.",
-              "modelAnswer": "Fundamental rules and properties"
-            },
-            {
-              "marks": 2,
-              "question": "Define the main concept from this lesson.",
-              "modelAnswer": "The main concept is the fundamental definition covered in the overview section."
-            },
-            {
-              "marks": 2,
-              "question": "What is the practical importance of this topic?",
-              "modelAnswer": "This topic is important because it forms the foundation for advanced concepts and has direct real-world applications."
-            }
-          ],
-          "interviewQuestions": [
-            {
-              "marks": 5,
-              "question": "Explain: Core formula: depends on specific topic within FDM, TDM, WDM",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain the key concepts from this lesson with examples.",
-              "modelAnswer": "Cover: definition, working principle, real-world example, advantages, and limitations. Structure your answer clearly with headings."
-            },
-            {
-              "marks": 5,
-              "question": "What are the practical applications of this topic?",
-              "modelAnswer": "List 3-4 real-world applications with brief explanations of how the concept is used in each."
-            }
-          ],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Define FDM, TDM, WDM.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 2,
-              "question": "Define Definition.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Core formula: depends on specific topic within FDM, TDM, WDM",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Relationship: connects to Multiplexing",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain FDM, TDM, WDM in detail with a diagram.",
-              "modelAnswer": "FDM, TDM, WDM is a key topic in Data Communication, covered under Multiplexing. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "marks": 15,
-              "question": "Discuss FDM, TDM, WDM with examples, advantages, and applications.",
-              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-              "tips": [
-                "Draw a diagram",
-                "Use examples",
-                "Mention real-world use case"
-              ]
-            }
-          ],
-          "revisionSummary": "# Revision Summary — FDM, TDM, WDM\n\n**One-line definition:** FDM, TDM, WDM is a key topic in Data Communication, covered under Multiplexing. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications r\n\n**Key points:**\n\n- FDM, TDM, WDM: Core concept in Data Communication\n- Definition: The formal definition and scope of fdm, tdm, wdm\n- Key principles: Fundamental rules and properties\n- Working: How fdm, tdm, wdm operates in practice\n- Applications: Real-world uses in engineering and technology\n\n**Important formulas:**\n\n- `Core formula: depends on specific topic within FDM, TDM, WDM`\n- `Relationship: connects to Multiplexing`\n- `Result: output depends on input parameters`\n\n**Common mistake to avoid:** Not understanding the basic definition of FDM, TDM, WDM\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
-          "cheatSheet": [
-            "FDM, TDM, WDM: Core concept in Data Communication",
-            "Definition: The formal definition and scope of fdm, tdm, wdm",
-            "Key principles: Fundamental rules and properties",
-            "Working: How fdm, tdm, wdm operates in practice",
-            "Applications: Real-world uses in engineering and technology",
-            "Formula: Core formula: depends on specific topic within FDM, TDM, WDM",
-            "Formula: Relationship: connects to Multiplexing",
-            "Formula: Result: output depends on input parameters",
-            "Definition is crucial",
-            "Draw diagrams",
-            "Give examples",
-            "State assumptions"
-          ],
-          "mnemonics": [
-            {
-              "phrase": "DRY",
-              "expansion": "Don't Repeat Yourself",
-              "meaning": "Avoid duplication in both code and study notes."
-            }
-          ],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Always start with a clear definition"
-            },
-            {
-              "type": "exam-tip",
-              "content": "Draw a labelled diagram where applicable"
-            },
-            {
-              "type": "warning",
-              "content": "Not understanding the basic definition of FDM, TDM, WDM"
-            },
-            {
-              "type": "warning",
-              "content": "Confusing related concepts with each other"
-            },
-            {
-              "type": "info",
-              "title": "Why this matters",
-              "content": "FDM, TDM, WDM is a key topic in Data Communication, covered under Multiplexing. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "type": "definition",
-              "content": "FDM, TDM, WDM: Core concept in Data Communication"
+              "explanation": "The schedule is fixed unless the system changes its allocation."
             }
           ],
           "flashcards": [
             {
-              "front": "What is FDM, TDM, WDM?",
-              "back": "Core concept in Data Communication",
-              "hint": "Refer to key concepts."
+              "front": "Which method assigns different wavelengths?",
+              "back": "WDM divides an optical channel by wavelength."
             },
             {
-              "front": "What is Definition?",
-              "back": "The formal definition and scope of fdm, tdm, wdm",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Key principles?",
-              "back": "Fundamental rules and properties",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Working?",
-              "back": "How fdm, tdm, wdm operates in practice",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Applications?",
-              "back": "Real-world uses in engineering and technology",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Advantages?",
-              "back": "Benefits of using this approach",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Limitations?",
-              "back": "Constraints and drawbacks",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Exam relevance?",
-              "back": "Important for university examinations",
-              "hint": "Refer to key concepts."
+              "front": "What happens to an idle user’s allocated synchronous TDM slot?",
+              "back": "The schedule is fixed unless the system changes its allocation."
             }
           ],
-          "aiSummaries": [
+          "revisionSummary": "Frequency separation uses band allocation; time separation uses slots. Statistical scheduling needs identification and may queue bursts. Inverse multiplexing is one input spread over several paths."
+        },
+        {
+          "slug": "circuit-switching-and-packet-switching",
+          "title": "Circuit, datagram and virtual-circuit switching",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Compare reserved paths and shared links, and work a simple store-and-forward delay.",
+          "objectives": [
+            "Compare reserved paths and shared links, and work a simple store-and-forward delay."
+          ],
+          "theory": "Circuit switching establishes a path and reserves resources before transfer, making occupancy predictable even if the path is idle. A datagram network sends independently addressed packets that need not follow the same path. A virtual circuit creates logical forwarding state for a flow, while links can remain statistically shared; a virtual circuit is not automatically a dedicated physical wire. Hybrids combine properties such as reservations on particular links plus packet forwarding elsewhere. A delay budget can include propagation, transmission, processing and waiting. Store-and-forward at an intermediate node waits for a full packet before beginning that packet on the next link.",
+          "keyConcepts": [
+            "Transmission delay = packet size / link bit rate.",
+            "Propagation delay = distance / propagation speed.",
+            "A virtual circuit combines a logical setup with packet transfer."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "commonMistakes": [
+            "Treating propagation time and time to place all bits on the link as the same measurement."
+          ],
+          "examTips": [
+            "Name the assumption before you calculate or draw the diagram.",
+            "A virtual circuit combines a logical setup with packet transfer."
+          ],
+          "workedExamples": [
             {
-              "style": "short",
-              "content": "FDM, TDM, WDM is a key topic in Data Communication, covered under Multiplexing. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "style": "detailed",
-              "content": "FDM, TDM, WDM is a key topic in Data Communication, covered under Multiplexing. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\nKey concepts: FDM, TDM, WDM: Core concept in Data Communication, Definition: The formal definition and scope of fdm, tdm, wdm, Key principles: Fundamental rules and properties."
+              "title": "Worked example",
+              "problem": "An 8000-bit packet crosses two 1 Mbit/s links through a store-and-forward switch. Ignore propagation and queues.",
+              "solution": "Transmission takes 8 ms per link. The switch must first receive the whole packet, so total serialization time is 16 ms."
             }
           ],
-          "recommendedNextLessons": [
-            "error-control"
-          ]
+          "practiceQuestions": [
+            {
+              "question": "Which model can route successive packets independently?",
+              "options": [
+                "A rigid dedicated physical circuit",
+                "Datagram switching",
+                "An analog amplitude dial"
+              ],
+              "answer": 1,
+              "explanation": "A datagram carries addressing for independent forwarding."
+            },
+            {
+              "question": "What delay is 8000 bits/1 Mbit/s?",
+              "options": [
+                "8 ms transmission",
+                "8 ms propagation necessarily",
+                "8000 ms processing"
+              ],
+              "answer": 0,
+              "explanation": "It is the time to serialize the bits on the link."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which model can route successive packets independently?",
+              "back": "A datagram carries addressing for independent forwarding."
+            },
+            {
+              "front": "What delay is 8000 bits/1 Mbit/s?",
+              "back": "It is the time to serialize the bits on the link."
+            }
+          ],
+          "revisionSummary": "Transmission delay = packet size / link bit rate. Propagation delay = distance / propagation speed. A virtual circuit combines a logical setup with packet transfer."
         }
       ]
     },
     {
       "number": 5,
-      "title": "Error Detection and Correction",
-      "weightage": 15,
+      "title": "Networking Standards and References",
+      "weightage": null,
+      "theoryMarks": 10,
       "lessons": [
         {
-          "slug": "error-control",
-          "title": "Error Control",
-          "durationMin": 55,
-          "difficulty": "hard",
-          "overview": "Error Control is a key topic in Data Communication, covered under Error Detection and Correction. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.",
+          "slug": "osi-tcpip-and-standards",
+          "title": "Standards, OSI, TCP/IP and Fibre Channel",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Use layered reasoning to identify a failure without confusing a reference model with a live protocol.",
+          "objectives": [
+            "Use layered reasoning to identify a failure without confusing a reference model with a live protocol."
+          ],
+          "theory": "Formal standards are agreed by a standards organization; de facto conventions become widespread through practice. ISO publishes international standards including OSI; ITU-T publishes telecommunications recommendations; IETF produces internet RFCs, not all of which are standards. In the OSI model physical conveys bits, data link frames local links, network routes across networks, transport manages process-to-process communication, and session/presentation/application separate higher concerns. The TCP/IP model groups the top three OSI roles into application and typically groups lower local roles under link. IPv4/IP supplies addressing/routing; UDP or TCP supplies transport with different reliability and connection behavior. Fibre Channel is a distinct storage-networking family, not another spelling for fibre-optic cable.",
           "keyConcepts": [
-            "Error Control: Core concept in Data Communication",
-            "Definition: The formal definition and scope of error control",
-            "Key principles: Fundamental rules and properties",
-            "Working: How error control operates in practice",
-            "Applications: Real-world uses in engineering and technology",
-            "Advantages: Benefits of using this approach",
-            "Limitations: Constraints and drawbacks",
-            "Exam relevance: Important for university examinations"
+            "Frames have local-link roles; packets have network-layer roles.",
+            "OSI and TCP/IP mappings are approximate, not exact implementations.",
+            "Fibre Channel describes a protocol family, not just a medium."
           ],
-          "formulas": [
-            "Core formula: depends on specific topic within Error Control",
-            "Relationship: connects to Error Detection and Correction",
-            "Result: output depends on input parameters"
-          ],
-          "tables": [
-            {
-              "title": "Error Control — Key Aspects",
-              "headers": [
-                "Aspect",
-                "Description"
-              ],
-              "rows": [
-                [
-                  "Definition",
-                  "Fundamental concept in Data Communication"
-                ],
-                [
-                  "Importance",
-                  "Essential for understanding Error Detection and Correction"
-                ],
-                [
-                  "Application",
-                  "Used in real-world engineering scenarios"
-                ],
-                [
-                  "Exam Weight",
-                  "Frequently asked in diploma examinations"
-                ],
-                [
-                  "Difficulty",
-                  "Medium — requires conceptual understanding"
-                ]
-              ]
-            }
-          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
           "commonMistakes": [
-            "Not understanding the basic definition of Error Control",
-            "Confusing related concepts with each other",
-            "Forgetting to state assumptions before solving",
-            "Not drawing diagrams where required"
+            "Concluding that packet transport works end-to-end because an Ethernet link is up."
           ],
           "examTips": [
-            "Always start with a clear definition",
-            "Draw a labelled diagram where applicable",
-            "Give at least one real-world example",
-            "End with a brief summary of key points"
+            "Name the assumption before you calculate or draw the diagram.",
+            "Fibre Channel describes a protocol family, not just a medium."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A host can send a valid local frame but has no useful path to another network. Which layers are already working and what should you inspect next?",
+              "solution": "The physical/local link is working for the tested frame. Inspect the network-layer configuration and forwarding path; do not assume transport or DNS is the first cause."
+            }
           ],
           "practiceQuestions": [
             {
-              "question": "What is Error Control?",
+              "question": "Which OSI layer primarily forwards packets across networks?",
               "options": [
-                "A core concept in Data Communication",
-                "A type of hardware",
-                "A programming language",
-                "A network protocol"
-              ],
-              "answer": 0,
-              "explanation": "Error Control is a fundamental concept in Data Communication."
-            },
-            {
-              "question": "Error Control is studied under which unit?",
-              "options": [
-                "Error Detection and Correction",
-                "Not applicable",
-                "All units",
-                "None"
-              ],
-              "answer": 0,
-              "explanation": "Error Control belongs to the Error Detection and Correction unit."
-            },
-            {
-              "question": "Which is MOST important when answering exam questions?",
-              "options": [
-                "Writing only the final answer",
-                "Starting with a clear definition",
-                "Using only bullet points",
-                "Writing as much as possible"
+                "Physical",
+                "Network",
+                "Presentation"
               ],
               "answer": 1,
-              "explanation": "Always start with a clear definition for maximum marks."
+              "explanation": "Addressing and routing are network-layer responsibilities."
             },
             {
-              "question": "Real-world application of Error Control?",
+              "question": "Which body develops Internet RFCs?",
               "options": [
-                "Used in engineering practice",
-                "Only theoretical",
-                "Not used anywhere",
-                "Only in research"
+                "IETF",
+                "Only ISO",
+                "Fibre Channel itself"
               ],
               "answer": 0,
-              "explanation": "Error Control has practical applications in engineering."
-            }
-          ],
-          "objectives": [
-            "Understand Error Control and explain its significance",
-            "Understand Definition and explain its significance",
-            "Understand Key principles and explain its significance",
-            "Understand Working and explain its significance",
-            "Understand Applications and explain its significance",
-            "Attempt the practice quiz and viva questions on Error Control"
-          ],
-          "prerequisites": [
-            "Basic understanding of the subject prerequisites",
-            "Familiarity with fundamental concepts",
-            "Study of previous unit material"
-          ],
-          "theory": "## Introduction\n\nError Control is a key topic in Data Communication, covered under Error Detection and Correction. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n## Key Concepts\n\n- Error Control: Core concept in Data Communication\n- Definition: The formal definition and scope of error control\n- Key principles: Fundamental rules and properties\n- Working: How error control operates in practice\n- Applications: Real-world uses in engineering and technology\n- Advantages: Benefits of using this approach\n- Limitations: Constraints and drawbacks\n- Exam relevance: Important for university examinations\n\n## Important Formulas\n\n- `Core formula: depends on specific topic within Error Control`\n- `Relationship: connects to Error Detection and Correction`\n- `Result: output depends on input parameters`\n\n## Comparison Tables\n\n### Error Control — Key Aspects\n\n| Aspect | Description |\n| --- | --- |\n| Definition | Fundamental concept in Data Communication |\n| Importance | Essential for understanding Error Detection and Correction |\n| Application | Used in real-world engineering scenarios |\n| Exam Weight | Frequently asked in diploma examinations |\n| Difficulty | Medium — requires conceptual understanding |\n\n\n## Summary\n\nError Control is a key topic in Data Communication, covered under Error Detection and Correction. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.",
-          "analogies": [
-            {
-              "scenario": "Concept like building blocks",
-              "mapping": "Each concept builds on the previous one. Start with the foundation (definition), add walls (principles), and roof (applications)."
-            }
-          ],
-          "flowcharts": [
-            {
-              "type": "mermaid",
-              "title": "Error Control — Process Flow",
-              "content": "flowchart TD\n    A[Start] --> B[Input]\n    B --> C[Process]\n    C --> D[Output]\n    D --> E[End]"
-            }
-          ],
-          "mindMaps": [
-            {
-              "type": "mermaid",
-              "title": "Error Control — Concept Map",
-              "content": "mindmap\n  root((Error Control))\n    Definition\n      Meaning\n      Purpose\n    Key Points\n      Principle 1\n      Principle 2\n    Applications\n      Real-world use\n    Exam Tips\n      Important areas"
-            }
-          ],
-          "complexity": {
-            "time": "O(1) to O(n) depending on operation",
-            "space": "O(1) to O(n) depending on data"
-          },
-          "workedExamples": [
-            {
-              "title": "Worked example: MCQ walkthrough",
-              "problem": "What is Error Control?",
-              "solution": "Correct answer: A core concept in Data Communication",
-              "explanation": "Error Control is a fundamental concept in Data Communication."
-            },
-            {
-              "title": "Exam-style worked example",
-              "problem": "Explain Error Control with reference to the key concepts.",
-              "solution": "Always start with a clear definition → Draw a labelled diagram where applicable → Give at least one real-world example",
-              "explanation": "Use these tips to structure your answer."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Error Control.",
-              "modelAnswer": "Core concept in Data Communication"
-            },
-            {
-              "marks": 2,
-              "question": "Define Definition.",
-              "modelAnswer": "The formal definition and scope of error control"
-            },
-            {
-              "marks": 2,
-              "question": "Define Key principles.",
-              "modelAnswer": "Fundamental rules and properties"
-            },
-            {
-              "marks": 2,
-              "question": "Define the main concept from this lesson.",
-              "modelAnswer": "The main concept is the fundamental definition covered in the overview section."
-            },
-            {
-              "marks": 2,
-              "question": "What is the practical importance of this topic?",
-              "modelAnswer": "This topic is important because it forms the foundation for advanced concepts and has direct real-world applications."
-            }
-          ],
-          "interviewQuestions": [
-            {
-              "marks": 5,
-              "question": "Explain: Core formula: depends on specific topic within Error Control",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain the key concepts from this lesson with examples.",
-              "modelAnswer": "Cover: definition, working principle, real-world example, advantages, and limitations. Structure your answer clearly with headings."
-            },
-            {
-              "marks": 5,
-              "question": "What are the practical applications of this topic?",
-              "modelAnswer": "List 3-4 real-world applications with brief explanations of how the concept is used in each."
-            }
-          ],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Error Control.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 2,
-              "question": "Define Definition.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Core formula: depends on specific topic within Error Control",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Relationship: connects to Error Detection and Correction",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain Error Control in detail with a diagram.",
-              "modelAnswer": "Error Control is a key topic in Data Communication, covered under Error Detection and Correction. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "marks": 15,
-              "question": "Discuss Error Control with examples, advantages, and applications.",
-              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-              "tips": [
-                "Draw a diagram",
-                "Use examples",
-                "Mention real-world use case"
-              ]
-            }
-          ],
-          "revisionSummary": "# Revision Summary — Error Control\n\n**One-line definition:** Error Control is a key topic in Data Communication, covered under Error Detection and Correction. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practi\n\n**Key points:**\n\n- Error Control: Core concept in Data Communication\n- Definition: The formal definition and scope of error control\n- Key principles: Fundamental rules and properties\n- Working: How error control operates in practice\n- Applications: Real-world uses in engineering and technology\n\n**Important formulas:**\n\n- `Core formula: depends on specific topic within Error Control`\n- `Relationship: connects to Error Detection and Correction`\n- `Result: output depends on input parameters`\n\n**Common mistake to avoid:** Not understanding the basic definition of Error Control\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
-          "cheatSheet": [
-            "Error Control: Core concept in Data Communication",
-            "Definition: The formal definition and scope of error control",
-            "Key principles: Fundamental rules and properties",
-            "Working: How error control operates in practice",
-            "Applications: Real-world uses in engineering and technology",
-            "Formula: Core formula: depends on specific topic within Error Control",
-            "Formula: Relationship: connects to Error Detection and Correction",
-            "Formula: Result: output depends on input parameters",
-            "Definition is crucial",
-            "Draw diagrams",
-            "Give examples",
-            "State assumptions"
-          ],
-          "mnemonics": [
-            {
-              "phrase": "DRY",
-              "expansion": "Don't Repeat Yourself",
-              "meaning": "Avoid duplication in both code and study notes."
-            }
-          ],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Always start with a clear definition"
-            },
-            {
-              "type": "exam-tip",
-              "content": "Draw a labelled diagram where applicable"
-            },
-            {
-              "type": "warning",
-              "content": "Not understanding the basic definition of Error Control"
-            },
-            {
-              "type": "warning",
-              "content": "Confusing related concepts with each other"
-            },
-            {
-              "type": "info",
-              "title": "Why this matters",
-              "content": "Error Control is a key topic in Data Communication, covered under Error Detection and Correction. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "type": "definition",
-              "content": "Error Control: Core concept in Data Communication"
+              "explanation": "The IETF publishes technical Internet specifications as RFCs, with different statuses."
             }
           ],
           "flashcards": [
             {
-              "front": "What is Error Control?",
-              "back": "Core concept in Data Communication",
-              "hint": "Refer to key concepts."
+              "front": "Which OSI layer primarily forwards packets across networks?",
+              "back": "Addressing and routing are network-layer responsibilities."
             },
             {
-              "front": "What is Definition?",
-              "back": "The formal definition and scope of error control",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Key principles?",
-              "back": "Fundamental rules and properties",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Working?",
-              "back": "How error control operates in practice",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Applications?",
-              "back": "Real-world uses in engineering and technology",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Advantages?",
-              "back": "Benefits of using this approach",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Limitations?",
-              "back": "Constraints and drawbacks",
-              "hint": "Refer to key concepts."
-            },
-            {
-              "front": "What is Exam relevance?",
-              "back": "Important for university examinations",
-              "hint": "Refer to key concepts."
+              "front": "Which body develops Internet RFCs?",
+              "back": "The IETF publishes technical Internet specifications as RFCs, with different statuses."
             }
           ],
-          "aiSummaries": [
+          "revisionSummary": "Frames have local-link roles; packets have network-layer roles. OSI and TCP/IP mappings are approximate, not exact implementations. Fibre Channel describes a protocol family, not just a medium."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Data Communication Technologies",
+      "weightage": null,
+      "theoryMarks": 10,
+      "lessons": [
+        {
+          "slug": "wireless-cellular-and-satellites",
+          "title": "Broadband, local wireless, cellular and satellites",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Compare coverage, mobility and latency without treating all wireless technologies as interchangeable.",
+          "objectives": [
+            "Compare coverage, mobility and latency without treating all wireless technologies as interchangeable."
+          ],
+          "theory": "Broadband describes access designed for higher-capacity service rather than one wiring type. Wi-Fi serves a local wireless network, Bluetooth is frequently used for short-range peripherals, WiMAX historically served metropolitan broadband, and USB is principally a wired peripheral interface. Cellular radio divides regions into cells; a base station serves devices and a handover can transfer an active session when the user moves. A GEO satellite appears stationary relative to Earth’s surface; the lower altitudes of MEO and LEO usually reduce propagation path length but can require more moving spacecraft and handovers. Spectrum allocation and licensing are jurisdiction-dependent: consult the official regulator for current conditions, not a classroom frequency claim. FCC and TRAI are examples of regulators or regulatory authorities in their respective contexts; Indian spectrum administration also involves the relevant government wireless authority.",
+          "keyConcepts": [
+            "Wi-Fi, Bluetooth and cellular serve distinct network roles.",
+            "A lower orbital altitude can reduce propagation delay but does not guarantee end-to-end latency.",
+            "Handover changes which serving cell or resource carries the session."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "commonMistakes": [
+            "Treating advertised peak bit rate as end-to-end response time."
+          ],
+          "examTips": [
+            "Name the assumption before you calculate or draw the diagram.",
+            "Handover changes which serving cell or resource carries the session."
+          ],
+          "workedExamples": [
             {
-              "style": "short",
-              "content": "Error Control is a key topic in Data Communication, covered under Error Detection and Correction. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-            },
-            {
-              "style": "detailed",
-              "content": "Error Control is a key topic in Data Communication, covered under Error Detection and Correction. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\nKey concepts: Error Control: Core concept in Data Communication, Definition: The formal definition and scope of error control, Key principles: Fundamental rules and properties."
+              "title": "Worked example",
+              "problem": "A student asks why a high-orbit satellite call can feel slower than local terrestrial Wi-Fi.",
+              "solution": "The long path to and from the satellite adds propagation delay. Wi-Fi covers a short local hop, but the rest of its internet route still contributes. Compare whole paths, not just peak throughput."
             }
           ],
-          "recommendedNextLessons": []
+          "practiceQuestions": [
+            {
+              "question": "Which process maintains a moving device’s session when the serving cell changes?",
+              "options": [
+                "Quantization",
+                "Handover",
+                "Wavelength division"
+              ],
+              "answer": 1,
+              "explanation": "Mobility management transfers the connection to the new serving cell."
+            },
+            {
+              "question": "Which ordinarily covers the shortest peripheral link?",
+              "options": [
+                "Bluetooth",
+                "A GEO relay",
+                "A metropolitan WiMAX deployment"
+              ],
+              "answer": 0,
+              "explanation": "Bluetooth is commonly used to connect nearby accessories."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which process maintains a moving device’s session when the serving cell changes?",
+              "back": "Mobility management transfers the connection to the new serving cell."
+            },
+            {
+              "front": "Which ordinarily covers the shortest peripheral link?",
+              "back": "Bluetooth is commonly used to connect nearby accessories."
+            }
+          ],
+          "revisionSummary": "Wi-Fi, Bluetooth and cellular serve distinct network roles. A lower orbital altitude can reduce propagation delay but does not guarantee end-to-end latency. Handover changes which serving cell or resource carries the session."
         }
       ]
     }
   ],
-  "revisionNotes": "# Data Communication — Quick Revision\n\n**Subject code:** R23CP2404  \n**Semester:** 3  \n**Credits:** 4  \n\n## Unit 1: Data Communication Basics (20%)\n### Introduction to Data Communication\nIntroduction to Data Communication is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n### Transmission Modes\nTransmission Modes is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n## Unit 2: Transmission Media (25%)\n### Guided Media\nGuided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n### Unguided Media\nUnguided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n## Unit 3: Switching (20%)\n### Circuit Switching and Packet Switching\nCircuit Switching and Packet Switching is a key topic in Data Communication, covered under Switching. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n## Unit 4: Multiplexing (20%)\n### FDM, TDM, WDM\nFDM, TDM, WDM is a key topic in Data Communication, covered under Multiplexing. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n\n## Unit 5: Error Detection and Correction (15%)\n### Error Control\nError Control is a key topic in Data Communication, covered under Error Detection and Correction. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students.\n",
-  "interviewBank": [
+  "sourceReferences": [
     {
-      "marks": 5,
-      "question": "Explain: Core formula: depends on specific topic within Introduction to Data Communication",
-      "modelAnswer": "Define each term, give an example, and state when it is used."
-    },
-    {
-      "marks": 10,
-      "question": "Explain the key concepts from this lesson with examples.",
-      "modelAnswer": "Cover: definition, working principle, real-world example, advantages, and limitations. Structure your answer clearly with headings."
-    },
-    {
-      "marks": 5,
-      "question": "What are the practical applications of this topic?",
-      "modelAnswer": "List 3-4 real-world applications with brief explanations of how the concept is used in each."
-    },
-    {
-      "marks": 5,
-      "question": "Explain: Core formula: depends on specific topic within Transmission Modes",
-      "modelAnswer": "Define each term, give an example, and state when it is used."
-    },
-    {
-      "marks": 5,
-      "question": "Explain: Core formula: depends on specific topic within Guided Media",
-      "modelAnswer": "Define each term, give an example, and state when it is used."
-    },
-    {
-      "marks": 5,
-      "question": "Explain: Core formula: depends on specific topic within Unguided Media",
-      "modelAnswer": "Define each term, give an example, and state when it is used."
-    },
-    {
-      "marks": 5,
-      "question": "Explain: Core formula: depends on specific topic within Circuit Switching and Packet Switching",
-      "modelAnswer": "Define each term, give an example, and state when it is used."
-    },
-    {
-      "marks": 5,
-      "question": "Explain: Core formula: depends on specific topic within FDM, TDM, WDM",
-      "modelAnswer": "Define each term, give an example, and state when it is used."
-    },
-    {
-      "marks": 5,
-      "question": "Explain: Core formula: depends on specific topic within Error Control",
-      "modelAnswer": "Define each term, give an example, and state when it is used."
-    }
-  ],
-  "vivaBank": [
-    {
-      "marks": 2,
-      "question": "Define Introduction to Data Communication.",
-      "modelAnswer": "Core concept in Data Communication"
-    },
-    {
-      "marks": 2,
-      "question": "Define Definition.",
-      "modelAnswer": "The formal definition and scope of introduction to data communication"
-    },
-    {
-      "marks": 2,
-      "question": "Define Key principles.",
-      "modelAnswer": "Fundamental rules and properties"
-    },
-    {
-      "marks": 2,
-      "question": "Define the main concept from this lesson.",
-      "modelAnswer": "The main concept is the fundamental definition covered in the overview section."
-    },
-    {
-      "marks": 2,
-      "question": "What is the practical importance of this topic?",
-      "modelAnswer": "This topic is important because it forms the foundation for advanced concepts and has direct real-world applications."
-    },
-    {
-      "marks": 2,
-      "question": "Define Transmission Modes.",
-      "modelAnswer": "Core concept in Data Communication"
-    },
-    {
-      "marks": 2,
-      "question": "Define Guided Media.",
-      "modelAnswer": "Core concept in Data Communication"
-    },
-    {
-      "marks": 2,
-      "question": "Define Unguided Media.",
-      "modelAnswer": "Core concept in Data Communication"
-    },
-    {
-      "marks": 2,
-      "question": "Define Circuit Switching and Packet Switching.",
-      "modelAnswer": "Core concept in Data Communication"
-    },
-    {
-      "marks": 2,
-      "question": "Define FDM, TDM, WDM.",
-      "modelAnswer": "Core concept in Data Communication"
-    },
-    {
-      "marks": 2,
-      "question": "Define Error Control.",
-      "modelAnswer": "Core concept in Data Communication"
-    }
-  ],
-  "pyqBank": [
-    {
-      "marks": 10,
-      "question": "Explain Introduction to Data Communication in detail with a diagram.",
-      "modelAnswer": "Introduction to Data Communication is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss Introduction to Data Communication with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use examples",
-        "Mention real-world use case"
-      ]
-    },
-    {
-      "marks": 10,
-      "question": "Explain Transmission Modes in detail with a diagram.",
-      "modelAnswer": "Transmission Modes is a key topic in Data Communication, covered under Data Communication Basics. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss Transmission Modes with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use examples",
-        "Mention real-world use case"
-      ]
-    },
-    {
-      "marks": 10,
-      "question": "Explain Guided Media in detail with a diagram.",
-      "modelAnswer": "Guided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss Guided Media with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use examples",
-        "Mention real-world use case"
-      ]
-    },
-    {
-      "marks": 10,
-      "question": "Explain Unguided Media in detail with a diagram.",
-      "modelAnswer": "Unguided Media is a key topic in Data Communication, covered under Transmission Media. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss Unguided Media with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use examples",
-        "Mention real-world use case"
-      ]
-    },
-    {
-      "marks": 10,
-      "question": "Explain Circuit Switching and Packet Switching in detail with a diagram.",
-      "modelAnswer": "Circuit Switching and Packet Switching is a key topic in Data Communication, covered under Switching. This lesson provides a comprehensive understanding of the fundamental concepts, principles, and practical applications relevant to diploma engineering students."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss Circuit Switching and Packet Switching with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use examples",
-        "Mention real-world use case"
+      "localPath": "content-import/official/COMP_R23_curriculum.pdf",
+      "pages": [
+        141,
+        142,
+        143,
+        144,
+        145,
+        146
       ]
     }
   ]

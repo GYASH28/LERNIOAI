@@ -43,6 +43,7 @@ export const ROUTES: RouteEntry[] = [
   { path: '/materials', label: 'Materials', icon: FileText, view: 'materials', group: 'study', inCommandPalette: true, description: 'Download notes and PDFs' },
   { path: '/revision', label: 'Revision', icon: Layers, view: 'revision', group: 'study', inCommandPalette: true, description: 'Spaced-repetition flashcards' },
   { path: '/exams', label: 'Exams', icon: GraduationCap, view: 'exams', group: 'study', inCommandPalette: true, description: 'Mock exams and tests' },
+  { path: '/practicals', label: 'Practicals', icon: FileText, group: 'study', inCommandPalette: true, description: 'Lernio practical notebook and official sources' },
   { path: '/labs', label: 'Labs', icon: FlaskConical, view: 'labs', group: 'study', inCommandPalette: true, description: 'Interactive lab simulations' },
   { path: '/coding', label: 'Coding', icon: Code2, view: 'coding', group: 'study', inCommandPalette: true, description: 'Code editor and challenges' },
 

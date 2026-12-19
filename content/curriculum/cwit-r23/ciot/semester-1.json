@@ -51,41 +51,31 @@
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                2,
                 3,
                 4,
-                5,
-                6,
-                7,
-                8,
-                9
+                5
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content; the two calculus units have distinct display titles."
         },
         {
           "order": 2,
-          "title": "problem(s). factorization formulae. (without",
+          "title": "Trigonometry",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                2,
                 3,
                 4,
-                5,
-                6,
-                7,
-                8,
-                9
+                5
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content; the two calculus units have distinct display titles."
         },
         {
           "order": 3,
@@ -95,63 +85,48 @@
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                2,
                 3,
                 4,
-                5,
-                6,
-                7,
-                8,
-                9
+                5
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content; the two calculus units have distinct display titles."
         },
         {
           "order": 4,
-          "title": "problems based on rules of Quotient of functions",
+          "title": "Differential Calculus: Rules",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                2,
                 3,
                 4,
-                5,
-                6,
-                7,
-                8,
-                9
+                5
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content; the two calculus units have distinct display titles."
         },
         {
           "order": 5,
-          "title": "differentiation to find given normal",
+          "title": "Differential Calculus: Applications",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                2,
                 3,
                 4,
-                5,
-                6,
-                7,
-                8,
-                9
+                5
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content; the two calculus units have distinct display titles."
         },
         {
           "order": 6,
@@ -161,19 +136,14 @@
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                2,
                 3,
                 4,
-                5,
-                6,
-                7,
-                8,
-                9
+                5
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content; the two calculus units have distinct display titles."
         }
       ],
       "outcomes": [

@@ -357,5 +357,285 @@
     "6": [
       "case-analysis-and-peer-review"
     ]
+  },
+  "R23CP6404": {
+    "1": [
+      "cpp-tokens-and-control"
+    ],
+    "2": [
+      "cpp-functions-and-objects"
+    ],
+    "3": [
+      "cpp-unary-and-binary-operators"
+    ],
+    "4": [
+      "cpp-diamond-and-exceptions"
+    ],
+    "5": [
+      "cpp-object-pointers-and-dispatch"
+    ],
+    "6": [
+      "cpp-file-streams"
+    ]
+  },
+  "R23CI6604": {
+    "1": [
+      "cpp-tokens-and-control"
+    ],
+    "2": [
+      "cpp-functions-and-objects"
+    ],
+    "3": [
+      "cpp-unary-and-binary-operators"
+    ],
+    "4": [
+      "cpp-diamond-and-exceptions"
+    ],
+    "5": [
+      "cpp-object-pointers-and-dispatch"
+    ],
+    "6": [
+      "cpp-file-streams"
+    ]
+  },
+  "R23CP1703": {
+    "1": [
+      "antiderivatives-and-partial-fractions"
+    ],
+    "2": [
+      "definite-integral-area-and-mean"
+    ],
+    "3": [
+      "jacobi-and-gauss-seidel"
+    ],
+    "4": [
+      "probability"
+    ],
+    "5": [
+      "separable-and-linear-equations"
+    ],
+    "6": [
+      "numerical-methods"
+    ]
+  },
+  "R23CI1703": {
+    "1": [
+      "antiderivatives-and-partial-fractions"
+    ],
+    "2": [
+      "definite-integral-area-and-mean"
+    ],
+    "3": [
+      "jacobi-and-gauss-seidel"
+    ],
+    "4": [
+      "probability"
+    ],
+    "5": [
+      "separable-and-linear-equations"
+    ],
+    "6": [
+      "numerical-methods"
+    ]
+  },
+  "R23CP1701": {
+    "1": [
+      "algebra"
+    ],
+    "2": [
+      "trigonometry"
+    ],
+    "3": [
+      "coordinate-geometry"
+    ],
+    "4": [
+      "differential-calculus"
+    ],
+    "5": [
+      "tangents-normals-and-extrema"
+    ],
+    "6": [
+      "dispersion-and-consistency"
+    ]
+  },
+  "R23CI1701": {
+    "1": [
+      "algebra"
+    ],
+    "2": [
+      "trigonometry"
+    ],
+    "3": [
+      "coordinate-geometry"
+    ],
+    "4": [
+      "differential-calculus"
+    ],
+    "5": [
+      "tangents-normals-and-extrema"
+    ],
+    "6": [
+      "dispersion-and-consistency"
+    ]
+  },
+  "R23CP2405": {
+    "1": [
+      "vbnet-runtime-and-console"
+    ],
+    "2": [
+      "vbnet-types-input-and-branching"
+    ],
+    "3": [
+      "vbnet-arrays-strings-and-enums"
+    ],
+    "4": [
+      "vbnet-winforms-controls"
+    ],
+    "5": [
+      "vbnet-dialogs-mdi-and-events"
+    ],
+    "6": [
+      "vbnet-adonet-and-local-data"
+    ]
+  },
+  "R23CI2605": {
+    "1": [
+      "vbnet-runtime-and-console"
+    ],
+    "2": [
+      "vbnet-types-input-and-branching"
+    ],
+    "3": [
+      "vbnet-arrays-strings-and-enums"
+    ],
+    "4": [
+      "vbnet-winforms-controls"
+    ],
+    "5": [
+      "vbnet-dialogs-mdi-and-events"
+    ],
+    "6": [
+      "vbnet-adonet-and-local-data"
+    ]
+  },
+  "R23CP2403": {
+    "1": [
+      "8086-architecture"
+    ],
+    "2": [
+      "8086-addressing-and-directives"
+    ],
+    "3": [
+      "8086-loops-and-flags"
+    ],
+    "4": [
+      "80386-and-pentium-address-translation"
+    ],
+    "5": [
+      "8086-interrupts-and-vector-table"
+    ],
+    "6": [
+      "8086-support-chips-and-memory-banks"
+    ]
+  },
+  "R23CP2404": {
+    "1": [
+      "introduction-to-data-communication"
+    ],
+    "2": [
+      "guided-media"
+    ],
+    "3": [
+      "sampling-pcm-and-analog-modulation"
+    ],
+    "4": [
+      "fdm-tdm-wdm"
+    ],
+    "5": [
+      "osi-tcpip-and-standards"
+    ],
+    "6": [
+      "wireless-cellular-and-satellites"
+    ]
+  },
+  "R23CP1402": {
+    "1": [
+      "graphics-coordinates-raster-and-vector"
+    ],
+    "2": [
+      "opengl-transformations-and-projection"
+    ],
+    "3": [
+      "opengl-glut-events-and-textures"
+    ],
+    "4": [
+      "3d-modeling-basics"
+    ],
+    "5": [
+      "principles-of-animation"
+    ],
+    "6": [
+      "animation-editing-and-color-correction"
+    ]
+  },
+  "R23CI1602": {
+    "1": [
+      "graphics-coordinates-raster-and-vector"
+    ],
+    "2": [
+      "opengl-transformations-and-projection"
+    ],
+    "3": [
+      "opengl-glut-events-and-textures"
+    ],
+    "4": [
+      "3d-modeling-basics"
+    ],
+    "5": [
+      "principles-of-animation"
+    ],
+    "6": [
+      "animation-editing-and-color-correction"
+    ]
+  },
+  "R23CP2409": {
+    "1": [
+      "se-introduction"
+    ],
+    "2": [
+      "requirements-engineering"
+    ],
+    "3": [
+      "se-design-models"
+    ],
+    "4": [
+      "design-and-testing"
+    ],
+    "5": [
+      "se-project-estimation"
+    ],
+    "6": [
+      "project-management"
+    ]
+  },
+  "R23CI2610": {
+    "1": [
+      "se-ci-process"
+    ],
+    "2": [
+      "use-cases-and-acceptance-tests"
+    ],
+    "3": [
+      "se-ci-design"
+    ],
+    "4": [
+      "se-ci-cost-risk"
+    ],
+    "5": [
+      "se-ci-scheduling"
+    ],
+    "6": [
+      "se-ci-quality"
+    ]
   }
 }

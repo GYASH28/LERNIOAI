@@ -532,6 +532,7 @@ export function MicroprocessorLab() {
           <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3">
             <div className="relative">
               <Textarea
+                aria-label="8086 assembly source"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 spellCheck={false}
@@ -619,7 +620,7 @@ export function MicroprocessorLab() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div role="group" aria-label="General-purpose registers" className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {REGS.map((r) => {
                 const val = cpu[r]
                 return (

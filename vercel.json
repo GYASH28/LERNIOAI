@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "npm run vercel-build",
+  "buildCommand": "LERNIO_SKIP_DB_SETUP=true npm run vercel-build",
   "installCommand": "npm ci",
   "outputDirectory": ".next"
 }

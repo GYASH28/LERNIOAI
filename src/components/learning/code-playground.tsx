@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useCallback, useMemo, useState, useEffect, useRef, useSyncExternalStore } from 'react'
+import { codeTokens, outputMatches, readDrafts } from './code-workshop-model'
 import { Play, Terminal, ChevronDown, Copy, Maximize2, Minimize2, RotateCcw, BookOpen } from 'lucide-react'
 
 const LANGUAGES = [
@@ -41,11 +42,15 @@ interface CodeExample {
   difficulty: 'Easy' | 'Medium' | 'Hard'
   description: string
   code: Record<LangKey, string>
+  expected?: string
+  topic?: string
 }
 
 const EXAMPLES: CodeExample[] = [
   {
     name: 'FizzBuzz',
+    topic: 'Branching & loops',
+    expected: Array.from({ length: 20 }, (_, i) => { const n = i + 1; return n % 15 === 0 ? 'FizzBuzz' : n % 3 === 0 ? 'Fizz' : n % 5 === 0 ? 'Buzz' : String(n) }).join('\n'),
     difficulty: 'Easy',
     description: 'Print 1-20. Replace multiples of 3 with "Fizz", 5 with "Buzz", both with "FizzBuzz".',
     code: {
@@ -101,6 +106,8 @@ int main() {
   },
   {
     name: 'Factorial',
+    expected: '5! = 120',
+    topic: 'Loop accumulators',
     difficulty: 'Easy',
     description: 'Calculate the factorial of 5 (5! = 120) using a loop.',
     code: {
@@ -572,7 +579,18 @@ for w in words:
 
 type Result = { output: string; exitCode: number }
 
-export function CodePlayground({ language = 'c', initialCode }: { language?: string; initialCode?: string }) {
+const draftChanged = 'lernio-code-draft-changed'
+const emptyDrafts = () => ''
+function subscribeDrafts(listener: () => void) {
+  window.addEventListener('storage', listener)
+  window.addEventListener(draftChanged, listener)
+  return () => {
+    window.removeEventListener('storage', listener)
+    window.removeEventListener(draftChanged, listener)
+  }
+}
+
+export function CodePlayground({ language = 'c', initialCode, studentId }: { language?: string; initialCode?: string; studentId?: string }) {
   const [lang, setLang] = useState<LangKey>(LANGUAGES.find(item => item.key === language)?.key ?? 'c')
   const [exercise, setExercise] = useState(-1)
   const [edits, setEdits] = useState<Record<string,string>>({})
@@ -583,14 +601,38 @@ export function CodePlayground({ language = 'c', initialCode }: { language?: str
   const [fullscreen, setFullscreen] = useState(false)
   const [showExamples, setShowExamples] = useState(false)
   const [showStdin, setShowStdin] = useState(false)
+  const [saveStatus, setSaveStatus] = useState('')
+  const highlight = useRef<HTMLPreElement>(null)
+  const gutter = useRef<HTMLDivElement>(null)
+  const storageKey = studentId ? JSON.stringify(['lernio.coding-draft.v1', studentId]) : null
+  const read = useCallback(() => {
+    try { return storageKey ? localStorage.getItem(storageKey) ?? '' : '' } catch { return '' }
+  }, [storageKey])
+  const rawDrafts = useSyncExternalStore(subscribeDrafts, read, emptyDrafts)
+  const drafts = useMemo(() => readDrafts(rawDrafts), [rawDrafts])
   const editor = useRef<HTMLDivElement>(null)
   const request = useRef<AbortController | null>(null)
   const key = lang + '/' + exercise
   const current = EXAMPLES[exercise]
   const starter = current?.code[lang] ?? (lang === language ? initialCode : undefined) ?? STARTER_CODE[lang]
-  const code = edits[key] ?? starter
+  const code = storageKey ? edits[key] ?? drafts[key]?.code ?? starter : edits[key] ?? starter
   const stdin = inputs[key] ?? ''
   const languageName = LANGUAGES.find(item => item.key === lang)?.label
+  const tokens = useMemo(() => codeTokens(code, lang), [code, lang])
+  const lineCount = code.split('\n').length
+
+  function saveCode(value: string) {
+    setEdits(previous => ({ ...previous, [key]: value }))
+    if (!storageKey) return
+    try {
+      const latest = readDrafts(read())
+      if (value === starter) delete latest[key]
+      else latest[key] = { code: value, stdin: '' }
+      localStorage.setItem(storageKey, JSON.stringify(latest))
+      window.dispatchEvent(new Event(draftChanged))
+      setSaveStatus('Saved on this browser')
+    } catch { setSaveStatus('Browser storage unavailable. Copy your code before leaving.') }
+  }
 
   useEffect(() => {
     function sync() { setFullscreen(document.fullscreenElement === editor.current) }
@@ -604,10 +646,11 @@ export function CodePlayground({ language = 'c', initialCode }: { language?: str
   function clearConsole() {
     setResult(null)
     setCopyLabel('Copy')
+    setSaveStatus('')
   }
 
   async function runCode() {
-    if (running || !code.trim()) return
+    if (running || request.current || !code.trim()) return
     const controller = new AbortController()
     request.current = controller
     setRunning(true)
@@ -670,16 +713,19 @@ export function CodePlayground({ language = 'c', initialCode }: { language?: str
           ))}
         </div>
         <div className="code-goal" key={key}>
+          <p className="editor-kicker">{current ? 'Exercise ' + String(exercise + 1).padStart(2, '0') + ' / ' + current.difficulty : 'Starter / ' + languageName}</p>
           <h2>{current?.name ?? 'Hello, Lernio!'}</h2>
           {lang === "java" && <p>Use class Main without the public modifier. Wandbox names the file prog.java.</p>}
           <p>{current?.description ?? 'Change the greeting, then run your program to see what prints.'}</p>
+          {current?.topic && <p className="editor-topic">{current.topic}</p>}
+          {current?.expected && <details className="editor-expected"><summary>Expected output</summary><pre>{current.expected}</pre></details>}
         </div>
         <div className="code-bar">
           <button onClick={() => setShowStdin(!showStdin)} aria-expanded={showStdin}><Terminal size={16}/>Input</button>
           <button onClick={copyCode}><Copy size={15}/>{copyLabel}</button>
           <button disabled={running || (code===starter && !stdin)} onClick={() => {
             if (!confirm('Replace this draft and input with the starter example?')) return
-            setEdits({...edits,[key]:starter})
+            saveCode(starter)
             setInputs({...inputs,[key]:''})
             clearConsole()
           }}><RotateCcw size={15}/>Reset</button>
@@ -690,11 +736,31 @@ export function CodePlayground({ language = 'c', initialCode }: { language?: str
             } catch { setResult({exitCode:-1,output:'Fullscreen is unavailable in this browser.'}) }
           }}>{fullscreen ? <Minimize2 size={17}/> : <Maximize2 size={17}/>}</button>
         </div>
-        <textarea aria-label={languageName + ' source code'} spellCheck={false} className="code-source" readOnly={running}
-          value={code} maxLength={64000} onChange={event => {
-            setEdits({...edits, [key]:event.target.value})
-            clearConsole()
-          }} />
+        <div className="code-editor" key={key}>
+          <div className="code-gutter" aria-hidden="true" ref={gutter}>{Array.from({ length: lineCount }, (_, i) => <div key={i}>{i + 1}</div>)}</div>
+          <div className="code-editor-body">
+            <pre aria-hidden="true" className="code-highlight" ref={highlight}>
+              {tokens.map((token, i) => <span key={i} data-token={token.kind}>{token.value}</span>)}{'\n'}
+            </pre>
+            <textarea aria-label={languageName + ' source code'} wrap="off" spellCheck={false} autoCapitalize="off" autoCorrect="off"
+              className="code-source" readOnly={running} value={code} maxLength={64000}
+              onScroll={event => {
+                const { scrollTop, scrollLeft } = event.currentTarget
+                if (gutter.current) gutter.current.scrollTop = scrollTop
+                if (highlight.current) { highlight.current.scrollTop = scrollTop; highlight.current.scrollLeft = scrollLeft }
+              }}
+              onKeyDown={event => {
+                if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+                  event.preventDefault()
+                  void runCode()
+                }
+              }} onChange={event => {
+                clearConsole()
+                saveCode(event.target.value)
+              }} />
+          </div>
+        </div>
+        <div className="code-editor-meta"><span>{lineCount} {lineCount === 1 ? 'line' : 'lines'} · {languageName}</span><span role="status">{saveStatus}</span><kbd>Ctrl / ⌘ + Enter</kbd></div>
         {showStdin && <textarea aria-label="Program input" className="code-stdin" placeholder="Standard input, one value per line"
           readOnly={running} value={stdin} rows={3} maxLength={8000}
           onChange={event => { setInputs({...inputs,[key]:event.target.value}); setResult(null) }} />}
@@ -708,7 +774,10 @@ export function CodePlayground({ language = 'c', initialCode }: { language?: str
             {running && <span>Running…</span>}
             {result && <span data-success={result.exitCode===0}>{result.exitCode < 0 ? 'Request stopped' : 'Exit '+result.exitCode}</span>}
           </header>
-          {result && <pre>{result.output}</pre>}
+          {result && <pre>{result.output || 'The program did not write any output.'}</pre>}
+          {result?.exitCode === 0 && current?.expected !== undefined && <p className="code-check">
+            {outputMatches(result.output, current.expected) ? 'Output matches the example.' : 'Output differs from the example. Compare it with the expected output above.'}
+          </p>}
         </section>
       </div>
     </div>

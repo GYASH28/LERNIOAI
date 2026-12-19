@@ -1,6 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { GraphicsTransformLab } from './labs/graphics-transform-lab'
+import { ProjectPathLab } from './labs/project-path-lab'
+import { VisualBasicFormLab } from './labs/visual-basic-form-lab'
+import { SchedulingLab } from './labs/scheduling-lab'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -11,7 +16,7 @@ import { DataStructuresLab } from '@/components/views/labs/data-structures-lab'
 import { MicroprocessorLab } from '@/components/views/labs/microprocessor-lab'
 import { DataCommunicationLab } from '@/components/views/labs/data-communication-lab'
 
-type LabKey = 'ds' | 'mp8086' | 'dc' | null
+type LabKey = 'ds' | 'mp8086' | 'dc' | 'schedule' | 'vb-form' | 'graphics-transform' | 'project-path' | null
 
 interface LabMeta {
   key: Exclude<LabKey, null>
@@ -80,17 +85,61 @@ const LABS: LabMeta[] = [
     key: 'dc',
     title: 'Data Communication Lab',
     subtitle: 'Signals, OSI, modulation',
-    description: 'Four interactive modules: analog/digital signal generator with sliders, the OSI 7-layer matching game, AM / FM / PM modulation, and packet vs circuit switching animations.',
+    description: 'Compare analog and digital signals, sampling and PCM, OSI layers, AM/FM/PM, and switching.',
     mascot: 'nova',
     accent: '#10b981',
     topics: ['Signal types', 'OSI model', 'Modulation (AM/FM/PM)', 'Switching'],
     duration: '25–40 min',
     icon: Waves,
   },
+  {
+    key: 'schedule',
+    title: 'CPU Scheduling Studio',
+    subtitle: 'Semester 4 / Operating Systems',
+    description: 'Enter arrival and burst times and compare first-come, first-served with round robin on a real queue trace.',
+    mascot: 'byte',
+    accent: '#399977',
+    topics: ['FCFS', 'Round robin', 'Waiting time'],
+    duration: '10–15 min',
+    icon: Clock,
+  },
+  {
+    key: 'vb-form',
+    title: 'Visual Basic Form Trace',
+    subtitle: 'Semester 3 / User Interface Programming',
+    description: 'Predict what a Windows Forms button handler will do, test input boundaries and trace the change in focus and status.',
+    mascot: 'byte',
+    accent: '#957531',
+    topics: ['Click event', 'Integer.TryParse', 'Validation feedback', 'Keyboard focus'],
+    duration: '8–12 min',
+    icon: FlaskConical,
+  },
+  {
+    key: 'project-path',
+    title: 'Critical Path Bench',
+    subtitle: 'Semester 5 / Software Engineering',
+    description: 'Change task durations or dependencies and watch the deadline and slack recalculate.',
+    mascot: 'nova',
+    accent: '#81603e',
+    topics: ['Critical path', 'Forward pass', 'Backward pass', 'Slack'],
+    duration: '8–12 min',
+    icon: Clock,
+  },
+  {
+    key: 'graphics-transform',
+    title: 'Graphics Transformation Bench',
+    subtitle: 'Semester 3 / Animation Techniques',
+    description: 'Rotate and translate a triangle, swap the order, and inspect the coordinates.',
+    mascot: 'nova',
+    accent: '#81603e',
+    topics: ['2D coordinates', 'Rotation', 'Translation', 'Operation order'],
+    duration: '8–12 min',
+    icon: FlaskConical,
+  },
 ]
 
-export function LabsView() {
-  const [activeLab, setActiveLab] = useState<LabKey>(null)
+export function LabsView({ initialLab, initialExperiment }: { initialLab?: string; initialExperiment?: string } = {}) {
+  const [activeLab, setActiveLab] = useState<LabKey>(() => LABS.find(lab => lab.key === initialLab)?.key ?? null)
   const [officialLabs, setOfficialLabs] = useState<OfficialLabsState>({
     status: 'loading',
     experiments: [],
@@ -99,6 +148,7 @@ export function LabsView() {
   })
 
   useEffect(() => {
+    if (activeLab) return
     let mounted = true
     async function loadOfficialLabs() {
       try {
@@ -133,7 +183,7 @@ export function LabsView() {
     return () => {
       mounted = false
     }
-  }, [])
+  }, [activeLab])
 
   if (activeLab) {
     const meta = LABS.find((l) => l.key === activeLab)!
@@ -193,7 +243,11 @@ export function LabsView() {
           >
             {activeLab === 'ds' && <DataStructuresLab />}
             {activeLab === 'mp8086' && <MicroprocessorLab />}
-            {activeLab === 'dc' && <DataCommunicationLab />}
+            {activeLab === 'dc' && <DataCommunicationLab initialExperiment={initialExperiment} />}
+            {activeLab === 'schedule' && <SchedulingLab />}
+            {activeLab === 'vb-form' && <VisualBasicFormLab />}
+            {activeLab === 'graphics-transform' && <GraphicsTransformLab />}
+            {activeLab === 'project-path' && <ProjectPathLab />}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -223,12 +277,13 @@ function LabsHub({
           <div className="flex-1 min-w-0">
             <h1 className="text-xl md:text-2xl font-bold">Interactive Labs</h1>
             <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
-              Learn by doing. Three simulators cover Data Structures, the 8086 microprocessor, and Data Communication — all running live in your browser, no install required.
+              Trace an algorithm, explore 8086 and signals, schedule a job or test a Visual Basic form. Change the inputs and see what happens.
             </p>
           </div>
         </div>
       </motion.div>
 
+      <Link href="/practicals" className="inline-flex min-h-11 items-center rounded-md border border-primary px-4 font-semibold text-primary">Open the practical notebook</Link>
       <OfficialPracticalsPanel state={officialLabs} />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

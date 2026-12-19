@@ -323,95 +323,75 @@
       "units": [
         {
           "order": 1,
-          "title": "Principles of Object Oriented Programming",
+          "title": "Principles of Object-Oriented Programming",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                125,
                 126,
                 127,
                 128,
-                129,
-                130,
-                131,
-                132,
-                133
+                129
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         },
         {
           "order": 2,
-          "title": "Functions in C++, Classes & Objects",
+          "title": "Functions in C++, Classes and Objects",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                125,
                 126,
                 127,
                 128,
-                129,
-                130,
-                131,
-                132,
-                133
+                129
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         },
         {
           "order": 3,
-          "title": "Constructors and Destructors",
+          "title": "Constructors, Destructors and Operator Overloading",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                125,
                 126,
                 127,
                 128,
-                129,
-                130,
-                131,
-                132,
-                133
+                129
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         },
         {
           "order": 4,
-          "title": "Inheritance & Exception Handling",
+          "title": "Inheritance and Exception Handling",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                125,
                 126,
                 127,
                 128,
-                129,
-                130,
-                131,
-                132,
-                133
+                129
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         },
         {
           "order": 5,
@@ -421,43 +401,33 @@
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                125,
                 126,
                 127,
                 128,
-                129,
-                130,
-                131,
-                132,
-                133
+                129
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         },
         {
           "order": 6,
-          "title": "Console I/O Operations & File Handling",
+          "title": "Console I/O Operations and File Handling",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                125,
                 126,
                 127,
                 128,
-                129,
-                130,
-                131,
-                132,
-                133
+                129
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         }
       ],
       "outcomes": [

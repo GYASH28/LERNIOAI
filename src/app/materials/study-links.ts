@@ -22,3 +22,17 @@ export function libraryFilters(query: Record<string, string | string[] | undefin
   }
   return params
 }
+
+// Established lesson links that have a matching topic in the corrected outline.
+const relocatedNotes: Record<string, string> = {
+  'R23CP1701:logarithms-and-progressions': 'algebra',
+  'R23CP1701:trigonometric-ratios': 'trigonometry',
+  'R23CP1701:straight-lines': 'coordinate-geometry',
+  'R23CP1701:differentiation': 'differential-calculus',
+  'R23CI1701:linear-systems-by-inverse-matrix': 'algebra',
+  'R23CI1701:spread-and-coefficient-of-variation': 'dispersion-and-consistency',
+}
+
+export function relocatedNote(subjectCode: string, slug: string) {
+  return relocatedNotes[subjectCode.toUpperCase() + ':' + slug] ?? null
+}

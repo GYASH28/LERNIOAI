@@ -1558,5 +1558,1085 @@
       "explanation": "Negative index -1 selects the last element, 40."
     },
     "subject": "R23CP1403"
+  },
+  "cpp-tokens-and-control": {
+    "title": "Trace odd values in a loop",
+    "steps": [
+      "Start total at zero and test the integers 1 through 5.",
+      "An odd value leaves a nonzero remainder when divided by 2.",
+      "Only 1, 3 and 5 enter the addition branch: 1 + 3 + 5 = 9.",
+      "With a floating-point division, the next line prints 4.5."
+    ],
+    "check": {
+      "prompt": "What is 9 / 2 with two int operands?",
+      "options": [
+        "4",
+        "4.5",
+        "5"
+      ],
+      "answer": 0,
+      "explanation": "The integral quotient is 4; the fractional part is discarded."
+    },
+    "subject": "R23CP6404"
+  },
+  "cpp-functions-and-objects": {
+    "title": "Two counters, one shared tally",
+    "steps": [
+      "Create two Counter objects. Each value starts at 0.",
+      "The first add call omits its argument, so it adds 1.",
+      "The second add call uses 4. Values stay separate: 1 and 4.",
+      "Both calls update the same static member. The tally is 2."
+    ],
+    "check": {
+      "prompt": "What changes if print takes Counter c instead?",
+      "options": [
+        "The argument is passed by value",
+        "It can never be called",
+        "A new static counter is created"
+      ],
+      "answer": 0,
+      "explanation": "The parameter is a value copy; static data remains shared by the class."
+    },
+    "subject": "R23CP6404"
+  },
+  "cpp-unary-and-binary-operators": {
+    "title": "Trace unary minus and binary plus",
+    "steps": [
+      "Begin with two Shift values: left = 5, right = 2.",
+      "Unary minus creates a new Shift with steps = −2.",
+      "Binary plus creates another new Shift: 5 + (−2) = 3.",
+      "Neither original object changed. The program prints 3 5."
+    ],
+    "check": {
+      "prompt": "How many explicit parameters does binary member operator+ take?",
+      "options": [
+        "Zero",
+        "One",
+        "Two"
+      ],
+      "answer": 1,
+      "explanation": "The object is already the left operand; only rhs is explicit."
+    },
+    "subject": "R23CP6404"
+  },
+  "cpp-diamond-and-exceptions": {
+    "title": "One shared base in the diamond",
+    "steps": [
+      "A Station inherits Camera and Meter. Both have a path to Asset.",
+      "The paths inherit Asset virtually, so Station contains one Asset.",
+      "Station itself constructs that shared Asset and gives it label 7.",
+      "The bare rethrow preserves the out_of_range exception for the outer handler."
+    ],
+    "check": {
+      "prompt": "How many Asset subobjects does Station contain?",
+      "options": [
+        "One",
+        "Two",
+        "Three"
+      ],
+      "answer": 0,
+      "explanation": "Both paths inherit Asset virtually, so the most-derived Station has one shared Asset."
+    },
+    "subject": "R23CP6404"
+  },
+  "cpp-object-pointers-and-dispatch": {
+    "title": "Follow a virtual call",
+    "steps": [
+      "Create one OffsetProbe and set its offset to 3.",
+      "Give its address to a pointer declared as Probe*.",
+      "The actual object is still OffsetProbe. Virtual dispatch picks its read method.",
+      "The result is 10 + 3 = 13; the base type did not erase the object."
+    ],
+    "check": {
+      "prompt": "Which read implementation runs?",
+      "options": [
+        "Probe::read",
+        "OffsetProbe::read",
+        "No virtual call is possible"
+      ],
+      "answer": 1,
+      "explanation": "The real object is an OffsetProbe and read is virtual."
+    },
+    "subject": "R23CP6404"
+  },
+  "cpp-file-streams": {
+    "title": "Read two exact bytes",
+    "steps": [
+      "Write A B C D to a fresh binary file. Byte offsets are 0, 1, 2 and 3.",
+      "Seek the get pointer to byte offset 1, so B is next.",
+      "Read exactly two bytes. The buffer holds B and C, with no implied terminator.",
+      "Pass the same length to write. The console shows BC."
+    ],
+    "check": {
+      "prompt": "Which operation seeks the next input position?",
+      "options": [
+        "seekp",
+        "tellg",
+        "seekg"
+      ],
+      "answer": 2,
+      "explanation": "seekg sets the get position; tellg reports it."
+    },
+    "subject": "R23CP6404"
+  },
+  "antiderivatives-and-partial-fractions": {
+    "title": "Split a rational integrand",
+    "steps": [
+      "Start with 1 / [(x + 1)(x + 3)]. Write A/(x+1) + B/(x+3).",
+      "Multiply by the denominator: 1 = A(x + 3) + B(x + 1).",
+      "At x = −1, A = 1/2. At x = −3, B = −1/2.",
+      "Integrate each piece: one-half ln|x+1| minus one-half ln|x+3|, plus C."
+    ],
+    "check": {
+      "prompt": "What is ∫ 1/(2x+1) dx?",
+      "options": [
+        "ln|2x+1| + C",
+        "(1/2)ln|2x+1| + C",
+        "2ln|2x+1| + C"
+      ],
+      "answer": 1,
+      "explanation": "The derivative of ln|2x+1| is 2/(2x+1), so scale by 1/2."
+    },
+    "subject": "R23CP1703"
+  },
+  "definite-integral-area-and-mean": {
+    "title": "One curve, two areas",
+    "steps": [
+      "For y = x from −1 to 2, the line crosses the axis at 0.",
+      "Below the axis the triangle has area 1/2. Its signed contribution is −1/2.",
+      "Above the axis the triangle has area 2. Signed integral = 2 − 1/2 = 3/2.",
+      "Geometric area adds magnitudes: 2 + 1/2 = 5/2."
+    ],
+    "check": {
+      "prompt": "What is the signed integral of x³ on [−2,2]?",
+      "options": [
+        "0",
+        "8",
+        "16"
+      ],
+      "answer": 0,
+      "explanation": "x³ is odd on a symmetric interval, so the negative and positive integrals cancel."
+    },
+    "subject": "R23CP1703"
+  },
+  "jacobi-and-gauss-seidel": {
+    "title": "One Gauss–Seidel sweep",
+    "steps": [
+      "Start with x = y = z = 0 and use 4x + y = 5 to compute x = 1.25.",
+      "In x + 5y + z = 7, use the NEW x: y = (7 − 1.25) / 5 = 1.15.",
+      "In y + 4z = 5, use the NEW y: z = (5 − 1.15) / 4 = 0.9625.",
+      "Jacobi instead uses the OLD vector for all three rows, so its first sweep differs."
+    ],
+    "check": {
+      "prompt": "In Gauss–Seidel, which value of x feeds the new y?",
+      "options": [
+        "The new x",
+        "Always the initial x",
+        "Neither x value"
+      ],
+      "answer": 0,
+      "explanation": "The latest available value is reused immediately."
+    },
+    "subject": "R23CP1703"
+  },
+  "probability": {
+    "title": "One Poisson complement",
+    "steps": [
+      "Let calls per interval have Poisson mean 2. Find the chance of at least one.",
+      "The only excluded count is 0, so use 1 − P(X = 0).",
+      "At k = 0, the factor 2 raised to zero and 0 factorial are both 1.",
+      "P(X ≥ 1) = 1 − exp(−2) ≈ 0.8647."
+    ],
+    "check": {
+      "prompt": "What is P(X≥1) for a Poisson mean λ=2?",
+      "options": [
+        "e⁻²",
+        "1−e⁻²",
+        "2e⁻²"
+      ],
+      "answer": 1,
+      "explanation": "The complement of at least one event is no events."
+    },
+    "subject": "R23CP1703"
+  },
+  "separable-and-linear-equations": {
+    "title": "Solve a linear differential equation",
+    "steps": [
+      "Rewrite the task as y′ + 2y = 6 with y(0) = 1.",
+      "Multiply by exp(2x), making the left side the derivative of exp(2x)y.",
+      "Integrating and dividing by exp(2x) gives y = 3 + C exp(−2x).",
+      "Since y(0) = 1, C = −2. Substituting the result returns y′ + 2y = 6."
+    ],
+    "check": {
+      "prompt": "What is the order of y″ + (y′)³ = 0?",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "The second derivative sets order; the cube on the first derivative does not."
+    },
+    "subject": "R23CP1703"
+  },
+  "numerical-methods": {
+    "title": "Choose the new root bracket",
+    "steps": [
+      "For f(x) = x² − 2, the values at 1 and 2 are −1 and 2.",
+      "The secant intercept from these points is c = 4/3.",
+      "At c, f(c) = 16/9 − 2 = −2/9. The candidate stays on the negative side.",
+      "Move the negative endpoint to 4/3. Keep the positive endpoint at 2."
+    ],
+    "check": {
+      "prompt": "For x²−2 at c=4/3, which endpoint moves?",
+      "options": [
+        "The negative endpoint at 1",
+        "The positive endpoint at 2",
+        "Both endpoints"
+      ],
+      "answer": 0,
+      "explanation": "The candidate is negative, so it replaces the old negative endpoint."
+    },
+    "subject": "R23CP1703"
+  },
+  "algebra": {
+    "title": "Solve a two-variable system",
+    "steps": [
+      "Given 2x + y = 5 and x + y = 3, list the two rows of coefficients.",
+      "The determinant is 2 × 1 − 1 × 1 = 1. The inverse exists.",
+      "Multiply the inverse rows [1, −1] and [−1, 2] by [5, 3].",
+      "The result is x = 2 and y = 1. Substitution gives 5 and 3."
+    ],
+    "check": {
+      "prompt": "What is det([2 1; 1 1])?",
+      "options": [
+        "0",
+        "1",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "Multiply down the main diagonal and subtract the product on the other diagonal: 2×1−1×1=1."
+    },
+    "subject": "R23CP1701"
+  },
+  "trigonometry": {
+    "title": "Find the principal angle",
+    "steps": [
+      "We want arcsin(sin 150°). Start with the inside sine.",
+      "150° lies in quadrant II. Its reference angle is 30°, so its sine is 1/2.",
+      "arcsin returns an angle from −90° to 90°, so 150° cannot be the answer.",
+      "The angle in that interval with sine 1/2 is 30°."
+    ],
+    "check": {
+      "prompt": "Which angle is the principal value of arcsin(1/2)?",
+      "options": [
+        "30°",
+        "150°",
+        "210°"
+      ],
+      "answer": 0,
+      "explanation": "Only 30° lies in the principal interval [−90°,90°] and has sine 1/2."
+    },
+    "subject": "R23CP1701"
+  },
+  "coordinate-geometry": {
+    "title": "Measure perpendicular distance",
+    "steps": [
+      "A line through (1,2) and (3,6) has rise 4 and run 2.",
+      "Its slope is 2. A point-slope equation simplifies to 2x − y = 0.",
+      "For the point (0,5), the absolute value of 2x − y is 5.",
+      "Divide by the length of the normal (2,−1): distance is √5."
+    ],
+    "check": {
+      "prompt": "What is the slope through (1,2), (3,6)?",
+      "options": [
+        "1/2",
+        "2",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "The rise is 4 and run is 2, so the slope is 2."
+    },
+    "subject": "R23CP1701"
+  },
+  "differential-calculus": {
+    "title": "Differentiate a circle implicitly",
+    "steps": [
+      "The point (3,4) lies on x² + y² = 25. Treat y as a function of x.",
+      "Differentiate: 2x + 2y × y′ = 0. The y′ factor comes from the chain rule.",
+      "Where y is nonzero, isolate y′ = −x/y.",
+      "At (3,4), the slope is −3/4."
+    ],
+    "check": {
+      "prompt": "What is d[(3x+1)²]/dx?",
+      "options": [
+        "2(3x+1)",
+        "6(3x+1)",
+        "(3x+1)³"
+      ],
+      "answer": 1,
+      "explanation": "The outer derivative is 2(3x+1); the inner derivative is 3."
+    },
+    "subject": "R23CP1701"
+  },
+  "tangents-normals-and-extrema": {
+    "title": "Find a minimum and its normal",
+    "steps": [
+      "For f(x)=x² − 4x + 7, the derivative is 2x − 4.",
+      "Its one stationary x-value is 2, since 2x − 4 = 0.",
+      "The second derivative is 2, so the point (2,3) is a minimum.",
+      "The tangent is horizontal, y = 3. The normal is vertical, x = 2."
+    ],
+    "check": {
+      "prompt": "What is the normal to a horizontal tangent at (2,3)?",
+      "options": [
+        "y=2",
+        "x=2",
+        "y=3"
+      ],
+      "answer": 1,
+      "explanation": "A line perpendicular to a horizontal line is vertical; it has the point’s x coordinate."
+    },
+    "subject": "R23CP1701"
+  },
+  "dispersion-and-consistency": {
+    "title": "Compare relative spread",
+    "steps": [
+      "Group A has mean 10 and standard deviation about 1.63.",
+      "Group B has mean 20 and standard deviation 2.",
+      "CV for A is about 16.3%; CV for B is 10%.",
+      "B has the smaller relative variation despite having the larger standard deviation."
+    ],
+    "check": {
+      "prompt": "What is the range of 8,10,12?",
+      "options": [
+        "2",
+        "4",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "Range is the largest value minus the smallest: 12−8=4."
+    },
+    "subject": "R23CP1701"
+  },
+  "vbnet-runtime-and-console": {
+    "title": "From VB source to console",
+    "steps": [
+      "Write Sub Main in a VB Console App. It is where execution begins.",
+      "Build the project. The compiler emits intermediate language and assembly metadata.",
+      "The CLR loads the assembly; the runtime compiles instructions for the processor as needed.",
+      "System.Console belongs to the class library. WriteLine sends text to the console."
+    ],
+    "check": {
+      "prompt": "Which component manages managed-code execution?",
+      "options": [
+        "FCL",
+        "CLR",
+        "Visual Studio Designer"
+      ],
+      "answer": 1,
+      "explanation": "The CLR executes managed code and provides runtime services."
+    },
+    "subject": "R23CP2405"
+  },
+  "vbnet-types-input-and-branching": {
+    "title": "Validate before calculating",
+    "steps": [
+      "Console.ReadLine gets text, not a Decimal value.",
+      "Decimal.TryParse reports whether the text can be converted using the chosen culture.",
+      "If input is valid and nonnegative, multiply principal by rate and years.",
+      "For 2,000 at 5% for two years, print 200.00. Invalid entries get a clear message."
+    ],
+    "check": {
+      "prompt": "What is With … End With?",
+      "options": [
+        "A count-controlled loop",
+        "A member-access shorthand block",
+        "A conditional compiler directive"
+      ],
+      "answer": 1,
+      "explanation": "It gives a shared object qualifier; the body does not repeat."
+    },
+    "subject": "R23CP2405"
+  },
+  "vbnet-arrays-strings-and-enums": {
+    "title": "Keep array contents when resizing",
+    "steps": [
+      "Start with two values: a(0)=7 and a(1)=11. The old upper index is 1.",
+      "ReDim Preserve a(2) keeps those two values and adds slot 2.",
+      "Assign a(2)=13. The new Length is 3, not 2.",
+      "For Each adds 7, 11 and 13. The result is 31."
+    ],
+    "check": {
+      "prompt": "How many elements does Dim marks(2) As Integer create?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "The upper index is 2, so the slots are 0, 1 and 2."
+    },
+    "subject": "R23CP2405"
+  },
+  "vbnet-winforms-controls": {
+    "title": "Trace AddButton.Click",
+    "steps": [
+      "Press AddButton; Windows Forms calls the click handler.",
+      "It reads QuantityBox.Text and tries to convert it to an integer.",
+      "If the conversion fails or the value falls outside 1–99, show an error and return focus.",
+      "A valid value such as 3 replaces the old message with Accepted: 3."
+    ],
+    "check": {
+      "prompt": "Which control represents independent yes/no choices?",
+      "options": [
+        "CheckBox",
+        "RadioButton group",
+        "ProgressBar"
+      ],
+      "answer": 0,
+      "explanation": "Each check box stores its own selected state."
+    },
+    "subject": "R23CP2405"
+  },
+  "vbnet-dialogs-mdi-and-events": {
+    "title": "Make Cancel harmless",
+    "steps": [
+      "Open a color picker with ShowDialog, so the form waits for the decision.",
+      "A user can click OK, cancel, or close the picker. Test the result, not its color alone.",
+      "Only on DialogResult.OK should the handler update PreviewPanel.BackColor.",
+      "Cancel leaves the last applied value in place. The owner becomes available again."
+    ],
+    "check": {
+      "prompt": "When should an MDI child get its MdiParent?",
+      "options": [
+        "Before Show",
+        "After Close",
+        "Only after its third Timer Tick"
+      ],
+      "answer": 0,
+      "explanation": "Set MdiParent before showing the child in the container."
+    },
+    "subject": "R23CP2405"
+  },
+  "vbnet-adonet-and-local-data": {
+    "title": "Write and count a practice row",
+    "steps": [
+      "Open one local in-memory connection and create a practice table.",
+      "Set the INSERT command and bind the name as a parameter.",
+      "ExecuteNonQuery reports one affected row. Clear that parameter before the count command.",
+      "ExecuteScalar reads the count of one. Closing the connection discards this practice database."
+    ],
+    "check": {
+      "prompt": "Which object is suited to disconnected in-memory tables?",
+      "options": [
+        "DataReader",
+        "DataSet",
+        "DbConnection"
+      ],
+      "answer": 1,
+      "explanation": "A DataSet holds its own in-memory tables after disconnection."
+    },
+    "subject": "R23CP2405"
+  },
+  "8086-architecture": {
+    "title": "Find the physical address",
+    "steps": [
+      "Use the segment value 1234h and offset 0056h. They are not concatenated.",
+      "Put the segment on a 16-byte boundary: multiply by 10h to get 12340h.",
+      "Add the offset 56h to the base 12340h. The answer is 12396h.",
+      "A different pair, 1230h:0096h, resolves to the same physical address."
+    ],
+    "check": {
+      "prompt": "Does 1230h:0096h address the same byte as 1234h:0056h?",
+      "options": [
+        "Yes",
+        "No",
+        "Only in protected mode"
+      ],
+      "answer": 0,
+      "explanation": "Both segment bases plus offsets give physical address 12396h."
+    },
+    "subject": "R23CP2403"
+  },
+  "8086-addressing-and-directives": {
+    "title": "Compare immediate and memory operands",
+    "steps": [
+      "MOV AX, 0030h loads the number 0030h straight into AX.",
+      "Adding brackets changes the source. MOV AX, [0030h] reads a word at DS:0030h.",
+      "If the word there is 00A5h, AX becomes 00A5h, not 0030h.",
+      "EQU can name a constant during assembly. It is not an instruction to step through."
+    ],
+    "check": {
+      "prompt": "Which is a valid 8086 effective-address expression?",
+      "options": [
+        "[BX+SI+4]",
+        "[AX]",
+        "[SP+BX]"
+      ],
+      "answer": 0,
+      "explanation": "BX can be paired with SI plus a displacement; AX and SP are not address registers in these formulas."
+    },
+    "subject": "R23CP2403"
+  },
+  "8086-loops-and-flags": {
+    "title": "Count three additions",
+    "steps": [
+      "Start at AX=0 with addend BX=2 and loop counter CX=3.",
+      "Run ADD once and DEC the counter. AX=2 and CX=2, so JNZ jumps back.",
+      "Two more passes give AX=4 then AX=6. CX reaches 0 and sets ZF.",
+      "JNZ does not jump because ZF is set. The trace stops at HLT."
+    ],
+    "check": {
+      "prompt": "Does CMP overwrite the destination?",
+      "options": [
+        "Yes",
+        "No",
+        "Only if equal"
+      ],
+      "answer": 1,
+      "explanation": "CMP uses subtraction for flags but it does not store the subtraction result."
+    },
+    "subject": "R23CP2403"
+  },
+  "80386-and-pentium-address-translation": {
+    "title": "Keep the offset through paging",
+    "steps": [
+      "The segment calculation has produced the linear address 00401234h.",
+      "With 4 KiB pages, the lower 12 bits select a byte within the page: offset 234h.",
+      "The paging tables map the linear page to physical frame base 001AB000h.",
+      "Add the same offset to the frame base. The physical address is 001AB234h."
+    ],
+    "check": {
+      "prompt": "Which part remains unchanged by 4 KiB page mapping?",
+      "options": [
+        "The lower 12-bit offset",
+        "The page frame number",
+        "The segment selector"
+      ],
+      "answer": 0,
+      "explanation": "Page translation replaces the frame, while the offset identifies the byte inside it."
+    },
+    "subject": "R23CP2403"
+  },
+  "8086-interrupts-and-vector-table": {
+    "title": "Read a four-byte vector",
+    "steps": [
+      "Use teaching vector 30h. The real-mode table has four bytes per vector.",
+      "30h multiplied by four gives starting byte address C0h.",
+      "Bytes 34h 12h 00h 20h decode to IP=1234h and CS=2000h.",
+      "The target is 2000h:1234h. IRET later restores the saved IP, CS and FLAGS."
+    ],
+    "check": {
+      "prompt": "How many bytes does each real-mode IVT entry occupy?",
+      "options": [
+        "2",
+        "4",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "The entry stores a 16-bit offset and a 16-bit segment."
+    },
+    "subject": "R23CP2403"
+  },
+  "8086-support-chips-and-memory-banks": {
+    "title": "Map an 8 KiB address window",
+    "steps": [
+      "Base is 20000h, and 8 KiB is 2000h bytes.",
+      "The last byte is base + size − 1: 21FFFh.",
+      "An even-address word can use both byte banks at once.",
+      "A word at 20001h uses bytes 20001h and 20002h, requiring two 8086 bus cycles."
+    ],
+    "check": {
+      "prompt": "Which chip holds the multiplexed address for the data phase?",
+      "options": [
+        "8282",
+        "8255",
+        "8288"
+      ],
+      "answer": 0,
+      "explanation": "The 8282 is the latch; the 8255 is a PPI and the 8288 is the bus controller."
+    },
+    "subject": "R23CP2403"
+  },
+  "introduction-to-data-communication": {
+    "title": "Find the raw and useful rate",
+    "steps": [
+      "A link sends 2400 symbols per second.",
+      "Four symbols represent two bits per symbol.",
+      "Multiply: 2400 × 2 = 4800 raw bits per second.",
+      "At 80% payload, useful throughput is 3840 bits per second."
+    ],
+    "check": {
+      "prompt": "How many bits do eight equally assigned symbols represent?",
+      "options": [
+        "2",
+        "3",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "There are 2³=8 distinct three-bit groups."
+    },
+    "subject": "R23CP2404"
+  },
+  "guided-media": {
+    "title": "Check the critical angle",
+    "steps": [
+      "Take core index 1.50 and cladding index 1.45.",
+      "Divide: n₂/n₁ = 1.45/1.50 ≈ 0.9667.",
+      "The inverse sine gives a critical angle of about 75.2°.",
+      "At 78° incidence from the normal, the ray is above the critical angle."
+    ],
+    "check": {
+      "prompt": "Which medium is not directly affected by electromagnetic pickup in its signal path?",
+      "options": [
+        "Unshielded pair",
+        "Optical fibre",
+        "Coax carrying an electrical signal"
+      ],
+      "answer": 1,
+      "explanation": "The signal propagates as light, rather than an electrical current in a conductor."
+    },
+    "subject": "R23CP2404"
+  },
+  "sampling-pcm-and-analog-modulation": {
+    "title": "Encode 8000 samples per second",
+    "steps": [
+      "A sampler measures 8000 values in one second.",
+      "Quantization maps each measurement to a finite level.",
+      "At 8 bits per code word, PCM carries 64,000 bits per second.",
+      "At 12 bits per sample, the same sampling rate needs 96,000 bits per second."
+    ],
+    "check": {
+      "prompt": "Which PCM step rounds a sample to an allowed level?",
+      "options": [
+        "Propagation",
+        "Quantization",
+        "File transfer"
+      ],
+      "answer": 1,
+      "explanation": "Quantization maps the sampled value to one of finitely many indexes."
+    },
+    "subject": "R23CP2404"
+  },
+  "fdm-tdm-wdm": {
+    "title": "Give the quiet channel a slot",
+    "steps": [
+      "A synchronous TDM frame has fixed slots for A, B and C.",
+      "A has data, B is quiet, and C has data.",
+      "A and C use their own time slots. B stays idle or padded.",
+      "A statistical schedule can allocate slots to active sources; it needs source identifiers."
+    ],
+    "check": {
+      "prompt": "Which method assigns different wavelengths?",
+      "options": [
+        "WDM",
+        "Packet switching",
+        "Statistical TDM"
+      ],
+      "answer": 0,
+      "explanation": "WDM divides an optical channel by wavelength."
+    },
+    "subject": "R23CP2404"
+  },
+  "osi-tcpip-and-standards": {
+    "title": "Separate a frame from a route",
+    "steps": [
+      "A valid local-link frame reaches a neighbor.",
+      "The physical and local-link stages work for this tested transfer.",
+      "A missing path to another network is a network-layer question.",
+      "Check addressing and route selection before assuming DNS or transport is the problem."
+    ],
+    "check": {
+      "prompt": "Which OSI layer primarily forwards packets across networks?",
+      "options": [
+        "Physical",
+        "Network",
+        "Presentation"
+      ],
+      "answer": 1,
+      "explanation": "Addressing and routing are network-layer responsibilities."
+    },
+    "subject": "R23CP2404"
+  },
+  "wireless-cellular-and-satellites": {
+    "title": "Trace a cell change",
+    "steps": [
+      "A moving handset starts on a serving cell.",
+      "Signal conditions change as the handset moves through coverage.",
+      "Mobility management transfers service to a different cell.",
+      "The session can continue even though the access point serving it changed."
+    ],
+    "check": {
+      "prompt": "Which process maintains a moving device’s session when the serving cell changes?",
+      "options": [
+        "Quantization",
+        "Handover",
+        "Wavelength division"
+      ],
+      "answer": 1,
+      "explanation": "Mobility management transfers the connection to the new serving cell."
+    },
+    "subject": "R23CP2404"
+  },
+  "graphics-coordinates-raster-and-vector": {
+    "title": "Count image storage before compression",
+    "steps": [
+      "The image has 800 columns and 600 rows.",
+      "Total pixels: 800 × 600 = 480,000.",
+      "Three 8-bit RGB channels use three bytes per pixel.",
+      "Raw pixel storage is 1,440,000 bytes. The compressed file can differ."
+    ],
+    "check": {
+      "prompt": "Which property belongs to raster image data?",
+      "options": [
+        "Pixel dimensions",
+        "No sampling grid",
+        "Infinite resolution after export"
+      ],
+      "answer": 0,
+      "explanation": "Raster images sample the original artwork onto a pixel grid."
+    },
+    "subject": "R23CP1402"
+  },
+  "opengl-transformations-and-projection": {
+    "title": "Swap two transforms",
+    "steps": [
+      "Vertex A starts at (1,0). Choose a 90° rotation about the origin.",
+      "Rotation first takes it to (0,1). A +3 x shift makes it (3,1).",
+      "Translation first takes it to (4,0). The same rotation makes it (0,4).",
+      "Equal inputs, different order, different result."
+    ],
+    "check": {
+      "prompt": "Which projection preserves scale as depth changes?",
+      "options": [
+        "Perspective",
+        "Orthographic",
+        "A touchscreen transform"
+      ],
+      "answer": 1,
+      "explanation": "Orthographic projection projects along parallel lines."
+    },
+    "subject": "R23CP1402"
+  },
+  "opengl-glut-events-and-textures": {
+    "title": "Follow a repaint",
+    "steps": [
+      "A key press reaches the window system callback.",
+      "The callback increments an angle and requests a redisplay.",
+      "The display callback redraws from the current angle.",
+      "With double buffering, the finished image is presented after drawing."
+    ],
+    "check": {
+      "prompt": "Which callback should reconstruct the current scene?",
+      "options": [
+        "Display callback",
+        "Only key-up event",
+        "Only window creation"
+      ],
+      "answer": 0,
+      "explanation": "The display callback should render current state whenever asked."
+    },
+    "subject": "R23CP1402"
+  },
+  "3d-modeling-basics": {
+    "title": "Make the shade rotate about its hinge",
+    "steps": [
+      "Build the lamp base and the shade as separate objects.",
+      "Place the shade pivot at the hinge, not at the center of the scene.",
+      "Keyframe the first and last rotation values.",
+      "Play in camera view and check that the base stays still."
+    ],
+    "check": {
+      "prompt": "Where do you manipulate vertices of a mesh?",
+      "options": [
+        "Edit Mode",
+        "Only Object Mode",
+        "Video Sequence Editor"
+      ],
+      "answer": 0,
+      "explanation": "Edit Mode changes the geometry of the active mesh."
+    },
+    "subject": "R23CP1402"
+  },
+  "principles-of-animation": {
+    "title": "Use spacing to show acceleration",
+    "steps": [
+      "Frame 1 to 25 is 24 frame intervals, so at 24 fps it is one second.",
+      "Increase spacing between positions as the ball approaches contact.",
+      "Squash briefly at impact and widen the silhouette to preserve perceived volume.",
+      "Restore the original shape during the rebound."
+    ],
+    "check": {
+      "prompt": "What separates timing from spacing?",
+      "options": [
+        "Timing is duration; spacing is distance between frame positions",
+        "They are the same",
+        "Timing refers only to audio"
+      ],
+      "answer": 0,
+      "explanation": "A fixed duration can have several spacing curves and therefore different perceived movement."
+    },
+    "subject": "R23CP1402"
+  },
+  "animation-editing-and-color-correction": {
+    "title": "Check the exported cut",
+    "steps": [
+      "Assemble the setup, action and resolution as a rough cut.",
+      "Match exposure and white balance before adding a creative grade.",
+      "Put the sound accent on the intended impact frame and export.",
+      "Play the rendered file from start to finish; check sync and unwanted gaps."
+    ],
+    "check": {
+      "prompt": "Which task is normally color correction?",
+      "options": [
+        "Matching inconsistent white balance between shots",
+        "Adding a deliberate teal look everywhere",
+        "Making all cuts dissolves"
+      ],
+      "answer": 0,
+      "explanation": "Correction establishes an accurate and consistent working image."
+    },
+    "subject": "R23CP1402"
+  },
+  "se-introduction": {
+    "title": "Choose a development process",
+    "steps": [
+      "Name the smallest usable outcome: mark a practical done.",
+      "Identify uncertain behaviour: should completion persist after reopening?",
+      "Deliver one testable slice with the required persistence.",
+      "Gather feedback, then reorder the next work rather than freezing guesses."
+    ],
+    "subject": "R23CP2409",
+    "check": {
+      "prompt": "Which approach best tests uncertain usage with working slices?",
+      "options": [
+        "Skipping all testing",
+        "Incremental delivery",
+        "A single final handoff"
+      ],
+      "answer": 1,
+      "explanation": "A small release gives observable feedback while changes are still cheap."
+    }
+  },
+  "requirements-engineering": {
+    "title": "Write measurable requirements and an SRS",
+    "steps": [
+      "Replace ‘keep my work’ with a named actor and action.",
+      "State what a student must observe after refreshing.",
+      "Name a failure outcome that can be tested.",
+      "Map requirement R-03 to acceptance checks T-03a and T-03b."
+    ],
+    "subject": "R23CP2409",
+    "check": {
+      "prompt": "Which requirement can a tester verify directly?",
+      "options": [
+        "Make the app awesome",
+        "Improve things everywhere",
+        "Saved completion remains visible after refresh"
+      ],
+      "answer": 2,
+      "explanation": "The action, condition and result are all observable."
+    }
+  },
+  "se-design-models": {
+    "title": "Turn requirements into models and modules",
+    "steps": [
+      "Draw Student and ‘Record completion’ as actor and use case.",
+      "Show completion input and confirmation output in the context DFD.",
+      "Decompose into validate, update and confirm processes.",
+      "Model student/practical pairs with a Completion relationship table."
+    ],
+    "subject": "R23CP2409",
+    "check": {
+      "prompt": "Which diagram represents movement of completion data?",
+      "options": [
+        "Data flow diagram",
+        "Use-case diagram",
+        "Gantt chart"
+      ],
+      "answer": 0,
+      "explanation": "A DFD shows processes, stores, actors and the flows between them."
+    }
+  },
+  "design-and-testing": {
+    "title": "Design test cases and review the release",
+    "steps": [
+      "Define the inclusive 1–120 input rule.",
+      "Try 0 and 1 at the lower boundary.",
+      "Try 120 and 121 at the upper boundary.",
+      "Retest the past 121-character defect after an unrelated edit."
+    ],
+    "subject": "R23CP2409",
+    "check": {
+      "prompt": "What is an invalid upper boundary test for 1–120 characters?",
+      "options": [
+        "1",
+        "121",
+        "120"
+      ],
+      "answer": 1,
+      "explanation": "121 is the first invalid value above the upper bound."
+    }
+  },
+  "se-project-estimation": {
+    "title": "Estimate effort, cost and delivery risk",
+    "steps": [
+      "Choose and state the estimation model and assumptions.",
+      "Convert 5,000 lines to 5 KLOC.",
+      "Compute 2.4 × 5^1.05 ≈ 13.0 person-months.",
+      "Record separately what could shift size, effort or elapsed time."
+    ],
+    "subject": "R23CP2409",
+    "check": {
+      "prompt": "What does COCOMO effort measure in this example?",
+      "options": [
+        "KLOC",
+        "Calendar days",
+        "Person-months"
+      ],
+      "answer": 2,
+      "explanation": "Size is the input; person-months are the estimated effort output."
+    }
+  },
+  "project-management": {
+    "title": "Schedule dependencies and control changes",
+    "steps": [
+      "Start A at 0 and finish at day 2.",
+      "Run B and C after A; they finish at 6 and 5.",
+      "Start D only after both finish, at day 6.",
+      "Finish at day 8; the shorter C branch has one day of slack."
+    ],
+    "subject": "R23CP2409",
+    "check": {
+      "prompt": "When should D start in the example?",
+      "options": [
+        "Day 6",
+        "Day 5",
+        "Day 2"
+      ],
+      "answer": 0,
+      "explanation": "D waits for both predecessors, so use their maximum finish."
+    }
+  },
+  "se-ci-process": {
+    "title": "Choose a development process",
+    "steps": [
+      "Name the smallest usable outcome: mark a practical done.",
+      "Identify uncertain behaviour: should completion persist after reopening?",
+      "Deliver one testable slice with the required persistence.",
+      "Gather feedback, then reorder the next work rather than freezing guesses."
+    ],
+    "subject": "R23CI2610",
+    "check": {
+      "prompt": "Which approach best tests uncertain usage with working slices?",
+      "options": [
+        "Skipping all testing",
+        "Incremental delivery",
+        "A single final handoff"
+      ],
+      "answer": 1,
+      "explanation": "A small release gives observable feedback while changes are still cheap."
+    }
+  },
+  "use-cases-and-acceptance-tests": {
+    "title": "Write measurable requirements and an SRS",
+    "steps": [
+      "Replace ‘keep my work’ with a named actor and action.",
+      "State what a student must observe after refreshing.",
+      "Name a failure outcome that can be tested.",
+      "Map requirement R-03 to acceptance checks T-03a and T-03b."
+    ],
+    "subject": "R23CI2610",
+    "check": {
+      "prompt": "Which requirement can a tester verify directly?",
+      "options": [
+        "Make the app awesome",
+        "Improve things everywhere",
+        "Saved completion remains visible after refresh"
+      ],
+      "answer": 2,
+      "explanation": "The action, condition and result are all observable."
+    }
+  },
+  "se-ci-design": {
+    "title": "Turn requirements into models and modules",
+    "steps": [
+      "Draw Student and ‘Record completion’ as actor and use case.",
+      "Show completion input and confirmation output in the context DFD.",
+      "Decompose into validate, update and confirm processes.",
+      "Model student/practical pairs with a Completion relationship table."
+    ],
+    "subject": "R23CI2610",
+    "check": {
+      "prompt": "Which diagram represents movement of completion data?",
+      "options": [
+        "Data flow diagram",
+        "Use-case diagram",
+        "Gantt chart"
+      ],
+      "answer": 0,
+      "explanation": "A DFD shows processes, stores, actors and the flows between them."
+    }
+  },
+  "se-ci-cost-risk": {
+    "title": "Estimate effort, cost and delivery risk",
+    "steps": [
+      "Choose and state the estimation model and assumptions.",
+      "Convert 5,000 lines to 5 KLOC.",
+      "Compute 2.4 × 5^1.05 ≈ 13.0 person-months.",
+      "Record separately what could shift size, effort or elapsed time."
+    ],
+    "subject": "R23CI2610",
+    "check": {
+      "prompt": "What does COCOMO effort measure in this example?",
+      "options": [
+        "Calendar days",
+        "Person-months",
+        "KLOC"
+      ],
+      "answer": 1,
+      "explanation": "Size is the input; person-months are the estimated effort output."
+    }
+  },
+  "se-ci-scheduling": {
+    "title": "Schedule dependencies and control changes",
+    "steps": [
+      "Start A at 0 and finish at day 2.",
+      "Run B and C after A; they finish at 6 and 5.",
+      "Start D only after both finish, at day 6.",
+      "Finish at day 8; the shorter C branch has one day of slack."
+    ],
+    "subject": "R23CI2610",
+    "check": {
+      "prompt": "When should D start in the example?",
+      "options": [
+        "Day 5",
+        "Day 2",
+        "Day 6"
+      ],
+      "answer": 2,
+      "explanation": "D waits for both predecessors, so use their maximum finish."
+    }
+  },
+  "se-ci-quality": {
+    "title": "Build a quality assurance plan",
+    "steps": [
+      "Select the release risk: students lose recorded work.",
+      "Set pre-release review and runtime test evidence.",
+      "Assign a reviewer separate from the author where possible.",
+      "Record the decision, unresolved risk and retest after a fix."
+    ],
+    "subject": "R23CI2610",
+    "check": {
+      "prompt": "Which action is part of SQA but not itself runtime testing?",
+      "options": [
+        "Reviewing traceability and sign-off",
+        "Executing an input boundary case",
+        "Timing a page load"
+      ],
+      "answer": 0,
+      "explanation": "Process evidence is part of assurance even before the program runs."
+    }
   }
 }

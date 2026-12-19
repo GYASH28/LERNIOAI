@@ -52,16 +52,13 @@
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                71,
                 72,
-                73,
-                74,
-                75
+                73
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         },
         {
           "order": 2,
@@ -71,35 +68,29 @@
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                71,
                 72,
-                73,
-                74,
-                75
+                73
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         },
         {
           "order": 3,
-          "title": "Numerical Methods",
+          "title": "Numerical Methods: Linear Systems",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                71,
                 72,
-                73,
-                74,
-                75
+                73
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         },
         {
           "order": 4,
@@ -109,16 +100,13 @@
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                71,
                 72,
-                73,
-                74,
-                75
+                73
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         },
         {
           "order": 5,
@@ -128,35 +116,29 @@
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                71,
                 72,
-                73,
-                74,
-                75
+                73
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         },
         {
           "order": 6,
-          "title": "method and Newton -Raphson method for finding approximate square",
+          "title": "Numerical Methods: Nonlinear Equations",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                71,
                 72,
-                73,
-                74,
-                75
+                73
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content. Expanded titles distinguish similarly named units; study notes are Lernio material."
         }
       ],
       "outcomes": [

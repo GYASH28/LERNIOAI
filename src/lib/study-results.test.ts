@@ -25,3 +25,15 @@ it('keeps the score screen usable when the browser blocks storage', () => {
   expect(saveResult('one', record)).toBe(false)
   expect(readResults('one')).toEqual([])
 })
+
+it('saves a mixed round exactly once without inventing a subject code', async () => {
+  const { studyResultHref } = await import('./study-results')
+  const mixed = { mode:'exams', scope:'semester', runId:'round-1', programme:'DCOMP', semester:3, name:'Semester 3 mix',
+    total:10, score:7, date:5 } as const
+  expect(saveResult('one', mixed)).toBe(true)
+  expect(saveResult('one', { ...mixed, date:6 })).toBe(true)
+  expect(readResults('one')).toEqual([mixed])
+  expect(readResults('two')).toEqual([])
+  expect(studyResultHref(mixed)).toBe('/exams?programme=DCOMP&semester=3#semester-mix')
+  expect(studyResultHref(record)).toBe('/practice?subject=CS201')
+})

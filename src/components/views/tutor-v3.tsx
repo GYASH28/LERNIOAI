@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { studyRoute, tutorStudyContext } from '@/lib/revision/study-route'
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import {
@@ -126,6 +127,7 @@ export function TutorView() {
   const [messages, setMessages] = useState<TutorMessage[]>([])
   const [mode, setMode] = useState<TutorMode>('explain_simple')
   const [subjectId, setSubjectId] = useState('')
+  const [studyContext, setStudyContext] = useState(() => tutorStudyContext(''))
   const [draft, setDraft] = useState('')
   const [phase, setPhase] = useState<Phase>('idle')
   const [error, setError] = useState('')
@@ -158,6 +160,9 @@ export function TutorView() {
 
   useEffect(() => {
     let cancelled = false
+    const requested = tutorStudyContext(window.location.search)
+    setStudyContext(requested)
+    if (requested.label) setDraft(`Explain this Lernio topic with one worked example: ${requested.label}`)
 
     async function initialise() {
       const [sessionsResult, statusResult] = await Promise.allSettled([
@@ -172,11 +177,7 @@ export function TutorView() {
         if (sessionsResult.value.ok && (payload as { ok?: boolean })?.ok) {
           const loaded = ((payload as { data?: TutorSession[] }).data || []) as TutorSession[]
           setSessions(loaded)
-          const requested = new URLSearchParams(window.location.search).get('subject')
-          const match = requested && subjects.find(s => s.code === requested || s.name === requested || s.id === requested)
-          if (match) setSubjectId(match.id)
-          else if (requested) setDraft('Help me study '+requested+'. ')
-          else if (loaded[0]) {
+          if (!requested.label && loaded[0]) {
             setSessionId(loaded[0].id)
             setMessages(loaded[0].messages || [])
             setMode((loaded[0].mode as TutorMode) || 'explain_simple')
@@ -211,6 +212,12 @@ export function TutorView() {
       abortRef.current?.abort()
     }
   }, [])
+
+  useEffect(() => {
+    if (!studyContext.subject) return
+    const match = subjects.find(item => [item.id, item.code, item.name].includes(studyContext.subject))
+    if (match) setSubjectId(match.id)
+  }, [subjects, studyContext.subject])
 
   useEffect(() => {
     scrollRef.current?.scrollIntoView({ block: 'end', behavior: 'smooth' })
@@ -653,6 +660,16 @@ export function TutorView() {
         </div>
 
         <div className="flex-1 overflow-y-auto bg-gradient-to-b from-muted/15 to-background p-4 sm:p-6">
+          {studyContext.label && (
+            <aside className="mx-auto mb-4 max-w-4xl rounded-xl border bg-card p-3 text-sm" aria-label="Study context">
+              <p className="font-semibold break-words">{studyContext.label}</p>
+              <div className="mt-2 flex flex-wrap gap-3">
+                <Link className="text-primary underline" href={studyRoute('/materials', subject?.code || studyContext.subject, undefined, studyContext.topic)}>Find lesson notes</Link>
+                <Link className="text-primary underline" href={studyRoute('/revision', subject?.code || studyContext.subject)}>Open revision flashcards</Link>
+                <button type="button" className="underline" onClick={() => setStudyContext(tutorStudyContext(''))}>Dismiss context</button>
+              </div>
+            </aside>
+          )}
           {libraryMode && (
             <section className="mx-auto mb-4 max-w-2xl overflow-hidden rounded-xl border-2 border-foreground bg-card">
               <div aria-hidden="true" className="h-28 bg-cover bg-[center_53%] sm:h-48" style={{ backgroundImage: 'url(/campus/library.webp)' }} />
@@ -693,7 +710,7 @@ export function TutorView() {
                     type="button"
                     onClick={() => {
                       setMode(item.mode)
-                      setDraft(item.prompt)
+                      setDraft(studyContext.label ? item.prompt + studyContext.label : item.prompt)
                       window.setTimeout(() => composerRef.current?.focus(), 0)
                     }}
                     className="group rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-md"

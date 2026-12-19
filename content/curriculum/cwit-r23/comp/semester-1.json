@@ -51,18 +51,14 @@
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                21,
                 22,
                 23,
-                24,
-                25,
-                26,
-                27
+                24
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content; the two calculus units have distinct display titles."
         },
         {
           "order": 2,
@@ -72,18 +68,14 @@
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                21,
                 22,
                 23,
-                24,
-                25,
-                26,
-                27
+                24
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content; the two calculus units have distinct display titles."
         },
         {
           "order": 3,
@@ -93,81 +85,65 @@
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                21,
                 22,
                 23,
-                24,
-                25,
-                26,
-                27
+                24
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content; the two calculus units have distinct display titles."
         },
         {
           "order": 4,
-          "title": "Differential Calculus",
+          "title": "Differential Calculus: Rules",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                21,
                 22,
                 23,
-                24,
-                25,
-                26,
-                27
+                24
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content; the two calculus units have distinct display titles."
         },
         {
           "order": 5,
-          "title": "Differential Calculus",
+          "title": "Differential Calculus: Applications",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                21,
                 22,
                 23,
-                24,
-                25,
-                26,
-                27
+                24
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content; the two calculus units have distinct display titles."
         },
         {
           "order": 6,
-          "title": "given simple engineering problem(s)",
+          "title": "Statistics",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                21,
                 22,
                 23,
-                24,
-                25,
-                26,
-                27
+                24
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Heading checked against official course content; the two calculus units have distinct display titles."
         }
       ],
       "outcomes": [

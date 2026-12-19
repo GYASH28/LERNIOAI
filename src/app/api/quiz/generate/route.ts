@@ -1,28 +1,10 @@
 import type { NextRequest } from 'next/server'
-import { getSubjectNotes, type PracticeQuestion } from '@/lib/curriculum/lesson-notes-loader'
+import { getSubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
+import { programmeTerms } from '@/lib/curriculum/programme-courses'
+import { balancedQuestions, questionPool } from '@/lib/quiz/pool'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
-
-function shuffle<T>(arr: T[]): T[] {
-  const a = [...arr]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
-
-// Shuffle answer options and track the correct index
-function shuffleOptions(q: PracticeQuestion): PracticeQuestion {
-  const correctAnswer = q.options[q.answer]
-  const shuffledOpts = shuffle(q.options)
-  return {
-    ...q,
-    options: shuffledOpts,
-    answer: shuffledOpts.indexOf(correctAnswer),
-  }
-}
 
 // Quiz presets
 const PRESETS: Record<string, number> = {
@@ -39,23 +21,27 @@ export async function GET(request: NextRequest) {
   const subjectCode = url.searchParams.get('subject')
   const preset = url.searchParams.get('preset')
   const count = preset && Object.hasOwn(PRESETS, preset) ? PRESETS[preset] : Number(url.searchParams.get('count') ?? 10)
-  if (!subjectCode || !Number.isInteger(count) || count < 1 || count > 100) {
-    return Response.json({error:'Select a subject and between 1 and 100 questions.'},{status:400})
+  const programme = url.searchParams.get('programme')
+  const semester = url.searchParams.get('semester')
+  const mixed = !subjectCode && programme !== null && semester !== null
+  const unitParam = url.searchParams.get('unit')
+  const unit = unitParam === null ? undefined : Number(unitParam)
+  if ((!subjectCode && !mixed) || (subjectCode && (programme || semester)) ||
+      !Number.isInteger(count) || count < 1 || count > 100 ||
+      (unit !== undefined && (mixed || !Number.isInteger(unit) || unit < 1 || unit > 30))) {
+    return Response.json({error:'Select a subject or semester and between 1 and 100 questions.'},{status:400})
   }
-
-  const notes = getSubjectNotes(subjectCode)
-  const pool = notes?.units.flatMap(unit => unit.lessons.flatMap(lesson =>
-    (lesson.practiceQuestions ?? []).map(q => ({...q, lessonTitle:lesson.title}))
-  )) ?? []
-  const questions = Array.from(new Map(pool.map(q => [q.question.trim(), q])).values())
-  if (!questions.length) return Response.json({error:'No practice questions for this subject yet.'},{status:404})
-  const selected = shuffle(questions).slice(0,count).map(shuffleOptions)
+  const term = mixed ? programmeTerms().find(item => item.programmeCode === programme && String(item.semesterNumber) === semester) : undefined
+  if (mixed && !term) return Response.json({error:'Semester not found.'},{status:404})
+  const codes = subjectCode ? [subjectCode.trim().toUpperCase()] : [...new Set(term!.subjects.map(s => s.officialSubjectCode))]
+  const questions = questionPool(codes, unit)
+  if (!questions.length) return Response.json({error:'No explained practice questions for this selection yet.'},{status:404})
   return Response.json({
-    subject: notes?.subjectName ?? subjectCode,
+    subject: subjectCode ? (getSubjectNotes(codes[0])?.subjectName ?? subjectCode) : `Semester ${semester} mix`,
     subjectCode,
     totalAvailable: questions.length,
     requested: count,
     preset: preset ?? 'custom',
-    questions: selected,
+    questions: balancedQuestions(questions, count),
   })
 }

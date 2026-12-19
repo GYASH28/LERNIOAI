@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { studyRoute } from '@/lib/revision/study-route'
 import { useEffect, useState } from 'react'
 import { useAppStore } from '@/store/app-store'
 import { Mascot } from '@/components/mascots/mascot'
@@ -59,6 +60,9 @@ const STATE_COLORS: Record<string, string> = {
 export function RevisionView() {
   const [data, setData] = useState<{ dueToday: RevisionScheduleItem[]; overdue: RevisionScheduleItem[]; upcoming: RevisionScheduleItem[]; all: RevisionScheduleItem[] } | null>(null)
   const [session, setSession] = useState<{ items: RevisionScheduleItem[]; idx: number; phase: 'study' | 'rate' } | null>(null)
+  const [subjectFilter, setSubjectFilter] = useState('')
+  const [unitFilter, setUnitFilter] = useState('')
+  const [stateFilter, setStateFilter] = useState('')
   const [showFront, setShowFront] = useState(true)
   const [mode, setMode] = useState<'classic' | 'flashcards' | 'drill'>('flashcards')
   const { pushMascotToast, user } = useAppStore()
@@ -107,9 +111,22 @@ export function RevisionView() {
     }
   }
 
-  const dueToday = data?.dueToday || []
-  const overdue = data?.overdue || []
-  const upcoming = data?.upcoming || []
+  const all = data?.all || []
+  const subjects = [...new Map(all.flatMap(item => {
+    const subject = item.topic.unit?.subject
+    return subject ? [[subject.code, subject.name] as const] : []
+  }))]
+  const units = [...new Set(all.flatMap(item => {
+    const unit = item.topic.unit
+    return unit && (!subjectFilter || unit.subject?.code === subjectFilter) ? [unit.number] : []
+  }))].sort((a, b) => a - b)
+  const matches = (item: RevisionScheduleItem) => (!subjectFilter || item.topic.unit?.subject?.code === subjectFilter) &&
+    (!unitFilter || String(item.topic.unit?.number) === unitFilter)
+  const dueToday = (data?.dueToday || []).filter(matches)
+  const overdue = (data?.overdue || []).filter(matches)
+  const upcoming = (data?.upcoming || []).filter(matches)
+  const weak = all.filter(item => item.state === 'weak' && matches(item))
+  const selectedTopics = all.filter(item => item.state === stateFilter && matches(item))
   const mastered = (data?.all || []).filter(r => r.state === 'mastered').length
   const total = (data?.all || []).length
 
@@ -134,6 +151,7 @@ export function RevisionView() {
               <div>
                 <p className="text-xs text-muted-foreground">{subject?.name} · Unit {topic?.unit?.number}</p>
                 <p className="font-medium">{topic?.title}</p>
+                {subject?.code && <Link className="mr-3 text-xs text-primary underline" href={studyRoute('/tutor', subject.code, topic.unit?.number, topic.title)}>Ask Tutor</Link>}
                 {sourceLesson?.canonicalUrl ? (
                   <Link
                     href={sourceLesson.canonicalUrl}
@@ -212,6 +230,10 @@ export function RevisionView() {
           <p className="folio">Spaced repetition</p>
           <h1 className="mt-2">Revision</h1>
           <p className="mt-2 text-muted-foreground">Review due topics or practise with flashcards.</p>
+          <div className="mt-3 flex flex-wrap gap-4 text-sm">
+            <Link className="text-primary underline" href="/materials">Browse lesson notes</Link>
+            <Link className="text-primary underline" href="/exams">Review exams</Link>
+          </div>
         </div>
         {mode === 'classic' && <div className="hidden sm:block">
           <div className="text-right">
@@ -237,6 +259,20 @@ export function RevisionView() {
 
         <TabsContent value="classic" className="mt-4 space-y-4">
           {failure && <p role="alert">{failure} <button className="underline" onClick={load}>Retry</button></p>}
+          {!!all.length && <div className="flex flex-wrap items-end gap-3 rounded-xl border p-3">
+            <label className="grid gap-1 text-sm">Subject
+              <select value={subjectFilter} onChange={event => { setSubjectFilter(event.target.value); setUnitFilter(''); setStateFilter('') }} className="min-h-11 max-w-full rounded border bg-background px-2">
+                <option value="">All subjects</option>{subjects.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+              </select>
+            </label>
+            <label className="grid gap-1 text-sm">Unit
+              <select value={unitFilter} onChange={event => { setUnitFilter(event.target.value); setStateFilter('') }} className="min-h-11 rounded border bg-background px-2">
+                <option value="">All units</option>{units.map(number => <option key={number} value={number}>Unit {number}</option>)}
+              </select>
+            </label>
+            <Button disabled={!dueToday.length} onClick={() => startSession(dueToday.slice(0, 5))}>Quick review (up to 5)</Button>
+            <Button variant="outline" disabled={!weak.length} onClick={() => startSession(weak.slice(0, 10))}>Last-minute weak topics ({weak.length})</Button>
+          </div>}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <StatTile icon={<Clock className="h-4 w-4" />} value={dueToday.length} label="Due Today" tint="amber" />
             <StatTile icon={<AlertCircle className="h-4 w-4" />} value={overdue.length} label="Overdue" tint="rose" />
@@ -271,7 +307,7 @@ export function RevisionView() {
               <p className="text-sm font-medium mt-3">
                 <span className="text-gradient">All caught up!</span>
               </p>
-              <p className="text-xs text-muted-foreground mt-1">No topics are due today. <Link href="/materials" className="text-primary underline">Review a lesson</Link></p>
+              <p className="text-xs text-muted-foreground mt-1">No topics are due for this selection. <Link href="/materials" className="text-primary underline">Review a lesson</Link></p>
             </div>
           )}
         </CardContent>
@@ -310,11 +346,14 @@ export function RevisionView() {
           <CardContent>
             <div className="flex flex-wrap gap-2">
               {(['new', 'learning', 'weak', 'revising', 'proficient', 'mastered'] as string[]).map((state) => {
-                const items = (data?.all || []).filter((r) => r.state === state)
+                const items = all.filter((r) => r.state === state && matches(r))
                 if (items.length === 0) return null
                 return (
                   <button
                     key={state}
+                    type="button"
+                    aria-pressed={stateFilter === state}
+                    onClick={() => setStateFilter(stateFilter === state ? '' : state)}
                     className={cn('rounded-lg px-3 py-1.5 text-xs font-medium capitalize hover-soft focus-ring', STATE_COLORS[state])}
                   >
                     {state}: <span className="tabular-nums">{items.length}</span>
@@ -322,6 +361,7 @@ export function RevisionView() {
                 )
               })}
             </div>
+            {!!selectedTopics.length && <div className="mt-3 space-y-2">{selectedTopics.map(item => <RevisionItem key={item.id} item={item} />)}</div>}
           </CardContent>
         </Card>
       )}

@@ -1,4 +1,4 @@
-import { libraryFilters, studyLink } from '@/app/materials/study-links'
+import { libraryFilters, relocatedNote, studyLink } from '@/app/materials/study-links'
 import { redirect, notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, Clock, BarChart3 } from 'lucide-react'
@@ -32,6 +32,8 @@ export default async function MaterialsLessonPage({
 
   const match = findLessonBySlug(subjectCode, lessonSlug)
   if (!match) {
+    const moved = relocatedNote(subjectCode, lessonSlug)
+    if (moved && findLessonBySlug(subjectCode, moved)) redirect(studyLink(base + encodeURIComponent(moved), filters, mode))
     const firstLesson = subjectNotes.units[0]?.lessons[0]
     if (!firstLesson) notFound()
     redirect(studyLink(base + firstLesson.slug, filters, mode))

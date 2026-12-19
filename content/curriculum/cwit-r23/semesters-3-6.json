@@ -195,7 +195,7 @@
       "subjects": [
         {
           "code": "R23CP2409", "alternateCode": "R23CI2610",
-          "name": "Software Engineering", "category": "theory", "priority": "critical", "credits": 5,
+          "name": "Software Engineering", "category": "theory", "priority": "critical", "credits": 2,
           "description": "SDLC models, requirements, analysis/design models, testing, estimation, risk, quality and maintenance.",
           "coverageFocus": "SDLC models, requirements, analysis/design models, testing, estimation, risk, quality and maintenance.",
           "resources": [

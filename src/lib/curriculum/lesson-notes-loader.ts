@@ -133,7 +133,8 @@ export interface Lesson {
 export interface Unit {
   number: number
   title: string
-  weightage: number
+  weightage: number | null
+  theoryMarks?: number
   lessons: Lesson[]
 }
 

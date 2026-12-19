@@ -71,7 +71,7 @@ export function LessonNotesRenderer({ notes }: { notes: SubjectNotes }) {
                 <span>{unit.title}</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="unit-group__weight">{unit.weightage}% · {unit.lessons.length} lessons</span>
+                <span className="unit-group__weight">{unit.theoryMarks != null ? <>{unit.theoryMarks} theory marks · </> : unit.weightage != null && <>{unit.weightage}% · </>}{unit.lessons.length} lessons</span>
                 {isUnitOpen ? (
                   <ChevronUp className="h-4 w-4 text-muted-foreground" />
                 ) : (
