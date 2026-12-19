@@ -3,6 +3,7 @@
  * Returns structured notes with units, lessons, and quiz questions.
  */
 import 'server-only'
+import { coursePlacement } from './programme-courses'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import noteAliases from '../../../content/curriculum/cwit-r23/supplemental/lesson-note-aliases.json'
@@ -160,7 +161,7 @@ function loadAllNotes(): Map<string, SubjectNotes> {
       const raw = readFileSync(join(NOTES_DIR, file), 'utf-8')
       const notes = JSON.parse(raw) as SubjectNotes
       // Index by subject code (both COMP and CIOT variants)
-      cache.set(notes.subjectCode, notes)
+      cache.set(notes.subjectCode, { ...notes, ...coursePlacement(notes.subjectCode) })
     } catch {
       // skip corrupt files
     }
@@ -188,6 +189,7 @@ export function getSubjectNotes(subjectCode: string): SubjectNotes | null {
     subjectName: alias.subjectName,
     semester: alias.semester,
     credits: alias.credits,
+    ...coursePlacement(subjectCode),
   }
 }
 
@@ -209,17 +211,10 @@ export function getAvailableSubjectNotes(): SubjectNotes[] {
   const notes = loadAllNotes()
   const available = Array.from(notes.values())
 
-  for (const [subjectCode, alias] of Object.entries(SUBJECT_NOTE_ALIASES)) {
-    if (notes.has(subjectCode)) continue
-    const source = notes.get(alias.sourceCode)
-    if (!source) continue
-    available.push({
-      ...source,
-      subjectCode,
-      subjectName: alias.subjectName,
-      semester: alias.semester,
-      credits: alias.credits,
-    })
+  for (const code of Object.keys(SUBJECT_NOTE_ALIASES)) {
+    if (notes.has(code)) continue
+    const alias = getSubjectNotes(code)
+    if (alias) available.push(alias)
   }
 
   return available.sort(

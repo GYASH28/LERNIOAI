@@ -1,3 +1,4 @@
+import { studyProgramme } from '@/lib/curriculum/programme-courses'
 import { redirect } from 'next/navigation'
 import { getCurrentUser } from '@/lib/auth'
 import { db } from '@/lib/db'
@@ -20,7 +21,7 @@ export default async function LearnPage() {
       select: { semesterNumber: true, departmentCode: true },
     })
     if (dbUser) {
-      programmeCode = dbUser.departmentCode === 'DCIOT' ? 'DCIOT' : 'DCOMP'
+      programmeCode = studyProgramme(dbUser.departmentCode)
       semesterNumber = dbUser.semesterNumber || 3
     }
   } catch {

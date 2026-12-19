@@ -1,3 +1,4 @@
+import { studyProgramme } from '@/lib/curriculum/programme-courses'
 import { redirect } from 'next/navigation'
 import { getCurrentUser } from '@/lib/auth'
 import { db } from '@/lib/db'
@@ -113,7 +114,7 @@ export default async function DashboardPage() {
     // DB unavailable — use defaults
   }
 
-  const programmeCode = userDept === 'DCIOT' ? 'DCIOT' : 'DCOMP'
+  const programmeCode = studyProgramme(userDept)
   const semesterNumber = userSemester || 3
   const subjects = getManifestSubjectsForSemester(programmeCode, semesterNumber)
   const alias = classInfo?.alias?.trim()

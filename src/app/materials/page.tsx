@@ -1,3 +1,4 @@
+import { coursePlacement } from '@/lib/curriculum/programme-courses'
 import { libraryFilters, studyLink } from '@/app/materials/study-links'
 import { workedExampleFor } from '@/components/learning/worked-examples'
 import { ALL_PDFS } from '@/lib/curriculum/guides'
@@ -44,6 +45,7 @@ function buildMaterialsCatalog(): MaterialSubject[] {
       name: resource.name,
       semester: resource.semester,
       credits: resource.credits,
+      ...coursePlacement(resource.code),
       category: resource.category,
       url: resource.url,
       lessons: [],

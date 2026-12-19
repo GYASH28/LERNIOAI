@@ -39,6 +39,9 @@ test('students can change semester across profile, settings and study routes', a
     await page.getByRole('button', { name: 'My semester · 4' }).click()
     await expect(page.getByRole('combobox', { name: 'Semester' })).toHaveValue('4')
     await expect(page.locator('.catalog-term')).toHaveCount(1)
+    for (const code of ['R23CP2406', 'R23CP2407', 'R23CP2408']) {
+      await expect(page.locator('.catalog-term').getByText(code, { exact: true })).toBeVisible()
+    }
     await page.goto('/revision')
     await expect(page.getByRole('combobox', { name: 'Semester', exact: true })).toHaveValue('4')
     await page.goto('/dashboard')

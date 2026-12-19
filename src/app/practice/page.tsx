@@ -1,3 +1,4 @@
+import { studyProgramme } from '@/lib/curriculum/programme-courses'
 import { redirect } from 'next/navigation'
 import { TopBar } from "@/components/layout/top-bar"
 import { Footer } from "@/components/layout/footer"
@@ -22,7 +23,7 @@ export default async function PracticePage() {
       select: { semesterNumber: true, departmentCode: true },
     })
     if (dbUser) {
-      programmeCode = dbUser.departmentCode === 'DCIOT' ? 'DCIOT' : 'DCOMP'
+      programmeCode = studyProgramme(dbUser.departmentCode)
       semesterNumber = dbUser.semesterNumber || 3
     }
   } catch {}

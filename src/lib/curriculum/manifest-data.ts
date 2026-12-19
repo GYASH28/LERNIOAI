@@ -14,6 +14,7 @@
  * single-semester seed file as one giant source of truth."
  */
 import 'server-only'
+import { programmeTerms } from './programme-courses'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -98,15 +99,23 @@ export function getManifestSemester(
   programmeCode: string,
   semesterNumber: number,
 ): ManifestSemester | null {
-  const manifests = loadManifests()
-  for (const manifest of manifests) {
-    for (const sem of manifest.semesters) {
-      if (sem.number === semesterNumber) {
-        return sem
-      }
+  const term = programmeTerms().find(t => t.programmeCode === programmeCode && t.semesterNumber === semesterNumber)
+  if (!term) return null
+  // Combined guides supply resources only. They mix departments and can list a course in the wrong term.
+  const guides = loadManifests().flatMap(m => m.semesters.flatMap(s => s.subjects))
+  const subjects = term.subjects.map(item => {
+    const code = item.officialSubjectCode
+    const guide = guides.find(s => s.code === code || s.alternateCode === code)
+    return {
+      code, name: item.name, credits: item.credits, alternateCode: null,
+      category: guide?.category ?? item.category,
+      priority: guide?.priority ?? 'normal',
+      description: guide?.description ?? '',
+      coverageFocus: guide?.coverageFocus ?? '',
+      resources: guide?.resources ?? [],
     }
-  }
-  return null
+  })
+  return { number: semesterNumber, name: 'Semester ' + semesterNumber, description: '', subjects }
 }
 
 export function getManifestSubject(
@@ -116,14 +125,7 @@ export function getManifestSubject(
 ): ManifestSubject | null {
   const sem = getManifestSemester(programmeCode, semesterNumber)
   if (!sem) return null
-  return (
-    sem.subjects.find(
-      (s) =>
-        s.code === subjectCode ||
-        s.alternateCode === subjectCode ||
-        (programmeCode === 'DCIOT' && s.alternateCode === subjectCode),
-    ) ?? null
-  )
+  return sem.subjects.find(s => s.code === subjectCode) ?? null
 }
 
 export function getManifestSubjectsForSemester(
@@ -131,11 +133,7 @@ export function getManifestSubjectsForSemester(
   semesterNumber: number,
 ): ManifestSubject[] {
   const sem = getManifestSemester(programmeCode, semesterNumber)
-  if (!sem) return []
-  return sem.subjects.filter((s) => {
-    if (s.programmeRestriction && s.programmeRestriction !== programmeCode) return false
-    return true
-  })
+  return sem?.subjects ?? []
 }
 
 export function getManifestLessonSlug(subject: ManifestSubject): string {
