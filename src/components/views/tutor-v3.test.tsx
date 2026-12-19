@@ -60,6 +60,8 @@ describe('TutorView send flow', () => {
   beforeEach(() => {
     useAppStore.setState({ subjects: [] })
     Element.prototype.scrollIntoView = vi.fn()
+    Element.prototype.scrollTo = vi.fn()
+    vi.spyOn(window,'scrollTo').mockImplementation(()=>{})
 
     vi.stubGlobal(
       'fetch',
@@ -119,10 +121,11 @@ describe('TutorView send flow', () => {
       return Response.json({ok:true,data:[]})
     }))
     render(<TutorView />)
-    expect(await screen.findByText('Tutor memory',{exact:true})).toBeVisible()
+    expect(await screen.findByRole('searchbox',{name:'Search lesson notes'})).toBeVisible()
     expect(screen.getByRole('button',{name:'Send message to LEO'})).toBeInTheDocument()
-    expect(screen.getByRole('searchbox',{name:'Search lesson notes'})).toBeVisible()
-    await userEvent.click(screen.getByText('Tutor memory',{exact:true}))
+    expect(screen.queryByText('Tutor memory',{exact:true})).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button',{name:'Tutor setup'}))
+    await userEvent.click(await screen.findByText('Tutor memory',{exact:true}))
     expect(await screen.findByRole('button',{name:'Turn memory on'})).toBeVisible()
   })
 
@@ -144,6 +147,21 @@ describe('TutorView send flow', () => {
       '/api/tutor/chat/stream',
       expect.objectContaining({ method: 'POST' }),
     )
+  })
+
+  it('opens a dedicated full answer and returns keyboard focus to the conversation',async()=>{
+    const user=userEvent.setup()
+    render(<TutorView/>)
+    await user.type(await screen.findByRole('textbox',{name:'Ask LEO'}),'Explain my plan')
+    await user.click(screen.getByRole('button',{name:'Send message to LEO'}))
+    const trigger=await screen.findByRole('button',{name:'Read full answer'})
+    await user.click(trigger)
+    const dialog=await screen.findByRole('dialog',{name:'Full answer'})
+    expect(dialog).toHaveTextContent('Here is your plan for today.')
+    expect(screen.getByRole('region',{name:'Full answer text'})).toHaveFocus()
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog',{name:'Full answer'})).not.toBeInTheDocument()
+    expect(trigger).toHaveFocus()
   })
 
   it('shows a visible error instead of appearing dead when session creation fails', async () => {

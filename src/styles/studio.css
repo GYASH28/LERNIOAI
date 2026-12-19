@@ -192,11 +192,3 @@ main h1#hero-heading {letter-spacing:-.048em}
 }
 main [data-slot=card],main [data-slot=card-content],main [data-slot=card-header] {min-width:0}
 .notes-hub__tabs {flex-wrap:wrap}
-.tutor-room>[data-slot=card] {padding:0;gap:0}
-.tutor-room>[data-slot=card]>div:first-child {flex-shrink:0;background:var(--card)}
-@media(max-width:640px){
-  .tutor-room {min-height:640px}
-  .tutor-room>[data-slot=card]>div:first-child {padding:.75rem}
-  .tutor-room [data-slot=select-trigger] {max-width:100%;min-width:0}
-  .tutor-room [data-slot=select-value] {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-}

@@ -14,8 +14,6 @@
 .study-nav~main .app-main-scroll { margin:0; padding-bottom:2.5rem }
 .study-nav~main .app-page-shell { overflow-wrap:anywhere }
 .study-nav~main .app-page-shell--focus>div.max-w-2xl { max-width:none }
-.study-nav~main .tutor-room { height:calc(100dvh - 7.5rem); min-height:560px }
-.study-nav~main .tutor-room [class*="max-w-4xl"] { max-width:none }
 @media(max-width:540px) { .study-nav .full-view { display:none } }
 @media(min-width:931px) {
   .observatory-home .observatory { min-height:max(43vw,calc(100svh - 75px - 9.5vw)) }

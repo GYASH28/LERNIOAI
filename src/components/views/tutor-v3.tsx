@@ -6,14 +6,15 @@ import { FormEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { TutorReply, TutorSourceCards } from './tutor-reply'
 import {
   AlertCircle,
+  ArrowDown,
+  BookOpen,
+  PanelLeftOpen,
+  SlidersHorizontal,
   Check,
   ChevronRight,
   Clipboard,
-  Clock3,
-  Gauge,
   Loader2,
   MessageSquarePlus,
-  MoreHorizontal,
   RefreshCcw,
   Send,
   Sparkles,
@@ -23,12 +24,11 @@ import {
   VolumeX,
   Wifi,
   WifiOff,
-  Zap,
 } from 'lucide-react'
 import { useAppStore } from '@/store/app-store'
 import { Mascot } from '@/components/mascots/mascot'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Textarea } from '@/components/ui/textarea'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { TutorPlannerConfirm } from './tutor-planner-confirm'
@@ -60,14 +60,6 @@ const QUICK_STARTS: Array<{ title: string; prompt: string; mode: TutorMode }> = 
     prompt: 'Debug this code and explain the smallest correction:\n\n',
     mode: 'debug_code',
   },
-]
-
-const FEATURED_MODES: TutorMode[] = [
-  'explain_simple',
-  'exam_answer',
-  'short_notes',
-  'create_mcqs',
-  'debug_code',
 ]
 
 type AiStatus = 'checking' | 'online' | 'not_configured' | 'offline'
@@ -137,15 +129,20 @@ export function TutorView() {
   const [phase, setPhase] = useState<Phase>('idle')
   const [error, setError] = useState('')
   const [copiedId, setCopiedId] = useState<string | null>(null)
-  const [firstTokenMs, setFirstTokenMs] = useState<number | null>(null)
-  const [totalMs, setTotalMs] = useState<number | null>(null)
   const [status, setStatus] = useState<AiStatus>('checking')
   const libraryMode = status === 'not_configured' || status === 'offline'
   const [sessionsOpen, setSessionsOpen] = useState(false)
+  const historyRef=useRef<HTMLElement|null>(null)
+  const historyTrigger=useRef<HTMLButtonElement|null>(null)
+  const [threadSearch,setThreadSearch]=useState('')
+  const [readAnswer,setReadAnswer]=useState<TutorMessage|null>(null)
+  const readerRef=useRef<HTMLElement|null>(null)
+  const readerTrigger=useRef<HTMLButtonElement|null>(null)
   const [preferencesAvailable,setPreferencesAvailable]=useState(false)
   const abortRef = useRef<AbortController | null>(null)
   const sendingRef = useRef(false)
-  const scrollRef = useRef<HTMLDivElement | null>(null)
+  const transcriptRef=useRef<HTMLElement|null>(null)
+  const anchorNextReply=useRef(false)
   const composerRef = useRef<HTMLTextAreaElement | null>(null)
   const lastPromptRef = useRef('')
   const failedTurn = useRef<{ id: string; sessionId: string; text: string; mode: TutorMode } | null>(null)
@@ -164,6 +161,8 @@ export function TutorView() {
     [sessions, sessionId],
   )
   const busy = phase !== 'idle'
+  const sessionsShown=sessions.filter(row=>row.title.toLowerCase().includes(threadSearch.toLowerCase().trim()))
+  const readCitations=parseCitations(readAnswer?.citations)
 
   useEffect(() => {
     let cancelled = false
@@ -227,9 +226,49 @@ export function TutorView() {
     if (match) setSubjectId(match.id)
   }, [subjects, studyContext.subject])
 
+  useEffect(()=>{
+    if(!sessionsOpen)return
+    const panel=historyRef.current
+    const openButton=historyTrigger.current
+    panel?.querySelector<HTMLElement>('button:not([disabled])')?.focus()
+    const keydown=(event:KeyboardEvent)=>{
+      if (window.matchMedia('(min-width:1024px)').matches) return
+      if(event.key==='Escape') {event.preventDefault();setSessionsOpen(false);return}
+      if(event.key!=='Tab'||!panel)return
+      const targets=Array.from(panel.querySelectorAll<HTMLElement>('button:not([disabled]),input:not([disabled])'))
+      const first=targets[0],last=targets.at(-1)
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}
+      if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
+    }
+    window.addEventListener('keydown',keydown)
+    return ()=>{window.removeEventListener('keydown',keydown);if(openButton?.isConnected)openButton.focus({preventScroll:true})}
+  },[sessionsOpen])
+
+  function scrollConversation(target:'reply'|'latest') {
+    const scroller=transcriptRef.current
+    if(!scroller)return
+    const nodes=scroller.querySelectorAll<HTMLElement>('[data-leo-turn]')
+    const item=nodes[nodes.length-1]
+    if(!item)return
+    const local=getComputedStyle(scroller).overflowY==='auto'
+    const box=item.getBoundingClientRect()
+    if(local) {
+      const top=target==='latest'?scroller.scrollHeight:
+        scroller.scrollTop+box.top-scroller.getBoundingClientRect().top-18
+      scroller.scrollTo({top,behavior:'instant'})
+    } else {
+      const top=target==='latest'?window.scrollY+box.bottom-window.innerHeight+120:
+        window.scrollY+box.top-82
+      window.scrollTo({top:Math.max(0,top),behavior:'instant'})
+    }
+  }
+
   useEffect(() => {
-    scrollRef.current?.scrollIntoView({ block: 'end', behavior: 'smooth' })
-  }, [messages, phase, error])
+    if (!anchorNextReply.current||!messages.length) return
+    anchorNextReply.current=false
+    scrollConversation('reply')
+  }, [messages])
+
 
   async function createSession(signal?: AbortSignal) {
     const response = await fetch('/api/tutor/session', {
@@ -253,8 +292,6 @@ export function TutorView() {
 
     setSessions((current) => [session, ...current.filter((item) => item.id !== session.id)])
     setSessionId(session.id)
-    setFirstTokenMs(null)
-    setTotalMs(null)
     return session
   }
 
@@ -277,12 +314,11 @@ export function TutorView() {
     stopGeneration()
     stopVoice()
     setSessionId(item.id)
+    anchorNextReply.current=true
     setMessages(item.messages || [])
     setMode((item.mode as TutorMode) || 'explain_simple')
     setSubjectId(item.subjectId || '')
     setError('')
-    setFirstTokenMs(null)
-    setTotalMs(null)
     setSessionsOpen(false)
   }
 
@@ -336,8 +372,6 @@ export function TutorView() {
     let sentTurn: typeof failedTurn.current = null
 
     setError('')
-    setFirstTokenMs(null)
-    setTotalMs(null)
     setPhase(id ? 'connecting' : 'creating_session')
 
     try {
@@ -362,6 +396,7 @@ export function TutorView() {
 
       lastPromptRef.current = clean
       setDraft('')
+      anchorNextReply.current=true
       setMessages((current) => [
         ...current.filter(item=>item.clientMessageId!==clientMessageId),
         pending,
@@ -406,8 +441,6 @@ export function TutorView() {
           setMessages((current) =>
             current.map((item) => (item.id === streamMessageId ? event.message : item)),
           )
-          setFirstTokenMs(event.firstTokenMs ?? null)
-          setTotalMs(event.totalMs)
           setSessions((current) =>
             current.map((item) =>
               item.id === id
@@ -485,195 +518,81 @@ export function TutorView() {
           : ''
 
   return (
-    <div className="tutor-room mx-auto grid h-[calc(100dvh-8rem)] w-full max-w-[1500px] gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
-      <Card
-        className={cn(
-          'fixed inset-y-0 left-0 z-50 w-[min(310px,86vw)] overflow-hidden rounded-none border-y-0 p-3 shadow-2xl transition-transform lg:static lg:z-auto lg:h-full lg:w-auto lg:translate-x-0 lg:rounded-xl lg:border-y',
-          sessionsOpen ? 'translate-x-0' : 'invisible -translate-x-full lg:visible',
-        )}
-      >
-        <div className="flex items-center gap-2 border-b pb-3">
-          <Button type="button" className="flex-1 gap-2" onClick={() => void handleNewSession()} disabled={busy}>
-            {phase === 'creating_session' ? <Loader2 className="h-4 w-4 animate-spin" /> : <MessageSquarePlus className="h-4 w-4" />}
-            New conversation
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="lg:hidden"
-            onClick={() => setSessionsOpen(false)}
-            aria-label="Close conversations"
-          >
-            <ChevronRight className="h-4 w-4 rotate-180" />
+    <div className="tutor-room leo-study-desk">
+      <aside ref={historyRef} id="leo-history" className={cn('leo-history',sessionsOpen?'leo-history-open':'')} aria-label="Conversations">
+        <div className="leo-history-head">
+          <div><p>Study desk</p><h2>Conversations</h2></div>
+          <Button type="button" variant="ghost" size="icon" className="lg:hidden" onClick={()=>setSessionsOpen(false)} aria-label="Close conversations">
+            <ChevronRight className="h-4 w-4 rotate-180"/>
           </Button>
         </div>
-
-        <div className="mt-3 space-y-1 overflow-y-auto pb-6 xl:max-h-[690px]">
-          {sessions.length === 0 ? (
-            <div className="rounded-xl border border-dashed p-4 text-center text-xs text-muted-foreground">
-              Your conversations will appear here after the first message is sent.
-            </div>
-          ) : null}
-          {sessions.map((item) => (
-            <div
-              key={item.id}
-              className={cn(
-                'group flex items-start gap-1 rounded-xl border border-transparent p-1 transition',
-                item.id === sessionId ? 'border-primary/20 bg-primary/8' : 'hover:bg-muted/50',
-              )}
-            >
-              <button
-                type="button"
-                onClick={() => switchSession(item)}
-                className="min-w-0 flex-1 rounded-lg px-2 py-2 text-left"
-              >
-                <span className="line-clamp-2 text-sm font-semibold">{item.title}</span>
-                <span className="mt-1 block text-[11px] capitalize text-muted-foreground">
-                  {(item.mode || 'explain_simple').replaceAll('_', ' ')}
-                </span>
-              </button>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8 shrink-0 opacity-60 hover:text-destructive group-hover:opacity-100"
-                onClick={() => void deleteSession(item)}
-                disabled={busy}
-                aria-label={`Delete ${item.title}`}
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-              </Button>
-            </div>
-          ))}
-        </div>
-      </Card>
-
-      {sessionsOpen ? (
-        <button
-          type="button"
-          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
-          onClick={() => setSessionsOpen(false)}
-          aria-label="Close conversations"
-        />
-      ) : null}
-
-      <Card className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden border-primary/10 shadow-lg">
-        <div className="relative overflow-hidden border-b bg-gradient-to-br from-primary/12 via-background to-violet-500/10 p-4 sm:p-5">
-          <div className="absolute -right-16 -top-20 h-52 w-52 rounded-full bg-primary/10 blur-3xl" />
-          <div className="relative flex flex-wrap items-center gap-3">
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              className="h-10 w-10 lg:hidden"
-              onClick={() => setSessionsOpen(true)}
-              aria-label="Open conversations"
-            >
-              <MoreHorizontal className="h-5 w-5" />
+        <Button type="button" className="leo-new-thread" onClick={()=>void handleNewSession()} disabled={busy}>
+          {phase==='creating_session'?<Loader2 className="h-4 w-4 animate-spin"/>:<MessageSquarePlus className="h-4 w-4"/>} New conversation
+        </Button>
+        {sessions.length>0?<input className="leo-thread-search" type="search" placeholder="Find a conversation" aria-label="Find a conversation" value={threadSearch} onChange={e=>setThreadSearch(e.currentTarget.value)}/>:null}
+        <div className="leo-thread-list">
+          {sessionsShown.length===0?<p className="leo-history-empty">{sessions.length?'No matching conversations.':'Start chatting to create your first conversation.'}</p>:null}
+          {sessionsShown.map(item=><div key={item.id} className="leo-thread-row" data-selected={item.id===sessionId}>
+            <button type="button" className="leo-thread-link" aria-current={item.id===sessionId?'true':undefined} onClick={()=>switchSession(item)}>
+              <span>{item.title}</span><small>{(item.mode||'explain_simple').replaceAll('_',' ')}</small>
+            </button>
+            <Button type="button" variant="ghost" size="icon" className="leo-delete-thread" onClick={()=>void deleteSession(item)} disabled={busy} aria-label={`Delete ${item.title}`}>
+              <Trash2 className="h-3.5 w-3.5"/>
             </Button>
-            <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-primary/10 ring-1 ring-primary/20">
-              <Mascot mascot="leo" state={leoState} size={44} />
-              <span
-                className={cn(
-                  'absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-background',
-                  status === 'online' ? 'bg-success' : status === 'checking' ? 'bg-warning' : 'bg-destructive',
-                )}
-              />
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-lg font-extrabold sm:text-xl">LEO AI Tutor</h1>
-                <span
-                  className={cn(
-                    'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider',
-                    status === 'online'
-                      ? 'border-success/25 bg-success/10 text-success'
-                      : 'border-destructive/25 bg-destructive/10 text-destructive',
-                  )}
-                >
-                  {status === 'online' ? <Wifi className="h-3 w-3" /> : <WifiOff className="h-3 w-3" />}
-                  {status === 'checking' ? 'Checking' : status === 'online' ? 'AI online' : 'AI unavailable'}
-                </span>
-              </div>
-              <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                {phaseLabel || activeSession?.title || 'Your syllabus-aware learning companion'}
-              </p>
-            </div>
-            <div className="hidden items-center gap-2 md:flex">
-              {firstTokenMs !== null ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border bg-background/70 px-2.5 py-1 text-[11px] font-semibold text-muted-foreground">
-                  <Zap className="h-3.5 w-3.5 text-warning" />
-                  First words {(firstTokenMs / 1000).toFixed(1)}s
-                </span>
-              ) : null}
-              {totalMs !== null ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border bg-background/70 px-2.5 py-1 text-[11px] font-semibold text-muted-foreground">
-                  <Clock3 className="h-3.5 w-3.5" />
-                  {(totalMs / 1000).toFixed(1)}s total
-                </span>
-              ) : null}
-            </div>
-          </div>
-
-          {!libraryMode && <>
-          <div className="relative mt-4 grid gap-2 md:grid-cols-2">
-            <Select value={mode} onValueChange={(value) => setMode(value as TutorMode)} disabled={busy}>
-              <SelectTrigger className="bg-background/75">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {TUTOR_MODES.map((item) => (
-                  <SelectItem key={item.key} value={item.key}>
-                    {item.label} — {item.desc}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Select
-              value={subjectId || 'all'}
-              onValueChange={(value) => setSubjectId(value === 'all' ? '' : value)}
-              disabled={busy}
-            >
-              <SelectTrigger className="bg-background/75">
-                <SelectValue placeholder="Choose subject" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All subjects</SelectItem>
-                {subjects.map((item) => (
-                  <SelectItem key={item.id} value={item.id}>
-                    {item.code} — {item.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="relative mt-3 hidden sm:flex flex-wrap gap-2 pb-1">
-            {FEATURED_MODES.map((item) => {
-              const config = TUTOR_MODES.find((entry) => entry.key === item)
-              return (
-                <button
-                  key={item}
-                  type="button"
-                  onClick={() => setMode(item)}
-                  disabled={busy}
-                  className={cn(
-                    'shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition',
-                    mode === item
-                      ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-border bg-background/70 text-muted-foreground hover:border-primary/40 hover:text-foreground',
-                  )}
-                >
-                  {config?.label}
-                </button>
-              )
-            })}
-          </div>
-          </>}
+          </div>)}
         </div>
+      </aside>
+      {sessionsOpen?<button className="leo-history-scrim" type="button" onClick={()=>setSessionsOpen(false)} aria-label="Dismiss conversation drawer"/>:null}
 
-        <div className="flex-1 overflow-y-auto bg-gradient-to-b from-muted/15 to-background p-4 sm:p-6">
+      <section className="leo-study-panel" aria-label="LEO tutor workspace">
+        <header className="leo-desk-top">
+          <Button ref={historyTrigger} type="button" variant="ghost" size="icon" className="lg:hidden" onClick={()=>setSessionsOpen(true)} aria-expanded={sessionsOpen} aria-controls="leo-history" aria-label="Open conversations">
+            <PanelLeftOpen className="h-5 w-5"/>
+          </Button>
+          <div className="leo-desk-mark" aria-hidden="true"><Mascot mascot="leo" state={leoState} size={32}/></div>
+          <div className="leo-desk-name">
+            <div><h1>LEO Study Desk</h1><span className="leo-desk-state" data-online={status==='online'}>
+              {status==='online'?<Wifi size={12}/>:<WifiOff size={12}/>}
+              {status==='checking'?'Checking':status==='online'?'Online':'AI offline'}
+            </span></div>
+            <p>{activeSession?.title==='New session'?'New conversation':activeSession?.title||'Learn the idea, then try it.'}</p>
+          </div>
+          <Dialog>
+            <DialogTrigger asChild><Button type="button" variant="outline" size="sm" className="leo-desk-setup" aria-label="Tutor setup">
+              <SlidersHorizontal size={16}/><span className="hidden sm:inline">Tutor setup</span>
+            </Button></DialogTrigger>
+            <DialogContent className="leo-desk-dialog">
+              <DialogHeader><DialogTitle>Tutor setup</DialogTitle><DialogDescription>Set your answer style and memory controls. Picking another subject starts a new conversation.</DialogDescription></DialogHeader>
+              <div className="grid gap-4">
+                <div className="grid gap-1">
+                  <span id="leo-mode-label" className="text-sm font-semibold">Answer style</span>
+                  <Select value={mode} onValueChange={value=>setMode(value as TutorMode)} disabled={busy}>
+                    <SelectTrigger aria-labelledby="leo-mode-label" className="w-full min-w-0"><SelectValue/></SelectTrigger>
+                    <SelectContent>{TUTOR_MODES.map(item=><SelectItem key={item.key} value={item.key}>{item.label} — {item.desc}</SelectItem>)}</SelectContent>
+                  </Select>
+                </div>
+                <div className="grid gap-1">
+                  <span id="leo-subject-label" className="text-sm font-semibold">Course context</span>
+                  <Select value={subjectId||'all'} onValueChange={value=>{
+                    const chosen=value==='all'?'':value
+                    if(chosen!==subjectId&&sessionId){
+                      setSessionId('');setMessages([]);setError('')
+                    }
+                    setSubjectId(chosen)
+                  }} disabled={busy}>
+                    <SelectTrigger aria-labelledby="leo-subject-label" className="w-full min-w-0"><SelectValue placeholder="Choose subject"/></SelectTrigger>
+                    <SelectContent><SelectItem value="all">All subjects</SelectItem>
+                      {subjects.map(item=><SelectItem key={item.id} value={item.id}>{item.code} — {item.name}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+                {preferencesAvailable?<div><TutorPreferences/><TutorMemory/></div>:null}
+              </div>
+            </DialogContent>
+          </Dialog>
+        </header>
+
+        <section ref={transcriptRef} className="leo-transcript" aria-label="Conversation transcript" tabIndex={0}>
           {studyContext.label && (
             <aside className="mx-auto mb-4 max-w-4xl rounded-xl border bg-card p-3 text-sm" aria-label="Study context">
               <p className="font-semibold break-words">{studyContext.label}</p>
@@ -708,50 +627,20 @@ export function TutorView() {
             </section>
           )}
           {messages.length === 0 ? libraryMode ? null : (
-            <div className="mx-auto flex min-h-[450px] max-w-4xl flex-col items-center justify-center text-center">
-              <div className="relative mb-5">
-                <div className="absolute inset-0 rounded-full bg-primary/15 blur-2xl" />
-                <div className="relative rounded-3xl border border-primary/15 bg-background/80 p-3 shadow-xl">
-                  <Mascot mascot="leo" state={leoState} size={92} />
-                </div>
-              </div>
-              <h2 className="text-2xl font-extrabold sm:text-3xl">Learn faster with a tutor that adapts</h2>
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-                Ask a doubt, paste code, practise a viva, check an answer, or turn any topic into exam-ready notes.
-              </p>
-              <div className="mt-6 grid w-full max-w-3xl gap-3 sm:grid-cols-2">
-                {QUICK_STARTS.map((item) => (
-                  <button
-                    key={item.title}
-                    type="button"
-                    onClick={() => {
-                      setMode(item.mode)
-                      setDraft(studyContext.label ? item.prompt + studyContext.label : item.prompt)
-                      window.setTimeout(() => composerRef.current?.focus(), 0)
-                    }}
-                    className="group rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-md"
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary">
-                        <Sparkles className="h-4 w-4" />
-                      </span>
-                      <ChevronRight className="h-4 w-4 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" />
-                    </div>
-                    <p className="mt-3 text-sm font-bold">{item.title}</p>
-                    <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{item.prompt}</p>
-                  </button>
-                ))}
-              </div>
+            <div className="leo-empty-desk">
+              <p className="leo-empty-eyebrow">Open a study session</p>
+              <h2>What are you working on?</h2>
+              <p>Pick a starting point, or bring a doubt from class. LEO can explain it, help you practise, or turn it into revision notes.</p>
+              <div className="leo-start-board">{QUICK_STARTS.map((item,i)=><button key={item.title} type="button" onClick={()=>{
+                setMode(item.mode);setDraft(studyContext.label?item.prompt+studyContext.label:item.prompt)
+                window.setTimeout(()=>composerRef.current?.focus(),0)
+              }}><span>{String(i+1).padStart(2,'0')}</span><strong>{item.title}</strong><ChevronRight size={17}/></button>)}</div>
             </div>
           ) : (
-            <div className="mx-auto max-w-4xl space-y-5">
+            <div className="leo-thread">
               {messages.map((item, index) =>
                 item.role === 'user' ? (
-                  <div key={item.id} className="flex justify-end ai-message-enter">
-                    <div className="max-w-[88%] rounded-2xl rounded-br-md bg-primary px-4 py-3 text-sm leading-6 text-primary-foreground shadow-sm sm:max-w-[78%]">
-                      {item.content}
-                    </div>
-                  </div>
+                  <div key={item.id} data-leo-turn className="leo-student-turn"><span>Your question</span><p>{item.content}</p></div>
                 ) : (
                   <AssistantMessage
                     key={item.id}
@@ -764,16 +653,17 @@ export function TutorView() {
                     onSpeak={() => (playing ? stopVoice() : void play(item.content))}
                     onFollowUp={(prompt) => void send(prompt)}
                     onRegenerate={retryLast}
+                    onRead={trigger=>{readerTrigger.current=trigger;setReadAnswer(item)}}
                   />
                 ),
               )}
-              <div ref={scrollRef} />
+
             </div>
           )}
-        </div>
+        </section>
 
-        <div className="border-t bg-background/95 p-3 backdrop-blur sm:p-4">
-          <div className="mx-auto max-w-4xl">
+        <footer className="leo-desk-composer">
+          <div className="leo-compose-inner">
             {error ? (
               <div
                 className="mb-3 flex items-start gap-3 rounded-xl border border-destructive/35 bg-destructive/10 p-3 text-sm text-destructive"
@@ -794,9 +684,13 @@ export function TutorView() {
               </div>
             ) : null}
 
-            {preferencesAvailable ? <><TutorPreferences /><TutorMemory /></> : null}
             {(!libraryMode || preferencesAvailable) && <>
-            <form onSubmit={submitComposer} className="rounded-2xl border border-border bg-card p-2 shadow-lg transition focus-within:border-primary/40 focus-within:ring-2 focus-within:ring-primary/10">
+              <div className="leo-compose-context">
+                <span>{[selectedMode?.label,subject?.code].filter(Boolean).join(' · ')||'Ask LEO'}</span>
+                {phaseLabel?<span role="status">{phaseLabel}</span>:null}
+                {messages.length>0?<button type="button" onClick={()=>scrollConversation('latest')} aria-label="Jump to latest reply"><ArrowDown size={14}/> Latest</button>:null}
+              </div>
+            <form onSubmit={submitComposer} className="leo-input-bar">
               <Textarea
                 ref={composerRef}
                 value={draft}
@@ -808,19 +702,11 @@ export function TutorView() {
                   }
                 }}
                 placeholder={libraryMode?'Try “Show my syllabus” or “What should I study today?”':`Ask LEO in ${selectedMode?.label || 'your preferred mode'}…`}
-                className="min-h-[88px] resize-none border-0 bg-transparent shadow-none focus-visible:ring-0"
+                aria-label="Ask LEO"
+                className="leo-question-input resize-none border-0 bg-transparent shadow-none focus-visible:ring-0"
                 disabled={busy}
               />
-              <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1">
-                <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-                  <span className="inline-flex items-center gap-1">
-                    <Gauge className="h-3.5 w-3.5" />
-                    {libraryMode ? 'Study tools' : 'Live streaming'}
-                  </span>
-                  <span>{draft.length}/8000</span>
-                  {subject ? <span className="hidden sm:inline">Context: {subject.code}</span> : null}
-                  {status === 'checking' ? <span className="hidden sm:inline">Checking model connection</span> : null}
-                </div>
+              <div className="leo-send-actions">
                 {busy ? (
                   <Button type="button" variant="destructive" size="sm" onClick={stopGeneration} className="gap-1.5">
                     <Square className="h-3.5 w-3.5" />
@@ -840,14 +726,23 @@ export function TutorView() {
                 )}
               </div>
             </form>
-            <p className="mt-2 text-center text-[10px] text-muted-foreground">
-              LEO can make mistakes. Verify formulas, code, and important exam facts with approved course material.
-            </p>
+            <p className="leo-desk-caution">Check important exam facts against your course material.</p>
             </>}
             {voiceError ? <p className="mt-1 text-center text-xs text-destructive">Voice: {voiceError}</p> : null}
           </div>
-        </div>
-      </Card>
+        </footer>
+      </section>
+      <Dialog open={!!readAnswer} onOpenChange={open=>{if(!open)setReadAnswer(null)}}>
+        <DialogContent className="leo-reader-modal"
+          onOpenAutoFocus={event=>{if(readerRef.current){event.preventDefault();readerRef.current.focus()}}}
+          onCloseAutoFocus={event=>{if(readerTrigger.current){event.preventDefault();readerTrigger.current.focus()}}}>
+          <DialogHeader><DialogTitle>Full answer</DialogTitle><DialogDescription>Scroll from the beginning. Press Escape to return to the conversation.</DialogDescription></DialogHeader>
+          {readAnswer?<section ref={readerRef} className="leo-reader-content" aria-label="Full answer text" tabIndex={0} key={readAnswer.id}>
+            <TutorReply content={readAnswer.content} streaming={false}/>
+            {readCitations.length?<TutorSourceCards citations={readCitations}/>:null}
+          </section>:null}
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
@@ -862,6 +757,7 @@ function AssistantMessage({
   onSpeak,
   onFollowUp,
   onRegenerate,
+  onRead,
 }: {
   message: TutorMessage
   streaming: boolean
@@ -872,18 +768,19 @@ function AssistantMessage({
   onSpeak: () => void
   onFollowUp: (prompt: string) => void
   onRegenerate: () => void
+  onRead: (trigger:HTMLButtonElement) => void
 }) {
   const followUps = parseStringArray(message.followUps).slice(0, 3)
   const citations = parseCitations(message.citations)
 
   return (
-    <article className="ai-message-enter overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
-      <header className="flex items-center gap-2 border-b border-border/60 bg-gradient-to-r from-primary/6 to-transparent px-4 py-3">
-        <span className="grid h-8 w-8 place-items-center rounded-xl bg-primary/10 text-primary">
+    <article data-leo-turn className="leo-answer-sheet">
+      <header className="leo-answer-head">
+        <span className="leo-answer-mark">
           <Sparkles className="h-4 w-4" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-extrabold text-foreground">LEO</p>
+          <p className="leo-answer-label">LEO’s notes</p>
           <p className="text-[10px] capitalize text-muted-foreground">
             {(message.mode || 'explain_simple').replaceAll('_', ' ')}
             {message.groundingStatus === 'general' ? ' · General explanation' :
@@ -892,7 +789,10 @@ function AssistantMessage({
               message.groundingStatus ? ` · ${message.groundingStatus.replaceAll('_', ' ')}` : ''}
           </p>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="leo-answer-tools">
+          <Button type="button" size="sm" variant="outline" aria-label="Read full answer" disabled={!message.content||streaming} onClick={event=>onRead(event.currentTarget)}>
+            <BookOpen size={15}/><span className="hidden sm:inline">Read full answer</span>
+          </Button>
           <Button type="button" variant="ghost" size="icon" className="h-8 w-8" onClick={onCopy} aria-label="Copy response">
             {copied ? <Check className="h-3.5 w-3.5 text-success" /> : <Clipboard className="h-3.5 w-3.5" />}
           </Button>
@@ -921,7 +821,7 @@ function AssistantMessage({
         </div>
       </header>
 
-      <div className="p-4 sm:p-5">
+      <div className="leo-answer-content">
         {message.content ? (
           <TutorReply content={message.content} streaming={streaming}/>
         ) : streaming ? (
