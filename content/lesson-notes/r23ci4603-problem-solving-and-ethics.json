@@ -18,56 +18,70 @@
   "units": [
     {
       "number": 1,
-      "title": "Introduction to Problem Solving",
+      "title": "Defining Engineering Problems",
       "weightage": 0,
       "lessons": [
         {
+          "title": "Defining Engineering Problems",
           "slug": "problem-definition-and-acceptance",
-          "title": "Define a problem before choosing a solution",
-          "durationMin": 20,
-          "difficulty": "medium",
-          "overview": "A problem statement names an observable gap, affected people and the context.",
+          "difficulty": "intermediate",
+          "durationMin": 16,
+          "overview": "Structured problems have known inputs, rules and success criteria; unstructured ones have competing interpretations or limited evidence.",
+          "theory": "## Core ideas\nStructured problems have known inputs, rules and success criteria; unstructured ones have competing interpretations or limited evidence. Separate symptoms from a problem statement, and requirements from constraints.\n\n## How to apply them\nDefine scope and baseline, list constraints, propose testable acceptance criteria, choose a plan, execute on a limited test and review outcomes. Critical thinking challenges weak claims; creativity explores alternatives. A residual problem becomes an explicit next action.",
           "keyConcepts": [
-            "A problem statement names an observable gap, affected people and the context.",
-            "Requirements specify outcomes or constraints. Candidate designs explain how to achieve them.",
-            "Review whether a tested solution removes the original problem."
+            "Structured problems have known inputs, rules and success criteria; unstructured ones have competing interpretations or limited evidence. Separate symptoms from a problem statement, and requirements from constraints.",
+            "Define scope and baseline, list constraints, propose testable acceptance criteria, choose a plan, execute on a limited test and review outcomes. Critical thinking challenges weak claims; creativity explores alternatives. A residual problem becomes an explicit next action."
           ],
-          "theory": "Start with the condition students or staff observe, then collect evidence from the affected workflow. “Move reports to the cloud” describes a proposal. “The evening team waits ten minutes to retrieve the inventory list after a shift change” describes a possible problem to measure. Write a measurable target and note privacy, cost or access constraints.\n\nPlan an approach, test it with representative inputs and inspect side effects. If the trial reduces average wait while a small group still cannot retrieve records, the original problem is only partly addressed. Refine the requirements when new evidence shows that the earlier assumption was wrong.",
-          "formulas": [],
-          "tables": [],
-          "diagrams": [],
-          "codeExamples": [],
           "workedExamples": [
             {
-              "title": "Worked example",
-              "problem": "A lab’s checkout forms occasionally disappear. Write a testable improvement goal.",
-              "solution": "During a one-week trial, match every one of 30 dummy checkouts to a dated record using only staff authorized to see it. Then ask whether missing forms arose at submission, hand-off or retrieval."
+              "title": "Worked case: Defining Engineering Problems",
+              "problem": "A class IoT dashboard says the room is empty while students are present. Define the issue.",
+              "solution": "Capture how often it happens and under which conditions without identifying students. Define acceptable detection error and latency, then compare sensor placement and missing-data handling in a documented trial."
             }
-          ],
-          "commonMistakes": [
-            "Assuming the first reported symptom establishes the root cause."
-          ],
-          "examTips": [
-            "State the current behavior, target, evidence and constraint in that order."
           ],
           "practiceQuestions": [
             {
-              "question": "Which statement is a requirement?",
+              "question": "Which is a requirement rather than a diagnosis?",
               "options": [
-                "Authorized staff can retrieve a known test record within ten seconds",
-                "Use a new cloud database",
-                "Buy a particular tablet"
+                "The sensor is definitely broken",
+                "Replace all devices now",
+                "Show unknown if the last reading is older than 60 seconds"
               ],
-              "answer": 0,
-              "explanation": "The first statement describes a measurable outcome. The others name possible designs."
+              "answer": 2,
+              "explanation": "The requirement is observable and can be tested without presuming the cause."
             }
           ],
           "flashcards": [
             {
-              "front": "Which statement is a requirement?",
-              "back": "Authorized staff can retrieve a known test record within ten seconds\n\nThe first statement describes a measurable outcome. The others name possible designs."
+              "front": "Which is a requirement rather than a diagnosis?",
+              "back": "Show unknown if the last reading is older than 60 seconds. The requirement is observable and can be tested without presuming the cause."
             }
-          ]
+          ],
+          "commonMistakes": [
+            "The requirement is observable and can be tested without presuming the cause."
+          ],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "examTips": [
+            "In a short answer, explain the controlling distinction. In a case answer, show the reasoning and apply it to the facts."
+          ],
+          "examQuestions": [
+            {
+              "question": "A class IoT dashboard says the room is empty while students are present. Define the issue.",
+              "modelAnswer": "Capture how often it happens and under which conditions without identifying students. Define acceptable detection error and latency, then compare sensor placement and missing-data handling in a documented trial.",
+              "marks": 6
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "question": "Which is a requirement rather than a diagnosis?",
+              "modelAnswer": "Show unknown if the last reading is older than 60 seconds. The requirement is observable and can be tested without presuming the cause.",
+              "marks": 2
+            }
+          ],
+          "revisionSummary": "Define scope and baseline, list constraints, propose testable acceptance criteria, choose a plan, execute on a limited test and review outcomes. Critical thinking challenges weak claims; creativity explores alternatives. A residual problem becomes an explicit next action.",
+          "formulas": []
         }
       ]
     },
@@ -77,280 +91,410 @@
       "weightage": 0,
       "lessons": [
         {
+          "title": "Problem-Solving Techniques",
           "slug": "root-cause-options-and-decision-trees",
-          "title": "Root-cause reasoning and comparing options",
-          "durationMin": 20,
-          "difficulty": "medium",
-          "overview": "Brainstorming produces candidate explanations or options before evaluating them.",
+          "difficulty": "intermediate",
+          "durationMin": 16,
+          "overview": "Brainstorm separately from evaluation; lateral thinking reframes assumptions.",
+          "theory": "## Core ideas\nBrainstorm separately from evaluation; lateral thinking reframes assumptions. A flowchart represents process order and branches, a decision tree compares choices and outcomes, and a mind map groups related ideas. Use SWOT to compare internal factors and external context.\n\n## How to apply them\nUse 5 Whys for candidate causal chains and a fishbone diagram to group causes such as people, method, equipment and environment. Validate causes with data; a diagram is not proof. Rank options by safety, effectiveness, time and maintenance.",
           "keyConcepts": [
-            "Brainstorming produces candidate explanations or options before evaluating them.",
-            "A 5 Whys chain and a fishbone diagram suggest causes to test.",
-            "A decision tree makes conditions and resulting actions explicit."
+            "Brainstorm separately from evaluation; lateral thinking reframes assumptions. A flowchart represents process order and branches, a decision tree compares choices and outcomes, and a mind map groups related ideas. Use SWOT to compare internal factors and external context.",
+            "Use 5 Whys for candidate causal chains and a fishbone diagram to group causes such as people, method, equipment and environment. Validate causes with data; a diagram is not proof. Rank options by safety, effectiveness, time and maintenance."
           ],
-          "theory": "Cluster a delayed-report case into inputs, people, equipment, software and process. Compare the first failing step across several examples. A fishbone diagram makes it easier to list plausible causes without collapsing them into a single story. The 5 Whys technique can develop one chain, but each asserted cause needs observation or a test.\n\nAfter gathering evidence, use a decision tree to separate cases. For example, if a report never arrived, check sender logs; if it arrived and was rejected, inspect the declared format and the validation result. SWOT captures internal strengths and weaknesses and external opportunities and threats when comparing alternative responses.",
-          "formulas": [],
-          "tables": [],
-          "diagrams": [
-            {
-              "type": "ascii",
-              "title": "Controlled diagnosis",
-              "content": "Observed failure → plausible causes → one-variable test → supported cause or another hypothesis"
-            }
-          ],
-          "codeExamples": [],
           "workedExamples": [
             {
-              "title": "Worked example",
-              "problem": "Ten files are sometimes rejected. Logs show that only files supplied after a spreadsheet export change fail. What would you do next?",
-              "solution": "Compare old and new sample headers with the parser contract. Deliberately change one relevant header in a copy to test whether it reproduces the rejection."
+              "title": "Worked case: Problem-Solving Techniques",
+              "problem": "Readings fail around one change of shift. Initial suggestion is to replace a sensor.",
+              "solution": "Use logs to compare power, maintenance and network times. If power interruptions explain the failures, compare backup or safe recovery with replacing the sensor; test whether the rate changes."
             }
-          ],
-          "commonMistakes": [
-            "Treating brainstorming votes as evidence about the cause."
-          ],
-          "examTips": [
-            "For each hypothesis, give one observation that would weaken it."
           ],
           "practiceQuestions": [
             {
-              "question": "What does a fishbone diagram give you?",
+              "question": "What should follow a plausible 5 Whys chain?",
               "options": [
-                "Proof of the true cause",
-                "The estimated project cost",
-                "A structured list of candidate causes"
+                "Ignore competing causes",
+                "Collect evidence that tests it",
+                "Declare the final why proven"
               ],
-              "answer": 2,
-              "explanation": "It organizes hypotheses into useful categories, which can then be measured or tested."
+              "answer": 1,
+              "explanation": "A causal chain needs empirical validation."
             }
           ],
           "flashcards": [
             {
-              "front": "What does a fishbone diagram give you?",
-              "back": "A structured list of candidate causes\n\nIt organizes hypotheses into useful categories, which can then be measured or tested."
+              "front": "What should follow a plausible 5 Whys chain?",
+              "back": "Collect evidence that tests it. A causal chain needs empirical validation."
             }
-          ]
+          ],
+          "commonMistakes": [
+            "A causal chain needs empirical validation."
+          ],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "examTips": [
+            "In a short answer, explain the controlling distinction. In a case answer, show the reasoning and apply it to the facts."
+          ],
+          "examQuestions": [
+            {
+              "question": "Readings fail around one change of shift. Initial suggestion is to replace a sensor.",
+              "modelAnswer": "Use logs to compare power, maintenance and network times. If power interruptions explain the failures, compare backup or safe recovery with replacing the sensor; test whether the rate changes.",
+              "marks": 6
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "question": "What should follow a plausible 5 Whys chain?",
+              "modelAnswer": "Collect evidence that tests it. A causal chain needs empirical validation.",
+              "marks": 2
+            }
+          ],
+          "revisionSummary": "Use 5 Whys for candidate causal chains and a fishbone diagram to group causes such as people, method, equipment and environment. Validate causes with data; a diagram is not proof. Rank options by safety, effectiveness, time and maintenance.",
+          "formulas": []
         }
       ]
     },
     {
       "number": 3,
-      "title": "Logical Reasoning and Analytical Thinking",
+      "title": "Logical and Analytical Thinking",
       "weightage": 0,
       "lessons": [
         {
+          "title": "Logical and Analytical Thinking",
           "slug": "deduction-induction-and-counterexamples",
-          "title": "Deduction, induction and counterexamples",
-          "durationMin": 20,
-          "difficulty": "medium",
-          "overview": "Valid deduction guarantees its conclusion if its premises are true.",
+          "difficulty": "intermediate",
+          "durationMin": 16,
+          "overview": "Deduction applies premises to a case; if a valid deduction has true premises its conclusion follows.",
+          "theory": "## Core ideas\nDeduction applies premises to a case; if a valid deduction has true premises its conclusion follows. Induction generalizes from observations and can be revised when counterexamples appear. Pattern identification needs an explicit proposed rule.\n\n## How to apply them\nBreak the issue into subproblems, list assumptions, use boundary cases and seek counterexamples. Different rules can fit the same short sequence, so distinguish a plausible pattern from a necessary result.",
           "keyConcepts": [
-            "Valid deduction guarantees its conclusion if its premises are true.",
-            "Induction generalizes from observations and carries uncertainty.",
-            "A single counterexample refutes a universal claim."
+            "Deduction applies premises to a case; if a valid deduction has true premises its conclusion follows. Induction generalizes from observations and can be revised when counterexamples appear. Pattern identification needs an explicit proposed rule.",
+            "Break the issue into subproblems, list assumptions, use boundary cases and seek counterexamples. Different rules can fit the same short sequence, so distinguish a plausible pattern from a necessary result."
           ],
-          "theory": "If a validated rule says every active card can enter a room and Nisha’s card is active, that rule implies she can enter. Whether the conclusion describes reality depends on whether the rule omits conditions such as authorized hours. Testing many cards and inferring that an access policy behaves a certain way is induction. It needs varied samples and a statement of uncertainty.\n\nWhen reasoning about implications, avoid assuming the converse. “All late files lack a confirmation” does not imply that all unconfirmed files are late. Build a small truth table or construct a counterexample to test the proposed inference. State the difference between an observation and the general rule inferred from it.",
-          "formulas": [],
-          "tables": [],
-          "diagrams": [],
-          "codeExamples": [],
           "workedExamples": [
             {
-              "title": "Worked example",
-              "problem": "All malformed records are rejected. A record was rejected. Does it follow that it was malformed?",
-              "solution": "No. A valid record could be rejected as a duplicate. Rejection is a consequence of malformation under the rule, but the rule does not say it is the only cause."
+              "title": "Worked case: Logical and Analytical Thinking",
+              "problem": "Samples 3, 6, 12, 24 were logged in order. Offer a next sample and explain its status.",
+              "solution": "48 follows a doubling rule. A different rule could produce the same four samples, so the next reading is a prediction, not a deduction unless doubling is agreed as a premise."
             }
-          ],
-          "commonMistakes": [
-            "Inferring a general rule from a small group tested under one condition."
-          ],
-          "examTips": [
-            "Quote each premise precisely and use a counterexample if rejecting a claimed implication."
           ],
           "practiceQuestions": [
             {
-              "question": "How many valid counterexamples are needed to refute “every accepted record has field X”?",
+              "question": "Three passing boards imply that every board passes. What kind of claim?",
               "options": [
-                "One",
-                "Half the accepted records",
-                "At least ten"
+                "Inductive and weak without representative testing",
+                "A valid deduction",
+                "A proven contradiction"
               ],
               "answer": 0,
-              "explanation": "One accepted record without field X contradicts the universal statement."
+              "explanation": "A sample does not guarantee the property for untested boards."
             }
           ],
           "flashcards": [
             {
-              "front": "How many valid counterexamples are needed to refute “every accepted record has field X”?",
-              "back": "One\n\nOne accepted record without field X contradicts the universal statement."
+              "front": "Three passing boards imply that every board passes. What kind of claim?",
+              "back": "Inductive and weak without representative testing. A sample does not guarantee the property for untested boards."
             }
-          ]
+          ],
+          "commonMistakes": [
+            "A sample does not guarantee the property for untested boards."
+          ],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "examTips": [
+            "In a short answer, explain the controlling distinction. In a case answer, show the reasoning and apply it to the facts."
+          ],
+          "examQuestions": [
+            {
+              "question": "Samples 3, 6, 12, 24 were logged in order. Offer a next sample and explain its status.",
+              "modelAnswer": "48 follows a doubling rule. A different rule could produce the same four samples, so the next reading is a prediction, not a deduction unless doubling is agreed as a premise.",
+              "marks": 6
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "question": "Three passing boards imply that every board passes. What kind of claim?",
+              "modelAnswer": "Inductive and weak without representative testing. A sample does not guarantee the property for untested boards.",
+              "marks": 2
+            }
+          ],
+          "revisionSummary": "Break the issue into subproblems, list assumptions, use boundary cases and seek counterexamples. Different rules can fit the same short sequence, so distinguish a plausible pattern from a necessary result.",
+          "formulas": []
         }
       ]
     },
     {
       "number": 4,
-      "title": "Introduction to Ethics",
+      "title": "Behavioural Ethics",
       "weightage": 0,
       "lessons": [
         {
+          "title": "Behavioural Ethics",
           "slug": "ethical-frameworks-and-dilemmas",
-          "title": "Ethical reasoning and conflicting duties",
-          "durationMin": 20,
-          "difficulty": "medium",
-          "overview": "Ethical dilemmas involve important duties or values that pull toward different actions.",
+          "difficulty": "intermediate",
+          "durationMin": 16,
+          "overview": "Ethical values include fairness, honesty, accountability and respect.",
+          "theory": "## Core ideas\nEthical values include fairness, honesty, accountability and respect. A dilemma occurs when plausible duties conflict. Gather facts, list stakeholders, compare outcomes and rights, choose an option, record reasons and review effects.\n\n## How to apply them\nUtilitarianism considers overall harms/benefits, deontology duties and rights, virtue ethics character. In IoT an efficient solution can still violate privacy; consider how much is collected, who is informed and whether use is proportionate.",
           "keyConcepts": [
-            "Ethical dilemmas involve important duties or values that pull toward different actions.",
-            "Utilitarian reasoning weighs consequences. Duty-based reasoning considers obligations and rights.",
-            "Virtue ethics considers what qualities such as honesty and care demand in the situation."
+            "Ethical values include fairness, honesty, accountability and respect. A dilemma occurs when plausible duties conflict. Gather facts, list stakeholders, compare outcomes and rights, choose an option, record reasons and review effects.",
+            "Utilitarianism considers overall harms/benefits, deontology duties and rights, virtue ethics character. In IoT an efficient solution can still violate privacy; consider how much is collected, who is informed and whether use is proportionate."
           ],
-          "theory": "Imagine a team sees inconvenient negative results shortly before an assessment. Reporting all results may delay approval, but submitting a selectively favorable chart would mislead the assessor. Consider everyone affected, including users and later maintainers. Examine the likely consequences, the duty to report accurately, and how an honest and responsible engineer would handle the evidence.\n\nA reasoned decision names the facts, stakeholders, credible alternatives, principle applied and action taken. If evidence is incomplete, say what uncertainty remains and what further check could resolve it. Separate what rules allow from what is ethically justified.",
-          "formulas": [],
-          "tables": [],
-          "diagrams": [],
-          "codeExamples": [],
           "workedExamples": [
             {
-              "title": "Worked example",
-              "problem": "A survey contains identifiable comments. The team wants to show examples in a public presentation. Compare two possible actions.",
-              "solution": "Withhold the raw comments and use permissioned anonymous summaries. This lowers privacy harm and respects participants’ expectations. If identifiable quotes are necessary, request specific permission and let participants decline."
+              "title": "Worked case: Behavioural Ethics",
+              "problem": "A lab proposes storing identifying presence data indefinitely just in case it is useful.",
+              "solution": "State the real scheduling goal. Compare anonymized counts and short retention with identifying history. Explain both the potential utility and privacy duty before choosing the less intrusive option."
             }
-          ],
-          "commonMistakes": [
-            "Listing ethical frameworks without applying them to the case."
-          ],
-          "examTips": [
-            "Use the same facts and options when comparing two different frameworks."
           ],
           "practiceQuestions": [
             {
-              "question": "Which question is most directly duty-based?",
+              "question": "Which best describes deontological reasoning?",
               "options": [
-                "What confidentiality obligations apply to these records?",
-                "Which background color looks best?",
-                "How many rows fit on the slide?"
+                "Picking the choice that yields the largest total benefit alone",
+                "Choosing whatever fits the existing UI",
+                "Evaluating duties and rights even when another option is convenient"
               ],
-              "answer": 0,
-              "explanation": "Duty-based reasoning asks about obligations and rights such as confidentiality."
+              "answer": 2,
+              "explanation": "This approach evaluates what people are owed, not only aggregate results."
             }
           ],
           "flashcards": [
             {
-              "front": "Which question is most directly duty-based?",
-              "back": "What confidentiality obligations apply to these records?\n\nDuty-based reasoning asks about obligations and rights such as confidentiality."
+              "front": "Which best describes deontological reasoning?",
+              "back": "Evaluating duties and rights even when another option is convenient. This approach evaluates what people are owed, not only aggregate results."
             }
-          ]
+          ],
+          "commonMistakes": [
+            "This approach evaluates what people are owed, not only aggregate results."
+          ],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "examTips": [
+            "In a short answer, explain the controlling distinction. In a case answer, show the reasoning and apply it to the facts."
+          ],
+          "examQuestions": [
+            {
+              "question": "A lab proposes storing identifying presence data indefinitely just in case it is useful.",
+              "modelAnswer": "State the real scheduling goal. Compare anonymized counts and short retention with identifying history. Explain both the potential utility and privacy duty before choosing the less intrusive option.",
+              "marks": 6
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "question": "Which best describes deontological reasoning?",
+              "modelAnswer": "Evaluating duties and rights even when another option is convenient. This approach evaluates what people are owed, not only aggregate results.",
+              "marks": 2
+            }
+          ],
+          "revisionSummary": "Utilitarianism considers overall harms/benefits, deontology duties and rights, virtue ethics character. In IoT an efficient solution can still violate privacy; consider how much is collected, who is informed and whether use is proportionate.",
+          "formulas": []
         }
       ]
     },
     {
       "number": 5,
-      "title": "Professional Ethics and Responsibility",
+      "title": "Workplace Ethics and CSR",
       "weightage": 0,
       "lessons": [
         {
+          "title": "Workplace Ethics and CSR",
           "slug": "engineering-integrity-and-team-responsibility",
-          "title": "Professional responsibility, reporting and teamwork",
-          "durationMin": 20,
-          "difficulty": "medium",
-          "overview": "Professional integrity includes truthful records and communicating limits on competence or evidence.",
+          "difficulty": "intermediate",
+          "durationMin": 16,
+          "overview": "Engineering codes emphasize honesty, competence, accountability and the public interest.",
+          "theory": "## Core ideas\nEngineering codes emphasize honesty, competence, accountability and the public interest. Responsible teams make ownership explicit, invite concerns and record test limitations. Transparency does not mean publishing confidential data.\n\n## How to apply them\nCorporate social responsibility considers effects on communities and the environment alongside business goals. A responsible plan sets an owner and measurable outcome rather than making publicity claims. Ethical leaders act when test evidence undermines a planned launch.",
           "keyConcepts": [
-            "Professional integrity includes truthful records and communicating limits on competence or evidence.",
-            "Conflicts of interest should be disclosed and handled through the appropriate process.",
-            "Engineering teams consider who bears risks, including communities and the environment."
+            "Engineering codes emphasize honesty, competence, accountability and the public interest. Responsible teams make ownership explicit, invite concerns and record test limitations. Transparency does not mean publishing confidential data.",
+            "Corporate social responsibility considers effects on communities and the environment alongside business goals. A responsible plan sets an owner and measurable outcome rather than making publicity claims. Ethical leaders act when test evidence undermines a planned launch."
           ],
-          "theory": "A teammate may ask you to sign a verification checklist for tests you did not witness. Name the verification you actually performed and record what remains. Ask the responsible reviewer to evaluate the incomplete items. Document evidence and decisions through the team’s agreed process so the next engineer can reproduce the state.\n\nResponsibility includes how a product is repaired, discarded or operated when conditions fail. A team discussion should make room for concerns from junior participants and affected users. Respect privacy and report faults with enough context and evidence for an authorized person to act.",
-          "formulas": [],
-          "tables": [],
-          "diagrams": [],
-          "codeExamples": [],
           "workedExamples": [
             {
-              "title": "Worked example",
-              "problem": "A supplier offers a gift during evaluation of two equivalent components. What should the evaluator record or disclose?",
-              "solution": "Follow the organization’s conflict-of-interest process, disclose the offer and preserve the pre-agreed evaluation criteria. Ask the responsible person whether someone else should make the selection."
+              "title": "Worked case: Workplace Ethics and CSR",
+              "problem": "A developer notices inaccurate sensor results just before a team presentation.",
+              "solution": "Document scope and uncertainty, inform the team, show an honest labeled demo or hold the affected feature, and arrange a follow-up test. Credit teammates and keep private data out of the slides."
             }
-          ],
-          "commonMistakes": [
-            "Reporting estimated or unreviewed performance as measured and verified."
-          ],
-          "examTips": [
-            "State the affected stakeholder, professional obligation and evidence supporting your action."
           ],
           "practiceQuestions": [
             {
-              "question": "What is the responsible way to record a test you did not perform?",
+              "question": "Which is credible CSR evidence?",
               "options": [
-                "Mark it passed because a teammate expects it to pass",
-                "Mark it unverified and identify the evidence still needed",
-                "Omit the test from the record"
+                "A hidden target nobody can verify",
+                "Measured repairs and safe disposal with an accountable owner",
+                "A social media statement alone"
               ],
               "answer": 1,
-              "explanation": "An explicit unverified status preserves the evidence trail and makes the remaining work clear."
+              "explanation": "Actions and evidence establish impact more clearly than promotion."
             }
           ],
           "flashcards": [
             {
-              "front": "What is the responsible way to record a test you did not perform?",
-              "back": "Mark it unverified and identify the evidence still needed\n\nAn explicit unverified status preserves the evidence trail and makes the remaining work clear."
+              "front": "Which is credible CSR evidence?",
+              "back": "Measured repairs and safe disposal with an accountable owner. Actions and evidence establish impact more clearly than promotion."
             }
-          ]
+          ],
+          "commonMistakes": [
+            "Actions and evidence establish impact more clearly than promotion."
+          ],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "examTips": [
+            "In a short answer, explain the controlling distinction. In a case answer, show the reasoning and apply it to the facts."
+          ],
+          "examQuestions": [
+            {
+              "question": "A developer notices inaccurate sensor results just before a team presentation.",
+              "modelAnswer": "Document scope and uncertainty, inform the team, show an honest labeled demo or hold the affected feature, and arrange a follow-up test. Credit teammates and keep private data out of the slides.",
+              "marks": 6
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "question": "Which is credible CSR evidence?",
+              "modelAnswer": "Measured repairs and safe disposal with an accountable owner. Actions and evidence establish impact more clearly than promotion.",
+              "marks": 2
+            }
+          ],
+          "revisionSummary": "Corporate social responsibility considers effects on communities and the environment alongside business goals. A responsible plan sets an owner and measurable outcome rather than making publicity claims. Ethical leaders act when test evidence undermines a planned launch.",
+          "formulas": []
         }
       ]
     },
     {
       "number": 6,
-      "title": "Practical Applications and Case Studies",
+      "title": "Applied Ethics and Capstone",
       "weightage": 0,
       "lessons": [
         {
+          "title": "Applied Ethics and Capstone",
           "slug": "case-analysis-and-peer-review",
-          "title": "Document a practical case and revise it with feedback",
-          "durationMin": 20,
-          "difficulty": "medium",
-          "overview": "A case study separates observations, assumptions, constraints and decisions.",
+          "difficulty": "intermediate",
+          "durationMin": 16,
+          "overview": "A case report connects problem, affected stakeholders, evidence, alternatives, ethical reasoning, chosen change, test results and limitations.",
+          "theory": "## Core ideas\nA case report connects problem, affected stakeholders, evidence, alternatives, ethical reasoning, chosen change, test results and limitations. Assign an owner for research, design, implementation and verification; peer feedback should reference evidence rather than personal preference.\n\n## How to apply them\nFor privacy, AI, automation or IoT cases, test benefits and harms as separate outcomes. Record disagreement and uncertainty. Present a baseline and a defensible comparison, and use peer review to plan the next iteration.",
           "keyConcepts": [
-            "A case study separates observations, assumptions, constraints and decisions.",
-            "Peer review checks whether the evidence supports both the chosen method and the ethical rationale.",
-            "A follow-up plan identifies an owner, action and acceptance criterion."
+            "A case report connects problem, affected stakeholders, evidence, alternatives, ethical reasoning, chosen change, test results and limitations. Assign an owner for research, design, implementation and verification; peer feedback should reference evidence rather than personal preference.",
+            "For privacy, AI, automation or IoT cases, test benefits and harms as separate outcomes. Record disagreement and uncertainty. Present a baseline and a defensible comparison, and use peer review to plan the next iteration."
           ],
-          "theory": "Consider a classroom scheduling tool that disadvantages a group with limited Internet access. Start with a measured outcome: compare access time or completion rates for different groups without exposing personal records. Gather alternative solutions such as an offline queue, an assisted signup path and changes to release time.\n\nCreate a comparison matrix with effectiveness, cost, privacy and fairness. After choosing a trial, specify who will collect the relevant results, when feedback will be reviewed and what would make the team revise the choice. A reviewer should be able to trace a recommendation to evidence without being given unrelated private data.",
-          "formulas": [],
-          "tables": [],
-          "diagrams": [],
-          "codeExamples": [],
           "workedExamples": [
             {
-              "title": "Worked example",
-              "problem": "Peer feedback says your proposal talks about fairness but includes no fairness metric. What changes would address the feedback?",
-              "solution": "Choose a measurable access outcome for each affected group. Record comparable trial conditions and report group-level results. Note any sample limitations and revisit the design if one group falls below the agreed threshold."
+              "title": "Worked case: Applied Ethics and Capstone",
+              "problem": "A team wants to trial an automated classroom queue that may disadvantage those without phones.",
+              "solution": "Provide a manual route, test wait times by access mode without unnecessary identifying data, and report any disparity. Include a short presentation and change log for peer review."
             }
-          ],
-          "commonMistakes": [
-            "Concluding that feedback is resolved simply because the document was updated."
-          ],
-          "examTips": [
-            "Show what changed after feedback and how the assessor can verify it."
           ],
           "practiceQuestions": [
             {
-              "question": "Which artifact best connects feedback to a tested change?",
+              "question": "What belongs in the capstone limitations section?",
               "options": [
-                "An action log with the issue, revised design and observed test outcome",
-                "A list of attendees",
-                "A revised logo"
+                "Untested populations and situations that could change the result",
+                "Only successes",
+                "Names and personal data of all participants"
               ],
               "answer": 0,
-              "explanation": "The action log records the concern and enough concrete evidence to judge whether the revision worked."
+              "explanation": "Limitations communicate what the evidence does not justify."
             }
           ],
           "flashcards": [
             {
-              "front": "Which artifact best connects feedback to a tested change?",
-              "back": "An action log with the issue, revised design and observed test outcome\n\nThe action log records the concern and enough concrete evidence to judge whether the revision worked."
+              "front": "What belongs in the capstone limitations section?",
+              "back": "Untested populations and situations that could change the result. Limitations communicate what the evidence does not justify."
             }
-          ]
+          ],
+          "commonMistakes": [
+            "Limitations communicate what the evidence does not justify."
+          ],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "examTips": [
+            "In a short answer, explain the controlling distinction. In a case answer, show the reasoning and apply it to the facts."
+          ],
+          "examQuestions": [
+            {
+              "question": "A team wants to trial an automated classroom queue that may disadvantage those without phones.",
+              "modelAnswer": "Provide a manual route, test wait times by access mode without unnecessary identifying data, and report any disparity. Include a short presentation and change log for peer review.",
+              "marks": 6
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "question": "What belongs in the capstone limitations section?",
+              "modelAnswer": "Untested populations and situations that could change the result. Limitations communicate what the evidence does not justify.",
+              "marks": 2
+            }
+          ],
+          "revisionSummary": "For privacy, AI, automation or IoT cases, test benefits and harms as separate outcomes. Record disagreement and uncertainty. Present a baseline and a defensible comparison, and use peer review to plan the next iteration.",
+          "formulas": []
         }
       ]
     }
-  ]
+  ],
+  "pyqBank": [],
+  "vivaBank": [
+    {
+      "question": "Which is a requirement rather than a diagnosis?",
+      "modelAnswer": "Show unknown if the last reading is older than 60 seconds. The requirement is observable and can be tested without presuming the cause.",
+      "marks": 2
+    },
+    {
+      "question": "What should follow a plausible 5 Whys chain?",
+      "modelAnswer": "Collect evidence that tests it. A causal chain needs empirical validation.",
+      "marks": 2
+    },
+    {
+      "question": "Three passing boards imply that every board passes. What kind of claim?",
+      "modelAnswer": "Inductive and weak without representative testing. A sample does not guarantee the property for untested boards.",
+      "marks": 2
+    },
+    {
+      "question": "Which best describes deontological reasoning?",
+      "modelAnswer": "Evaluating duties and rights even when another option is convenient. This approach evaluates what people are owed, not only aggregate results.",
+      "marks": 2
+    },
+    {
+      "question": "Which is credible CSR evidence?",
+      "modelAnswer": "Measured repairs and safe disposal with an accountable owner. Actions and evidence establish impact more clearly than promotion.",
+      "marks": 2
+    },
+    {
+      "question": "What belongs in the capstone limitations section?",
+      "modelAnswer": "Untested populations and situations that could change the result. Limitations communicate what the evidence does not justify.",
+      "marks": 2
+    }
+  ],
+  "interviewBank": [
+    {
+      "question": "A class IoT dashboard says the room is empty while students are present. Define the issue.",
+      "modelAnswer": "Capture how often it happens and under which conditions without identifying students. Define acceptable detection error and latency, then compare sensor placement and missing-data handling in a documented trial.",
+      "marks": 6
+    },
+    {
+      "question": "Readings fail around one change of shift. Initial suggestion is to replace a sensor.",
+      "modelAnswer": "Use logs to compare power, maintenance and network times. If power interruptions explain the failures, compare backup or safe recovery with replacing the sensor; test whether the rate changes.",
+      "marks": 6
+    },
+    {
+      "question": "Samples 3, 6, 12, 24 were logged in order. Offer a next sample and explain its status.",
+      "modelAnswer": "48 follows a doubling rule. A different rule could produce the same four samples, so the next reading is a prediction, not a deduction unless doubling is agreed as a premise.",
+      "marks": 6
+    },
+    {
+      "question": "A lab proposes storing identifying presence data indefinitely just in case it is useful.",
+      "modelAnswer": "State the real scheduling goal. Compare anonymized counts and short retention with identifying history. Explain both the potential utility and privacy duty before choosing the less intrusive option.",
+      "marks": 6
+    },
+    {
+      "question": "A developer notices inaccurate sensor results just before a team presentation.",
+      "modelAnswer": "Document scope and uncertainty, inform the team, show an honest labeled demo or hold the affected feature, and arrange a follow-up test. Credit teammates and keep private data out of the slides.",
+      "marks": 6
+    },
+    {
+      "question": "A team wants to trial an automated classroom queue that may disadvantage those without phones.",
+      "modelAnswer": "Provide a manual route, test wait times by access mode without unnecessary identifying data, and report any disparity. Include a short presentation and change log for peer review.",
+      "marks": 6
+    }
+  ],
+  "revisionNotes": "Original syllabus-aligned revision material. The cases and questions are practice, not claimed previous-year papers.\n\n## Defining Engineering Problems\nDefine scope and baseline, list constraints, propose testable acceptance criteria, choose a plan, execute on a limited test and review outcomes. Critical thinking challenges weak claims; creativity explores alternatives. A residual problem becomes an explicit next action.\n\n## Problem-Solving Techniques\nUse 5 Whys for candidate causal chains and a fishbone diagram to group causes such as people, method, equipment and environment. Validate causes with data; a diagram is not proof. Rank options by safety, effectiveness, time and maintenance.\n\n## Logical and Analytical Thinking\nBreak the issue into subproblems, list assumptions, use boundary cases and seek counterexamples. Different rules can fit the same short sequence, so distinguish a plausible pattern from a necessary result.\n\n## Behavioural Ethics\nUtilitarianism considers overall harms/benefits, deontology duties and rights, virtue ethics character. In IoT an efficient solution can still violate privacy; consider how much is collected, who is informed and whether use is proportionate.\n\n## Workplace Ethics and CSR\nCorporate social responsibility considers effects on communities and the environment alongside business goals. A responsible plan sets an owner and measurable outcome rather than making publicity claims. Ethical leaders act when test evidence undermines a planned launch.\n\n## Applied Ethics and Capstone\nFor privacy, AI, automation or IoT cases, test benefits and harms as separate outcomes. Record disagreement and uncertainty. Present a baseline and a defensible comparison, and use peer review to plan the next iteration."
 }

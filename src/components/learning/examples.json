@@ -518,5 +518,1045 @@
       "answer": 0,
       "explanation": "Six host bits give 2 to the power of 6, or 64 addresses. Usually 62 are usable by hosts."
     }
+  },
+  "designing-a-network": {
+    "title": "Keep local traffic local",
+    "steps": [
+      "Two laptops on one lab network want to exchange a file.",
+      "The switch forwards their Ethernet frames inside the lab.",
+      "A cloud server is on another network. Send its packets to the router.",
+      "Use a switch within the network; use a router between networks."
+    ],
+    "check": {
+      "prompt": "What forwards packets between the lab and the Internet?",
+      "options": [
+        "Router",
+        "Local switch only",
+        "Ethernet cable"
+      ],
+      "answer": 0,
+      "explanation": "A router connects distinct IP networks."
+    },
+    "subject": "R23CI2608"
+  },
+  "ethernet-wlan-standards": {
+    "title": "Choose the last hop",
+    "steps": [
+      "A desktop and a tablet both need the lab network.",
+      "The desktop uses a wired Ethernet link to a switch.",
+      "The tablet uses Wi-Fi through the access point.",
+      "An access point can bridge Wi-Fi devices onto the same local network."
+    ],
+    "check": {
+      "prompt": "Which device gives the tablet its local wireless connection?",
+      "options": [
+        "DNS server",
+        "Access point",
+        "File server"
+      ],
+      "answer": 1,
+      "explanation": "The access point provides the Wi-Fi link."
+    },
+    "subject": "R23CP2408"
+  },
+  "framing-flow-and-address-resolution": {
+    "title": "An IP packet needs a local frame",
+    "steps": [
+      "A host has an IPv4 packet for a neighbor on the same Ethernet LAN.",
+      "The IP address names the destination at the network layer.",
+      "ARP finds the neighbor's Ethernet hardware address on the local link.",
+      "The sender uses the discovered MAC address in the outgoing Ethernet frame."
+    ],
+    "check": {
+      "prompt": "Which protocol resolves the local IPv4 address to a MAC address?",
+      "options": [
+        "TCP",
+        "DNS",
+        "ARP"
+      ],
+      "answer": 2,
+      "explanation": "ARP supplies the hardware address for the next local Ethernet hop."
+    },
+    "subject": "R23CP2408"
+  },
+  "subnets-and-routing-decisions": {
+    "title": "Choose the most specific route",
+    "steps": [
+      "A router has entries for 10.0.0.0/8 and 10.2.0.0/16.",
+      "Destination 10.2.3.4 belongs to both ranges.",
+      "The /16 fixes more leading bits than the /8.",
+      "Select the /16 entry. Use the default only if no more specific route matches."
+    ],
+    "check": {
+      "prompt": "Which entry wins for 10.2.3.4?",
+      "options": [
+        "10.2.0.0/16",
+        "10.0.0.0/8",
+        "The default route"
+      ],
+      "answer": 0,
+      "explanation": "Longest-prefix match selects the most specific matching entry."
+    },
+    "subject": "R23CI2608"
+  },
+  "transport-mail-and-dns": {
+    "title": "Resolve, then connect",
+    "steps": [
+      "A client starts with a server name rather than an address.",
+      "DNS lookup resolves the name to an IP address.",
+      "The client opens the service connection to that IP, using its service port.",
+      "If the lookup works but the connection fails, check the transport separately."
+    ],
+    "check": {
+      "prompt": "What tells the client the address before it connects?",
+      "options": [
+        "UDP timeout",
+        "DNS lookup",
+        "Ethernet MTU"
+      ],
+      "answer": 1,
+      "explanation": "DNS resolves a name; connection establishment is a separate step."
+    },
+    "subject": "R23CP2408"
+  },
+  "security-controls-and-trust": {
+    "title": "Pick the control for the goal",
+    "steps": [
+      "A student record needs to stay private and free of unauthorized edits.",
+      "Limit access to approved people: that helps protect confidentiality.",
+      "Validate and audit edits: that helps protect integrity.",
+      "Keep a tested recovery copy: that helps restore availability."
+    ],
+    "check": {
+      "prompt": "Which goal is threatened if a grade is changed without approval?",
+      "options": [
+        "Availability",
+        "Confidentiality only",
+        "Integrity"
+      ],
+      "answer": 2,
+      "explanation": "Integrity means the data stays accurate and changes only as authorized."
+    },
+    "subject": "R23CP2408"
+  },
+  "python-runtime-and-first-program": {
+    "title": "Run your first Python file",
+    "steps": [
+      "Create hello.py and type: name = 'Asha'",
+      "Add: print('Hello', name)",
+      "From that folder, run: python hello.py",
+      "The program prints Hello Asha. print inserts a space between arguments."
+    ],
+    "check": {
+      "prompt": "Which command runs the saved file in this example?",
+      "options": [
+        "python hello.py",
+        "print hello.py",
+        "hello.py = python"
+      ],
+      "answer": 0,
+      "explanation": "The python command passes the named source file to the interpreter."
+    },
+    "subject": "R23CP1403"
+  },
+  "python-operators-and-control-flow": {
+    "title": "Pick out even numbers",
+    "steps": [
+      "Loop over three numbers: for n in range(1, 4):",
+      "Inside the loop, test: if n % 2 == 0:",
+      "Indent print(n) under the if. A remainder of zero means even.",
+      "The loop sees 1, 2, 3. Only 2 passes the condition."
+    ],
+    "check": {
+      "prompt": "What does 3 % 2 return?",
+      "options": [
+        "0",
+        "1",
+        "1.5"
+      ],
+      "answer": 1,
+      "explanation": "Two fits into three once, leaving a remainder of one."
+    },
+    "subject": "R23CP1403"
+  },
+  "python-collections": {
+    "title": "Count repeated words",
+    "steps": [
+      "Start with words = ['red', 'blue', 'red'] and counts = {}.",
+      "Loop over words: for word in words:",
+      "Inside, set counts[word] = counts.get(word, 0) + 1.",
+      "The result is {'red': 2, 'blue': 1}. An unseen word starts at zero."
+    ],
+    "check": {
+      "prompt": "What does counts.get('green', 0) return after the loop?",
+      "options": [
+        "1",
+        "None",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "The key is absent, so get returns the supplied default."
+    },
+    "subject": "R23CP1403"
+  },
+  "python-functions-modules-packages": {
+    "title": "Reuse a function from another file",
+    "steps": [
+      "In tools.py, define: def double(n):",
+      "Indent the function body: return n * 2",
+      "In main.py in the same folder, add: from tools import double",
+      "Add print(double(4)) and run main.py. It prints 8."
+    ],
+    "check": {
+      "prompt": "What does double(4) return before print displays it?",
+      "options": [
+        "4",
+        "8",
+        "'8'"
+      ],
+      "answer": 1,
+      "explanation": "The function multiplies the integer by two and returns an integer."
+    },
+    "subject": "R23CP1403"
+  },
+  "python-classes-inheritance": {
+    "title": "Override a method",
+    "steps": [
+      "Define class Animal: with speak(self) returning 'sound'.",
+      "Define class Dog(Animal):. Dog inherits from Animal.",
+      "In Dog, define speak(self) to return 'woof' instead.",
+      "Print Dog().speak(). Python uses the Dog method, so it prints woof."
+    ],
+    "check": {
+      "prompt": "What does Animal().speak() return?",
+      "options": [
+        "'woof'",
+        "'sound'",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanation": "Overriding the method in Dog does not change Animal's version."
+    },
+    "subject": "R23CI1603"
+  },
+  "python-files-and-exceptions": {
+    "title": "Handle a missing file",
+    "steps": [
+      "Put the read operation inside a try block.",
+      "Use with open('score.txt', encoding='utf-8') as file:",
+      "Under with, call print(file.read()). with closes the file when it exits.",
+      "Add except FileNotFoundError: with print('No score file yet') beneath it."
+    ],
+    "check": {
+      "prompt": "Which exception is handled if score.txt is absent?",
+      "options": [
+        "ValueError",
+        "TypeError",
+        "FileNotFoundError"
+      ],
+      "answer": 2,
+      "explanation": "Opening a nonexistent path in read mode raises FileNotFoundError."
+    },
+    "subject": "R23CP1403"
+  },
+  "java-runtime-and-control-flow": {
+    "title": "Compile and run a loop",
+    "steps": [
+      "In Main.java, put public static void main(String[] args) inside class Main.",
+      "In main, add: for (int n = 1; n <= 3; n++) System.out.println(n);",
+      "Run javac Main.java to compile the source into Main.class.",
+      "Run java Main. It prints 1, 2 and 3 on separate lines."
+    ],
+    "check": {
+      "prompt": "Which command executes the compiled class?",
+      "options": [
+        "java Main",
+        "javac Main.java",
+        "Main.class java"
+      ],
+      "answer": 0,
+      "explanation": "The java launcher runs the named class; javac compiles the source."
+    },
+    "subject": "R23CP1404"
+  },
+  "java-classes-arrays-strings": {
+    "title": "Read the first array item",
+    "steps": [
+      "Inside a class's main method, create: String[] names = {\"Asha\", \"Ravi\"};",
+      "Read the first item with: String first = names[0];",
+      "Use first.length() to count the characters in that string.",
+      "Print first.length(). The result is 4; names.length instead gives 2."
+    ],
+    "check": {
+      "prompt": "What does names[1] contain?",
+      "options": [
+        "Asha",
+        "Ravi",
+        "No element"
+      ],
+      "answer": 1,
+      "explanation": "Java array indexing starts at zero, so index 1 reads the second element."
+    },
+    "subject": "R23CP1404"
+  },
+  "java-interfaces-and-packages": {
+    "title": "Implement a small interface",
+    "steps": [
+      "In demo/Greeter.java, start with package demo;",
+      "Add: public interface Greeter { String greet(); }",
+      "In demo/Wave.java, declare package demo; and class Wave implements Greeter.",
+      "In Wave, add public String greet() { return \"Hi\"; }. Wave now meets the contract."
+    ],
+    "check": {
+      "prompt": "Why is Wave's greet() method marked public?",
+      "options": [
+        "Every Java method is public",
+        "The package requires it",
+        "An interface method like greet is public"
+      ],
+      "answer": 2,
+      "explanation": "An implementing method cannot be less accessible than the interface method."
+    },
+    "subject": "R23CP1404"
+  },
+  "java-exceptions-and-threads": {
+    "title": "Wait for a worker thread",
+    "steps": [
+      "Create a worker: Thread t = new Thread(() -> System.out.println(\"work\"));",
+      "Call t.start() to run the worker in a new thread.",
+      "Call t.join() in a try block. Catch InterruptedException and restore the interrupt.",
+      "On normal completion of join, print \"done\". \"work\" has already printed."
+    ],
+    "check": {
+      "prompt": "What does join() do on normal completion?",
+      "options": [
+        "Waits for the worker to finish",
+        "Starts the worker",
+        "Cancels the worker"
+      ],
+      "answer": 0,
+      "explanation": "A successful join returns only after the target thread has terminated."
+    },
+    "subject": "R23CP1404"
+  },
+  "java-collections-and-streams": {
+    "title": "Filter a list with a stream",
+    "steps": [
+      "Import java.util.List; then create var nums = List.of(1, 2, 3, 4); inside a method.",
+      "Start with nums.stream() and add .filter(n -> n % 2 == 0).",
+      "Finish with .count() to count only the elements that passed the filter.",
+      "The count is 2, from 2 and 4. The original list remains unchanged."
+    ],
+    "check": {
+      "prompt": "What happens to 3 in the filter?",
+      "options": [
+        "It becomes 0",
+        "It is excluded",
+        "It is deleted from nums"
+      ],
+      "answer": 1,
+      "explanation": "The filter omits 3 from the stream because its remainder is not zero."
+    },
+    "subject": "R23CP1404"
+  },
+  "java-awt-and-jdbc": {
+    "title": "Update an AWT label on click",
+    "steps": [
+      "On the AWT event thread, create Label status = new Label(\"Ready\");",
+      "Create Button save = new Button(\"Save\");",
+      "Register save.addActionListener(e -> status.setText(\"Clicked\"));",
+      "Add the label and button to a visible frame. A click changes the label, not a database."
+    ],
+    "check": {
+      "prompt": "What triggers the label to change?",
+      "options": [
+        "Opening a JDBC connection",
+        "Constructing the label",
+        "The button's action event"
+      ],
+      "answer": 2,
+      "explanation": "The listener runs when the button fires an action event. No data is saved."
+    },
+    "subject": "R23CP1404"
+  },
+  "cpu-scheduling-traces": {
+    "title": "Trace round-robin scheduling",
+    "steps": [
+      "A needs 5 ms; B needs 3 ms. Both arrive at time 0, A first.",
+      "With a 2 ms quantum, A runs from 0 to 2, then B runs from 2 to 4.",
+      "A runs from 4 to 6. B uses its last 1 ms from 6 to 7.",
+      "A uses its last 1 ms from 7 to 8. Ignore switch overhead."
+    ],
+    "check": {
+      "prompt": "Which task finishes first?",
+      "options": [
+        "A",
+        "B",
+        "They finish together"
+      ],
+      "answer": 1,
+      "explanation": "B finishes at 7 ms; A finishes at 8 ms."
+    },
+    "subject": "R23CP2406"
+  },
+  "deadlocks-and-resource-ordering": {
+    "title": "Break a circular wait",
+    "steps": [
+      "Task A holds Lock 1 and needs Lock 2.",
+      "Task B holds Lock 2 and needs Lock 1. Neither can proceed.",
+      "Set one rule: every task that needs both locks must take Lock 1 before Lock 2.",
+      "Now a task waiting for Lock 1 cannot already hold Lock 2. The cycle cannot form."
+    ],
+    "check": {
+      "prompt": "What does the fixed order prevent?",
+      "options": [
+        "Every kind of delay",
+        "All task switches",
+        "Circular waiting for the two locks"
+      ],
+      "answer": 2,
+      "explanation": "Both tasks must take locks in the same order, so a circular dependency cannot form."
+    },
+    "subject": "R23CP2406"
+  },
+  "file-system-allocation-and-access": {
+    "title": "Read a contiguous file",
+    "steps": [
+      "A file occupies three contiguous disk blocks, starting at block 20.",
+      "The file has logical blocks 0, 1 and 2.",
+      "Add the logical block index to the start: 20, 21, 22.",
+      "To read logical block 2, go straight to disk block 22."
+    ],
+    "check": {
+      "prompt": "Where is logical block 1?",
+      "options": [
+        "Disk block 1",
+        "Disk block 21",
+        "Disk block 22"
+      ],
+      "answer": 1,
+      "explanation": "The physical block is the start block plus the zero-based offset."
+    },
+    "subject": "R23CP2406"
+  },
+  "embedded-system-architecture": {
+    "title": "Trace an embedded temperature display",
+    "steps": [
+      "A temperature sensor sends a sample to the chip.",
+      "The CPU reads the value and compares it with a threshold stored in memory.",
+      "An output peripheral drives an LED if the threshold is crossed.",
+      "CPU, memory and peripherals can be integrated on one system-on-chip."
+    ],
+    "check": {
+      "prompt": "What drives the LED output in this example?",
+      "options": [
+        "An output peripheral",
+        "The stored threshold alone",
+        "The sensor without processing"
+      ],
+      "answer": 0,
+      "explanation": "The CPU decides; the output peripheral applies that decision to the LED."
+    },
+    "subject": "R23CI2606"
+  },
+  "embedded-os-services": {
+    "title": "Ask the kernel to read",
+    "steps": [
+      "A logger in user mode calls read on an open sensor device.",
+      "The system call transfers control to kernel code.",
+      "The kernel checks the handle and asks the device driver for data.",
+      "Read returns the bytes or an error to the logger."
+    ],
+    "check": {
+      "prompt": "What crosses from user code into the kernel?",
+      "options": [
+        "A file extension",
+        "The system call",
+        "The device itself"
+      ],
+      "answer": 1,
+      "explanation": "The system call is the controlled entry point to the kernel."
+    },
+    "subject": "R23CI2606"
+  },
+  "embedded-processes-threads-ipc": {
+    "title": "Follow a waiting task",
+    "steps": [
+      "A display task asks an empty queue for its next reading and blocks.",
+      "The scheduler gives CPU time to a ready sensor task.",
+      "The sensor posts a reading. The waiting display task becomes ready.",
+      "When scheduled again, the display task resumes and uses the reading."
+    ],
+    "check": {
+      "prompt": "What state is the display task in just after it is woken?",
+      "options": [
+        "Blocked",
+        "Terminated",
+        "Ready"
+      ],
+      "answer": 2,
+      "explanation": "It can run, but is not necessarily running until the scheduler dispatches it."
+    },
+    "subject": "R23CI2606"
+  },
+  "rtos-tasks-semaphores-and-mailboxes": {
+    "title": "Pass a sensor reading through a queue",
+    "steps": [
+      "A sensor task samples a value every 10 ms.",
+      "It puts each sample into a queue shared with the display task.",
+      "The display waits when the queue is empty and reads a sample when one arrives.",
+      "Set queue capacity and check task timing; the queue alone does not meet a deadline."
+    ],
+    "check": {
+      "prompt": "What carries the sample value to the display task?",
+      "options": [
+        "A queue",
+        "A CPU tick by itself",
+        "The deadline"
+      ],
+      "answer": 0,
+      "explanation": "A queue transfers the actual sample data between tasks."
+    },
+    "subject": "R23CI2606"
+  },
+  "interrupt-service-and-dma": {
+    "title": "Move a sample buffer with DMA",
+    "steps": [
+      "Configure DMA to copy incoming samples to a RAM buffer.",
+      "While DMA moves the samples, the CPU can run other tasks.",
+      "When the buffer is full, DMA raises a completion interrupt.",
+      "Keep the interrupt handler short; notify a task to process the buffer."
+    ],
+    "check": {
+      "prompt": "Who moves samples to RAM in this example?",
+      "options": [
+        "The interrupt handler, one sample at a time",
+        "The DMA controller",
+        "The logger after the interrupt"
+      ],
+      "answer": 1,
+      "explanation": "The DMA controller transfers the samples; the CPU handles completion."
+    },
+    "subject": "R23CI2606"
+  },
+  "raspberry-pi-gpio-and-sampling": {
+    "title": "Read an active-low button",
+    "steps": [
+      "Set a Raspberry Pi GPIO as an input with a pull-up.",
+      "With the button open, the pull-up makes the input read HIGH.",
+      "Pressing the button connects the input to ground, so it reads LOW.",
+      "Filter contact bounce in software before counting a press."
+    ],
+    "check": {
+      "prompt": "What value means pressed here?",
+      "options": [
+        "HIGH",
+        "Both values",
+        "LOW"
+      ],
+      "answer": 2,
+      "explanation": "The input is active-low because the button connects it to ground."
+    },
+    "subject": "R23CI2606"
+  },
+  "plsql-blocks-and-exceptions": {
+    "title": "Handle division by zero",
+    "steps": [
+      "A PL/SQL block puts executable code after BEGIN.",
+      "Let total be 12 and count be 0, then try total / count.",
+      "Oracle raises ZERO_DIVIDE instead of returning a number.",
+      "Use EXCEPTION WHEN ZERO_DIVIDE THEN to handle the error deliberately."
+    ],
+    "check": {
+      "prompt": "Which exception does total / 0 raise here?",
+      "options": [
+        "NO_DATA_FOUND",
+        "ZERO_DIVIDE",
+        "TOO_MANY_ROWS"
+      ],
+      "answer": 1,
+      "explanation": "Oracle raises ZERO_DIVIDE when division has a zero divisor."
+    },
+    "subject": "R23CP2407"
+  },
+  "plsql-cursors-and-row-processing": {
+    "title": "Process rows with a cursor FOR loop",
+    "steps": [
+      "A scores table has two rows with points values 4 and 6.",
+      "Set total to 0. Use FOR rec IN (SELECT points FROM scores) LOOP.",
+      "In the loop, update total := total + rec.points; then END LOOP.",
+      "The result is 10. The FOR loop opens, fetches and closes its cursor."
+    ],
+    "check": {
+      "prompt": "What is total after the loop?",
+      "options": [
+        "0",
+        "6",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "It starts at zero and adds the points of both fetched rows."
+    },
+    "subject": "R23CP2407"
+  },
+  "plsql-procedures-functions-and-triggers": {
+    "title": "Return a value from a stored function",
+    "steps": [
+      "Declare a PL/SQL function double_value(n NUMBER) RETURN NUMBER.",
+      "Inside BEGIN and END, execute RETURN n * 2;",
+      "After creating the function, run SELECT double_value(4) FROM dual;",
+      "The result is 8. The function runs because the query calls it."
+    ],
+    "check": {
+      "prompt": "What makes double_value run in this example?",
+      "options": [
+        "The SELECT calls it",
+        "A row is inserted",
+        "A trigger fires automatically"
+      ],
+      "answer": 0,
+      "explanation": "A stored function is invoked explicitly in this query, unlike an automatic trigger."
+    },
+    "subject": "R23CP2407"
+  },
+  "entrepreneurship-concepts": {
+    "title": "Spot an entrepreneurial competency",
+    "steps": [
+      "A campus team notices many students queue for printed lab sheets.",
+      "One learner interviews students before buying any equipment.",
+      "The learner tests a shared booking sheet for one week.",
+      "The team uses actual orders to decide whether to continue."
+    ],
+    "check": {
+      "prompt": "Which action best demonstrates initiative with calculated risk?",
+      "options": [
+        "Interview users and test cheaply",
+        "Buy equipment immediately",
+        "Copy a competitor's prices"
+      ],
+      "answer": 0,
+      "explanation": "A small reversible trial tests demand before committing resources."
+    },
+    "subject": "R23CP6405"
+  },
+  "entrepreneurial-competencies": {
+    "title": "Spot an entrepreneurial competency",
+    "steps": [
+      "A campus team notices many students queue for printed lab sheets.",
+      "One learner interviews students before buying any equipment.",
+      "The learner tests a shared booking sheet for one week.",
+      "The team uses actual orders to decide whether to continue."
+    ],
+    "check": {
+      "prompt": "Which action best demonstrates initiative with calculated risk?",
+      "options": [
+        "Interview users and test cheaply",
+        "Buy equipment immediately",
+        "Copy a competitor's prices"
+      ],
+      "answer": 0,
+      "explanation": "A small reversible trial tests demand before committing resources."
+    },
+    "subject": "R23CI6405"
+  },
+  "validate-business-opportunity": {
+    "title": "Validate a business opportunity",
+    "steps": [
+      "Students say they would rent a calculator during practicals.",
+      "Ask when they last needed one and what they did instead.",
+      "Run a weekend reservation trial with a small available supply.",
+      "Compare fulfilled reservations with the time and cost of running the trial."
+    ],
+    "check": {
+      "prompt": "What gives the strongest early evidence of demand?",
+      "options": [
+        "Likes on a post",
+        "Completed reservations",
+        "A friend's opinion"
+      ],
+      "answer": 1,
+      "explanation": "Completed reservations show behaviour, not just stated interest."
+    },
+    "subject": "R23CP6405"
+  },
+  "business-plan-development": {
+    "title": "Check a microbusiness plan",
+    "steps": [
+      "A repair desk charges ₹200 and uses ₹80 in materials per job.",
+      "Each repair contributes ₹120 before monthly fixed costs.",
+      "Fixed costs are ₹1,200, so divide ₹1,200 by ₹120.",
+      "Ten jobs cover these assumed costs; confirm demand before borrowing."
+    ],
+    "check": {
+      "prompt": "What is the break-even volume under these assumptions?",
+      "options": [
+        "6 jobs",
+        "15 jobs",
+        "10 jobs"
+      ],
+      "answer": 2,
+      "explanation": "Divide fixed costs by selling price minus variable cost per job."
+    },
+    "subject": "R23CP6405"
+  },
+  "government-funding-and-business-plans": {
+    "title": "Check a microbusiness plan",
+    "steps": [
+      "A repair desk charges ₹200 and uses ₹80 in materials per job.",
+      "Each repair contributes ₹120 before monthly fixed costs.",
+      "Fixed costs are ₹1,200, so divide ₹1,200 by ₹120.",
+      "Ten jobs cover these assumed costs; confirm demand before borrowing."
+    ],
+    "check": {
+      "prompt": "What is the break-even volume under these assumptions?",
+      "options": [
+        "6 jobs",
+        "15 jobs",
+        "10 jobs"
+      ],
+      "answer": 2,
+      "explanation": "Divide fixed costs by selling price minus variable cost per job."
+    },
+    "subject": "R23CI6405"
+  },
+  "marketing-concepts-and-mix": {
+    "title": "Choose a first customer segment",
+    "steps": [
+      "A repair team can serve hostellers or large institutions.",
+      "Students need quick low-cost repairs; institutions need formal service plans.",
+      "The two-person team can deliver fast local pickup, not contract coverage.",
+      "It targets nearby hostellers and tests the offer at one hostel."
+    ],
+    "check": {
+      "prompt": "Why start with hostellers?",
+      "options": [
+        "The team's capacity matches their needs",
+        "Every segment needs identical service",
+        "A big audience guarantees sales"
+      ],
+      "answer": 0,
+      "explanation": "A segment is attractive when its needs match a feasible offer."
+    },
+    "subject": "R23CP6405"
+  },
+  "marketing-and-consumer-behaviour": {
+    "title": "Choose a first customer segment",
+    "steps": [
+      "A repair team can serve hostellers or large institutions.",
+      "Students need quick low-cost repairs; institutions need formal service plans.",
+      "The two-person team can deliver fast local pickup, not contract coverage.",
+      "It targets nearby hostellers and tests the offer at one hostel."
+    ],
+    "check": {
+      "prompt": "Why start with hostellers?",
+      "options": [
+        "The team's capacity matches their needs",
+        "Every segment needs identical service",
+        "A big audience guarantees sales"
+      ],
+      "answer": 0,
+      "explanation": "A segment is attractive when its needs match a feasible offer."
+    },
+    "subject": "R23CI6405"
+  },
+  "pricing-branding-and-market-entry": {
+    "title": "Adapt a brand for a new market",
+    "steps": [
+      "A toolkit brand promises clear setup and dependable parts.",
+      "Before exporting, the team interviews resellers in the target market.",
+      "It adapts instructions and checks local labelling and support needs.",
+      "The quality promise stays stable as delivery changes."
+    ],
+    "check": {
+      "prompt": "What should stay consistent when entering a new market?",
+      "options": [
+        "The delivery carrier",
+        "The brand's core promise",
+        "The instruction language"
+      ],
+      "answer": 1,
+      "explanation": "Brand positioning can stay consistent while execution adapts locally."
+    },
+    "subject": "R23CP6405"
+  },
+  "digital-marketing-and-analytics": {
+    "title": "Read a campaign conversion rate",
+    "steps": [
+      "A course page brings in 100 visits from a tagged campaign.",
+      "Eight visitors complete the trial lesson enquiry form.",
+      "Divide eight enquiries by 100 visits; multiply by 100.",
+      "Conversion is 8%; compare the same metric after one page change."
+    ],
+    "check": {
+      "prompt": "Which result is the enquiry conversion rate?",
+      "options": [
+        "80%",
+        "0.8%",
+        "8%"
+      ],
+      "answer": 2,
+      "explanation": "The conversion rate is completed enquiries divided by visits."
+    },
+    "subject": "R23CP6405"
+  },
+  "ethics-in-engineering": {
+    "title": "Legal permission versus ethical action",
+    "steps": [
+      "A device meets the minimum rule for a warning label.",
+      "A trial shows users still miss the warning in normal use.",
+      "The engineer documents the observation and proposes clearer wording.",
+      "Meeting a minimum rule did not remove the foreseeable risk."
+    ],
+    "check": {
+      "prompt": "What is the sound first response?",
+      "options": [
+        "Document and improve the warning",
+        "Ignore the finding",
+        "Blame users"
+      ],
+      "answer": 0,
+      "explanation": "Ethical responsibility can extend beyond meeting a legal minimum."
+    },
+    "subject": "R23CP4403"
+  },
+  "professional-codes": {
+    "title": "Disclose a vendor conflict",
+    "steps": [
+      "An engineer scores bids for a lab supplies contract.",
+      "A close relative owns one vendor that submitted a bid.",
+      "The engineer discloses the conflict before scoring begins.",
+      "An independent evaluator takes over that bid decision."
+    ],
+    "check": {
+      "prompt": "What best protects the credibility of the decision?",
+      "options": [
+        "Keep the connection secret",
+        "Disclose and recuse where appropriate",
+        "Reject the vendor without review"
+      ],
+      "answer": 1,
+      "explanation": "Disclosure and independent evaluation reduce actual or perceived bias."
+    },
+    "subject": "R23CP4403"
+  },
+  "safety-risk-and-liability": {
+    "title": "Design around a moral trade-off",
+    "steps": [
+      "A campus entry system must be quick and accessible.",
+      "Touch-only check-in is fast for many but excludes some visitors.",
+      "The team compares touch-only, staffed, and hybrid options.",
+      "It chooses hybrid service and tests it with affected users."
+    ],
+    "check": {
+      "prompt": "Why is the hybrid a stronger ethical design?",
+      "options": [
+        "It guarantees no queues",
+        "It is newest",
+        "It addresses access without dropping speed entirely"
+      ],
+      "answer": 2,
+      "explanation": "Designing alternatives can reconcile competing values instead of ignoring one."
+    },
+    "subject": "R23CP4403"
+  },
+  "central-professional-responsibilities": {
+    "title": "Escalate a release safety issue",
+    "steps": [
+      "A technician finds a cover can detach during normal device use.",
+      "They preserve test observations and report the risk to the release owner.",
+      "They recommend stopping release pending assessment and a fix.",
+      "After correction, they repeat the test and record the outcome."
+    ],
+    "check": {
+      "prompt": "Which action comes before signing off the release?",
+      "options": [
+        "Document the risk and escalate it",
+        "Delete the result",
+        "Ship and wait for complaints"
+      ],
+      "answer": 0,
+      "explanation": "Safety concerns should be documented and escalated rather than concealed."
+    },
+    "subject": "R23CP4403"
+  },
+  "computer-and-internet-ethics": {
+    "title": "Respect a software licence",
+    "steps": [
+      "A student downloads code for an exhibition prototype.",
+      "The repository is visible but does not grant permission to reuse it.",
+      "The student asks for permission or chooses a licensed alternative.",
+      "They retain any required notices in the distributed copy."
+    ],
+    "check": {
+      "prompt": "Does public visibility alone grant reuse rights?",
+      "options": [
+        "Yes, for all uses",
+        "No, check the licence or obtain permission",
+        "Yes, if the project is small"
+      ],
+      "answer": 1,
+      "explanation": "Public access is not necessarily a licence to copy or redistribute."
+    },
+    "subject": "R23CP4403"
+  },
+  "environmental-concerns": {
+    "title": "Dispose of batteries responsibly",
+    "steps": [
+      "A workplace replaces several rechargeable battery packs.",
+      "The team separates discarded packs from general waste.",
+      "It follows its safety procedure and sends them to an authorised recycler.",
+      "A receipt and inventory record document the handoff."
+    ],
+    "check": {
+      "prompt": "What is the best disposal route?",
+      "options": [
+        "General waste",
+        "Keep every pack indefinitely",
+        "Separate collection and authorised recycling"
+      ],
+      "answer": 2,
+      "explanation": "Documented collection and appropriate recycling reduce harm."
+    },
+    "subject": "R23CP4403"
+  },
+  "problem-definition-and-acceptance": {
+    "title": "Turn a symptom into a testable problem",
+    "steps": [
+      "Students call the lab printer unreliable without agreeing what that means.",
+      "The team records queue time for twenty jobs during the busy hour.",
+      "It defines success: at least eighteen of twenty jobs finish within five minutes.",
+      "It checks with the lab owner that this target meets the need."
+    ],
+    "check": {
+      "prompt": "Which statement is an acceptance criterion?",
+      "options": [
+        "At least 18 of 20 within five minutes",
+        "Printing should be better",
+        "The printer must be new"
+      ],
+      "answer": 0,
+      "explanation": "A criterion specifies a measurable condition used to judge success."
+    },
+    "subject": "R23CI4603"
+  },
+  "root-cause-options-and-decision-trees": {
+    "title": "Find the cause before choosing a fix",
+    "steps": [
+      "A quiz page sometimes freezes after learners submit answers.",
+      "A log shows freezing happens after repeated clicks while requests are pending.",
+      "The team disables repeat submissions while the first request is active.",
+      "It compares a controlled run before and after the change."
+    ],
+    "check": {
+      "prompt": "What observation best supports the suspected cause?",
+      "options": [
+        "The page uses blue links",
+        "Repeated clicks coincide with duplicate requests",
+        "The quiz has ten questions"
+      ],
+      "answer": 1,
+      "explanation": "Evidence linking a suspected cause to the failure is stronger than unrelated detail."
+    },
+    "subject": "R23CI4603"
+  },
+  "deduction-induction-and-counterexamples": {
+    "title": "Disprove a universal claim",
+    "steps": [
+      "Someone claims every high-scoring student used the same study app.",
+      "The team defines high scoring as at least 80 marks.",
+      "It finds a student who scored 85 without using the app.",
+      "That one verified case disproves the universal claim."
+    ],
+    "check": {
+      "prompt": "Which finding is enough to refute the claim?",
+      "options": [
+        "A user who scored 90",
+        "A non-user who scored 65",
+        "A non-user who scored 85"
+      ],
+      "answer": 2,
+      "explanation": "A counterexample must satisfy the condition and contradict the conclusion."
+    },
+    "subject": "R23CI4603"
+  },
+  "ethical-frameworks-and-dilemmas": {
+    "title": "Compare ethical choices about data",
+    "steps": [
+      "An event app asks for location before showing its public timetable.",
+      "The team wants audience insights, but location is not needed for that task.",
+      "It compares benefits, privacy duties, and what users reasonably expect.",
+      "It makes location optional and provides the timetable to everyone."
+    ],
+    "check": {
+      "prompt": "Which choice preserves access while respecting user choice?",
+      "options": [
+        "Optional location and full timetable",
+        "Collect location before access",
+        "Hide the timetable from users who decline"
+      ],
+      "answer": 0,
+      "explanation": "Separate optional data collection from the core service when it is not necessary."
+    },
+    "subject": "R23CI4603"
+  },
+  "engineering-integrity-and-team-responsibility": {
+    "title": "Report test limitations honestly",
+    "steps": [
+      "A release report says all devices passed, but only one phone was tested.",
+      "A teammate records the actual build, phone, and test cases.",
+      "They replace the broad claim with the verified result and flag gaps.",
+      "The team assigns another device check before wider rollout."
+    ],
+    "check": {
+      "prompt": "How should the first report be corrected?",
+      "options": [
+        "Leave it unchanged",
+        "Name the device tested and list untested devices",
+        "Say the app passed on typical devices"
+      ],
+      "answer": 1,
+      "explanation": "Reliable engineering reports state evidence and limitations."
+    },
+    "subject": "R23CI4603"
+  },
+  "case-analysis-and-peer-review": {
+    "title": "Peer-review a case recommendation",
+    "steps": [
+      "A class team recommends extending the lab opening hours.",
+      "A reviewer asks who benefits and who must staff the extra shift.",
+      "The team compares staffing records with its student demand survey.",
+      "It updates its recommendation to a trial with a weekly workload check."
+    ],
+    "check": {
+      "prompt": "What makes this peer review useful?",
+      "options": [
+        "It approves the first draft",
+        "It only corrects spelling",
+        "It checks assumptions and changes the recommendation"
+      ],
+      "answer": 2,
+      "explanation": "Good peer review tests the evidence and consequences behind a decision."
+    },
+    "subject": "R23CI4603"
+  },
+  "python-types-and-slicing": {
+    "title": "Read a slice without guessing",
+    "steps": [
+      "Start with values = [10, 20, 30, 40].",
+      "The expression values[1:3] starts at index 1, the value 20.",
+      "Index 3 is excluded, so the slice takes indices 1 and 2.",
+      "The result is [20, 30]. A slice of a list gives a new outer list."
+    ],
+    "check": {
+      "prompt": "What does values[-1] return here?",
+      "options": [
+        "10",
+        "30",
+        "40"
+      ],
+      "answer": 2,
+      "explanation": "Negative index -1 selects the last element, 40."
+    },
+    "subject": "R23CP1403"
   }
 }

@@ -5,57 +5,416 @@
   "credits": 2,
   "units": [
     {
-      "number": 2,
-      "title": "Business Opportunity Identification",
+      "number": 1,
+      "title": "Entrepreneurial Competencies",
       "weightage": 0,
       "lessons": [
         {
-          "slug": "validate-business-opportunity",
-          "title": "Evaluate a business opportunity with a small trial",
-          "durationMin": 15,
-          "difficulty": "medium",
-          "overview": "An opportunity joins a defined customer need with a feasible way to meet it.",
+          "title": "Entrepreneurial Competencies",
+          "slug": "entrepreneurial-competencies",
+          "difficulty": "intermediate",
+          "durationMin": 16,
+          "overview": "Entrepreneurs commit resources under uncertainty to create value; entrepreneurship is the process of spotting, validating and operating that opportunity.",
+          "theory": "## Core ideas\nEntrepreneurs commit resources under uncertainty to create value; entrepreneurship is the process of spotting, validating and operating that opportunity. Intrapreneurs innovate inside an existing organization with its resources and approval. Types include innovative, imitative and social entrepreneurs.\n\n## How to apply them\nAffiliation seeks belonging, power seeks influence and achievement seeks mastery of a standard. Maslow distinguishes levels of needs; Herzberg separates hygiene factors from motivators. Motivation can weaken when goals are vague or setbacks look permanent. Creativity generates alternatives; innovation implements a useful new idea.\n\n## IoT application\nPitch a sensor calibration service and compare independent operation with piloting it inside an employer.",
           "keyConcepts": [
-            "An opportunity joins a defined customer need with a feasible way to meet it.",
-            "Validation combines discovery interviews with observable behavior.",
-            "Compare demand, cost, access and competing alternatives before scaling."
+            "Entrepreneurs commit resources under uncertainty to create value; entrepreneurship is the process of spotting, validating and operating that opportunity. Intrapreneurs innovate inside an existing organization with its resources and approval. Types include innovative, imitative and social entrepreneurs.",
+            "Affiliation seeks belonging, power seeks influence and achievement seeks mastery of a standard. Maslow distinguishes levels of needs; Herzberg separates hygiene factors from motivators. Motivation can weaken when goals are vague or setbacks look permanent. Creativity generates alternatives; innovation implements a useful new idea."
           ],
-          "theory": "Start with a customer and a recurring obstacle. For example, students may need short access to plotting calculators before lab sessions. Interview potential users about how often it occurs, then run a limited loan trial with an explicit collection and return process. Record reservations attempted, fulfilled and returned. Consider alternatives such as a shared lab device or a no-cost spreadsheet workflow.\n\nEstimate variable expense and fixed costs for each option. A popular idea can still be infeasible if staff cannot operate it. Keep one larger decision contingent on evidence from the trial.",
-          "formulas": [],
-          "tables": [],
-          "diagrams": [],
-          "codeExamples": [],
           "workedExamples": [
             {
-              "title": "Worked example",
-              "problem": "A pilot is capped at 20 bookings. Twelve students reserve, nine collect and eight return on time. Which results matter?",
-              "solution": "Report each interval in the funnel with its own denominator. Collection is 9/12 of bookings and on-time return is 8/9 of collected devices. The numbers describe this pilot only."
+              "title": "Worked case: Entrepreneurial Competencies",
+              "problem": "A student starts an independent device repair service; a technician pilots the same service inside their employer. Compare.",
+              "solution": "The student is an entrepreneur and bears demand/cash risk. The technician is an intrapreneur; the employer funds the pilot but can set limits. Both need customer discovery, planning, persistence and measurable goals."
             }
-          ],
-          "commonMistakes": [
-            "Using expressions of interest as confirmed sales or transactions."
-          ],
-          "examTips": [
-            "Name the users, problem, alternatives, measured demand and operational constraint."
           ],
           "practiceQuestions": [
             {
-              "question": "Which evidence best tests whether borrowers will actually collect reserved devices?",
+              "question": "Which change turns creativity into innovation?",
               "options": [
-                "Interest without a reservation",
-                "The number of slides in the proposal",
-                "Collection records from a limited real trial"
+                "Adding ten untested ideas to a board",
+                "Renaming the idea",
+                "Implementing and testing an effective repair booking flow"
               ],
               "answer": 2,
-              "explanation": "Observed collection measures the behavior of interest, while surveys can only indicate intent."
+              "explanation": "Innovation requires implementation and useful change, not just an idea."
             }
           ],
           "flashcards": [
             {
-              "front": "Which evidence best tests whether borrowers will actually collect reserved devices?",
-              "back": "Collection records from a limited real trial\n\nObserved collection measures the behavior of interest, while surveys can only indicate intent."
+              "front": "Which change turns creativity into innovation?",
+              "back": "Implementing and testing an effective repair booking flow. Innovation requires implementation and useful change, not just an idea."
             }
-          ]
+          ],
+          "commonMistakes": [
+            "Innovation requires implementation and useful change, not just an idea."
+          ],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "examTips": [
+            "In a short answer, explain the controlling distinction. In a case answer, show the reasoning and apply it to the facts."
+          ],
+          "examQuestions": [
+            {
+              "question": "A student starts an independent device repair service; a technician pilots the same service inside their employer. Compare.",
+              "modelAnswer": "The student is an entrepreneur and bears demand/cash risk. The technician is an intrapreneur; the employer funds the pilot but can set limits. Both need customer discovery, planning, persistence and measurable goals.",
+              "marks": 6
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "question": "Which change turns creativity into innovation?",
+              "modelAnswer": "Implementing and testing an effective repair booking flow. Innovation requires implementation and useful change, not just an idea.",
+              "marks": 2
+            }
+          ],
+          "revisionSummary": "Affiliation seeks belonging, power seeks influence and achievement seeks mastery of a standard. Maslow distinguishes levels of needs; Herzberg separates hygiene factors from motivators. Motivation can weaken when goals are vague or setbacks look permanent. Creativity generates alternatives; innovation implements a useful new idea.",
+          "formulas": []
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Business Opportunity and Idea Development",
+      "weightage": 0,
+      "lessons": [
+        {
+          "title": "Business Opportunity and Idea Development",
+          "slug": "validate-business-opportunity",
+          "difficulty": "intermediate",
+          "durationMin": 16,
+          "overview": "Scan manufacturing, service and trading sectors.",
+          "theory": "## Core ideas\nScan manufacturing, service and trading sectors. Opportunities can be resource-based, demand-based, local-industrial, service-based, export-based, skill-based or off-farm. Classify from the reason demand or supply makes the idea viable; one idea can fit several categories.\n\n## How to apply them\nCollect ideas from customers, competitors, trade fairs, project profiles and government bodies. Use an interview checklist on frequency, current alternative, spending and unmet needs. Shortlist by demand, technical feasibility, available skills and cost. SWOT separates internal strengths/weaknesses from external opportunities/threats.\n\n## IoT application\nAt a trade fair, log device type, replacement frequency, downtime and buyer role before pitching a monitoring service.",
+          "keyConcepts": [
+            "Scan manufacturing, service and trading sectors. Opportunities can be resource-based, demand-based, local-industrial, service-based, export-based, skill-based or off-farm. Classify from the reason demand or supply makes the idea viable; one idea can fit several categories.",
+            "Collect ideas from customers, competitors, trade fairs, project profiles and government bodies. Use an interview checklist on frequency, current alternative, spending and unmet needs. Shortlist by demand, technical feasibility, available skills and cost. SWOT separates internal strengths/weaknesses from external opportunities/threats."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked case: Business Opportunity and Idea Development",
+              "problem": "A campus calculator loan pilot gets 12 reservations, nine collections and eight on-time returns. What should the team report?",
+              "solution": "Collection rate = 9/12 = 75%; on-time return conditional on collection = 8/9 ≈ 89%. Validate return workload and competing loan options before buying devices; neither rate estimates the whole college."
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "An established low-cost competitor is which SWOT element?",
+              "options": [
+                "Strength",
+                "Threat",
+                "Weakness"
+              ],
+              "answer": 1,
+              "explanation": "A competitor is external and can make the opportunity harder to exploit."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "An established low-cost competitor is which SWOT element?",
+              "back": "Threat. A competitor is external and can make the opportunity harder to exploit."
+            }
+          ],
+          "commonMistakes": [
+            "A competitor is external and can make the opportunity harder to exploit."
+          ],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "examTips": [
+            "In a short answer, explain the controlling distinction. In a case answer, show the reasoning and apply it to the facts."
+          ],
+          "examQuestions": [
+            {
+              "question": "A campus calculator loan pilot gets 12 reservations, nine collections and eight on-time returns. What should the team report?",
+              "modelAnswer": "Collection rate = 9/12 = 75%; on-time return conditional on collection = 8/9 ≈ 89%. Validate return workload and competing loan options before buying devices; neither rate estimates the whole college.",
+              "marks": 6
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "question": "An established low-cost competitor is which SWOT element?",
+              "modelAnswer": "Threat. A competitor is external and can make the opportunity harder to exploit.",
+              "marks": 2
+            }
+          ],
+          "revisionSummary": "Collect ideas from customers, competitors, trade fairs, project profiles and government bodies. Use an interview checklist on frequency, current alternative, spending and unmet needs. Shortlist by demand, technical feasibility, available skills and cost. SWOT separates internal strengths/weaknesses from external opportunities/threats.",
+          "formulas": []
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Government Support, Funding and Business Plans",
+      "weightage": 0,
+      "lessons": [
+        {
+          "title": "Government Support, Funding and Business Plans",
+          "slug": "government-funding-and-business-plans",
+          "difficulty": "intermediate",
+          "durationMin": 16,
+          "overview": "Distinguish equity (ownership and risk shared), loans (scheduled repayment), retained earnings and grants (eligibility/reporting).",
+          "theory": "## Core ideas\nDistinguish equity (ownership and risk shared), loans (scheduled repayment), retained earnings and grants (eligibility/reporting). Public agencies, banks, industry bodies and incubators can offer registration guidance, mentoring or finance. SSI is older textbook terminology for small industrial units; an ancillary unit supplies parts or services to other industries. Check current rules rather than treating textbook thresholds as current law.\n\n## How to apply them\nA business plan defines the opportunity, customer, operations, team, costs, cash needs and risks. Feasibility assesses whether demand, technical ability and funding support it. An income statement summarizes revenue and expenses, a balance sheet assets/liabilities/equity, and a cash-flow statement actual inflows/outflows.\n\n## IoT application\nFor a sensor kit, list enclosure, sensor, assembly and warranty costs separately; list test equipment as a fixed pilot cost.",
+          "keyConcepts": [
+            "Distinguish equity (ownership and risk shared), loans (scheduled repayment), retained earnings and grants (eligibility/reporting). Public agencies, banks, industry bodies and incubators can offer registration guidance, mentoring or finance. SSI is older textbook terminology for small industrial units; an ancillary unit supplies parts or services to other industries. Check current rules rather than treating textbook thresholds as current law.",
+            "A business plan defines the opportunity, customer, operations, team, costs, cash needs and risks. Feasibility assesses whether demand, technical ability and funding support it. An income statement summarizes revenue and expenses, a balance sheet assets/liabilities/equity, and a cash-flow statement actual inflows/outflows."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked case: Government Support, Funding and Business Plans",
+              "problem": "Fixed costs ₹12,000, variable cost ₹150 per unit, price ₹300. Find break-even and operating result for 100 sales.",
+              "solution": "Contribution = ₹150 per unit; break-even = 12,000 ÷ 150 = 80 units. Profit at 100 = 100 × 150 − 12,000 = ₹3,000 before tax/interest. Delayed payments may still leave cash short."
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "At zero contribution per unit and positive fixed cost, when is break-even?",
+              "options": [
+                "No finite sales volume",
+                "At one unit",
+                "At fixed cost divided by price"
+              ],
+              "answer": 0,
+              "explanation": "Each sale pays for its own variable cost only, leaving nothing against fixed costs."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "At zero contribution per unit and positive fixed cost, when is break-even?",
+              "back": "No finite sales volume. Each sale pays for its own variable cost only, leaving nothing against fixed costs."
+            }
+          ],
+          "commonMistakes": [
+            "Each sale pays for its own variable cost only, leaving nothing against fixed costs."
+          ],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "examTips": [
+            "In a short answer, explain the controlling distinction. In a case answer, show the reasoning and apply it to the facts."
+          ],
+          "examQuestions": [
+            {
+              "question": "Fixed costs ₹12,000, variable cost ₹150 per unit, price ₹300. Find break-even and operating result for 100 sales.",
+              "modelAnswer": "Contribution = ₹150 per unit; break-even = 12,000 ÷ 150 = 80 units. Profit at 100 = 100 × 150 − 12,000 = ₹3,000 before tax/interest. Delayed payments may still leave cash short.",
+              "marks": 6
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "question": "At zero contribution per unit and positive fixed cost, when is break-even?",
+              "modelAnswer": "No finite sales volume. Each sale pays for its own variable cost only, leaving nothing against fixed costs.",
+              "marks": 2
+            }
+          ],
+          "revisionSummary": "A business plan defines the opportunity, customer, operations, team, costs, cash needs and risks. Feasibility assesses whether demand, technical ability and funding support it. An income statement summarizes revenue and expenses, a balance sheet assets/liabilities/equity, and a cash-flow statement actual inflows/outflows.",
+          "formulas": []
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Marketing Management and Consumer Behaviour",
+      "weightage": 0,
+      "lessons": [
+        {
+          "title": "Marketing Management and Consumer Behaviour",
+          "slug": "marketing-and-consumer-behaviour",
+          "difficulty": "intermediate",
+          "durationMin": 16,
+          "overview": "Marketing identifies, designs and communicates value; selling converts prospects into transactions.",
+          "theory": "## Core ideas\nMarketing identifies, designs and communicates value; selling converts prospects into transactions. STP means segment by meaningful differences, target a reachable segment and position the offer against alternatives. B2C buying often involves one household; B2B buying usually involves specifications, approvers and procurement checks.\n\n## How to apply them\nApply the 4Ps: product, price, place and promotion, plus people, process and physical evidence for services. A core benefit is the outcome, the actual product delivers it and augmentation adds support. Push uses intermediaries; pull creates consumer demand. Micro environment includes customers/suppliers/competitors; macro includes policy, economy and technology. Product life cycle: introduction, growth, maturity, decline. Consumer buying moves from need recognition to search, evaluation, purchase and post-purchase response.\n\n## IoT application\nMap a lab buyer to user, approver and purchaser before choosing a channel.",
+          "keyConcepts": [
+            "Marketing identifies, designs and communicates value; selling converts prospects into transactions. STP means segment by meaningful differences, target a reachable segment and position the offer against alternatives. B2C buying often involves one household; B2B buying usually involves specifications, approvers and procurement checks.",
+            "Apply the 4Ps: product, price, place and promotion, plus people, process and physical evidence for services. A core benefit is the outcome, the actual product delivers it and augmentation adds support. Push uses intermediaries; pull creates consumer demand. Micro environment includes customers/suppliers/competitors; macro includes policy, economy and technology. Product life cycle: introduction, growth, maturity, decline. Consumer buying moves from need recognition to search, evaluation, purchase and post-purchase response."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked case: Marketing Management and Consumer Behaviour",
+              "problem": "Position a stock-alert service for two audiences: shopkeepers and individual buyers.",
+              "solution": "Select shopkeepers only if reachable and recurring stockouts warrant a fee. Position around fewer manual checks, not general convenience. B2B proof could include a trial report and support procedure; B2C proof could be instant self-serve alerts."
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which service P covers a clear returns procedure?",
+              "options": [
+                "People",
+                "Place",
+                "Process"
+              ],
+              "answer": 2,
+              "explanation": "The procedure is a sequence of actions that delivers service consistently."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which service P covers a clear returns procedure?",
+              "back": "Process. The procedure is a sequence of actions that delivers service consistently."
+            }
+          ],
+          "commonMistakes": [
+            "The procedure is a sequence of actions that delivers service consistently."
+          ],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "examTips": [
+            "In a short answer, explain the controlling distinction. In a case answer, show the reasoning and apply it to the facts."
+          ],
+          "examQuestions": [
+            {
+              "question": "Position a stock-alert service for two audiences: shopkeepers and individual buyers.",
+              "modelAnswer": "Select shopkeepers only if reachable and recurring stockouts warrant a fee. Position around fewer manual checks, not general convenience. B2B proof could include a trial report and support procedure; B2C proof could be instant self-serve alerts.",
+              "marks": 6
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "question": "Which service P covers a clear returns procedure?",
+              "modelAnswer": "Process. The procedure is a sequence of actions that delivers service consistently.",
+              "marks": 2
+            }
+          ],
+          "revisionSummary": "Apply the 4Ps: product, price, place and promotion, plus people, process and physical evidence for services. A core benefit is the outcome, the actual product delivers it and augmentation adds support. Push uses intermediaries; pull creates consumer demand. Micro environment includes customers/suppliers/competitors; macro includes policy, economy and technology. Product life cycle: introduction, growth, maturity, decline. Consumer buying moves from need recognition to search, evaluation, purchase and post-purchase response.",
+          "formulas": []
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Pricing, Distribution, Branding and International Marketing",
+      "weightage": 0,
+      "lessons": [
+        {
+          "title": "Pricing, Distribution, Branding and International Marketing",
+          "slug": "pricing-branding-and-market-entry",
+          "difficulty": "intermediate",
+          "durationMin": 16,
+          "overview": "Price requires checking cost, willingness to pay, competing offers and company objectives.",
+          "theory": "## Core ideas\nPrice requires checking cost, willingness to pay, competing offers and company objectives. Penetration starts low for adoption, skimming starts high for early buyers and cost-plus adds a markup to cost. Direct channels sell to buyers; agents, wholesalers and retailers add reach but reduce control or margin. Promotion mixes advertising, personal selling, public relations, sales promotion and direct communication.\n\n## How to apply them\nA brand position is the intended place in the customer's mind. Audit current sales and competitors, forecast by assumptions, set goals, budget, assign owners and review outcomes. International entry options include export, licensing, joint ventures and direct investment. Standardize where needs match and adapt currency, language, logistics and product where necessary.\n\n## IoT application\nFor export, check plug standards, logistics, returns and localization before quoting.",
+          "keyConcepts": [
+            "Price requires checking cost, willingness to pay, competing offers and company objectives. Penetration starts low for adoption, skimming starts high for early buyers and cost-plus adds a markup to cost. Direct channels sell to buyers; agents, wholesalers and retailers add reach but reduce control or margin. Promotion mixes advertising, personal selling, public relations, sales promotion and direct communication.",
+            "A brand position is the intended place in the customer's mind. Audit current sales and competitors, forecast by assumptions, set goals, budget, assign owners and review outcomes. International entry options include export, licensing, joint ventures and direct investment. Standardize where needs match and adapt currency, language, logistics and product where necessary."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked case: Pricing, Distribution, Branding and International Marketing",
+              "problem": "A firm can sell direct for ₹650 with ₹90 fulfilment, or wholesale for ₹480 with ₹20 fulfilment. Production cost ₹300. Compare.",
+              "solution": "Direct contribution is ₹260; wholesale is ₹160. A distributor would need 260/160 = 1.625 times as many sales to match contribution, ignoring fixed costs and returns. Account for reach, payment terms and customer support before selecting only one channel."
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which entry mode grants a local firm rights to use the brand or technology for a fee?",
+              "options": [
+                "Direct investment",
+                "Licensing",
+                "Direct exporting"
+              ],
+              "answer": 1,
+              "explanation": "Licensing transfers defined use rights; it does not necessarily require the owner to ship goods or own local facilities."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which entry mode grants a local firm rights to use the brand or technology for a fee?",
+              "back": "Licensing. Licensing transfers defined use rights; it does not necessarily require the owner to ship goods or own local facilities."
+            }
+          ],
+          "commonMistakes": [
+            "Licensing transfers defined use rights; it does not necessarily require the owner to ship goods or own local facilities."
+          ],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "examTips": [
+            "In a short answer, explain the controlling distinction. In a case answer, show the reasoning and apply it to the facts."
+          ],
+          "examQuestions": [
+            {
+              "question": "A firm can sell direct for ₹650 with ₹90 fulfilment, or wholesale for ₹480 with ₹20 fulfilment. Production cost ₹300. Compare.",
+              "modelAnswer": "Direct contribution is ₹260; wholesale is ₹160. A distributor would need 260/160 = 1.625 times as many sales to match contribution, ignoring fixed costs and returns. Account for reach, payment terms and customer support before selecting only one channel.",
+              "marks": 6
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "question": "Which entry mode grants a local firm rights to use the brand or technology for a fee?",
+              "modelAnswer": "Licensing. Licensing transfers defined use rights; it does not necessarily require the owner to ship goods or own local facilities.",
+              "marks": 2
+            }
+          ],
+          "revisionSummary": "A brand position is the intended place in the customer's mind. Audit current sales and competitors, forecast by assumptions, set goals, budget, assign owners and review outcomes. International entry options include export, licensing, joint ventures and direct investment. Standardize where needs match and adapt currency, language, logistics and product where necessary.",
+          "formulas": []
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Digital Marketing and Analytics",
+      "weightage": 0,
+      "lessons": [
+        {
+          "title": "Digital Marketing and Analytics",
+          "slug": "digital-marketing-and-analytics",
+          "difficulty": "intermediate",
+          "durationMin": 16,
+          "overview": "An owned site and accessible mobile content establish a digital presence.",
+          "theory": "## Core ideas\nAn owned site and accessible mobile content establish a digital presence. SEO improves organic discovery; SEM commonly describes paid search. Content marketing answers user needs, social media optimization improves distribution and email supports opted-in audiences. Mobile SEO needs readable pages, fast loads and usable navigation.\n\n## How to apply them\nSet the goal before choosing a metric. Impressions are exposures, CTR = clicks/impressions, conversion rate = actions/clicks, and acquisition cost = attributable spend/acquisitions. AI can draft copy, group search terms or suggest variants; check accuracy, protect customer data and test performance against a baseline.\n\n## IoT application\nTrack demo bookings by channel and do not mix equipment buyers with tutorial visitors.",
+          "keyConcepts": [
+            "An owned site and accessible mobile content establish a digital presence. SEO improves organic discovery; SEM commonly describes paid search. Content marketing answers user needs, social media optimization improves distribution and email supports opted-in audiences. Mobile SEO needs readable pages, fast loads and usable navigation.",
+            "Set the goal before choosing a metric. Impressions are exposures, CTR = clicks/impressions, conversion rate = actions/clicks, and acquisition cost = attributable spend/acquisitions. AI can draft copy, group search terms or suggest variants; check accuracy, protect customer data and test performance against a baseline."
+          ],
+          "workedExamples": [
+            {
+              "title": "Worked case: Digital Marketing and Analytics",
+              "problem": "A campaign has 2,000 impressions, 120 clicks, six purchases and ₹900 spend. Interpret.",
+              "solution": "CTR = 6%, purchase conversion among clicks = 5%, spend per purchase = ₹150. One cohort is not proof of causality; track channel and date and compare equivalent groups."
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which action best checks an AI-generated product claim?",
+              "options": [
+                "Verify against product evidence before publishing",
+                "Publish because it reads fluently",
+                "Keep only the most dramatic claim"
+              ],
+              "answer": 0,
+              "explanation": "Fluency does not establish factual accuracy or truthful promotion."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which action best checks an AI-generated product claim?",
+              "back": "Verify against product evidence before publishing. Fluency does not establish factual accuracy or truthful promotion."
+            }
+          ],
+          "commonMistakes": [
+            "Fluency does not establish factual accuracy or truthful promotion."
+          ],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "examTips": [
+            "In a short answer, explain the controlling distinction. In a case answer, show the reasoning and apply it to the facts."
+          ],
+          "examQuestions": [
+            {
+              "question": "A campaign has 2,000 impressions, 120 clicks, six purchases and ₹900 spend. Interpret.",
+              "modelAnswer": "CTR = 6%, purchase conversion among clicks = 5%, spend per purchase = ₹150. One cohort is not proof of causality; track channel and date and compare equivalent groups.",
+              "marks": 6
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "question": "Which action best checks an AI-generated product claim?",
+              "modelAnswer": "Verify against product evidence before publishing. Fluency does not establish factual accuracy or truthful promotion.",
+              "marks": 2
+            }
+          ],
+          "revisionSummary": "Set the goal before choosing a metric. Impressions are exposures, CTR = clicks/impressions, conversion rate = actions/clicks, and acquisition cost = attributable spend/acquisitions. AI can draft copy, group search terms or suggest variants; check accuracy, protect customer data and test performance against a baseline.",
+          "formulas": []
         }
       ]
     }
@@ -69,5 +428,71 @@
         110
       ]
     }
-  ]
+  ],
+  "pyqBank": [],
+  "vivaBank": [
+    {
+      "question": "Which change turns creativity into innovation?",
+      "modelAnswer": "Implementing and testing an effective repair booking flow. Innovation requires implementation and useful change, not just an idea.",
+      "marks": 2
+    },
+    {
+      "question": "An established low-cost competitor is which SWOT element?",
+      "modelAnswer": "Threat. A competitor is external and can make the opportunity harder to exploit.",
+      "marks": 2
+    },
+    {
+      "question": "At zero contribution per unit and positive fixed cost, when is break-even?",
+      "modelAnswer": "No finite sales volume. Each sale pays for its own variable cost only, leaving nothing against fixed costs.",
+      "marks": 2
+    },
+    {
+      "question": "Which service P covers a clear returns procedure?",
+      "modelAnswer": "Process. The procedure is a sequence of actions that delivers service consistently.",
+      "marks": 2
+    },
+    {
+      "question": "Which entry mode grants a local firm rights to use the brand or technology for a fee?",
+      "modelAnswer": "Licensing. Licensing transfers defined use rights; it does not necessarily require the owner to ship goods or own local facilities.",
+      "marks": 2
+    },
+    {
+      "question": "Which action best checks an AI-generated product claim?",
+      "modelAnswer": "Verify against product evidence before publishing. Fluency does not establish factual accuracy or truthful promotion.",
+      "marks": 2
+    }
+  ],
+  "interviewBank": [
+    {
+      "question": "A student starts an independent device repair service; a technician pilots the same service inside their employer. Compare.",
+      "modelAnswer": "The student is an entrepreneur and bears demand/cash risk. The technician is an intrapreneur; the employer funds the pilot but can set limits. Both need customer discovery, planning, persistence and measurable goals.",
+      "marks": 6
+    },
+    {
+      "question": "A campus calculator loan pilot gets 12 reservations, nine collections and eight on-time returns. What should the team report?",
+      "modelAnswer": "Collection rate = 9/12 = 75%; on-time return conditional on collection = 8/9 ≈ 89%. Validate return workload and competing loan options before buying devices; neither rate estimates the whole college.",
+      "marks": 6
+    },
+    {
+      "question": "Fixed costs ₹12,000, variable cost ₹150 per unit, price ₹300. Find break-even and operating result for 100 sales.",
+      "modelAnswer": "Contribution = ₹150 per unit; break-even = 12,000 ÷ 150 = 80 units. Profit at 100 = 100 × 150 − 12,000 = ₹3,000 before tax/interest. Delayed payments may still leave cash short.",
+      "marks": 6
+    },
+    {
+      "question": "Position a stock-alert service for two audiences: shopkeepers and individual buyers.",
+      "modelAnswer": "Select shopkeepers only if reachable and recurring stockouts warrant a fee. Position around fewer manual checks, not general convenience. B2B proof could include a trial report and support procedure; B2C proof could be instant self-serve alerts.",
+      "marks": 6
+    },
+    {
+      "question": "A firm can sell direct for ₹650 with ₹90 fulfilment, or wholesale for ₹480 with ₹20 fulfilment. Production cost ₹300. Compare.",
+      "modelAnswer": "Direct contribution is ₹260; wholesale is ₹160. A distributor would need 260/160 = 1.625 times as many sales to match contribution, ignoring fixed costs and returns. Account for reach, payment terms and customer support before selecting only one channel.",
+      "marks": 6
+    },
+    {
+      "question": "A campaign has 2,000 impressions, 120 clicks, six purchases and ₹900 spend. Interpret.",
+      "modelAnswer": "CTR = 6%, purchase conversion among clicks = 5%, spend per purchase = ₹150. One cohort is not proof of causality; track channel and date and compare equivalent groups.",
+      "marks": 6
+    }
+  ],
+  "revisionNotes": "Original syllabus-aligned revision material. The cases and questions are practice, not claimed previous-year papers.\n\n## Entrepreneurial Competencies\nAffiliation seeks belonging, power seeks influence and achievement seeks mastery of a standard. Maslow distinguishes levels of needs; Herzberg separates hygiene factors from motivators. Motivation can weaken when goals are vague or setbacks look permanent. Creativity generates alternatives; innovation implements a useful new idea.\n\n## Business Opportunity and Idea Development\nCollect ideas from customers, competitors, trade fairs, project profiles and government bodies. Use an interview checklist on frequency, current alternative, spending and unmet needs. Shortlist by demand, technical feasibility, available skills and cost. SWOT separates internal strengths/weaknesses from external opportunities/threats.\n\n## Government Support, Funding and Business Plans\nA business plan defines the opportunity, customer, operations, team, costs, cash needs and risks. Feasibility assesses whether demand, technical ability and funding support it. An income statement summarizes revenue and expenses, a balance sheet assets/liabilities/equity, and a cash-flow statement actual inflows/outflows.\n\n## Marketing Management and Consumer Behaviour\nApply the 4Ps: product, price, place and promotion, plus people, process and physical evidence for services. A core benefit is the outcome, the actual product delivers it and augmentation adds support. Push uses intermediaries; pull creates consumer demand. Micro environment includes customers/suppliers/competitors; macro includes policy, economy and technology. Product life cycle: introduction, growth, maturity, decline. Consumer buying moves from need recognition to search, evaluation, purchase and post-purchase response.\n\n## Pricing, Distribution, Branding and International Marketing\nA brand position is the intended place in the customer's mind. Audit current sales and competitors, forecast by assumptions, set goals, budget, assign owners and review outcomes. International entry options include export, licensing, joint ventures and direct investment. Standardize where needs match and adapt currency, language, logistics and product where necessary.\n\n## Digital Marketing and Analytics\nSet the goal before choosing a metric. Impressions are exposures, CTR = clicks/impressions, conversion rate = actions/clicks, and acquisition cost = attributable spend/acquisitions. AI can draft copy, group search terms or suggest variants; check accuracy, protect customer data and test performance against a baseline."
 }

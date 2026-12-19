@@ -67,6 +67,15 @@
     ],
     "5": [
       "memory-management"
+    ],
+    "3": [
+      "cpu-scheduling-traces"
+    ],
+    "4": [
+      "deadlocks-and-resource-ordering"
+    ],
+    "6": [
+      "file-system-allocation-and-access"
     ]
   },
   "R23CP2407": {
@@ -82,7 +91,14 @@
       "sql-basics"
     ],
     "5": [
-      "transactions-acid"
+      "transactions-acid",
+      "plsql-cursors-and-row-processing"
+    ],
+    "4": [
+      "plsql-blocks-and-exceptions"
+    ],
+    "6": [
+      "plsql-procedures-functions-and-triggers"
     ]
   },
   "R23CP2408": {
@@ -92,6 +108,18 @@
     ],
     "4": [
       "ip-addressing"
+    ],
+    "2": [
+      "ethernet-wlan-standards"
+    ],
+    "3": [
+      "framing-flow-and-address-resolution"
+    ],
+    "5": [
+      "transport-mail-and-dns"
+    ],
+    "6": [
+      "security-controls-and-trust"
     ]
   },
   "R23CI1601": {
@@ -120,7 +148,214 @@
       "sql-basics"
     ],
     "5": [
-      "transactions-acid"
+      "transactions-acid",
+      "plsql-cursors-and-row-processing"
+    ],
+    "4": [
+      "plsql-blocks-and-exceptions"
+    ],
+    "6": [
+      "plsql-procedures-functions-and-triggers"
+    ]
+  },
+  "R23CI2608": {
+    "1": [
+      "designing-a-network"
+    ],
+    "2": [
+      "ethernet-wlan-standards"
+    ],
+    "3": [
+      "framing-flow-and-address-resolution"
+    ],
+    "4": [
+      "subnets-and-routing-decisions"
+    ],
+    "5": [
+      "transport-mail-and-dns"
+    ],
+    "6": [
+      "security-controls-and-trust"
+    ]
+  },
+  "R23CI1603": {
+    "1": [
+      "python-runtime-and-first-program"
+    ],
+    "2": [
+      "python-operators-and-control-flow"
+    ],
+    "3": [
+      "python-collections"
+    ],
+    "4": [
+      "python-functions-modules-packages"
+    ],
+    "5": [
+      "python-classes-inheritance"
+    ],
+    "6": [
+      "python-files-and-exceptions"
+    ]
+  },
+  "R23CP1404": {
+    "1": [
+      "java-runtime-and-control-flow"
+    ],
+    "2": [
+      "java-classes-arrays-strings"
+    ],
+    "3": [
+      "java-interfaces-and-packages"
+    ],
+    "4": [
+      "java-exceptions-and-threads"
+    ],
+    "5": [
+      "java-collections-and-streams"
+    ],
+    "6": [
+      "java-awt-and-jdbc"
+    ]
+  },
+  "R23CI1604": {
+    "1": [
+      "java-runtime-and-control-flow"
+    ],
+    "2": [
+      "java-classes-arrays-strings"
+    ],
+    "3": [
+      "java-interfaces-and-packages"
+    ],
+    "4": [
+      "java-exceptions-and-threads"
+    ],
+    "5": [
+      "java-collections-and-streams"
+    ],
+    "6": [
+      "java-awt-and-jdbc"
+    ]
+  },
+  "R23CP1403": {
+    "1": [
+      "python-runtime-and-first-program"
+    ],
+    "3": [
+      "python-operators-and-control-flow"
+    ],
+    "4": [
+      "python-functions-modules-packages"
+    ],
+    "5": [
+      "python-collections"
+    ],
+    "6": [
+      "python-files-and-exceptions"
+    ],
+    "2": [
+      "python-types-and-slicing"
+    ]
+  },
+  "R23CI2606": {
+    "1": [
+      "embedded-system-architecture"
+    ],
+    "2": [
+      "embedded-os-services"
+    ],
+    "3": [
+      "embedded-processes-threads-ipc"
+    ],
+    "4": [
+      "rtos-tasks-semaphores-and-mailboxes"
+    ],
+    "5": [
+      "interrupt-service-and-dma"
+    ],
+    "6": [
+      "raspberry-pi-gpio-and-sampling"
+    ]
+  },
+  "R23CP6405": {
+    "1": [
+      "entrepreneurship-concepts"
+    ],
+    "2": [
+      "validate-business-opportunity"
+    ],
+    "3": [
+      "business-plan-development"
+    ],
+    "4": [
+      "marketing-concepts-and-mix"
+    ],
+    "5": [
+      "pricing-branding-and-market-entry"
+    ],
+    "6": [
+      "digital-marketing-and-analytics"
+    ]
+  },
+  "R23CI6405": {
+    "1": [
+      "entrepreneurial-competencies"
+    ],
+    "2": [
+      "validate-business-opportunity"
+    ],
+    "3": [
+      "government-funding-and-business-plans"
+    ],
+    "4": [
+      "marketing-and-consumer-behaviour"
+    ],
+    "5": [
+      "pricing-branding-and-market-entry"
+    ],
+    "6": [
+      "digital-marketing-and-analytics"
+    ]
+  },
+  "R23CP4403": {
+    "1": [
+      "ethics-in-engineering"
+    ],
+    "2": [
+      "professional-codes"
+    ],
+    "3": [
+      "safety-risk-and-liability"
+    ],
+    "4": [
+      "central-professional-responsibilities"
+    ],
+    "5": [
+      "computer-and-internet-ethics"
+    ],
+    "6": [
+      "environmental-concerns"
+    ]
+  },
+  "R23CI4603": {
+    "1": [
+      "problem-definition-and-acceptance"
+    ],
+    "2": [
+      "root-cause-options-and-decision-trees"
+    ],
+    "3": [
+      "deduction-induction-and-counterexamples"
+    ],
+    "4": [
+      "ethical-frameworks-and-dilemmas"
+    ],
+    "5": [
+      "engineering-integrity-and-team-responsibility"
+    ],
+    "6": [
+      "case-analysis-and-peer-review"
     ]
   }
 }

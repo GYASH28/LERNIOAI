@@ -40,141 +40,111 @@
       "units": [
         {
           "order": 1,
-          "title": "Handheld Computer Operating system",
+          "title": "Introduction to Operating Systems",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                168,
                 169,
                 170,
                 171,
-                172,
-                173,
-                174,
-                175,
-                176
+                172
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 2,
-          "title": "Implementation 2",
+          "title": "Process Management and Threads",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                168,
                 169,
                 170,
                 171,
-                172,
-                173,
-                174,
-                175,
-                176
+                172
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 3,
-          "title": "Queue Scheduling, Multilevel algorithms",
+          "title": "CPU Scheduling",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                168,
                 169,
                 170,
                 171,
-                172,
-                173,
-                174,
-                175,
-                176
+                172
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 4,
-          "title": "(Process Termination, Resource",
+          "title": "Synchronization and Deadlocks",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                168,
                 169,
                 170,
                 171,
-                172,
-                173,
-                174,
-                175,
-                176
+                172
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 5,
-          "title": "hardware. allocation",
+          "title": "Memory Management",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                168,
                 169,
                 170,
                 171,
-                172,
-                173,
-                174,
-                175,
-                176
+                172
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 6,
-          "title": "n processes using scheduling 2",
+          "title": "File Management",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                168,
                 169,
                 170,
                 171,
-                172,
-                173,
-                174,
-                175,
-                176
+                172
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         }
       ],
       "outcomes": [
@@ -334,50 +304,118 @@
       },
       "units": [
         {
-          "order": 4,
-          "title": "control structures",
+          "order": 1,
+          "title": "Introduction to DBMS",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                177,
                 178,
                 179,
                 180,
                 181,
-                182,
-                183,
-                184,
-                185
+                182
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
+        },
+        {
+          "order": 2,
+          "title": "ER Model and Normalization",
+          "topics": [],
+          "sourceReferences": [
+            {
+              "sourceId": "comp-r23-curriculum",
+              "pages": [
+                178,
+                179,
+                180,
+                181,
+                182
+              ]
+            }
+          ],
+          "verificationStatus": "structure_verified",
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
+        },
+        {
+          "order": 3,
+          "title": "Structured Query Language",
+          "topics": [],
+          "sourceReferences": [
+            {
+              "sourceId": "comp-r23-curriculum",
+              "pages": [
+                178,
+                179,
+                180,
+                181,
+                182
+              ]
+            }
+          ],
+          "verificationStatus": "structure_verified",
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
+        },
+        {
+          "order": 4,
+          "title": "Procedural Language/Structured Query Language",
+          "topics": [],
+          "sourceReferences": [
+            {
+              "sourceId": "comp-r23-curriculum",
+              "pages": [
+                178,
+                179,
+                180,
+                181,
+                182
+              ]
+            }
+          ],
+          "verificationStatus": "structure_verified",
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
+        },
+        {
+          "order": 5,
+          "title": "Cursors, Transactions and Concurrency Control",
+          "topics": [],
+          "sourceReferences": [
+            {
+              "sourceId": "comp-r23-curriculum",
+              "pages": [
+                178,
+                179,
+                180,
+                181,
+                182
+              ]
+            }
+          ],
+          "verificationStatus": "structure_verified",
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 6,
-          "title": "(DCL) for granting and revoking control the access to data using SQL. 2",
+          "title": "Stored Functions and Distributed and Advanced Databases",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                177,
                 178,
                 179,
                 180,
                 181,
-                182,
-                183,
-                184,
-                185
+                182
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         }
       ],
       "outcomes": [
@@ -537,92 +575,94 @@
       },
       "units": [
         {
-          "order": 2,
-          "title": "Ethernet (10Base5), Thin Ethernet of WLAN",
+          "order": 1,
+          "title": "Introduction to Computer Networks",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                186,
                 187,
                 188,
                 189,
-                190,
-                191,
-                192,
-                193
+                190
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
+        },
+        {
+          "order": 2,
+          "title": "Local Area Networks",
+          "topics": [],
+          "sourceReferences": [
+            {
+              "sourceId": "comp-r23-curriculum",
+              "pages": [
+                187,
+                188,
+                189,
+                190
+              ]
+            }
+          ],
+          "verificationStatus": "structure_verified",
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 3,
-          "title": "Link Control Protocol, Authentication",
+          "title": "Data Link and Network Layer Protocols",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                186,
                 187,
                 188,
                 189,
-                190,
-                191,
-                192,
-                193
+                190
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 4,
-          "title": "Masking",
+          "title": "IP Addressing and Routing",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                186,
                 187,
                 188,
                 189,
-                190,
-                191,
-                192,
-                193
+                190
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 5,
-          "title": "UDP, applications. process (control connection",
+          "title": "Transport and Application Layer Protocols",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                186,
                 187,
                 188,
                 189,
-                190,
-                191,
-                192,
-                193
+                190
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 6,
@@ -632,19 +672,15 @@
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                186,
                 187,
                 188,
                 189,
-                190,
-                191,
-                192,
-                193
+                190
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         }
       ],
       "outcomes": [
@@ -799,91 +835,105 @@
       "units": [
         {
           "order": 1,
-          "title": "LLO",
+          "title": "Python runtime and first program",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                194,
                 195,
                 196,
-                197,
-                198,
-                199,
-                200,
-                201
+                197
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 2,
-          "title": "for performing basic input and 2",
+          "title": "Python Data Types and Their Use",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                194,
                 195,
                 196,
-                197,
-                198,
-                199,
-                200,
-                201
+                197
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
+        },
+        {
+          "order": 3,
+          "title": "Program Flow Control Statements",
+          "topics": [],
+          "sourceReferences": [
+            {
+              "sourceId": "comp-r23-curriculum",
+              "pages": [
+                195,
+                196,
+                197
+              ]
+            }
+          ],
+          "verificationStatus": "structure_verified",
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
+        },
+        {
+          "order": 4,
+          "title": "Functions, modules and packages",
+          "topics": [],
+          "sourceReferences": [
+            {
+              "sourceId": "comp-r23-curriculum",
+              "pages": [
+                195,
+                196,
+                197
+              ]
+            }
+          ],
+          "verificationStatus": "structure_verified",
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 5,
-          "title": "using a while loop. 2",
+          "title": "String, List, Dictionary and Set Manipulations",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                194,
                 195,
                 196,
-                197,
-                198,
-                199,
-                200,
-                201
+                197
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 6,
-          "title": "demonstrate 2",
+          "title": "Files and exception handling",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                194,
                 195,
                 196,
-                197,
-                198,
-                199,
-                200,
-                201
+                197
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         }
       ],
       "outcomes": [
@@ -1038,113 +1088,111 @@
       "units": [
         {
           "order": 1,
-          "title": "OOPs, Language",
+          "title": "Java runtime and control flow",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                202,
                 203,
                 204,
                 205,
-                206,
-                207,
-                208,
-                209
+                206
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 2,
-          "title": "(all forms of if statement) 2",
+          "title": "Classes, arrays, strings and vectors",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                202,
                 203,
                 204,
                 205,
-                206,
-                207,
-                208,
-                209
+                206
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 3,
-          "title": "Interfaces: Multiple Inheritance,",
+          "title": "Interfaces, packages and dynamic dispatch",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                202,
                 203,
                 204,
                 205,
-                206,
-                207,
-                208,
-                209
+                206
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 4,
-          "title": "Errors, Create",
+          "title": "Exception handling and multithreading",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                202,
                 203,
                 204,
                 205,
-                206,
-                207,
-                208,
-                209
+                206
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
+        },
+        {
+          "order": 5,
+          "title": "Collections and file streams",
+          "topics": [],
+          "sourceReferences": [
+            {
+              "sourceId": "comp-r23-curriculum",
+              "pages": [
+                203,
+                204,
+                205,
+                206
+              ]
+            }
+          ],
+          "verificationStatus": "structure_verified",
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 6,
-          "title": "AWT& JDBC",
+          "title": "AWT events and JDBC queries",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                202,
                 203,
                 204,
                 205,
-                206,
-                207,
-                208,
-                209
+                206
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         }
       ],
       "outcomes": [
@@ -1298,109 +1346,112 @@
       },
       "units": [
         {
-          "order": 2,
-          "title": "professional Engineer and 2",
+          "order": 1,
+          "title": "Entrepreneurial Competencies",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                210,
                 211,
                 212,
                 213,
-                214,
-                215,
-                216
+                214
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
+        },
+        {
+          "order": 2,
+          "title": "Business Opportunity and Idea Development",
+          "topics": [],
+          "sourceReferences": [
+            {
+              "sourceId": "comp-r23-curriculum",
+              "pages": [
+                211,
+                212,
+                213,
+                214
+              ]
+            }
+          ],
+          "verificationStatus": "structure_verified",
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 3,
-          "title": "growth, and areas needing 2",
+          "title": "Government Support, Funding and Business Plans",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                210,
                 211,
                 212,
                 213,
-                214,
-                215,
-                216
+                214
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 4,
-          "title": "and Marketing Manager. 2",
+          "title": "Marketing Management and Consumer Behaviour",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                210,
                 211,
                 212,
                 213,
-                214,
-                215,
-                216
+                214
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 5,
-          "title": "entrepreneurial traits and identify improvement in entrepreneurial 2",
+          "title": "Pricing, Distribution, Branding and International Marketing",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                210,
                 211,
                 212,
                 213,
-                214,
-                215,
-                216
+                214
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 6,
-          "title": "Group will propose the business 2",
+          "title": "Digital Marketing and Analytics",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                210,
                 211,
                 212,
                 213,
-                214,
-                215,
-                216
+                214
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         }
       ],
       "outcomes": [
@@ -1549,66 +1600,105 @@
       "units": [
         {
           "order": 1,
-          "title": "TRAINING (FULL EXIT INP R23CP5404",
+          "title": "Introduction to Ethical Reasoning",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                217,
                 218,
                 219,
-                220,
-                221,
-                222,
-                223
+                220
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 2,
-          "title": "+ case study competence, lifelong learning,",
+          "title": "Professional Practice and Codes",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                217,
                 218,
                 219,
-                220,
-                221,
-                222,
-                223
+                220
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
+        },
+        {
+          "order": 3,
+          "title": "Ethics in Engineering Design",
+          "topics": [],
+          "sourceReferences": [
+            {
+              "sourceId": "comp-r23-curriculum",
+              "pages": [
+                218,
+                219,
+                220
+              ]
+            }
+          ],
+          "verificationStatus": "structure_verified",
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 4,
-          "title": "colleagues",
+          "title": "Central Professional Responsibilities",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "comp-r23-curriculum",
               "pages": [
-                217,
                 218,
                 219,
-                220,
-                221,
-                222,
-                223
+                220
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
+        },
+        {
+          "order": 5,
+          "title": "Computing, Software and Intellectual Property",
+          "topics": [],
+          "sourceReferences": [
+            {
+              "sourceId": "comp-r23-curriculum",
+              "pages": [
+                218,
+                219,
+                220
+              ]
+            }
+          ],
+          "verificationStatus": "structure_verified",
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
+        },
+        {
+          "order": 6,
+          "title": "Workplace and Environmental Responsibilities",
+          "topics": [],
+          "sourceReferences": [
+            {
+              "sourceId": "comp-r23-curriculum",
+              "pages": [
+                218,
+                219,
+                220
+              ]
+            }
+          ],
+          "verificationStatus": "structure_verified",
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         }
       ],
       "outcomes": [

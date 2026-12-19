@@ -61,8 +61,8 @@ export default async function MaterialsLessonPage({
             reviewedVideo={reviewedVideo}
             lesson={lesson}
             subject={subjectNotes}
-            prevHref={prev ? `/materials/lesson/${subjectCode}/${prev.slug}` : null}
-            nextHref={next ? `/materials/lesson/${subjectCode}/${next.slug}` : null}
+            prevHref={prev ? studyLink(base + encodeURIComponent(prev.slug), filters, mode) : null}
+            nextHref={next ? studyLink(base + encodeURIComponent(next.slug), filters, mode) : null}
             prevTitle={prev?.title}
             nextTitle={next?.title}
           />

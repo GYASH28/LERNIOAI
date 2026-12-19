@@ -1,4 +1,4 @@
-import { studyProgramme } from '@/lib/curriculum/programme-courses'
+import { programmeTerms, studyProgramme } from '@/lib/curriculum/programme-courses'
 import { redirect } from 'next/navigation'
 import { TopBar } from "@/components/layout/top-bar"
 import { Footer } from "@/components/layout/footer"
@@ -10,9 +10,19 @@ import { PracticeClient } from './practice-client'
 
 export const dynamic = 'force-dynamic'
 
-export default async function PracticePage() {
+export default async function PracticePage({ searchParams }: {
+  searchParams: Promise<{ subject?: string | string[] }>
+}) {
+  const { subject: rawSubject } = await searchParams
+  const requested = typeof rawSubject === 'string' ? rawSubject.trim().toUpperCase() : ''
+  const requestedTerm = programmeTerms().find(term =>
+    term.subjects.some(subject => subject.officialSubjectCode === requested),
+  )
   const user = await getCurrentUser()
-  if (!user) redirect('/sign-in?callbackUrl=/practice')
+  if (!user) {
+    const next = requestedTerm ? '/practice?subject=' + encodeURIComponent(requested) : '/practice'
+    redirect('/sign-in?callbackUrl=' + encodeURIComponent(next))
+  }
 
   // Get user's actual semester from DB
   let programmeCode = 'DCOMP'
@@ -27,6 +37,10 @@ export default async function PracticePage() {
       semesterNumber = dbUser.semesterNumber || 3
     }
   } catch {}
+  // A Materials link deliberately selects that subject even if the profile
+  // remains set to a different term. Only known codes can change placement.
+  programmeCode = requestedTerm?.programmeCode ?? programmeCode
+  semesterNumber = requestedTerm?.semesterNumber ?? semesterNumber
   const subjects = getManifestSubjectsForSemester(programmeCode, semesterNumber)
   const subjectsWithQuizCount = subjects.map(s => {
     const notes = getSubjectNotes(s.code)

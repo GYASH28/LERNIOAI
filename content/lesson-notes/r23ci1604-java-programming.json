@@ -5,10 +5,270 @@
   "credits": 3,
   "units": [
     {
-      "number": 3,
-      "title": "Inheritance and Interfaces",
-      "weightage": 0,
+      "number": 1,
+      "title": "Java runtime and control flow",
+      "weightage": 10,
       "lessons": [
+        {
+          "slug": "java-runtime-and-control-flow",
+          "title": "Java runtime and control flow",
+          "durationMin": 17,
+          "difficulty": "medium",
+          "overview": "The JDK includes javac, which compiles Main.java into bytecode.",
+          "theory": "The JDK includes javac, which compiles Main.java into bytecode. The java launcher starts a JVM and runs the class containing main. A primitive contains a basic value; a reference designates an object. final prevents a variable reassignment, not mutation of a referenced object. Integer division truncates toward zero.\n\nUse selection statements for choices and loops for repetition. for typically suits a bounded count, while checks before the first iteration, do-while checks after it. break leaves the nearest loop or switch; continue advances to another iteration. Compare values of expressions before assignment, because widening assignment after integer division cannot restore the fractional part.",
+          "keyConcepts": [
+            "The JDK includes javac, which compiles Main.java into bytecode.",
+            "Use selection statements for choices and loops for repetition.",
+            "Use java Main, not javac Main, to launch the compiled class."
+          ],
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "java",
+              "title": "Trace the example",
+              "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(7 / 2);\n    System.out.println(7 / 2.0);\n  }\n}",
+              "explanation": "Expected result: 3 then 3.5."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Compile and run a loop",
+              "problem": "Which command executes the compiled class?",
+              "solution": "java Main",
+              "explanation": "The java launcher runs the named class; javac compiles the source."
+            }
+          ],
+          "commonMistakes": [
+            "Use java Main, not javac Main, to launch the compiled class."
+          ],
+          "examTips": [
+            "State the rule, show the relevant intermediate values, and explain the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which command executes the compiled class?",
+              "options": [
+                "java Main",
+                "javac Main.java",
+                "Main.class java"
+              ],
+              "answer": 0,
+              "explanation": "The java launcher runs the named class; javac compiles the source."
+            },
+            {
+              "question": "What does this code print under normal execution?\npublic class Main {\n  public static void main(String[] args) {\n    System.out.println(7 / 2);\n    System.out.println(7 / 2.0);\n  }\n}",
+              "options": [
+                "3 then 3.5",
+                "No output is produced",
+                "A compilation or syntax error"
+              ],
+              "answer": 0,
+              "explanation": "Follow the code in order to get: 3 then 3.5."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "Use java Main, not javac Main, to launch the compiled class."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which command executes the compiled class?",
+              "back": "java Main — The java launcher runs the named class; javac compiles the source."
+            },
+            {
+              "front": "What should you watch for when using this technique?",
+              "back": "Use java Main, not javac Main, to launch the compiled class."
+            }
+          ],
+          "revisionSummary": "Use selection statements for choices and loops for repetition. for typically suits a bounded count, while checks before the first iteration, do-while checks after it. break leaves the nearest loop or switch; continue advances to another iteration. Compare values of expressions before assignment, because widening assignment after integer division cannot restore the fractional part."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Classes, arrays, strings and vectors",
+      "weightage": 15,
+      "lessons": [
+        {
+          "slug": "java-classes-arrays-strings",
+          "title": "Classes, arrays, strings and vectors",
+          "durationMin": 17,
+          "difficulty": "medium",
+          "overview": "A constructor initializes objects and has no return type.",
+          "theory": "A constructor initializes objects and has no return type. this identifies the receiver; static members belong to the class. Overloads differ in parameter lists, while an override changes inherited instance behavior. super reaches superclass behavior, final methods cannot be overridden and abstract methods require an implementation in a concrete subclass.\n\nAn array has a fixed length. Vector grows and stores objects, such as boxed integers. A String is immutable; equals checks text content while == compares reference identities. StringBuilder is suited to incremental edits. Separate an array's length field from the length() method on a string.",
+          "keyConcepts": [
+            "A constructor initializes objects and has no return type.",
+            "An array has a fixed length.",
+            "Do not use == to implement a text search or compare user-entered strings."
+          ],
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "java",
+              "title": "Trace the example",
+              "code": "public class Main {\n  public static void main(String[] args) {\n    String[] names = {new String(\"CWIT\"), new String(\"CWIT\")};\n    System.out.println(names[0].equals(names[1]));\n    System.out.println(names[0] == names[1]);\n  }\n}",
+              "explanation": "Expected result: true then false."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Read the first array item",
+              "problem": "What does names[1] contain?",
+              "solution": "Ravi",
+              "explanation": "Java array indexing starts at zero, so index 1 reads the second element."
+            }
+          ],
+          "commonMistakes": [
+            "Do not use == to implement a text search or compare user-entered strings."
+          ],
+          "examTips": [
+            "State the rule, show the relevant intermediate values, and explain the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What does names[1] contain?",
+              "options": [
+                "Asha",
+                "Ravi",
+                "No element"
+              ],
+              "answer": 1,
+              "explanation": "Java array indexing starts at zero, so index 1 reads the second element."
+            },
+            {
+              "question": "What does this code print under normal execution?\npublic class Main {\n  public static void main(String[] args) {\n    String[] names = {new String(\"CWIT\"), new String(\"CWIT\")};\n    System.out.println(names[0].equals(names[1]));\n    System.out.println(names[0] == names[1]);\n  }\n}",
+              "options": [
+                "true then false",
+                "No output is produced",
+                "A compilation or syntax error"
+              ],
+              "answer": 0,
+              "explanation": "Follow the code in order to get: true then false."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "Do not use == to implement a text search or compare user-entered strings."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What does names[1] contain?",
+              "back": "Ravi — Java array indexing starts at zero, so index 1 reads the second element."
+            },
+            {
+              "front": "What should you watch for when using this technique?",
+              "back": "Do not use == to implement a text search or compare user-entered strings."
+            }
+          ],
+          "revisionSummary": "An array has a fixed length. Vector grows and stores objects, such as boxed integers. A String is immutable; equals checks text content while == compares reference identities. StringBuilder is suited to incremental edits. Separate an array's length field from the length() method on a string."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Interfaces, packages and dynamic dispatch",
+      "weightage": 10,
+      "lessons": [
+        {
+          "slug": "java-interfaces-and-packages",
+          "title": "Interfaces, packages and dynamic dispatch",
+          "durationMin": 17,
+          "difficulty": "medium",
+          "overview": "A Java class can implement multiple interfaces but extend one direct class.",
+          "theory": "A Java class can implement multiple interfaces but extend one direct class. Its implementation of a public interface method must be public. A declared interface type controls which method signatures a caller can use, while an object's runtime class chooses the overriding implementation.\n\nA package groups related types in a namespace. An import gives a type a shorter spelling without changing access rules. Compile source from the package root and launch a packaged class using its fully qualified name. Prefer a small interface describing the behavior callers actually require.",
+          "keyConcepts": [
+            "A Java class can implement multiple interfaces but extend one direct class.",
+            "A package groups related types in a namespace.",
+            "An import does not grant access to another class's private members."
+          ],
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "java",
+              "title": "Trace the example",
+              "code": "interface Printable { void print(); }\nclass Report implements Printable {\n  public void print() { System.out.println(\"Report\"); }\n}\npublic class Main {\n  public static void main(String[] args) { Printable p = new Report(); p.print(); }\n}",
+              "explanation": "Expected result: Report."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Implement a small interface",
+              "problem": "Why is Wave's greet() method marked public?",
+              "solution": "An interface method like greet is public",
+              "explanation": "An implementing method cannot be less accessible than the interface method."
+            }
+          ],
+          "commonMistakes": [
+            "An import does not grant access to another class's private members."
+          ],
+          "examTips": [
+            "State the rule, show the relevant intermediate values, and explain the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Why is Wave's greet() method marked public?",
+              "options": [
+                "Every Java method is public",
+                "The package requires it",
+                "An interface method like greet is public"
+              ],
+              "answer": 2,
+              "explanation": "An implementing method cannot be less accessible than the interface method."
+            },
+            {
+              "question": "What does this code print under normal execution?\ninterface Printable { void print(); }\nclass Report implements Printable {\n  public void print() { System.out.println(\"Report\"); }\n}\npublic class Main {\n  public static void main(String[] args) { Printable p = new Report(); p.print(); }\n}",
+              "options": [
+                "Report",
+                "No output is produced",
+                "A compilation or syntax error"
+              ],
+              "answer": 0,
+              "explanation": "Follow the code in order to get: Report."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "An import does not grant access to another class's private members."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Why is Wave's greet() method marked public?",
+              "back": "An interface method like greet is public — An implementing method cannot be less accessible than the interface method."
+            },
+            {
+              "front": "What should you watch for when using this technique?",
+              "back": "An import does not grant access to another class's private members."
+            }
+          ],
+          "revisionSummary": "A package groups related types in a namespace. An import gives a type a shorter spelling without changing access rules. Compile source from the package root and launch a packaged class using its fully qualified name. Prefer a small interface describing the behavior callers actually require."
+        },
         {
           "slug": "java-interface-and-dynamic-dispatch",
           "title": "Interfaces and runtime method selection",
@@ -56,6 +316,273 @@
               "back": "An interface it implements\n\nA class implements interfaces independently of its class inheritance chain."
             }
           ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Exception handling and multithreading",
+      "weightage": 10,
+      "lessons": [
+        {
+          "slug": "java-exceptions-and-threads",
+          "title": "Exception handling and multithreading",
+          "durationMin": 17,
+          "difficulty": "medium",
+          "overview": "A checked exception must be caught or declared.",
+          "theory": "A checked exception must be caught or declared. throw sends an exception; throws declares one the caller may need to handle. Catch specific failures. finally normally runs at cleanup time; try-with-resources simplifies closing resources implementing AutoCloseable.\n\nCalling Thread.start creates concurrent execution; calling run directly does not. join waits for the worker to finish normally. A shared increment is a read, compute and write sequence; guard related operations with synchronization. Sleeping does not protect shared data or guarantee another thread has completed.",
+          "keyConcepts": [
+            "A checked exception must be caught or declared.",
+            "Calling Thread.start creates concurrent execution; calling run directly does not.",
+            "Do not use sleep as a substitute for synchronization or join."
+          ],
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "java",
+              "title": "Trace the example",
+              "code": "public class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Thread worker = new Thread(() -> System.out.println(\"work\"));\n    worker.start();\n    worker.join();\n    System.out.println(\"done\");\n  }\n}",
+              "explanation": "Expected result: work then done."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Wait for a worker thread",
+              "problem": "What does join() do on normal completion?",
+              "solution": "Waits for the worker to finish",
+              "explanation": "A successful join returns only after the target thread has terminated."
+            }
+          ],
+          "commonMistakes": [
+            "Do not use sleep as a substitute for synchronization or join."
+          ],
+          "examTips": [
+            "State the rule, show the relevant intermediate values, and explain the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What does join() do on normal completion?",
+              "options": [
+                "Waits for the worker to finish",
+                "Starts the worker",
+                "Cancels the worker"
+              ],
+              "answer": 0,
+              "explanation": "A successful join returns only after the target thread has terminated."
+            },
+            {
+              "question": "What does this code print under normal execution?\npublic class Main {\n  public static void main(String[] args) throws InterruptedException {\n    Thread worker = new Thread(() -> System.out.println(\"work\"));\n    worker.start();\n    worker.join();\n    System.out.println(\"done\");\n  }\n}",
+              "options": [
+                "work then done",
+                "No output is produced",
+                "A compilation or syntax error"
+              ],
+              "answer": 0,
+              "explanation": "Follow the code in order to get: work then done."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "Do not use sleep as a substitute for synchronization or join."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What does join() do on normal completion?",
+              "back": "Waits for the worker to finish — A successful join returns only after the target thread has terminated."
+            },
+            {
+              "front": "What should you watch for when using this technique?",
+              "back": "Do not use sleep as a substitute for synchronization or join."
+            }
+          ],
+          "revisionSummary": "Calling Thread.start creates concurrent execution; calling run directly does not. join waits for the worker to finish normally. A shared increment is a read, compute and write sequence; guard related operations with synchronization. Sleeping does not protect shared data or guarantee another thread has completed."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Collections and file streams",
+      "weightage": 10,
+      "lessons": [
+        {
+          "slug": "java-collections-and-streams",
+          "title": "Collections and file streams",
+          "durationMin": 17,
+          "difficulty": "medium",
+          "overview": "List retains order and allows duplicates.",
+          "theory": "List retains order and allows duplicates. Set represents uniqueness; Map associates keys with values. Generics specify element types, such as List<Integer>. ArrayList supports indexed access. HashSet and HashMap do not promise iteration order. Use an Iterator or a standard loop for traversal.\n\nUse byte streams for images and other binary files. Readers and writers operate on text using a character encoding. Buffer repetitive I/O and close streams with try-with-resources. Keep the Stream API for collection pipelines distinct from InputStream and OutputStream, which transfer bytes.",
+          "keyConcepts": [
+            "List retains order and allows duplicates.",
+            "Use byte streams for images and other binary files.",
+            "Avoid text readers for copying arbitrary binary data: decoding can change the bytes."
+          ],
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "java",
+              "title": "Trace the example",
+              "code": "import java.nio.charset.StandardCharsets;\nimport java.nio.file.*;\nimport java.util.*;\npublic class Main {\n  public static void main(String[] args) throws java.io.IOException {\n    Set<Integer> ids = new HashSet<>(Arrays.asList(2, 3, 2));\n    Path log = Paths.get(\"ids.txt\");\n    try (java.io.BufferedWriter writer = Files.newBufferedWriter(log, StandardCharsets.UTF_8)) {\n      writer.write(Integer.toString(ids.size()));\n    }\n    System.out.println(ids.size());\n  }\n}",
+              "explanation": "Expected result: 2."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Filter a list with a stream",
+              "problem": "What happens to 3 in the filter?",
+              "solution": "It is excluded",
+              "explanation": "The filter omits 3 from the stream because its remainder is not zero."
+            }
+          ],
+          "commonMistakes": [
+            "Avoid text readers for copying arbitrary binary data: decoding can change the bytes."
+          ],
+          "examTips": [
+            "State the rule, show the relevant intermediate values, and explain the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What happens to 3 in the filter?",
+              "options": [
+                "It becomes 0",
+                "It is excluded",
+                "It is deleted from nums"
+              ],
+              "answer": 1,
+              "explanation": "The filter omits 3 from the stream because its remainder is not zero."
+            },
+            {
+              "question": "What does this code print under normal execution?\nimport java.nio.charset.StandardCharsets;\nimport java.nio.file.*;\nimport java.util.*;\npublic class Main {\n  public static void main(String[] args) throws java.io.IOException {\n    Set<Integer> ids = new HashSet<>(Arrays.asList(2, 3, 2));\n    Path log = Paths.get(\"ids.txt\");\n    try (java.io.BufferedWriter writer = Files.newBufferedWriter(log, StandardCharsets.UTF_8)) {\n      writer.write(Integer.toString(ids.size()));\n    }\n    System.out.println(ids.size());\n  }\n}",
+              "options": [
+                "2",
+                "No output is produced",
+                "A compilation or syntax error"
+              ],
+              "answer": 0,
+              "explanation": "Follow the code in order to get: 2."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "Avoid text readers for copying arbitrary binary data: decoding can change the bytes."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What happens to 3 in the filter?",
+              "back": "It is excluded — The filter omits 3 from the stream because its remainder is not zero."
+            },
+            {
+              "front": "What should you watch for when using this technique?",
+              "back": "Avoid text readers for copying arbitrary binary data: decoding can change the bytes."
+            }
+          ],
+          "revisionSummary": "Use byte streams for images and other binary files. Readers and writers operate on text using a character encoding. Buffer repetitive I/O and close streams with try-with-resources. Keep the Stream API for collection pipelines distinct from InputStream and OutputStream, which transfer bytes."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "AWT events and JDBC queries",
+      "weightage": 15,
+      "lessons": [
+        {
+          "slug": "java-awt-and-jdbc",
+          "title": "AWT events and JDBC queries",
+          "durationMin": 17,
+          "difficulty": "medium",
+          "overview": "AWT composes a Frame, components and layout managers.",
+          "theory": "AWT composes a Frame, components and layout managers. A listener responds to events, such as a click. EventQueue dispatches UI work. Applets and their lifecycle may appear in older syllabuses; modern browsers do not run Java applets. Demonstrate the UI with a desktop Frame instead.\n\nJDBC works through a suitable driver, a Connection, a PreparedStatement and a ResultSet. Bind parameters rather than building SQL with concatenated inputs. executeQuery reads rows from SELECT; executeUpdate reports changes for updates. The cursor starts before the first row. Keep slow database work off the AWT event thread.",
+          "keyConcepts": [
+            "AWT composes a Frame, components and layout managers.",
+            "JDBC works through a suitable driver, a Connection, a PreparedStatement and a ResultSet.",
+            "Call next before reading a ResultSet and supply a compatible JDBC driver for the database."
+          ],
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "java",
+              "title": "Trace the example",
+              "code": "// Method fragment: con is a JDBC Connection; id is an int.\ntry (java.sql.PreparedStatement query = con.prepareStatement(\n         \"SELECT name FROM student WHERE id = ?\")) {\n  query.setInt(1, id);\n  try (java.sql.ResultSet rows = query.executeQuery()) {\n    if (rows.next()) System.out.println(rows.getString(\"name\"));\n  }\n}",
+              "explanation": "Expected result: Prints the matching name if a row exists."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Update an AWT label on click",
+              "problem": "What triggers the label to change?",
+              "solution": "The button's action event",
+              "explanation": "The listener runs when the button fires an action event. No data is saved."
+            }
+          ],
+          "commonMistakes": [
+            "Call next before reading a ResultSet and supply a compatible JDBC driver for the database."
+          ],
+          "examTips": [
+            "State the rule, show the relevant intermediate values, and explain the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What triggers the label to change?",
+              "options": [
+                "Opening a JDBC connection",
+                "Constructing the label",
+                "The button's action event"
+              ],
+              "answer": 2,
+              "explanation": "The listener runs when the button fires an action event. No data is saved."
+            },
+            {
+              "question": "What does this code print under normal execution?\n// Method fragment: con is a JDBC Connection; id is an int.\ntry (java.sql.PreparedStatement query = con.prepareStatement(\n         \"SELECT name FROM student WHERE id = ?\")) {\n  query.setInt(1, id);\n  try (java.sql.ResultSet rows = query.executeQuery()) {\n    if (rows.next()) System.out.println(rows.getString(\"name\"));\n  }\n}",
+              "options": [
+                "Prints the matching name if a row exists",
+                "No output is produced",
+                "A compilation or syntax error"
+              ],
+              "answer": 0,
+              "explanation": "Follow the code in order to get: Prints the matching name if a row exists."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "Call next before reading a ResultSet and supply a compatible JDBC driver for the database."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What triggers the label to change?",
+              "back": "The button's action event — The listener runs when the button fires an action event. No data is saved."
+            },
+            {
+              "front": "What should you watch for when using this technique?",
+              "back": "Call next before reading a ResultSet and supply a compatible JDBC driver for the database."
+            }
+          ],
+          "revisionSummary": "JDBC works through a suitable driver, a Connection, a PreparedStatement and a ResultSet. Bind parameters rather than building SQL with concatenated inputs. executeQuery reads rows from SELECT; executeUpdate reports changes for updates. The cursor starts before the first row. Keep slow database work off the AWT event thread."
         }
       ]
     }

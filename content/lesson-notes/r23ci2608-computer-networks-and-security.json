@@ -19,7 +19,7 @@
     {
       "number": 1,
       "title": "Introduction to Networks",
-      "weightage": 0,
+      "weightage": 10,
       "lessons": [
         {
           "slug": "network-topologies-and-devices",
@@ -68,13 +68,72 @@
               "back": "Router\n\nThe router looks up destination prefixes and selects an outgoing interface or next hop."
             }
           ]
+        },
+        {
+          "slug": "designing-a-network",
+          "title": "Design and troubleshoot a small network",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A network shares data, peripherals and services.",
+          "keyConcepts": [
+            "A network shares data, peripherals and services.",
+            "Start with requirements: simultaneous users, expected traffic, latency, reliable access and ISP support.",
+            "A repeater regenerates a signal; a hub shares a collision domain.",
+            "In bus topology devices share a backbone; a ring links neighbors in a loop; a star concentrates links at a central device; a tree hierarchically connects branches; a mesh includes redundant paths; hybrid designs combine arrangements."
+          ],
+          "theory": "A network shares data, peripherals and services. In peer-to-peer sharing, participating computers supply resources directly; in a client–server system a designated service handles requests and can centralize access and backups. LAN, MAN and WAN describe geographic scope, not the role of a computer.\n\nStart with requirements: simultaneous users, expected traffic, latency, reliable access and ISP support. Fiber, cellular and fixed wireless have different coverage, installation and mobility trade-offs. Measure the wired LAN separately from the external access link. Record peak upload as well as download.\n\nA repeater regenerates a signal; a hub shares a collision domain. A bridge or switch learns source MAC addresses and forwards frames on a LAN. A managed switch adds controls such as VLANs; an unmanaged one prioritizes basic connectivity. A router forwards between networks; a gateway is an entry or translation point, depending on context. A modem terminates an access technology and an access point connects wireless stations to a LAN.\n\nIn bus topology devices share a backbone; a ring links neighbors in a loop; a star concentrates links at a central device; a tree hierarchically connects branches; a mesh includes redundant paths; hybrid designs combine arrangements. Compare physical wiring, failure impact and cost rather than choosing by name.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Why does a failed cable in a star usually affect only one workstation?",
+              "solution": "Each endpoint has a separate cable to the central switch. A central switch failure, by contrast, can affect the entire star."
+            }
+          ],
+          "commonMistakes": [
+            "Applying a protocol or control outside the scope described in this lesson."
+          ],
+          "examTips": [
+            "Name the mechanism and explain why it matches the scenario, using the worked example as a model."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Is an Ethernet switch necessarily the same device as an ISP modem?",
+              "options": [
+                "Yes, both terminate the ISP line",
+                "No, a switch normally forwards local Ethernet frames",
+                "Yes, both require a public IP"
+              ],
+              "answer": 1,
+              "explanation": "No, a switch normally forwards local Ethernet frames. In bus topology devices share a backbone; a ring links neighbors in a loop; a star concentrates links at a central device; a tree hierarchically connects branches; a mesh includes redundant paths; hybrid designs combine arrangements. Compare physical wiring, failure impact and cost rather than choosing by name."
+            },
+            {
+              "question": "A college connects multiple buildings with centrally managed storage. What are two independent descriptions?",
+              "options": [
+                "Client–server describes roles; LAN describes geographic scope",
+                "LAN and client–server describe the same property",
+                "A LAN must use peer-to-peer sharing"
+              ],
+              "answer": 0,
+              "explanation": "Access roles and physical extent are independent classifications."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Is an Ethernet switch necessarily the same device as an ISP modem?",
+              "back": "No, a switch normally forwards local Ethernet frames"
+            }
+          ]
         }
       ]
     },
     {
       "number": 2,
       "title": "Local Area Networks",
-      "weightage": 0,
+      "weightage": 10,
       "lessons": [
         {
           "slug": "ethernet-and-wireless-lans",
@@ -123,13 +182,71 @@
               "back": "802.11\n\nIEEE 802.11 defines wireless LAN PHY and MAC conventions. IEEE 802.3 is Ethernet."
             }
           ]
+        },
+        {
+          "slug": "ethernet-wlan-standards",
+          "title": "Ethernet and WLAN standards",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "IEEE 802 groups LAN technologies.",
+          "keyConcepts": [
+            "IEEE 802 groups LAN technologies.",
+            "The 10 in 10BASE means 10 Mb/s and BASE means baseband.",
+            "In infrastructure Wi-Fi, stations associate with an access point to form a basic service set; multiple coordinated APs can extend service."
+          ],
+          "theory": "IEEE 802 groups LAN technologies. In the traditional two-part data link model, Logical Link Control provides a service interface towards the upper layer, while Media Access Control defines framing and access to the medium. IEEE 802.3 covers Ethernet. Shared half-duplex Ethernet uses CSMA/CD: sense, transmit if idle, detect collision, back off and retry. Modern switched full-duplex ports do not use collision detection in ordinary operation.\n\nThe 10 in 10BASE means 10 Mb/s and BASE means baseband. 10BASE5 uses thick coax, 10BASE2 thin coax, 10BASE-T twisted pair, and the 10BASE-F family optical fiber. Fast Ethernet is 100 Mb/s; Gigabit Ethernet is 1 Gb/s. Select the exact standard by port compatibility, cable class and run length.\n\nIn infrastructure Wi-Fi, stations associate with an access point to form a basic service set; multiple coordinated APs can extend service. Common bands are 2.4 and 5 GHz; compatible devices may also use 6 GHz where permitted. Lower-frequency signals often penetrate obstacles better, but channel utilization and interference matter. Wi-Fi implements IEEE 802.11 families; Bluetooth serves short-range personal devices and is not another Ethernet speed grade. For a fixed high-use lab seat, wired links provide consistent contention and throughput; Wi-Fi is valuable where mobility matters.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Why will replacing a hub with a full-duplex switch improve a busy shared link?",
+              "solution": "Each endpoint gets a separate switched link and can transmit and receive simultaneously; normal operation no longer shares a collision domain."
+            }
+          ],
+          "commonMistakes": [
+            "Applying a protocol or control outside the scope described in this lesson."
+          ],
+          "examTips": [
+            "Name the mechanism and explain why it matches the scenario, using the worked example as a model."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which medium is used by 10BASE-T?",
+              "options": [
+                "Twisted pair",
+                "Thick coax",
+                "Optical fiber"
+              ],
+              "answer": 0,
+              "explanation": "Twisted pair. In infrastructure Wi-Fi, stations associate with an access point to form a basic service set; multiple coordinated APs can extend service. Common bands are 2.4 and 5 GHz; compatible devices may also use 6 GHz where permitted. Lower-frequency signals often penetrate obstacles better, but channel utilization and interference matter. Wi-Fi implements IEEE 802.11 families; Bluetooth serves short-range personal devices and is not another Ethernet speed grade. For a fixed high-use lab seat, wired links provide consistent contention and throughput; Wi-Fi is valuable where mobility matters."
+            },
+            {
+              "question": "Which setting normally eliminates collisions on a modern Ethernet edge port?",
+              "options": [
+                "Shared half duplex",
+                "Dedicated switched full duplex",
+                "Switching to 2.4 GHz"
+              ],
+              "answer": 1,
+              "explanation": "Each endpoint has its own dedicated full-duplex link with independent transmit and receive paths."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which medium is used by 10BASE-T?",
+              "back": "Twisted pair"
+            }
+          ]
         }
       ]
     },
     {
       "number": 3,
       "title": "Data Link and Network Layer Protocols",
-      "weightage": 0,
+      "weightage": 15,
       "lessons": [
         {
           "slug": "stop-and-wait-arp-and-ip",
@@ -178,13 +295,71 @@
               "back": "To distinguish a new frame from a retransmission\n\nAn acknowledgment may be lost. The receiver uses the sequence bit to avoid delivering the repeated frame again."
             }
           ]
+        },
+        {
+          "slug": "framing-flow-and-address-resolution",
+          "title": "Framing, reliable links and IPv4 delivery",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Framing finds where a transmission unit starts and ends.",
+          "keyConcepts": [
+            "Framing finds where a transmission unit starts and ends.",
+            "Stop-and-Wait sends one outstanding frame and waits for its ACK.",
+            "An IPv4 datagram carries version and header length, service markings, total length, identification, flags and fragment offset, TTL, protocol, header checksum, addresses and optional fields."
+          ],
+          "theory": "Framing finds where a transmission unit starts and ends. Error detection (for example, a frame check sequence) flags corruption, whereas error control governs recovery. Flow control prevents a sender from overwhelming the receiver. Congestion control responds to demand exceeding network resources. A leaky bucket can enforce a steady output rate with a finite queue: if ingress exceeds service for too long, excess data cannot be queued.\n\nStop-and-Wait sends one outstanding frame and waits for its ACK. A sliding window maintains several outstanding frames. Go-Back-N resends from the first unacknowledged frame after loss; Selective Repeat can buffer later valid frames and retransmit only missing ones. PPP operates on a point-to-point link: LCP configures and tests the link; authentication is optional; Network Control Protocols configure network-layer protocols. PAP and CHAP are historical authentication choices; compare simple credential-based authentication with a challenge-response exchange at a conceptual level, not as deployment advice.\n\nAn IPv4 datagram carries version and header length, service markings, total length, identification, flags and fragment offset, TTL, protocol, header checksum, addresses and optional fields. TTL is reduced by routers; protocol identifies the next layer. The checksum covers the IPv4 header, not the payload. ARP resolves an IPv4 address to a link-layer address on a local link: request, reply and cache. For a remote network, a host resolves the next-hop router address instead. RARP historically sought a protocol address from a known hardware address and was superseded by newer configuration methods.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Frames 1 and 3 arrive while frame 2 is missing. How does recovery differ?",
+              "solution": "Selective Repeat can keep frame 3 and request retransmission of frame 2. A conventional Go-Back-N receiver discards out-of-order frame 3 and the sender resends from frame 2."
+            }
+          ],
+          "commonMistakes": [
+            "Applying a protocol or control outside the scope described in this lesson."
+          ],
+          "examTips": [
+            "Name the mechanism and explain why it matches the scenario, using the worked example as a model."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which field limits the lifetime of an IPv4 packet in a routing loop?",
+              "options": [
+                "TTL",
+                "Destination MAC",
+                "Fragment offset"
+              ],
+              "answer": 0,
+              "explanation": "TTL. An IPv4 datagram carries version and header length, service markings, total length, identification, flags and fragment offset, TTL, protocol, header checksum, addresses and optional fields. TTL is reduced by routers; protocol identifies the next layer. The checksum covers the IPv4 header, not the payload. ARP resolves an IPv4 address to a link-layer address on a local link: request, reply and cache. For a remote network, a host resolves the next-hop router address instead. RARP historically sought a protocol address from a known hardware address and was superseded by newer configuration methods."
+            },
+            {
+              "question": "Which problem is receiver flow control meant to address?",
+              "options": [
+                "A sender overloading the receiver",
+                "Naming an IP address",
+                "Finding a physical route between cities"
+              ],
+              "answer": 0,
+              "explanation": "Receiver flow control adjusts how much the sender can put in flight relative to what the receiver can accept."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which field limits the lifetime of an IPv4 packet in a routing loop?",
+              "back": "TTL"
+            }
+          ]
         }
       ]
     },
     {
       "number": 4,
       "title": "IP Addressing and Routing",
-      "weightage": 0,
+      "weightage": 10,
       "lessons": [
         {
           "slug": "subnetting-dhcp-and-route-selection",
@@ -233,13 +408,71 @@
               "back": "192.0.2.64/26\n\nThe /26 shares the most prefix bits and contains the destination."
             }
           ]
+        },
+        {
+          "slug": "subnets-and-routing-decisions",
+          "title": "Address planning, DHCP and routing",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A 32-bit IPv4 address has network and host bits defined by a mask.",
+          "keyConcepts": [
+            "A 32-bit IPv4 address has network and host bits defined by a mask.",
+            "DHCP can assign an address, mask, router and DNS settings from a pool.",
+            "A routing table associates prefixes with next hops or outgoing interfaces."
+          ],
+          "theory": "A 32-bit IPv4 address has network and host bits defined by a mask. Legacy classes A, B and C corresponded to default /8, /16 and /24 masks; modern CIDR uses explicit prefixes instead. For common IPv4 broadcast subnets, a /n has 2^(32−n) addresses, usually with the all-zero and all-one host patterns reserved. Do not apply that rule indiscriminately to /31 point-to-point links or /32 host routes. IPv6 uses 128-bit hexadecimal addresses and prefixes, and does not use IPv4 broadcast.\n\nDHCP can assign an address, mask, router and DNS settings from a pool. Initial allocation commonly follows Discover → Offer → Request → Acknowledge. A lease has a lifetime; a reservation consistently associates a known client with an address per server policy. Plan the pool around statically assigned addresses to avoid duplicates.\n\nA routing table associates prefixes with next hops or outgoing interfaces. Choose the longest matching prefix; use a default route only if no more specific route matches. A hop is passage through a router. RIP is a distance-vector protocol using hop count; OSPF distributes link-state information and computes paths by cost. Compare topology knowledge and selection metric, not merely the names.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Find the network, broadcast and conventional host range for 192.0.2.70/26.",
+              "solution": "Block size is 64. The address falls in the .64–.127 block: network .64, broadcast .127, hosts .65–.126."
+            }
+          ],
+          "commonMistakes": [
+            "Applying a protocol or control outside the scope described in this lesson."
+          ],
+          "examTips": [
+            "Name the mechanism and explain why it matches the scenario, using the worked example as a model."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Both 0.0.0.0/0 and 192.0.2.0/24 match 192.0.2.70. Which wins?",
+              "options": [
+                "Default route",
+                "The /24 route",
+                "Both equally"
+              ],
+              "answer": 1,
+              "explanation": "The /24 route. A routing table associates prefixes with next hops or outgoing interfaces. Choose the longest matching prefix; use a default route only if no more specific route matches. A hop is passage through a router. RIP is a distance-vector protocol using hop count; OSPF distributes link-state information and computes paths by cost. Compare topology knowledge and selection metric, not merely the names."
+            },
+            {
+              "question": "A printer should retain one predictable IP while using DHCP. Which feature fits?",
+              "options": [
+                "RIP metric",
+                "DHCP reservation",
+                "A shorter IPv6 address"
+              ],
+              "answer": 1,
+              "explanation": "The DHCP server can associate the same address with the printer identity on renewals."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Both 0.0.0.0/0 and 192.0.2.0/24 match 192.0.2.70. Which wins?",
+              "back": "The /24 route"
+            }
+          ]
         }
       ]
     },
     {
       "number": 5,
       "title": "Transport and Application Protocols",
-      "weightage": 0,
+      "weightage": 15,
       "lessons": [
         {
           "slug": "tcp-udp-mqtt-coap-dns",
@@ -288,13 +521,116 @@
               "back": "DNS\n\nDNS provides address and other resource records by name. SMTP transfers mail and MQTT brokers application messages."
             }
           ]
+        },
+        {
+          "slug": "transport-mail-and-dns",
+          "title": "Transport, e-mail and name resolution",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Ports distinguish application endpoints.",
+          "keyConcepts": [
+            "Ports distinguish application endpoints.",
+            "An e-mail user agent composes and reads messages."
+          ],
+          "theory": "Ports distinguish application endpoints. TCP establishes a connection with SYN → SYN-ACK → ACK, orders a byte stream and uses acknowledgements, retransmission, receiver flow control and congestion control. The TCP segment header includes ports, sequence and acknowledgement numbers, flags, window and checksum. A socket identifies an endpoint; an active connection can be distinguished by transport protocol plus both IP addresses and ports. UDP preserves datagram boundaries but does not itself guarantee delivery or order. Its four header fields are source port, destination port, length and checksum.\n\nAn e-mail user agent composes and reads messages. SMTP submits and relays them through mail transfer agents. POP3 retrieves messages and can leave a server copy depending on configuration; IMAP synchronizes server-side folders and state. MIME describes content types and allows multiple parts or attachments. DNS maps names to records such as A, AAAA and MX. A recursive resolver may query root, TLD and authoritative servers, then cache answers according to the TTL.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A laptop can connect to a service by IP but not by hostname. Where is the useful first check?",
+              "solution": "Check its resolver configuration and the DNS record rather than treating this as a proven TCP or cabling failure."
+            }
+          ],
+          "commonMistakes": [
+            "Applying a protocol or control outside the scope described in this lesson."
+          ],
+          "examTips": [
+            "Name the mechanism and explain why it matches the scenario, using the worked example as a model."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which protocol transfers outgoing mail between mail servers?",
+              "options": [
+                "SMTP",
+                "POP3",
+                "IMAP"
+              ],
+              "answer": 0,
+              "explanation": "SMTP. An e-mail user agent composes and reads messages. SMTP submits and relays them through mail transfer agents. POP3 retrieves messages and can leave a server copy depending on configuration; IMAP synchronizes server-side folders and state. MIME describes content types and allows multiple parts or attachments. DNS maps names to records such as A, AAAA and MX. A recursive resolver may query root, TLD and authoritative servers, then cache answers according to the TTL."
+            },
+            {
+              "question": "Which record locates a domain's mail servers?",
+              "options": [
+                "A",
+                "AAAA",
+                "MX"
+              ],
+              "answer": 2,
+              "explanation": "MX records specify the mail exchangers; A and AAAA associate names with IPv4 and IPv6 addresses."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which protocol transfers outgoing mail between mail servers?",
+              "back": "SMTP"
+            }
+          ]
+        },
+        {
+          "slug": "mqtt-and-coap-for-devices",
+          "title": "MQTT and CoAP device messaging",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "MQTT is brokered publish/subscribe: clients publish to topics and subscribers receive matching messages.",
+          "keyConcepts": [
+            "MQTT is brokered publish/subscribe: clients publish to topics and subscribers receive matching messages."
+          ],
+          "theory": "MQTT is brokered publish/subscribe: clients publish to topics and subscribers receive matching messages. QoS 0 offers best effort, QoS 1 allows duplicates, and QoS 2 coordinates exactly-once transfer at that protocol hop; application-level processing still needs its own guarantees. CoAP represents resources with methods such as GET and PUT and typically uses UDP in its basic form. Confirmable messages support acknowledgement and retransmission. Use MQTT for a topic-based telemetry bus; use CoAP for resource-oriented exchanges with constrained devices. Apply authenticated, appropriately protected transport and enforce permissions.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Choose a protocol for multiple dashboards receiving one sensor stream.",
+              "solution": "MQTT fits publisher/subscriber fan-out through a broker; dashboards can subscribe to the topic independently."
+            }
+          ],
+          "commonMistakes": [
+            "Applying a protocol or control outside the scope described in this lesson."
+          ],
+          "examTips": [
+            "Name the mechanism and explain why it matches the scenario, using the worked example as a model."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which protocol is typically brokered publish/subscribe?",
+              "options": [
+                "CoAP",
+                "MQTT",
+                "ARP"
+              ],
+              "answer": 1,
+              "explanation": "MQTT. MQTT is brokered publish/subscribe: clients publish to topics and subscribers receive matching messages. QoS 0 offers best effort, QoS 1 allows duplicates, and QoS 2 coordinates exactly-once transfer at that protocol hop; application-level processing still needs its own guarantees. CoAP represents resources with methods such as GET and PUT and typically uses UDP in its basic form. Confirmable messages support acknowledgement and retransmission. Use MQTT for a topic-based telemetry bus; use CoAP for resource-oriented exchanges with constrained devices. Apply authenticated, appropriately protected transport and enforce permissions."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which protocol is typically brokered publish/subscribe?",
+              "back": "MQTT"
+            }
+          ]
         }
       ]
     },
     {
       "number": 6,
       "title": "IoT Network Security",
-      "weightage": 0,
+      "weightage": 10,
       "lessons": [
         {
           "slug": "iot-network-security-goals",
@@ -341,6 +677,110 @@
             {
               "front": "Which property lets the receiver detect an unauthorized modification to telemetry?",
               "back": "Integrity\n\nAn authenticated integrity check lets the receiver detect changed bytes. Availability concerns whether the legitimate service can be used."
+            }
+          ]
+        },
+        {
+          "slug": "security-controls-and-trust",
+          "title": "Security goals, safeguards and digital trust",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Confidentiality limits disclosure; integrity keeps data accurate and protects it from unauthorized change; availability keeps legitimate access working.",
+          "keyConcepts": [
+            "Confidentiality limits disclosure; integrity keeps data accurate and protects it from unauthorized change; availability keeps legitimate access working.",
+            "Symmetric encryption uses a shared secret; public-key systems assign distinct public and private roles.",
+            "Separate authentication (who is the requester?) from authorization (what may they do?)."
+          ],
+          "theory": "Confidentiality limits disclosure; integrity keeps data accurate and protects it from unauthorized change; availability keeps legitimate access working. A firewall enforces a traffic policy between trust zones. A VPN provides a protected tunnel under an established protocol but does not, by itself, establish endpoint safety or authorize all services.\n\nSymmetric encryption uses a shared secret; public-key systems assign distinct public and private roles. Classical substitution changes symbols and transposition changes their positions: these describe historical cipher categories, not options for new security designs. A digital signature is created with a private signing key and checked with the corresponding public key; it can support origin authentication and integrity, not conceal the content. A verifier also needs a trustworthy binding between the public key and the signer's identity. Use maintained libraries and standard protocols rather than designing application cryptography.\n\nSeparate authentication (who is the requester?) from authorization (what may they do?). Minimize privileges, review logs, and document a response that can revoke credentials and restore known-good state. These defenses help limit consequences even if a device or account is compromised.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A signed firmware image is readable. Is the signature necessarily failing?",
+              "solution": "No. A signature does not encrypt; it enables verification of origin and integrity when the public key is trusted."
+            }
+          ],
+          "commonMistakes": [
+            "Applying a protocol or control outside the scope described in this lesson."
+          ],
+          "examTips": [
+            "Name the mechanism and explain why it matches the scenario, using the worked example as a model."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which goal is harmed when an authorized user cannot access a necessary service?",
+              "options": [
+                "Confidentiality",
+                "Availability",
+                "Attribution"
+              ],
+              "answer": 1,
+              "explanation": "Availability. Separate authentication (who is the requester?) from authorization (what may they do?). Minimize privileges, review logs, and document a response that can revoke credentials and restore known-good state. These defenses help limit consequences even if a device or account is compromised."
+            },
+            {
+              "question": "Which action checks what an authenticated device may do?",
+              "options": [
+                "Authorization",
+                "Address forwarding",
+                "Framing"
+              ],
+              "answer": 0,
+              "explanation": "Authentication establishes identity; authorization evaluates permitted actions."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which goal is harmed when an authorized user cannot access a necessary service?",
+              "back": "Availability"
+            }
+          ]
+        },
+        {
+          "slug": "protecting-device-fleets",
+          "title": "Defending an IoT fleet",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Replace shared defaults with unique credentials and provision devices over authenticated connections.",
+          "keyConcepts": [
+            "Replace shared defaults with unique credentials and provision devices over authenticated connections."
+          ],
+          "theory": "Replace shared defaults with unique credentials and provision devices over authenticated connections. Separate device identity from rights to publish telemetry, receive commands or install updates. Segment a fleet behind a firewall with only necessary traffic permitted; monitor for unusual control-plane activity and unexpected data exposure. Maintain inventories, update regularly using signed firmware, and plan recovery or decommissioning for unsupported devices. A hijacked device may issue or accept unauthorized actions; a data breach can disclose telemetry or credentials. Isolate affected devices, preserve relevant logs, revoke exposed credentials and restore verified firmware before reconnecting.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A sensor needs to publish readings but never issue pump commands. How should its access be scoped?",
+              "solution": "Allow writes to its own telemetry topic only; deny command publication and grant no administrative permissions."
+            }
+          ],
+          "commonMistakes": [
+            "Applying a protocol or control outside the scope described in this lesson."
+          ],
+          "examTips": [
+            "Name the mechanism and explain why it matches the scenario, using the worked example as a model."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which control limits exposure after one device credential is compromised?",
+              "options": [
+                "Identical administrator credentials across all devices",
+                "Per-device least-privilege authorization",
+                "Allowing all outbound traffic"
+              ],
+              "answer": 1,
+              "explanation": "Per-device least-privilege authorization. Replace shared defaults with unique credentials and provision devices over authenticated connections. Separate device identity from rights to publish telemetry, receive commands or install updates. Segment a fleet behind a firewall with only necessary traffic permitted; monitor for unusual control-plane activity and unexpected data exposure. Maintain inventories, update regularly using signed firmware, and plan recovery or decommissioning for unsupported devices. A hijacked device may issue or accept unauthorized actions; a data breach can disclose telemetry or credentials. Isolate affected devices, preserve relevant logs, revoke exposed credentials and restore verified firmware before reconnecting."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which control limits exposure after one device credential is compromised?",
+              "back": "Per-device least-privilege authorization"
             }
           ]
         }

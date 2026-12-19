@@ -20,7 +20,12 @@ export default async function MaterialsPage({ searchParams }: { searchParams: Pr
     redirect('/sign-in?callbackUrl=' + encodeURIComponent(callback))
   }
 
-  const profile = await db.user.findUnique({ where: { id: user.id }, select: { semesterNumber: true } })
+  // The profile only supplies an optional shortcut; notes and downloads are
+  // file-backed and should remain available if the profile lookup fails.
+  const profile = await db.user.findUnique({
+    where: { id: user.id },
+    select: { semesterNumber: true },
+  }).catch(() => null)
   const materials = buildMaterialsCatalog()
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
@@ -59,6 +64,7 @@ function buildMaterialsCatalog(): MaterialSubject[] {
       name: notes.subjectName,
       semester: notes.semester,
       credits: notes.credits,
+      ...coursePlacement(notes.subjectCode),
       category: existing?.category ?? 'theory',
       url: existing?.url ?? null,
       lessons: notes.units.flatMap((unit) =>

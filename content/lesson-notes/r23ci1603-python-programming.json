@@ -5,10 +5,270 @@
   "credits": 3,
   "units": [
     {
-      "number": 3,
-      "title": "Data Structures in Python",
-      "weightage": 0,
+      "number": 1,
+      "title": "Python runtime and first program",
+      "weightage": 10,
       "lessons": [
+        {
+          "slug": "python-runtime-and-first-program",
+          "title": "Python runtime and first program",
+          "durationMin": 17,
+          "difficulty": "medium",
+          "overview": "The interpreter evaluates Python source.",
+          "theory": "The interpreter evaluates Python source. Use its interactive prompt for one expression, or save several instructions in a .py script and run them in sequence. In the terminal, check python --version (or python3 --version) and move into the folder containing your file. Indentation is part of the grammar: align sibling instructions and indent the body of a block.\n\nNames refer to values and can be rebound. A name is case-sensitive, cannot begin with a digit, and cannot be a reserved keyword. Comments begin with # outside a string. print(7 + 2) displays 9, whereas print('7' + '2') displays 72 because the second operation combines strings.",
+          "keyConcepts": [
+            "The interpreter evaluates Python source.",
+            "Names refer to values and can be rebound.",
+            "Running the file from the wrong working directory can look like a code problem; check the path before editing."
+          ],
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Trace the example",
+              "code": "label = 'Lab'\ncount = 3\nprint(label, count + 2)",
+              "explanation": "Expected result: Lab 5."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Run your first Python file",
+              "problem": "Which command runs the saved file in this example?",
+              "solution": "python hello.py",
+              "explanation": "The python command passes the named source file to the interpreter."
+            }
+          ],
+          "commonMistakes": [
+            "Running the file from the wrong working directory can look like a code problem; check the path before editing."
+          ],
+          "examTips": [
+            "State the rule, show the relevant intermediate values, and explain the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which command runs the saved file in this example?",
+              "options": [
+                "python hello.py",
+                "print hello.py",
+                "hello.py = python"
+              ],
+              "answer": 0,
+              "explanation": "The python command passes the named source file to the interpreter."
+            },
+            {
+              "question": "What does this code print under normal execution?\nlabel = 'Lab'\ncount = 3\nprint(label, count + 2)",
+              "options": [
+                "Lab 5",
+                "No output is produced",
+                "A compilation or syntax error"
+              ],
+              "answer": 0,
+              "explanation": "Follow the code in order to get: Lab 5."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "Running the file from the wrong working directory can look like a code problem; check the path before editing."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which command runs the saved file in this example?",
+              "back": "python hello.py — The python command passes the named source file to the interpreter."
+            },
+            {
+              "front": "What should you watch for when using this technique?",
+              "back": "Running the file from the wrong working directory can look like a code problem; check the path before editing."
+            }
+          ],
+          "revisionSummary": "Names refer to values and can be rebound. A name is case-sensitive, cannot begin with a digit, and cannot be a reserved keyword. Comments begin with # outside a string. print(7 + 2) displays 9, whereas print('7' + '2') displays 72 because the second operation combines strings."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Values, operators and control flow",
+      "weightage": 10,
+      "lessons": [
+        {
+          "slug": "python-operators-and-control-flow",
+          "title": "Values, operators and control flow",
+          "durationMin": 17,
+          "difficulty": "medium",
+          "overview": "input returns text.",
+          "theory": "input returns text. Convert with int or float before numeric arithmetic. Use / for division, // for floor division, % for remainder and ** for exponentiation. Comparisons return Boolean values; and, or and not combine them. Bitwise operators act on integer bit patterns, not truth values. Parenthesize mixed expressions when their intent is unclear.\n\nif/elif/else selects the first true branch. for visits items; range excludes its stop. while retests a condition and must make progress toward termination. break exits the innermost loop; continue skips the rest of its current iteration. Trace initialized values, branch decisions and totals in a table before running unfamiliar code.",
+          "keyConcepts": [
+            "input returns text.",
+            "if/elif/else selects the first true branch.",
+            "Treating the stop in range as inclusive silently adds a nonexistent iteration."
+          ],
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Trace the example",
+              "code": "total = 0\nfor n in range(1, 6):\n    if n % 2 == 0:\n        total += n\nprint(total)",
+              "explanation": "Expected result: 6."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Pick out even numbers",
+              "problem": "What does 3 % 2 return?",
+              "solution": "1",
+              "explanation": "Two fits into three once, leaving a remainder of one."
+            }
+          ],
+          "commonMistakes": [
+            "Treating the stop in range as inclusive silently adds a nonexistent iteration."
+          ],
+          "examTips": [
+            "State the rule, show the relevant intermediate values, and explain the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What does 3 % 2 return?",
+              "options": [
+                "0",
+                "1",
+                "1.5"
+              ],
+              "answer": 1,
+              "explanation": "Two fits into three once, leaving a remainder of one."
+            },
+            {
+              "question": "What does this code print under normal execution?\ntotal = 0\nfor n in range(1, 6):\n    if n % 2 == 0:\n        total += n\nprint(total)",
+              "options": [
+                "6",
+                "No output is produced",
+                "A compilation or syntax error"
+              ],
+              "answer": 0,
+              "explanation": "Follow the code in order to get: 6."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "Treating the stop in range as inclusive silently adds a nonexistent iteration."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What does 3 % 2 return?",
+              "back": "1 — Two fits into three once, leaving a remainder of one."
+            },
+            {
+              "front": "What should you watch for when using this technique?",
+              "back": "Treating the stop in range as inclusive silently adds a nonexistent iteration."
+            }
+          ],
+          "revisionSummary": "if/elif/else selects the first true branch. for visits items; range excludes its stop. while retests a condition and must make progress toward termination. break exits the innermost loop; continue skips the rest of its current iteration. Trace initialized values, branch decisions and totals in a table before running unfamiliar code."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Strings, lists, tuples, sets and dictionaries",
+      "weightage": 15,
+      "lessons": [
+        {
+          "slug": "python-collections",
+          "title": "Strings, lists, tuples, sets and dictionaries",
+          "durationMin": 17,
+          "difficulty": "medium",
+          "overview": "String and tuple positions cannot be reassigned; a list supports append, extend, pop and in-place sort.",
+          "theory": "String and tuple positions cannot be reassigned; a list supports append, extend, pop and in-place sort. Index zero is the first item; slice stops are exclusive. Assigning another name to a list shares it rather than copying it. A shallow copy separates the outer list, not objects nested inside it.\n\nA set represents membership and uniqueness; union combines elements and intersection retains common values. A dictionary maps keys to values. Use get(key, fallback) for missing data and items() to iterate over pairs. Pick a container for the operation you need, not because all of them contain several values.",
+          "keyConcepts": [
+            "String and tuple positions cannot be reassigned; a list supports append, extend, pop and in-place sort.",
+            "A set represents membership and uniqueness; union combines elements and intersection retains common values.",
+            "Do not write values = values.sort(); sort rearranges the list and returns None."
+          ],
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Trace the example",
+              "code": "counts = {}\nfor ch in 'aba':\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts['a'], counts['b'])",
+              "explanation": "Expected result: 2 1."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Count repeated words",
+              "problem": "What does counts.get('green', 0) return after the loop?",
+              "solution": "0",
+              "explanation": "The key is absent, so get returns the supplied default."
+            }
+          ],
+          "commonMistakes": [
+            "Do not write values = values.sort(); sort rearranges the list and returns None."
+          ],
+          "examTips": [
+            "State the rule, show the relevant intermediate values, and explain the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What does counts.get('green', 0) return after the loop?",
+              "options": [
+                "1",
+                "None",
+                "0"
+              ],
+              "answer": 2,
+              "explanation": "The key is absent, so get returns the supplied default."
+            },
+            {
+              "question": "What does this code print under normal execution?\ncounts = {}\nfor ch in 'aba':\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts['a'], counts['b'])",
+              "options": [
+                "2 1",
+                "No output is produced",
+                "A compilation or syntax error"
+              ],
+              "answer": 0,
+              "explanation": "Follow the code in order to get: 2 1."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "Do not write values = values.sort(); sort rearranges the list and returns None."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What does counts.get('green', 0) return after the loop?",
+              "back": "0 — The key is absent, so get returns the supplied default."
+            },
+            {
+              "front": "What should you watch for when using this technique?",
+              "back": "Do not write values = values.sort(); sort rearranges the list and returns None."
+            }
+          ],
+          "revisionSummary": "A set represents membership and uniqueness; union combines elements and intersection retains common values. A dictionary maps keys to values. Use get(key, fallback) for missing data and items() to iterate over pairs. Pick a container for the operation you need, not because all of them contain several values."
+        },
         {
           "slug": "python-lists-tuples-and-dicts",
           "title": "Choose a list, tuple or dictionary",
@@ -56,6 +316,273 @@
               "back": "Dictionary\n\nA dictionary supports a direct mapping from each distinct key to its associated value."
             }
           ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Functions, modules and packages",
+      "weightage": 15,
+      "lessons": [
+        {
+          "slug": "python-functions-modules-packages",
+          "title": "Functions, modules and packages",
+          "durationMin": 17,
+          "difficulty": "medium",
+          "overview": "Define a reusable operation with def and return its result instead of only printing it.",
+          "theory": "Define a reusable operation with def and return its result instead of only printing it. Positional, keyword and default arguments bind inputs to parameters. Assignment inside a function normally creates a local name. A lambda is a single expression useful for small keys or transformations. Pass explicit inputs so the result is easy to test.\n\nAn import makes a module or selected names available. A module groups related functions; a package groups modules and traditionally contains an __init__.py. Built-ins like len and sum do not require imports. math offers arithmetic helpers; random is useful for repeatable simulations when a seed is controlled, not for security features.",
+          "keyConcepts": [
+            "Define a reusable operation with def and return its result instead of only printing it.",
+            "An import makes a module or selected names available.",
+            "Avoid mutable objects as default arguments unless sharing one object across calls is deliberate."
+          ],
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Trace the example",
+              "code": "import math\n\ndef distance(x, y=0):\n    return math.sqrt(x*x + y*y)\n\nprint(distance(3, y=4))",
+              "explanation": "Expected result: 5.0."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Reuse a function from another file",
+              "problem": "What does double(4) return before print displays it?",
+              "solution": "8",
+              "explanation": "The function multiplies the integer by two and returns an integer."
+            }
+          ],
+          "commonMistakes": [
+            "Avoid mutable objects as default arguments unless sharing one object across calls is deliberate."
+          ],
+          "examTips": [
+            "State the rule, show the relevant intermediate values, and explain the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What does double(4) return before print displays it?",
+              "options": [
+                "4",
+                "8",
+                "'8'"
+              ],
+              "answer": 1,
+              "explanation": "The function multiplies the integer by two and returns an integer."
+            },
+            {
+              "question": "What does this code print under normal execution?\nimport math\n\ndef distance(x, y=0):\n    return math.sqrt(x*x + y*y)\n\nprint(distance(3, y=4))",
+              "options": [
+                "5.0",
+                "No output is produced",
+                "A compilation or syntax error"
+              ],
+              "answer": 0,
+              "explanation": "Follow the code in order to get: 5.0."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "Avoid mutable objects as default arguments unless sharing one object across calls is deliberate."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What does double(4) return before print displays it?",
+              "back": "8 — The function multiplies the integer by two and returns an integer."
+            },
+            {
+              "front": "What should you watch for when using this technique?",
+              "back": "Avoid mutable objects as default arguments unless sharing one object across calls is deliberate."
+            }
+          ],
+          "revisionSummary": "An import makes a module or selected names available. A module groups related functions; a package groups modules and traditionally contains an __init__.py. Built-ins like len and sum do not require imports. math offers arithmetic helpers; random is useful for repeatable simulations when a seed is controlled, not for security features."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Classes, inheritance and polymorphism",
+      "weightage": 10,
+      "lessons": [
+        {
+          "slug": "python-classes-inheritance",
+          "title": "Classes, inheritance and polymorphism",
+          "durationMin": 17,
+          "difficulty": "medium",
+          "overview": "A class defines behavior; instances hold their own state.",
+          "theory": "A class defines behavior; instances hold their own state. __init__ initializes a new object's attributes and self names the receiver. Use instance attributes for mutable readings. An underscore is a non-public convention; a leading double underscore is name-mangling, not access security.\n\nA derived class inherits behavior and can override it. super delegates to the next implementation in the method-resolution order. Single, multilevel and multiple inheritance differ by the shape of that relationship. Polymorphism lets a common method call work with different implementations. Python does not overload methods by declaration signature the way Java does.",
+          "keyConcepts": [
+            "A class defines behavior; instances hold their own state.",
+            "A derived class inherits behavior and can override it.",
+            "A mutable class attribute is shared; initialize an independent list on self instead."
+          ],
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Trace the example",
+              "code": "class Sensor:\n    def report(self):\n        return 'ready'\n\nclass Thermometer(Sensor):\n    def report(self):\n        return super().report() + ': 23 C'\n\nprint(Thermometer().report())",
+              "explanation": "Expected result: ready: 23 C."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Override a method",
+              "problem": "What does Animal().speak() return?",
+              "solution": "'sound'",
+              "explanation": "Overriding the method in Dog does not change Animal's version."
+            }
+          ],
+          "commonMistakes": [
+            "A mutable class attribute is shared; initialize an independent list on self instead."
+          ],
+          "examTips": [
+            "State the rule, show the relevant intermediate values, and explain the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What does Animal().speak() return?",
+              "options": [
+                "'woof'",
+                "'sound'",
+                "Nothing"
+              ],
+              "answer": 1,
+              "explanation": "Overriding the method in Dog does not change Animal's version."
+            },
+            {
+              "question": "What does this code print under normal execution?\nclass Sensor:\n    def report(self):\n        return 'ready'\n\nclass Thermometer(Sensor):\n    def report(self):\n        return super().report() + ': 23 C'\n\nprint(Thermometer().report())",
+              "options": [
+                "ready: 23 C",
+                "No output is produced",
+                "A compilation or syntax error"
+              ],
+              "answer": 0,
+              "explanation": "Follow the code in order to get: ready: 23 C."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "A mutable class attribute is shared; initialize an independent list on self instead."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What does Animal().speak() return?",
+              "back": "'sound' — Overriding the method in Dog does not change Animal's version."
+            },
+            {
+              "front": "What should you watch for when using this technique?",
+              "back": "A mutable class attribute is shared; initialize an independent list on self instead."
+            }
+          ],
+          "revisionSummary": "A derived class inherits behavior and can override it. super delegates to the next implementation in the method-resolution order. Single, multilevel and multiple inheritance differ by the shape of that relationship. Polymorphism lets a common method call work with different implementations. Python does not overload methods by declaration signature the way Java does."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Files and exception handling",
+      "weightage": 10,
+      "lessons": [
+        {
+          "slug": "python-files-and-exceptions",
+          "title": "Files and exception handling",
+          "durationMin": 17,
+          "difficulty": "medium",
+          "overview": "Use r to read, w to create or truncate, and a to append.",
+          "theory": "Use r to read, w to create or truncate, and a to append. Text mode decodes bytes; add b for binary data. with closes the handle after the block, even if an exception occurs. For large text files, iterate over lines instead of loading everything. Set text encoding explicitly.\n\nCatch the specific failures you can handle. else runs after the try succeeds; finally is for cleanup regardless of success. Use raise to reject invalid input; an application-specific exception can subclass Exception. A missing file raises FileNotFoundError; a present file containing a nonnumeric value can raise ValueError during parsing.",
+          "keyConcepts": [
+            "Use r to read, w to create or truncate, and a to append.",
+            "Catch the specific failures you can handle.",
+            "Do not use w when you intend to preserve earlier readings."
+          ],
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Trace the example",
+              "code": "from pathlib import Path\n\npath = Path('reading.txt')\npath.write_text('23\\n', encoding='utf-8')\ntry:\n    with path.open(encoding='utf-8') as source:\n        print(int(source.readline()))\nexcept (FileNotFoundError, ValueError):\n    print('Reading unavailable')",
+              "explanation": "Expected result: 23."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Handle a missing file",
+              "problem": "Which exception is handled if score.txt is absent?",
+              "solution": "FileNotFoundError",
+              "explanation": "Opening a nonexistent path in read mode raises FileNotFoundError."
+            }
+          ],
+          "commonMistakes": [
+            "Do not use w when you intend to preserve earlier readings."
+          ],
+          "examTips": [
+            "State the rule, show the relevant intermediate values, and explain the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which exception is handled if score.txt is absent?",
+              "options": [
+                "ValueError",
+                "TypeError",
+                "FileNotFoundError"
+              ],
+              "answer": 2,
+              "explanation": "Opening a nonexistent path in read mode raises FileNotFoundError."
+            },
+            {
+              "question": "What does this code print under normal execution?\nfrom pathlib import Path\n\npath = Path('reading.txt')\npath.write_text('23\\n', encoding='utf-8')\ntry:\n    with path.open(encoding='utf-8') as source:\n        print(int(source.readline()))\nexcept (FileNotFoundError, ValueError):\n    print('Reading unavailable')",
+              "options": [
+                "23",
+                "No output is produced",
+                "A compilation or syntax error"
+              ],
+              "answer": 0,
+              "explanation": "Follow the code in order to get: 23."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "Do not use w when you intend to preserve earlier readings."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which exception is handled if score.txt is absent?",
+              "back": "FileNotFoundError — Opening a nonexistent path in read mode raises FileNotFoundError."
+            },
+            {
+              "front": "What should you watch for when using this technique?",
+              "back": "Do not use w when you intend to preserve earlier readings."
+            }
+          ],
+          "revisionSummary": "Catch the specific failures you can handle. else runs after the try succeeds; finally is for cleanup regardless of success. Use raise to reject invalid input; an application-specific exception can subclass Exception. A missing file raises FileNotFoundError; a present file containing a nonnumeric value can raise ValueError during parsing."
         }
       ]
     }

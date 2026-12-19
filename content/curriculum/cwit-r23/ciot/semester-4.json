@@ -36,108 +36,105 @@
       "units": [
         {
           "order": 1,
-          "title": "Logic Gates and Logic Families",
+          "title": "Introduction to Embedded Systems",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                135,
-                136,
-                137,
-                138,
-                139,
-                140,
-                141
+                154,
+                155,
+                156
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
+        },
+        {
+          "order": 2,
+          "title": "Introduction to Operating Systems",
+          "topics": [],
+          "sourceReferences": [
+            {
+              "sourceId": "ciot-r23-curriculum",
+              "pages": [
+                154,
+                155,
+                156
+              ]
+            }
+          ],
+          "verificationStatus": "structure_verified",
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 3,
-          "title": "Decoder- 3:8, Binary to Gray Code",
+          "title": "Process Management and Threads",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                135,
-                136,
-                137,
-                138,
-                139,
-                140,
-                141
+                154,
+                155,
+                156
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 4,
-          "title": "The 8051 Microcontroller",
+          "title": "Embedded and RTOS Concepts",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                135,
-                136,
-                137,
-                138,
-                139,
-                140,
-                141
+                154,
+                155,
+                156
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 5,
-          "title": "Verification of truth tables of flip-flops using ICs 7474,",
+          "title": "Device Driver and Interrupt Service Mechanism",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                135,
-                136,
-                137,
-                138,
-                139,
-                140,
-                141
+                154,
+                155,
+                156
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 6,
-          "title": "Addressing Modes of 8051",
+          "title": "Internet of Things",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                135,
-                136,
-                137,
-                138,
-                139,
-                140,
-                141
+                154,
+                155,
+                156
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         }
       ],
       "outcomes": [
@@ -292,135 +289,117 @@
       "units": [
         {
           "order": 1,
-          "title": "Language, Data Manipulation",
+          "title": "Introduction to DBMS",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                161,
                 162,
                 163,
                 164,
                 165,
-                166,
-                167,
-                168
+                166
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 2,
-          "title": "(DDL) for creating, altering and droping to manage database using SQL 2",
+          "title": "ER Model and Normalization",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                161,
                 162,
                 163,
                 164,
                 165,
-                166,
-                167,
-                168
+                166
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 3,
-          "title": "Structured Query Language (SQL)",
+          "title": "Structured Query Language",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                161,
                 162,
                 163,
                 164,
                 165,
-                166,
-                167,
-                168
+                166
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 4,
-          "title": "comparisons, displaying user messages, structures",
+          "title": "Procedural Language/Structured Query Language",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                161,
                 162,
                 163,
                 164,
                 165,
-                166,
-                167,
-                168
+                166
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 5,
-          "title": "Programs based on cursors",
+          "title": "Cursors, Transactions and Concurrency Control",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                161,
                 162,
                 163,
                 164,
                 165,
-                166,
-                167,
-                168
+                166
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 6,
-          "title": "(DCL) for granting and revoking to control the access to data using",
+          "title": "Stored Functions and Distributed and Advanced Databases",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                161,
                 162,
                 163,
                 164,
                 165,
-                166,
-                167,
-                168
+                166
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         }
       ],
       "outcomes": [
@@ -581,63 +560,57 @@
       "units": [
         {
           "order": 1,
-          "title": "Service",
+          "title": "Introduction to Networks",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                169,
                 170,
                 171,
                 172,
-                173,
-                174
+                173
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 2,
-          "title": "Local Area Network",
+          "title": "Local Area Networks",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                169,
                 170,
                 171,
                 172,
-                173,
-                174
+                173
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 3,
-          "title": "Data link and Network Layer Protocols",
+          "title": "Data Link and Network Layer Protocols",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                169,
                 170,
                 171,
                 172,
-                173,
-                174
+                173
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 4,
@@ -647,37 +620,33 @@
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                169,
                 170,
                 171,
                 172,
-                173,
-                174
+                173
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 5,
-          "title": "applications",
+          "title": "Transport and Application Protocols",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                169,
                 170,
                 171,
                 172,
-                173,
-                174
+                173
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 6,
@@ -687,17 +656,15 @@
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                169,
                 170,
                 171,
                 172,
-                173,
-                174
+                173
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         }
       ],
       "outcomes": [
@@ -844,129 +811,105 @@
       "units": [
         {
           "order": 1,
-          "title": "a) Install and configure Python IDE",
+          "title": "Python runtime and first program",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                31,
                 32,
                 33,
-                34,
-                35,
-                36,
-                37
+                34
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 2,
-          "title": "b) Develop a program to using Python IDE. 2",
+          "title": "Values, operators and control flow",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                31,
                 32,
                 33,
-                34,
-                35,
-                36,
-                37
+                34
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 3,
-          "title": "Data Structures in Python",
+          "title": "Strings, lists, tuples, sets and dictionaries",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                31,
                 32,
                 33,
-                34,
-                35,
-                36,
-                37
+                34
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 4,
-          "title": "Python Functions, Modules, and Package",
+          "title": "Functions, modules and packages",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                31,
                 32,
                 33,
-                34,
-                35,
-                36,
-                37
+                34
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 5,
-          "title": "Parameterized), the self parameter",
+          "title": "Classes, inheritance and polymorphism",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                31,
                 32,
                 33,
-                34,
-                35,
-                36,
-                37
+                34
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 6,
-          "title": "Exception Handling and File Handling",
+          "title": "Files and exception handling",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                31,
                 32,
                 33,
-                34,
-                35,
-                36,
-                37
+                34
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         }
       ],
       "outcomes": [
@@ -1120,135 +1063,111 @@
       "units": [
         {
           "order": 1,
-          "title": "Java Evolution, Overview of Java",
+          "title": "Java runtime and control flow",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                38,
                 39,
                 40,
                 41,
-                42,
-                43,
-                44,
-                45
+                42
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 2,
-          "title": "Write programs to demonstrate use of:if 2",
+          "title": "Classes, arrays, strings and vectors",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                38,
                 39,
                 40,
                 41,
-                42,
-                43,
-                44,
-                45
+                42
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 3,
-          "title": "implement different control 2",
+          "title": "Interfaces, packages and dynamic dispatch",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                38,
                 39,
                 40,
                 41,
-                42,
-                43,
-                44,
-                45
+                42
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 4,
-          "title": "Different types of Loops (for, while and implement different control 2",
+          "title": "Exception handling and multithreading",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                38,
                 39,
                 40,
                 41,
-                42,
-                43,
-                44,
-                45
+                42
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 5,
-          "title": "methods of: 2",
+          "title": "Collections and file streams",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                38,
                 39,
                 40,
                 41,
-                42,
-                43,
-                44,
-                45
+                42
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 6,
-          "title": "Write programs to demonstrate use of 2",
+          "title": "AWT events and JDBC queries",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                38,
                 39,
                 40,
                 41,
-                42,
-                43,
-                44,
-                45
+                42
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         }
       ],
       "outcomes": [
@@ -1409,129 +1328,111 @@
       "units": [
         {
           "order": 1,
-          "title": "Introduction and Entrepreneurial",
+          "title": "Entrepreneurial Competencies",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                108,
                 109,
                 110,
                 111,
-                112,
-                113,
-                114
+                112
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 2,
-          "title": "Business Opportunity Identification",
+          "title": "Business Opportunity and Idea Development",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                108,
                 109,
                 110,
                 111,
-                112,
-                113,
-                114
+                112
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 3,
-          "title": "Government Support,",
+          "title": "Government Support, Funding and Business Plans",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                108,
                 109,
                 110,
                 111,
-                112,
-                113,
-                114
+                112
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official course content extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 4,
-          "title": "Introduction to Marketing",
+          "title": "Marketing Management and Consumer Behaviour",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                108,
                 109,
                 110,
                 111,
-                112,
-                113,
-                114
+                112
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 5,
-          "title": "Business Expansion international marketing,",
+          "title": "Pricing, Distribution, Branding and International Marketing",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                108,
                 109,
                 110,
                 111,
-                112,
-                113,
-                114
+                112
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 6,
-          "title": "Digital Marketing",
+          "title": "Digital Marketing and Analytics",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                108,
                 109,
                 110,
                 111,
-                112,
-                113,
-                114
+                112
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official summary table extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         }
       ],
       "outcomes": [
@@ -1685,83 +1586,111 @@
       "units": [
         {
           "order": 1,
-          "title": "Introduction to Problem",
+          "title": "Defining Engineering Problems",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                235,
                 236,
                 237,
                 238,
-                239,
-                240
+                239
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official course content extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 2,
-          "title": "Problem-Solving",
+          "title": "Problem-Solving Techniques",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                235,
                 236,
                 237,
                 238,
-                239,
-                240
+                239
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official course content extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 3,
-          "title": "Logical Reasoning &",
+          "title": "Logical and Analytical Thinking",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                235,
                 236,
                 237,
                 238,
-                239,
-                240
+                239
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official course content extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
+        },
+        {
+          "order": 4,
+          "title": "Behavioural Ethics",
+          "topics": [],
+          "sourceReferences": [
+            {
+              "sourceId": "ciot-r23-curriculum",
+              "pages": [
+                236,
+                237,
+                238,
+                239
+              ]
+            }
+          ],
+          "verificationStatus": "structure_verified",
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
+        },
+        {
+          "order": 5,
+          "title": "Workplace Ethics and CSR",
+          "topics": [],
+          "sourceReferences": [
+            {
+              "sourceId": "ciot-r23-curriculum",
+              "pages": [
+                236,
+                237,
+                238,
+                239
+              ]
+            }
+          ],
+          "verificationStatus": "structure_verified",
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         },
         {
           "order": 6,
-          "title": "Practical Applications &",
+          "title": "Applied Ethics and Capstone",
           "topics": [],
           "sourceReferences": [
             {
               "sourceId": "ciot-r23-curriculum",
               "pages": [
-                235,
                 236,
                 237,
                 238,
-                239,
-                240
+                239
               ]
             }
           ],
           "verificationStatus": "structure_verified",
-          "notes": "Promoted from official course content extraction; topics remain pending review."
+          "notes": "Unit heading paraphrased for the Materials catalogue; see official course contents for full topic wording."
         }
       ],
       "outcomes": [

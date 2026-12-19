@@ -19,7 +19,7 @@
     {
       "number": 1,
       "title": "Introduction to Embedded Systems",
-      "weightage": 0,
+      "weightage": 10,
       "lessons": [
         {
           "slug": "embedded-system-architecture",
@@ -32,7 +32,7 @@
             "An SoC integrates processing and selected controllers on one chip. An end product can still require external memory, sensors and power circuitry.",
             "Keep the device control loop distinct from display and logging paths."
           ],
-          "theory": "A digital camera has several jobs with different timings. The image sensor converts light to sampled values. The image processor performs operations such as white balance and encoding, and storage keeps the resulting file. A shutter button, battery monitor and display serve different inputs and outputs. Hardware decisions follow the constraints: power, memory bandwidth, deadlines and environment.\n\nA system-on-chip (SoC) may integrate CPU cores, a camera interface, memory controller and image-processing hardware. The board still needs power regulation and any external devices. A vending controller has a different signal path: it reads a selection and a payment event, checks stock, drives a motor, and uses a delivery sensor to confirm success before recording the sale.",
+          "theory": "A digital camera has several jobs with different timings. The image sensor converts light to sampled values. The image processor performs operations such as white balance and encoding, and storage keeps the resulting file. A shutter button, battery monitor and display serve different inputs and outputs. Hardware decisions follow the constraints: power, memory bandwidth, deadlines and environment.\n\nA system-on-chip (SoC) may integrate CPU cores, a camera interface, memory controller and image-processing hardware. The board still needs power regulation and any external devices. A vending controller has a different signal path: it reads a selection and a payment event, checks stock, drives a motor, and uses a delivery sensor to confirm success before recording the sale.\n\nExam focus: Embedded units can be standalone, networked, portable, or real-time; these labels can overlap. An embedded controller commonly reads sensors, makes decisions, then drives outputs. Program memory retains firmware while RAM holds working state. A watchdog can reset stalled firmware.",
           "formulas": [],
           "tables": [],
           "diagrams": [
@@ -48,6 +48,11 @@
               "title": "Worked example",
               "problem": "A camera can display a preview but fails while saving photos. What part of the flow should you isolate first?",
               "solution": "Use a known-good storage device and check whether the encoder produces a buffer. A valid buffer followed by a write error points toward the storage interface or filesystem. A valid preview alone only verifies the preview branch."
+            },
+            {
+              "title": "Worked trace",
+              "problem": "Identify one feedback signal that tells a vending controller whether its command worked.",
+              "solution": "Use a delivery sensor input; motor activation is an output command, not proof that a product dropped."
             }
           ],
           "commonMistakes": [
@@ -66,12 +71,41 @@
               ],
               "answer": 1,
               "explanation": "A delivery sensor observes the physical result. A motor command only requests the action."
+            },
+            {
+              "question": "What is a watchdog used for?",
+              "options": [
+                "Writing every camera frame to flash",
+                "Replacing output feedback",
+                "Converting AC to DC",
+                "Recovering from a stalled control loop"
+              ],
+              "answer": 3,
+              "explanation": "A watchdog is periodically serviced by healthy control code and can trigger reset when that service stops."
+            },
+            {
+              "question": "Which camera component makes sampled light data available for processing?",
+              "options": [
+                "Storage filesystem",
+                "Shutter button",
+                "Display backlight",
+                "Image sensor"
+              ],
+              "answer": 3,
+              "explanation": "The sensor converts incoming light into the values consumed by the imaging pipeline."
             }
           ],
           "flashcards": [
             {
               "front": "Which block normally confirms that a vending unit actually dispensed an item?",
               "back": "Delivery sensor\n\nA delivery sensor observes the physical result. A motor command only requests the action."
+            }
+          ],
+          "examQuestions": [
+            {
+              "marks": 4,
+              "question": "Identify one feedback signal that tells a vending controller whether its command worked.",
+              "modelAnswer": "Use a delivery sensor input; motor activation is an output command, not proof that a product dropped."
             }
           ]
         }
@@ -80,7 +114,7 @@
     {
       "number": 2,
       "title": "Introduction to Operating Systems",
-      "weightage": 0,
+      "weightage": 10,
       "lessons": [
         {
           "slug": "embedded-os-services",
@@ -93,7 +127,7 @@
             "A system call crosses the user–kernel boundary to request an OS service.",
             "A microkernel keeps a small set of mechanisms in kernel mode and can put services in separate user-space processes."
           ],
-          "theory": "A shell is a user interface that starts programs and interprets commands. When a process opens a file, the OS checks the path and permissions, then returns a handle. The shell can launch the process, but the kernel supplies the protected service.\n\nA batch system runs jobs submitted for later execution. Multiprogramming keeps multiple jobs available so a waiting job need not leave the CPU idle. Time-sharing emphasizes responsiveness among interactive users or tasks. A distributed operating system coordinates resources across multiple machines. A real-time system must satisfy specified timing constraints. These labels describe different design goals and can overlap.\n\nIn a layered design each layer calls defined interfaces below it. In a microkernel design, user-space services can communicate through kernel-provided message passing. This can isolate service failures but makes IPC cost relevant.",
+          "theory": "A shell is a user interface that starts programs and interprets commands. When a process opens a file, the OS checks the path and permissions, then returns a handle. The shell can launch the process, but the kernel supplies the protected service.\n\nA batch system runs jobs submitted for later execution. Multiprogramming keeps multiple jobs available so a waiting job need not leave the CPU idle. Time-sharing emphasizes responsiveness among interactive users or tasks. A distributed operating system coordinates resources across multiple machines. A real-time system must satisfy specified timing constraints. These labels describe different design goals and can overlap.\n\nIn a layered design each layer calls defined interfaces below it. In a microkernel design, user-space services can communicate through kernel-provided message passing. This can isolate service failures but makes IPC cost relevant.\n\nExam focus: Batch processing emphasizes jobs with little ongoing interaction; time-sharing emphasizes interactive response. Multiprogramming keeps runnable work available while other jobs wait. Real-time systems prioritize predictable deadline behavior. A microkernel keeps selected core mechanisms privileged and uses message passing to communicate with separate service processes.",
           "formulas": [],
           "tables": [],
           "diagrams": [],
@@ -103,6 +137,11 @@
               "title": "Worked example",
               "problem": "A shell runs a program that reads a configuration file. Trace the hand-off.",
               "solution": "The shell launches the program. The program invokes a file-open service. The kernel checks access and returns a descriptor. The program reads bytes and parses the configuration in user space."
+            },
+            {
+              "title": "Worked trace",
+              "problem": "Compare two devices: offline daily report generator and a sensor that must respond within a fixed bound.",
+              "solution": "The first fits batch operation; the second needs a predictable real-time design with a justified response bound."
             }
           ],
           "commonMistakes": [
@@ -121,12 +160,41 @@
               ],
               "answer": 2,
               "explanation": "A microkernel can delegate file services to user space and use IPC to reach them. Batch and time sharing describe scheduling goals."
+            },
+            {
+              "question": "Which requirement best identifies a real-time need?",
+              "options": [
+                "Meet an explicit response deadline under a specified load",
+                "Always print the most text",
+                "Maximize daily throughput only",
+                "Never use queues"
+              ],
+              "answer": 0,
+              "explanation": "Correctness involves when a result is produced, not merely how much work completes."
+            },
+            {
+              "question": "Why can multiprogramming improve CPU utilization?",
+              "options": [
+                "It makes all I/O instantaneous",
+                "It eliminates events",
+                "Another ready job can run while one waits for I/O",
+                "It prevents all context switches"
+              ],
+              "answer": 2,
+              "explanation": "Multiprogramming overlaps a waiting interval in one job with useful computation in another."
             }
           ],
           "flashcards": [
             {
               "front": "Which design commonly moves file services into a separate user-space process?",
               "back": "Microkernel design\n\nA microkernel can delegate file services to user space and use IPC to reach them. Batch and time sharing describe scheduling goals."
+            }
+          ],
+          "examQuestions": [
+            {
+              "marks": 4,
+              "question": "Compare two devices: offline daily report generator and a sensor that must respond within a fixed bound.",
+              "modelAnswer": "The first fits batch operation; the second needs a predictable real-time design with a justified response bound."
             }
           ]
         }
@@ -135,7 +203,7 @@
     {
       "number": 3,
       "title": "Process Management and Threads",
-      "weightage": 0,
+      "weightage": 15,
       "lessons": [
         {
           "slug": "embedded-processes-threads-ipc",
@@ -148,7 +216,7 @@
             "A blocked task waits for an event. A ready task can run as soon as it receives CPU time.",
             "Shared memory needs synchronization. Message passing transfers information through a defined channel."
           ],
-          "theory": "The OS keeps process state and scheduling information in a process control block. A context switch saves the running execution context and restores another. The scheduling queue holds runnable tasks, while waiting queues track tasks blocked on events such as incoming data or I/O completion.\n\nShared-memory IPC lets processes operate on a common region, making buffer ownership and ordering important. Message passing can use a buffered channel so senders and receivers do not have to run at the same time. A thread keeps its own stack and registers. In a many-to-one threading model, several user threads depend on one kernel thread. A one-to-one model gives each thread its own kernel execution context. A many-to-many model multiplexes user threads across a pool of kernel threads.",
+          "theory": "The OS keeps process state and scheduling information in a process control block. A context switch saves the running execution context and restores another. The scheduling queue holds runnable tasks, while waiting queues track tasks blocked on events such as incoming data or I/O completion.\n\nShared-memory IPC lets processes operate on a common region, making buffer ownership and ordering important. Message passing can use a buffered channel so senders and receivers do not have to run at the same time. A thread keeps its own stack and registers. In a many-to-one threading model, several user threads depend on one kernel thread. A one-to-one model gives each thread its own kernel execution context. A many-to-many model multiplexes user threads across a pool of kernel threads.\n\nExam focus: A scheduler picks the next task, whereas a context switch saves and loads execution state. A PCB records process state and resource information. Shared memory exchanges data directly but needs synchronization. A bounded message queue may block, reject, or overwrite on full according to its documented policy. User/kernel thread mapping and scheduler limits determine whether multiple threads can truly execute in parallel.",
           "formulas": [],
           "tables": [],
           "diagrams": [
@@ -164,6 +232,11 @@
               "title": "Worked example",
               "problem": "A logger waits for a serial packet while a display refresh task is ready. What happens when the packet arrives?",
               "solution": "The logger is blocked before arrival and enters the ready queue when notified. The scheduler chooses when it runs. It is not running merely because the interrupt has made it ready."
+            },
+            {
+              "title": "Worked trace",
+              "problem": "A producer generates readings faster than the consumer. The mailbox has depth two and starts empty; three readings arrive before a receive.",
+              "solution": "Two fit. The third follows the policy: it waits, is rejected or overwrites only if supported and specified. Document what counts as data loss."
             }
           ],
           "commonMistakes": [
@@ -182,12 +255,41 @@
               ],
               "answer": 0,
               "explanation": "Increment is generally a read–modify–write operation. Mutex protection or an atomic increment keeps competing updates from overwriting one another."
+            },
+            {
+              "question": "What is shared safely by threads in one process only with proper coordination?",
+              "options": [
+                "Each thread’s independent stack pointer",
+                "A mutable process-level buffer",
+                "Every thread’s instruction register",
+                "Its own CPU scheduling state"
+              ],
+              "answer": 1,
+              "explanation": "Threads can access a common buffer, but concurrent writes or reads need synchronization."
+            },
+            {
+              "question": "Which mechanism carries values between tasks instead of primarily protecting a buffer?",
+              "options": [
+                "Mutex",
+                "Message queue",
+                "Spinlock alone",
+                "Task stack pointer"
+              ],
+              "answer": 1,
+              "explanation": "A message queue stores or passes payloads; locks coordinate access."
             }
           ],
           "flashcards": [
             {
               "front": "Two worker threads update the same counter. What prevents lost increments?",
               "back": "A mutex or an atomic increment\n\nIncrement is generally a read–modify–write operation. Mutex protection or an atomic increment keeps competing updates from overwriting one another."
+            }
+          ],
+          "examQuestions": [
+            {
+              "marks": 4,
+              "question": "A producer generates readings faster than the consumer. The mailbox has depth two and starts empty; three readings arrive before a receive.",
+              "modelAnswer": "Two fit. The third follows the policy: it waits, is rejected or overwrites only if supported and specified. Document what counts as data loss."
             }
           ]
         }
@@ -196,7 +298,7 @@
     {
       "number": 4,
       "title": "Embedded and RTOS Concepts",
-      "weightage": 0,
+      "weightage": 10,
       "lessons": [
         {
           "slug": "rtos-tasks-semaphores-and-mailboxes",
@@ -209,7 +311,7 @@
             "Use a semaphore for bounded resources or event notification and a queue or mailbox to carry messages.",
             "Deadlock is circular waiting with no progress. Starvation is indefinite delay while other tasks may keep running."
           ],
-          "theory": "An RTOS scheduler often selects the highest-priority ready task. A task that polls without blocking can crowd out lower-priority work. A periodic task may sleep until its next release. The scheduler must account for interrupt work, execution time and blocking, including time spent waiting for a shared resource.\n\nA counting semaphore can represent the number of available buffers. A mailbox can pass a sample descriptor to a consumer, a queue can hold several, and a pipe carries a stream of bytes. Name the blocking behavior and the full-buffer policy. Deadlock can arise when two tasks acquire two locks in opposite order. Establish a consistent lock order to avoid that circular wait.",
+          "theory": "An RTOS scheduler often selects the highest-priority ready task. A task that polls without blocking can crowd out lower-priority work. A periodic task may sleep until its next release. The scheduler must account for interrupt work, execution time and blocking, including time spent waiting for a shared resource.\n\nA counting semaphore can represent the number of available buffers. A mailbox can pass a sample descriptor to a consumer, a queue can hold several, and a pipe carries a stream of bytes. Name the blocking behavior and the full-buffer policy. Deadlock can arise when two tasks acquire two locks in opposite order. Establish a consistent lock order to avoid that circular wait.\n\nExam focus: A basic RTOS kernel manages ready queues, priorities, timing, and coordination. A mailbox conveys messages; a pipe is commonly a byte stream; a semaphore primarily coordinates availability rather than storing payload. Verify worst-case latency, stack requirements, scheduling policy, timer granularity, and whether signaling APIs are safe in interrupt context. Starvation is prolonged denial of service; deadlock is a cycle of blocked dependencies.",
           "formulas": [],
           "tables": [],
           "diagrams": [],
@@ -219,6 +321,11 @@
               "title": "Worked example",
               "problem": "A sensor job needs 2 ms of work and must finish within 8 ms. A critical section can delay it by 3 ms and interrupts take up to 2 ms. Is there margin under these assumptions?",
               "solution": "The response bound in this simplified case is 2 + 3 + 2 = 7 ms, leaving 1 ms. Any additional preemption or I/O delay must fit within that margin."
+            },
+            {
+              "title": "Worked trace",
+              "problem": "T1 holds a shared I/O lock and waits for T2, which must acquire the same lock before signaling T1.",
+              "solution": "T1 cannot be signaled while it owns the lock. Move the wait outside the lock or redesign the handoff so T2 does not need that lock to provide the signal."
             }
           ],
           "commonMistakes": [
@@ -237,12 +344,41 @@
               ],
               "answer": 2,
               "explanation": "The wait graph contains a cycle and neither task can proceed."
+            },
+            {
+              "question": "Which issue may occur when low-priority work never runs but higher-priority work continues?",
+              "options": [
+                "Deadlock of all tasks",
+                "A missing GPIO pin",
+                "Starvation",
+                "A mandatory reset"
+              ],
+              "answer": 2,
+              "explanation": "Starvation denies an individual task progress despite progress elsewhere."
+            },
+            {
+              "question": "Which mechanism commonly carries a byte stream between tasks?",
+              "options": [
+                "Pipe",
+                "CPU register file",
+                "Semaphore token alone",
+                "Stack guard"
+              ],
+              "answer": 0,
+              "explanation": "A pipe provides a stream abstraction, unlike a semaphore which coordinates access or availability."
             }
           ],
           "flashcards": [
             {
               "front": "Two tasks each own one lock and wait forever for the other lock. What is this?",
               "back": "Deadlock\n\nThe wait graph contains a cycle and neither task can proceed."
+            }
+          ],
+          "examQuestions": [
+            {
+              "marks": 4,
+              "question": "T1 holds a shared I/O lock and waits for T2, which must acquire the same lock before signaling T1.",
+              "modelAnswer": "T1 cannot be signaled while it owns the lock. Move the wait outside the lock or redesign the handoff so T2 does not need that lock to provide the signal."
             }
           ]
         }
@@ -251,7 +387,7 @@
     {
       "number": 5,
       "title": "Device Driver and Interrupt Service Mechanism",
-      "weightage": 0,
+      "weightage": 10,
       "lessons": [
         {
           "slug": "interrupt-service-and-dma",
@@ -264,7 +400,7 @@
             "An interrupt service routine handles an event quickly and can defer longer processing.",
             "DMA transfers data between eligible endpoints without a CPU instruction for every item."
           ],
-          "theory": "A device can request service by interrupting the CPU. Interrupt latency is the delay from the event to the start of its service routine. Response time for the whole operation also includes the routine and any deferred work. A driver typically acknowledges the event, records just enough state, and signals a task or work queue. If the ISR waits for network or file I/O, it can hold up other time-sensitive work.\n\nFor a DMA receive buffer, the driver allocates a suitable buffer, configures the peripheral and transfer, then handles completion or error. Hardware and CPU need agreed buffer ownership. On noncoherent systems the driver follows platform rules for cache synchronization before reading DMA results.",
+          "theory": "A device can request service by interrupting the CPU. Interrupt latency is the delay from the event to the start of its service routine. Response time for the whole operation also includes the routine and any deferred work. A driver typically acknowledges the event, records just enough state, and signals a task or work queue. If the ISR waits for network or file I/O, it can hold up other time-sensitive work.\n\nFor a DMA receive buffer, the driver allocates a suitable buffer, configures the peripheral and transfer, then handles completion or error. Hardware and CPU need agreed buffer ownership. On noncoherent systems the driver follows platform rules for cache synchronization before reading DMA results.\n\nExam focus: Interrupt sources can include timers, peripheral events, and external GPIO transitions. A driver abstracts hardware operations. An ISR identifies the event, handles or acknowledges it as documented, and defers heavy work as appropriate. Latency is the time until service begins; end-to-end deadline also includes ISR and deferred work. DMA transfers data after setup and software still handles completion, errors, and buffer ownership.",
           "formulas": [],
           "tables": [],
           "diagrams": [],
@@ -274,6 +410,11 @@
               "title": "Worked example",
               "problem": "A completion signal arrives 4 µs after a device raises an interrupt, and checksum validation completes 18 µs later. Identify both timings.",
               "solution": "If 4 µs is the time to ISR entry then latency is 4 µs. Completion of validation is 22 µs after the original event, assuming no extra gap."
+            },
+            {
+              "title": "Worked trace",
+              "problem": "The deadline is 100 µs. An event waits 20 µs for ISR entry, ISR work takes 15 µs, and the worker finishes 70 µs after ISR return.",
+              "solution": "Total is 105 µs, so it misses the deadline by 5 µs despite interrupt latency of only 20 µs."
             }
           ],
           "commonMistakes": [
@@ -292,12 +433,41 @@
               ],
               "answer": 1,
               "explanation": "Deferring a potentially blocking write keeps the immediate service routine short and predictable."
+            },
+            {
+              "question": "What is the principal benefit of DMA in a buffer transfer?",
+              "options": [
+                "Eliminate buffer-ownership checks",
+                "Eliminate interrupt latency",
+                "Make every peripheral automatically compatible",
+                "Move data without CPU instructions for every element"
+              ],
+              "answer": 3,
+              "explanation": "The CPU configures the transfer and handles completion; the DMA engine moves elements."
+            },
+            {
+              "question": "An event waits 20 µs before its ISR begins; all work completes 105 µs after the event. What is interrupt latency?",
+              "options": [
+                "105 µs",
+                "85 µs",
+                "125 µs",
+                "20 µs"
+              ],
+              "answer": 3,
+              "explanation": "Interrupt latency stops at ISR entry. End-to-end response includes the subsequent processing."
             }
           ],
           "flashcards": [
             {
               "front": "Why is a slow file write normally deferred out of an interrupt service routine?",
               "back": "It can block and delay other interrupt work\n\nDeferring a potentially blocking write keeps the immediate service routine short and predictable."
+            }
+          ],
+          "examQuestions": [
+            {
+              "marks": 4,
+              "question": "The deadline is 100 µs. An event waits 20 µs for ISR entry, ISR work takes 15 µs, and the worker finishes 70 µs after ISR return.",
+              "modelAnswer": "Total is 105 µs, so it misses the deadline by 5 µs despite interrupt latency of only 20 µs."
             }
           ]
         }
@@ -306,7 +476,7 @@
     {
       "number": 6,
       "title": "Internet of Things",
-      "weightage": 0,
+      "weightage": 15,
       "lessons": [
         {
           "slug": "raspberry-pi-gpio-and-sampling",
@@ -319,7 +489,7 @@
             "A Raspberry Pi generally needs an ADC or a sensor module with a digital interface to read analog values.",
             "A control output should be isolated from actuator load using an appropriate driver circuit."
           ],
-          "theory": "A Raspberry Pi-based monitor usually has a digital sensor or an external ADC, a Python sampling loop, and an output such as an on-screen warning. Document the board model and numbering convention before writing the software. Check voltage compatibility and channel direction. Control logic can run locally if the network is unavailable.\n\nSet an explicit sampling period and record timestamps. Use a timeout or fault state if a reading is missing. To prevent noisy readings around a threshold from toggling an output repeatedly, use hysteresis: trigger at a high threshold and reset at a lower one. Treat remote reporting as a separate part of the design.",
+          "theory": "A Raspberry Pi-based monitor usually has a digital sensor or an external ADC, a Python sampling loop, and an output such as an on-screen warning. Document the board model and numbering convention before writing the software. Check voltage compatibility and channel direction. Control logic can run locally if the network is unavailable.\n\nSet an explicit sampling period and record timestamps. Use a timeout or fault state if a reading is missing. To prevent noisy readings around a threshold from toggling an output repeatedly, use hysteresis: trigger at a high threshold and reset at a lower one. Treat remote reporting as a separate part of the design.\n\nExam focus: Separate the IoT chain into sensing, local computation, transport, and application/actuation. Board power pins and ground are not software GPIO. Use a supported model-specific GPIO library and numbering scheme. GPIO needs compatible levels; an analog sensor requires an external ADC on standard Pi GPIO, and inductive loads need a proper driver and protection rather than direct pin drive.",
           "formulas": [],
           "tables": [],
           "diagrams": [],
@@ -329,6 +499,11 @@
               "title": "Worked example",
               "problem": "An indicator switches on above 29 °C and clears below 27 °C. The samples are 28, 30, 28 and 26 °C. What are the states from an initially off indicator?",
               "solution": "Off, on, on, off. The third sample lies in the gap, so it keeps the previous state."
+            },
+            {
+              "title": "Worked trace",
+              "problem": "A sensor provides an analog voltage; a Pi Python program needs a numeric reading. Plan the input.",
+              "solution": "Check voltage range and select an ADC or approved breakout. Connect common ground and an appropriate digital bus to the ADC; sample, scale, and verify known input points."
             }
           ],
           "commonMistakes": [
@@ -347,6 +522,28 @@
               ],
               "answer": 1,
               "explanation": "An analog-to-digital converter samples the voltage and represents it as a number."
+            },
+            {
+              "question": "Why is a motor not connected directly to a GPIO output?",
+              "options": [
+                "GPIO cannot safely supply the motor current or absorb its inductive transients",
+                "GPIO uses only analog voltage",
+                "A separate driver makes the motor slower by definition",
+                "Python can only read pins"
+              ],
+              "answer": 0,
+              "explanation": "A rated driver and appropriate transient protection isolate the GPIO from motor load."
+            },
+            {
+              "question": "An analog sensor produces a variable voltage. What does standard Raspberry Pi digital GPIO need to read its magnitude?",
+              "options": [
+                "A longer Python delay only",
+                "A text caption from the cloud",
+                "Compatible external ADC",
+                "A motor controller with no ADC"
+              ],
+              "answer": 2,
+              "explanation": "The ADC measures the analog level and exposes a numeric reading via a supported digital interface."
             }
           ],
           "flashcards": [
@@ -354,9 +551,17 @@
               "front": "What component converts a continuously varying analog sensor voltage to a digital value for the Pi?",
               "back": "An ADC\n\nAn analog-to-digital converter samples the voltage and represents it as a number."
             }
+          ],
+          "examQuestions": [
+            {
+              "marks": 4,
+              "question": "A sensor provides an analog voltage; a Pi Python program needs a numeric reading. Plan the input.",
+              "modelAnswer": "Check voltage range and select an ADC or approved breakout. Connect common ground and an appropriate digital bus to the ADC; sample, scale, and verify known input points."
+            }
           ]
         }
       ]
     }
-  ]
+  ],
+  "revisionNotes": "# Embedded Operating Systems — Quick Revision\n\n**Subject code:** R23CI2606  \n**Semester:** 4  \n**Credits:** 4\n\n## Unit 1: Introduction to Embedded Systems (10 theory marks)\n\n### Embedded architecture and System on Chip\nEmbedded units can be standalone, networked, portable, or real-time; these labels can overlap. An embedded controller commonly reads sensors, makes decisions, then drives outputs. Program memory retains firmware while RAM holds working state. A watchdog can reset stalled firmware.\n\n## Unit 2: Introduction to Operating Systems (10 theory marks)\n\n### OS services, system calls and kernel layouts\nBatch processing emphasizes jobs with little ongoing interaction; time-sharing emphasizes interactive response. Multiprogramming keeps runnable work available while other jobs wait. Real-time systems prioritize predictable deadline behavior. A microkernel keeps selected core mechanisms privileged and uses message passing to communicate with separate service processes.\n\n## Unit 3: Process Management and Threads (15 theory marks)\n\n### Task states, context switches and IPC\nA scheduler picks the next task, whereas a context switch saves and loads execution state. A PCB records process state and resource information. Shared memory exchanges data directly but needs synchronization. A bounded message queue may block, reject, or overwrite on full according to its documented policy. User/kernel thread mapping and scheduler limits determine whether multiple threads can truly execute in parallel.\n\n## Unit 4: Embedded and RTOS Concepts (10 theory marks)\n\n### RTOS task deadlines, semaphores and queues\nA basic RTOS kernel manages ready queues, priorities, timing, and coordination. A mailbox conveys messages; a pipe is commonly a byte stream; a semaphore primarily coordinates availability rather than storing payload. Verify worst-case latency, stack requirements, scheduling policy, timer granularity, and whether signaling APIs are safe in interrupt context. Starvation is prolonged denial of service; deadlock is a cycle of blocked dependencies.\n\n## Unit 5: Device Driver and Interrupt Service Mechanism (10 theory marks)\n\n### Drivers, interrupt latency and DMA\nInterrupt sources can include timers, peripheral events, and external GPIO transitions. A driver abstracts hardware operations. An ISR identifies the event, handles or acknowledges it as documented, and defers heavy work as appropriate. Latency is the time until service begins; end-to-end deadline also includes ISR and deferred work. DMA transfers data after setup and software still handles completion, errors, and buffer ownership.\n\n## Unit 6: Internet of Things (15 theory marks)\n\n### Raspberry Pi GPIO, sampling and safe interfaces\nSeparate the IoT chain into sensing, local computation, transport, and application/actuation. Board power pins and ground are not software GPIO. Use a supported model-specific GPIO library and numbering scheme. GPIO needs compatible levels; an analog sensor requires an external ADC on standard Pi GPIO, and inductive loads need a proper driver and protection rather than direct pin drive.\n"
 }

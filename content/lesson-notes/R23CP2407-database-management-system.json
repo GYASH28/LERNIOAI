@@ -1,13 +1,13 @@
 {
   "subjectCode": "R23CP2407",
   "subjectName": "Database Management System",
-  "semester": 3,
+  "semester": 4,
   "credits": 4,
   "units": [
     {
       "number": 1,
       "title": "Introduction to DBMS",
-      "weightage": 12,
+      "weightage": 10,
       "lessons": [
         {
           "slug": "introduction-to-dbms",
@@ -83,48 +83,26 @@
           ],
           "practiceQuestions": [
             {
-              "question": "What is the difference between a database and a DBMS?",
+              "question": "Which example changes the schema instead of just its current contents?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "Changing a learner name",
+                "Inserting a learner row",
+                "Adding a column to Learner",
+                "Deleting one learner row"
               ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
+              "answer": 2,
+              "explanation": "Adding a column changes the table definition; the other choices change data."
             },
             {
-              "question": "Explain the three levels of data abstraction in DBMS.",
+              "question": "Which command changes a role’s privileges?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "GRANT",
+                "ALTER TABLE",
+                "INSERT",
+                "SAVEPOINT"
               ],
               "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
-            },
-            {
-              "question": "What are the advantages of DBMS over file systems?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
-            },
-            {
-              "question": "Define schema and instance with examples.",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
+              "explanation": "GRANT is DCL; it grants a privilege rather than changing the table or its data."
             }
           ],
           "objectives": [
@@ -140,7 +118,7 @@
             "Understanding of what data means in a computing context",
             "Familiarity with tables, rows, and columns (spreadsheet intuition)"
           ],
-          "theory": "## Introduction\n\nA Database Management System (DBMS) is software that enables users to create, maintain, and manage databases. It provides an interface between the database and end-users or application programs, ensuring data is organized, secure, and accessible. DBMS replaces traditional file systems by offering centralized control, data independence, and concurrent access.\n## Key Concepts\n\n- Database: An organized collection of structured data stored electronically\n- DBMS: Software that manages databases (e.g., MySQL, PostgreSQL, Oracle)\n- Data Independence: Separation of data structure from application programs\n- Schema: The blueprint or structure of the database\n- Instance: The actual data stored in the database at a given moment\n- Data Model: A conceptual framework describing how data is organized (hierarchical, network, relational, object-oriented)\n- Metadata: Data about data — describes the structure, constraints, and relationships\n- ACID Properties: Atomicity, Consistency, Isolation, Durability — ensure reliable transactions\n\n## Important Formulas\n\n- `Degree of relation = Number of columns (attributes)`\n- `Cardinality of relation = Number of rows (tuples)`\n- `Data Independence = Logical Independence + Physical Independence`\n\n## Comparison Tables\n\n| Aspect | File System | DBMS |\n| --- | --- | --- |\n| Data Access | Application-specific | Centralized via query language |\n| Data Redundancy | High (duplicated files) | Low (normalized) |\n| Data Consistency | Difficult to maintain | Enforced by constraints |\n| Concurrency | No concurrent access | Supports concurrent access |\n| Security | File-level only | Row/column/table-level |\n| Backup | Manual | Automated recovery |\n\n\n## Summary\n\nA Database Management System (DBMS) is software that enables users to create, maintain, and manage databases. It provides an interface between the database and end-users or application programs, ensuring data is organized, secure, and accessible. DBMS replaces traditional file systems by offering centralized control, data independence, and concurrent access.",
+          "theory": "## Introduction\n\nA Database Management System (DBMS) is software that enables users to create, maintain, and manage databases. It provides an interface between the database and end-users or application programs, ensuring data is organized, secure, and accessible. DBMS replaces traditional file systems by offering centralized control, data independence, and concurrent access.\n## Key Concepts\n\n- Database: An organized collection of structured data stored electronically\n- DBMS: Software that manages databases (e.g., MySQL, PostgreSQL, Oracle)\n- Data Independence: Separation of data structure from application programs\n- Schema: The blueprint or structure of the database\n- Instance: The actual data stored in the database at a given moment\n- Data Model: A conceptual framework describing how data is organized (hierarchical, network, relational, object-oriented)\n- Metadata: Data about data — describes the structure, constraints, and relationships\n- ACID Properties: Atomicity, Consistency, Isolation, Durability — ensure reliable transactions\n\n## Important Formulas\n\n- `Degree of relation = Number of columns (attributes)`\n- `Cardinality of relation = Number of rows (tuples)`\n- `Data Independence = Logical Independence + Physical Independence`\n\n## Comparison Tables\n\n| Aspect | File System | DBMS |\n| --- | --- | --- |\n| Data Access | Application-specific | Centralized via query language |\n| Data Redundancy | High (duplicated files) | Low (normalized) |\n| Data Consistency | Difficult to maintain | Enforced by constraints |\n| Concurrency | No concurrent access | Supports concurrent access |\n| Security | File-level only | Row/column/table-level |\n| Backup | Manual | Automated recovery |\n\n\n## Summary\n\nA Database Management System (DBMS) is software that enables users to create, maintain, and manage databases. It provides an interface between the database and end-users or application programs, ensuring data is organized, secure, and accessible. DBMS replaces traditional file systems by offering centralized control, data independence, and concurrent access.\n\nExam focus: A database is the stored data; a DBMS is the software that controls it. A schema defines structure and constraints; the instance is the current contents. DDL changes definitions; DML reads or modifies data; DCL changes privileges; TCL commits or rolls back transactions.",
           "analogies": [
             {
               "scenario": "A library catalogue is like a database",
@@ -171,16 +149,15 @@
           },
           "workedExamples": [
             {
-              "title": "Worked example",
-              "problem": "What is the difference between a database and a DBMS?",
-              "solution": "Refer to the theory section above and the key concepts. Structure your answer as: definition → explanation → example → conclusion.",
-              "explanation": "This is a sample answer outline. Expand each section with details from the lesson."
-            },
-            {
               "title": "Exam-style worked example",
               "problem": "Explain Introduction to DBMS with reference to the key concepts.",
               "solution": "Always mention ACID properties when asked about DBMS advantages → Draw the 3-schema architecture (external, conceptual, internal) if asked about data independence → Compare file system vs DBMS in a table for maximum marks",
               "explanation": "Use these tips to structure your written answer for maximum marks."
+            },
+            {
+              "title": "Worked trace",
+              "problem": "The Learner table already exists. Classify ALTER TABLE, INSERT, GRANT and ROLLBACK.",
+              "solution": "ALTER TABLE is DDL, INSERT is DML, GRANT is DCL, and ROLLBACK is TCL."
             }
           ],
           "vivaQuestions": [
@@ -262,6 +239,11 @@
                 "Use at least one code example",
                 "Mention real-world use case"
               ]
+            },
+            {
+              "marks": 4,
+              "question": "The Learner table already exists. Classify ALTER TABLE, INSERT, GRANT and ROLLBACK.",
+              "modelAnswer": "ALTER TABLE is DDL, INSERT is DML, GRANT is DCL, and ROLLBACK is TCL."
             }
           ],
           "revisionSummary": "# Revision Summary — Introduction to DBMS\n\n**One-line definition:** A Database Management System (DBMS) is software that enables users to create, maintain, and manage databases. It provides an interface between the database and end-users or application programs, ensur\n\n**Key points:**\n\n- Database: An organized collection of structured data stored electronically\n- DBMS: Software that manages databases (e.g., MySQL, PostgreSQL, Oracle)\n- Data Independence: Separation of data structure from application programs\n- Schema: The blueprint or structure of the database\n- Instance: The actual data stored in the database at a given moment\n\n**Important formulas:**\n\n- `Degree of relation = Number of columns (attributes)`\n- `Cardinality of relation = Number of rows (tuples)`\n- `Data Independence = Logical Independence + Physical Independence`\n\n**Common mistake to avoid:** Confusing DBMS with database — DBMS is the software, database is the data\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
@@ -407,48 +389,26 @@
           ],
           "practiceQuestions": [
             {
-              "question": "Explain the three-schema architecture of DBMS.",
+              "question": "Which architecture layer can give a teacher a restricted class roster?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "Internal/physical only",
+                "Device driver",
+                "Physical storage block",
+                "External/view"
               ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
+              "answer": 3,
+              "explanation": "External views expose subsets or presentations needed by individual users or applications."
             },
             {
-              "question": "What is logical data independence? Give an example.",
+              "question": "What kind of independence does adding an index without changing queries demonstrate?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "Referential integrity",
+                "Application duplication",
+                "Row-level locking",
+                "Physical data independence"
               ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
-            },
-            {
-              "question": "List different types of keys in DBMS with examples.",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
-            },
-            {
-              "question": "Compare relational and hierarchical data models.",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
+              "answer": 3,
+              "explanation": "An index is an internal access path, leaving the logical schema and query interface unchanged."
             }
           ],
           "objectives": [
@@ -465,7 +425,7 @@
             "Familiarity with tables, rows, and columns (spreadsheet intuition)",
             "Completion of the previous lesson in this unit"
           ],
-          "theory": "## Introduction\n\nDBMS architecture defines how data is viewed and managed at different levels. The three-schema architecture separates user views from physical storage, providing data independence. Data models define the logical structure of the database — relational being the most widely used.\n## Key Concepts\n\n- Three-Schema Architecture: External (user view), Conceptual (logical structure), Internal (physical storage)\n- Logical Data Independence: Change conceptual schema without affecting external schema\n- Physical Data Independence: Change internal schema without affecting conceptual schema\n- Relational Model: Data organized as tables (relations) with rows and columns\n- Tuple: A single row in a relation\n- Attribute: A single column in a relation\n- Domain: The set of allowed values for an attribute\n- Key: An attribute that uniquely identifies a tuple (primary key, candidate key, foreign key)\n\n## Important Formulas\n\n- `Number of tuples = Cardinality`\n- `Number of attributes = Degree / Arity`\n- `Primary Key = Candidate Key chosen by designer`\n\n## Summary\n\nDBMS architecture defines how data is viewed and managed at different levels. The three-schema architecture separates user views from physical storage, providing data independence. Data models define the logical structure of the database — relational being the most widely used.",
+          "theory": "## Introduction\n\nDBMS architecture defines how data is viewed and managed at different levels. The three-schema architecture separates user views from physical storage, providing data independence. Data models define the logical structure of the database — relational being the most widely used.\n## Key Concepts\n\n- Three-Schema Architecture: External (user view), Conceptual (logical structure), Internal (physical storage)\n- Logical Data Independence: Change conceptual schema without affecting external schema\n- Physical Data Independence: Change internal schema without affecting conceptual schema\n- Relational Model: Data organized as tables (relations) with rows and columns\n- Tuple: A single row in a relation\n- Attribute: A single column in a relation\n- Domain: The set of allowed values for an attribute\n- Key: An attribute that uniquely identifies a tuple (primary key, candidate key, foreign key)\n\n## Important Formulas\n\n- `Number of tuples = Cardinality`\n- `Number of attributes = Degree / Arity`\n- `Primary Key = Candidate Key chosen by designer`\n\n## Summary\n\nDBMS architecture defines how data is viewed and managed at different levels. The three-schema architecture separates user views from physical storage, providing data independence. Data models define the logical structure of the database — relational being the most widely used.\n\nExam focus: The query processor parses and optimizes statements, and the execution engine runs the plan. The storage manager handles data access through components such as the buffer manager and file manager. External views can expose different data to different roles; the conceptual schema describes the database globally; the internal schema describes storage. A DBA controls access, backup/recovery and maintenance.",
           "analogies": [
             {
               "scenario": "A library catalogue is like a database",
@@ -496,16 +456,15 @@
           },
           "workedExamples": [
             {
-              "title": "Worked example",
-              "problem": "Explain the three-schema architecture of DBMS.",
-              "solution": "Refer to the theory section above and the key concepts. Structure your answer as: definition → explanation → example → conclusion.",
-              "explanation": "This is a sample answer outline. Expand each section with details from the lesson."
-            },
-            {
               "title": "Exam-style worked example",
               "problem": "Explain DBMS Architecture and Data Models with reference to the key concepts.",
               "solution": "Draw the 3-schema architecture diagram clearly with arrows → List 4-5 data models: Hierarchical, Network, Relational, Object-Oriented, NoSQL → Define all key types: Super key, Candidate key, Primary key, Foreign key, Alternate key",
               "explanation": "Use these tips to structure your written answer for maximum marks."
+            },
+            {
+              "title": "Worked trace",
+              "problem": "An administrator creates an index without changing any API payload. Identify the kind of data independence.",
+              "solution": "Physical data independence: the access path changes but the logical relation and application interface remain the same."
             }
           ],
           "vivaQuestions": [
@@ -587,6 +546,11 @@
                 "Use at least one code example",
                 "Mention real-world use case"
               ]
+            },
+            {
+              "marks": 4,
+              "question": "An administrator creates an index without changing any API payload. Identify the kind of data independence.",
+              "modelAnswer": "Physical data independence: the access path changes but the logical relation and application interface remain the same."
             }
           ],
           "revisionSummary": "# Revision Summary — DBMS Architecture and Data Models\n\n**One-line definition:** DBMS architecture defines how data is viewed and managed at different levels. The three-schema architecture separates user views from physical storage, providing data independence. Data models define \n\n**Key points:**\n\n- Three-Schema Architecture: External (user view), Conceptual (logical structure), Internal (physical storage)\n- Logical Data Independence: Change conceptual schema without affecting external schema\n- Physical Data Independence: Change internal schema without affecting conceptual schema\n- Relational Model: Data organized as tables (relations) with rows and columns\n- Tuple: A single row in a relation\n\n**Important formulas:**\n\n- `Number of tuples = Cardinality`\n- `Number of attributes = Degree / Arity`\n- `Primary Key = Candidate Key chosen by designer`\n\n**Common mistake to avoid:** Confusing logical and physical data independence\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
@@ -704,7 +668,7 @@
     {
       "number": 2,
       "title": "ER Model and Normalization",
-      "weightage": 18,
+      "weightage": 10,
       "lessons": [
         {
           "slug": "er-model",
@@ -786,48 +750,26 @@
           ],
           "practiceQuestions": [
             {
-              "question": "Draw an ER diagram for a university with Students, Courses, and Departments.",
+              "question": "Where does confirmation_time belong in this model?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "Enrollment relationship table",
+                "Every Student row",
+                "Every Workshop row",
+                "Either entity primary key"
               ],
               "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
+              "explanation": "Confirmation is specific to the student/workshop pair, not to either entity alone."
             },
             {
-              "question": "What is a weak entity? Give an example.",
+              "question": "How should a many-to-many Student/Workshop relationship be implemented in a relational design?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "A single workshop_id column on Student",
+                "An array of all student names in Workshop",
+                "An Enrollment table with both foreign keys",
+                "One unrelated table per student"
               ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
-            },
-            {
-              "question": "Explain different types of attributes with examples.",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
-            },
-            {
-              "question": "What is cardinality? List the three types.",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
+              "answer": 2,
+              "explanation": "A junction table can represent any allowed pair without forcing either entity to have only one match."
             }
           ],
           "objectives": [
@@ -844,7 +786,7 @@
             "Familiarity with tables, rows, and columns (spreadsheet intuition)",
             "Completion of the previous lesson in this unit"
           ],
-          "theory": "## Introduction\n\nThe Entity-Relationship (ER) model is a high-level conceptual data model that uses diagrams to represent the structure of a database. It identifies entities (real-world objects), their attributes (properties), and relationships (associations between entities). ER diagrams are the first step in database design.\n## Key Concepts\n\n- Entity: A real-world object that exists independently (Student, Course, Book)\n- Entity Set: A collection of similar entities\n- Attribute: A property of an entity (Student has Name, Roll No, Email)\n- Attribute Types: Simple (atomic), Composite (composed of sub-attributes), Derived (computed), Multi-valued (multiple values)\n- Relationship: An association between two or more entities\n- Cardinality: Maximum number of relationships an entity can participate in (1:1, 1:N, M:N)\n- Participation: Total (every entity must participate) vs Partial (entity may or may not participate)\n- Weak Entity: An entity that cannot exist without another (dependent entity) — has no primary key of its own\n\n## Important Formulas\n\n- `1:1 — One entity maps to exactly one other`\n- `1:N — One entity maps to many others`\n- `M:N — Many entities map to many others (requires junction table)`\n\n## Comparison Tables\n\n| Symbol | Meaning | Example |\n| --- | --- | --- |\n| Rectangle | Entity | Student, Course |\n| Ellipse | Attribute | Name, Roll_No |\n| Diamond | Relationship | Enrolls, Teaches |\n| Double Rectangle | Weak Entity | Dependent |\n| Double Diamond | Weak Relationship | Has_Dependent |\n| Double Ellipse | Multi-valued Attribute | Phone_No |\n| Dashed Ellipse | Derived Attribute | Age (from DOB) |\n\n\n## Summary\n\nThe Entity-Relationship (ER) model is a high-level conceptual data model that uses diagrams to represent the structure of a database. It identifies entities (real-world objects), their attributes (properties), and relationships (associations between entities). ER diagrams are the first step in database design.",
+          "theory": "## Introduction\n\nThe Entity-Relationship (ER) model is a high-level conceptual data model that uses diagrams to represent the structure of a database. It identifies entities (real-world objects), their attributes (properties), and relationships (associations between entities). ER diagrams are the first step in database design.\n## Key Concepts\n\n- Entity: A real-world object that exists independently (Student, Course, Book)\n- Entity Set: A collection of similar entities\n- Attribute: A property of an entity (Student has Name, Roll No, Email)\n- Attribute Types: Simple (atomic), Composite (composed of sub-attributes), Derived (computed), Multi-valued (multiple values)\n- Relationship: An association between two or more entities\n- Cardinality: Maximum number of relationships an entity can participate in (1:1, 1:N, M:N)\n- Participation: Total (every entity must participate) vs Partial (entity may or may not participate)\n- Weak Entity: An entity that cannot exist without another (dependent entity) — has no primary key of its own\n\n## Important Formulas\n\n- `1:1 — One entity maps to exactly one other`\n- `1:N — One entity maps to many others`\n- `M:N — Many entities map to many others (requires junction table)`\n\n## Comparison Tables\n\n| Symbol | Meaning | Example |\n| --- | --- | --- |\n| Rectangle | Entity | Student, Course |\n| Ellipse | Attribute | Name, Roll_No |\n| Diamond | Relationship | Enrolls, Teaches |\n| Double Rectangle | Weak Entity | Dependent |\n| Double Diamond | Weak Relationship | Has_Dependent |\n| Double Ellipse | Multi-valued Attribute | Phone_No |\n| Dashed Ellipse | Derived Attribute | Age (from DOB) |\n\n\n## Summary\n\nThe Entity-Relationship (ER) model is a high-level conceptual data model that uses diagrams to represent the structure of a database. It identifies entities (real-world objects), their attributes (properties), and relationships (associations between entities). ER diagrams are the first step in database design.\n\nExam focus: Distinguish participation (whether participation is mandatory) from cardinality (how many matches are allowed). A weak entity is identified using its owner key and its own partial key. A many-to-many relationship normally becomes a junction table carrying foreign keys and any relationship attributes.",
           "analogies": [
             {
               "scenario": "A library catalogue is like a database",
@@ -875,16 +817,15 @@
           },
           "workedExamples": [
             {
-              "title": "Worked example",
-              "problem": "Draw an ER diagram for a university with Students, Courses, and Departments.",
-              "solution": "Refer to the theory section above and the key concepts. Structure your answer as: definition → explanation → example → conclusion.",
-              "explanation": "This is a sample answer outline. Expand each section with details from the lesson."
-            },
-            {
               "title": "Exam-style worked example",
               "problem": "Explain Entity-Relationship Model with reference to the key concepts.",
               "solution": "Always label relationships with verbs (Enrolls, Teaches, Borrows) → Show cardinality as 1:1, 1:N, or M:N on both sides of the diamond → For weak entities, use double rectangle + double diamond",
               "explanation": "Use these tips to structure your written answer for maximum marks."
+            },
+            {
+              "title": "Worked trace",
+              "problem": "Students attend many workshops and each workshop has many students. Attendance records a confirmation time. Map to tables.",
+              "solution": "Create Student and Workshop entity tables; Enrollment carries both foreign keys and confirmation_time. Use their pair as a key if each student may enroll in each workshop only once."
             }
           ],
           "vivaQuestions": [
@@ -966,6 +907,11 @@
                 "Use at least one code example",
                 "Mention real-world use case"
               ]
+            },
+            {
+              "marks": 4,
+              "question": "Students attend many workshops and each workshop has many students. Attendance records a confirmation time. Map to tables.",
+              "modelAnswer": "Create Student and Workshop entity tables; Enrollment carries both foreign keys and confirmation_time. Use their pair as a key if each student may enroll in each workshop only once."
             }
           ],
           "revisionSummary": "# Revision Summary — Entity-Relationship Model\n\n**One-line definition:** The Entity-Relationship (ER) model is a high-level conceptual data model that uses diagrams to represent the structure of a database. It identifies entities (real-world objects), their attributes (pro\n\n**Key points:**\n\n- Entity: A real-world object that exists independently (Student, Course, Book)\n- Entity Set: A collection of similar entities\n- Attribute: A property of an entity (Student has Name, Roll No, Email)\n- Attribute Types: Simple (atomic), Composite (composed of sub-attributes), Derived (computed), Multi-valued (multiple values)\n- Relationship: An association between two or more entities\n\n**Important formulas:**\n\n- `1:1 — One entity maps to exactly one other`\n- `1:N — One entity maps to many others`\n- `M:N — Many entities map to many others (requires junction table)`\n\n**Common mistake to avoid:** Forgetting to show cardinality (1:1, 1:N, M:N) on relationships\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
@@ -1143,59 +1089,26 @@
           ],
           "practiceQuestions": [
             {
-              "question": "What is normalization? Why is it important?",
+              "question": "What problem does this decomposition address first?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "No primary key can exist",
+                "Partial dependencies on the composite key",
+                "There are no foreign keys anywhere",
+                "The score depends only on course_id"
               ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
+              "answer": 1,
+              "explanation": "Each name/title depends on only one key component, violating 2NF in the original design."
             },
             {
-              "question": "Explain 1NF, 2NF, and 3NF with examples.",
+              "question": "A non-prime student_name depends on only student_id in a table keyed by student_id and course_id. What dependency is this?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "Full dependency on the pair",
+                "Partial dependency",
+                "No dependency",
+                "A required self-join"
               ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
-            },
-            {
-              "question": "What are insertion, deletion, and update anomalies?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
-            },
-            {
-              "question": "What is the difference between 3NF and BCNF?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
-            },
-            {
-              "question": "Normalize the following table to 3NF: Student(Roll_No, Name, Course_ID, Course_Name, Instructor)",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
+              "answer": 1,
+              "explanation": "A proper subset of the composite key determines student_name."
             }
           ],
           "objectives": [
@@ -1212,7 +1125,7 @@
             "Familiarity with tables, rows, and columns (spreadsheet intuition)",
             "Completion of the previous lesson in this unit"
           ],
-          "theory": "## Introduction\n\nNormalization is the process of organizing data in a database to reduce redundancy and improve data integrity. It involves decomposing tables into smaller, well-structured tables and defining relationships between them. Each normal form adds a constraint to eliminate specific types of anomalies.\n## Key Concepts\n\n- Functional Dependency: X → Y means Y is determined by X (Roll_No → Name)\n- 1NF: Every attribute is atomic (no repeating groups, no multi-valued attributes)\n- 2NF: 1NF + No partial dependency (every non-key attribute depends on the ENTIRE primary key)\n- 3NF: 2NF + No transitive dependency (no non-key attribute depends on another non-key attribute)\n- BCNF: 3NF + Every determinant is a candidate key (stronger than 3NF)\n- Anomalies: Insertion (can't add data without other data), Deletion (deleting one fact deletes another), Update (updating one place requires updating many)\n- Denormalization: Intentionally adding redundancy for performance (opposite of normalization)\n\n## Important Formulas\n\n- `1NF: All attributes are atomic`\n- `2NF: 1NF + No partial dependency (for composite keys only)`\n- `3NF: 2NF + No transitive dependency (X→Y, Y→Z implies X→Z is bad if Y is not a key)`\n- `BCNF: For every X→Y, X must be a super key`\n\n## Comparison Tables\n\n| Normal Form | Rule | Eliminates |\n| --- | --- | --- |\n| 1NF | Atomic values | Repeating groups |\n| 2NF | No partial dependency | Redundancy from composite keys |\n| 3NF | No transitive dependency | Indirect dependencies |\n| BCNF | Every determinant is a key | All anomalies |\n\n\n## Summary\n\nNormalization is the process of organizing data in a database to reduce redundancy and improve data integrity. It involves decomposing tables into smaller, well-structured tables and defining relationships between them. Each normal form adds a constraint to eliminate specific types of anomalies.",
+          "theory": "## Introduction\n\nNormalization is the process of organizing data in a database to reduce redundancy and improve data integrity. It involves decomposing tables into smaller, well-structured tables and defining relationships between them. Each normal form adds a constraint to eliminate specific types of anomalies.\n## Key Concepts\n\n- Functional Dependency: X → Y means Y is determined by X (Roll_No → Name)\n- 1NF: Every attribute is atomic (no repeating groups, no multi-valued attributes)\n- 2NF: 1NF + No partial dependency (every non-key attribute depends on the ENTIRE primary key)\n- 3NF: 2NF + No transitive dependency (no non-key attribute depends on another non-key attribute)\n- BCNF: 3NF + Every determinant is a candidate key (stronger than 3NF)\n- Anomalies: Insertion (can't add data without other data), Deletion (deleting one fact deletes another), Update (updating one place requires updating many)\n- Denormalization: Intentionally adding redundancy for performance (opposite of normalization)\n\n## Important Formulas\n\n- `1NF: All attributes are atomic`\n- `2NF: 1NF + No partial dependency (for composite keys only)`\n- `3NF: 2NF + No transitive dependency (X→Y, Y→Z implies X→Z is bad if Y is not a key)`\n- `BCNF: For every X→Y, X must be a super key`\n\n## Comparison Tables\n\n| Normal Form | Rule | Eliminates |\n| --- | --- | --- |\n| 1NF | Atomic values | Repeating groups |\n| 2NF | No partial dependency | Redundancy from composite keys |\n| 3NF | No transitive dependency | Indirect dependencies |\n| BCNF | Every determinant is a key | All anomalies |\n\n\n## Summary\n\nNormalization is the process of organizing data in a database to reduce redundancy and improve data integrity. It involves decomposing tables into smaller, well-structured tables and defining relationships between them. Each normal form adds a constraint to eliminate specific types of anomalies.\n\nExam focus: Functional dependencies should come from business rules rather than coincidental sample values. First normal form stores atomic values; second normal form removes dependencies of non-prime attributes on only part of a candidate key; third normal form further restricts transitive/non-key dependencies. A useful decomposition avoids spurious tuples when its tables are joined.",
           "analogies": [
             {
               "scenario": "A library catalogue is like a database",
@@ -1243,16 +1156,15 @@
           },
           "workedExamples": [
             {
-              "title": "Worked example",
-              "problem": "What is normalization? Why is it important?",
-              "solution": "Refer to the theory section above and the key concepts. Structure your answer as: definition → explanation → example → conclusion.",
-              "explanation": "This is a sample answer outline. Expand each section with details from the lesson."
-            },
-            {
               "title": "Exam-style worked example",
               "problem": "Explain Normalization with reference to the key concepts.",
               "solution": "Always start by identifying all functional dependencies → Check 1NF → 2NF → 3NF → BCNF in order → Draw the dependency diagram to visualize partial and transitive dependencies",
               "explanation": "Use these tips to structure your written answer for maximum marks."
+            },
+            {
+              "title": "Worked trace",
+              "problem": "Enrollment(student_id, course_id, student_name, course_title, score) has composite key (student_id, course_id). Decompose by the dependencies.",
+              "solution": "Place student_name in Student and course_title in Course. Keep score in Enrollment because it depends on the full pair. Preserve the identifiers as foreign keys in Enrollment."
             }
           ],
           "vivaQuestions": [
@@ -1334,6 +1246,11 @@
                 "Use at least one code example",
                 "Mention real-world use case"
               ]
+            },
+            {
+              "marks": 4,
+              "question": "Enrollment(student_id, course_id, student_name, course_title, score) has composite key (student_id, course_id). Decompose by the dependencies.",
+              "modelAnswer": "Place student_name in Student and course_title in Course. Keep score in Enrollment because it depends on the full pair. Preserve the identifiers as foreign keys in Enrollment."
             }
           ],
           "revisionSummary": "# Revision Summary — Normalization\n\n**One-line definition:** Normalization is the process of organizing data in a database to reduce redundancy and improve data integrity. It involves decomposing tables into smaller, well-structured tables and defining relation\n\n**Key points:**\n\n- Functional Dependency: X → Y means Y is determined by X (Roll_No → Name)\n- 1NF: Every attribute is atomic (no repeating groups, no multi-valued attributes)\n- 2NF: 1NF + No partial dependency (every non-key attribute depends on the ENTIRE primary key)\n- 3NF: 2NF + No transitive dependency (no non-key attribute depends on another non-key attribute)\n- BCNF: 3NF + Every determinant is a candidate key (stronger than 3NF)\n\n**Important formulas:**\n\n- `1NF: All attributes are atomic`\n- `2NF: 1NF + No partial dependency (for composite keys only)`\n- `3NF: 2NF + No transitive dependency (X→Y, Y→Z implies X→Z is bad if Y is not a key)`\n- `BCNF: For every X→Y, X must be a super key`\n\n**Common mistake to avoid:** Forgetting that 2NF only applies to composite keys (single-attribute keys are automatically in 2NF)\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
@@ -1451,7 +1368,7 @@
     {
       "number": 3,
       "title": "Structured Query Language",
-      "weightage": 0,
+      "weightage": 15,
       "lessons": [
         {
           "slug": "sql-basics",
@@ -1496,59 +1413,26 @@
           ],
           "practiceQuestions": [
             {
-              "question": "Write SQL to create a Student table with primary key and foreign key.",
+              "question": "What clause must filter COUNT(*) >= 3 after groups form?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "WHERE",
+                "ORDER BY",
+                "HAVING",
+                "VALUES"
               ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
+              "answer": 2,
+              "explanation": "HAVING evaluates a condition at group level; WHERE filters individual rows."
             },
             {
-              "question": "Write a query to find all students in the Computer Engineering department.",
+              "question": "Which Oracle set operator gives rows in the first result but not the second?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "MINUS",
+                "UNION",
+                "INTERSECT",
+                "JOIN"
               ],
               "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
-            },
-            {
-              "question": "What is the difference between WHERE and HAVING?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
-            },
-            {
-              "question": "Explain INNER JOIN vs LEFT JOIN with examples.",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
-            },
-            {
-              "question": "Write a query to count the number of students in each department.",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
+              "explanation": "MINUS subtracts the distinct row values of the second result from the first."
             }
           ],
           "objectives": [
@@ -1565,7 +1449,7 @@
             "Familiarity with tables, rows, and columns (spreadsheet intuition)",
             "Completion of the previous lesson in this unit"
           ],
-          "theory": "## Introduction\n\nSQL (Structured Query Language) is the standard language for managing and manipulating relational databases. It is divided into DDL (Data Definition Language), DML (Data Manipulation Language), DCL (Data Control Language), and TCL (Transaction Control Language). SQL allows you to create tables, insert/update/delete data, query data with joins, and manage permissions.\n## Key Concepts\n\n- DDL: CREATE, ALTER, DROP, TRUNCATE — defines structure\n- DML: INSERT, UPDATE, DELETE — manipulates data\n- DCL: GRANT, REVOKE — controls access\n- TCL: COMMIT, ROLLBACK, SAVEPOINT — manages transactions\n- SELECT: The most important query — retrieves data\n- WHERE: Filters rows based on conditions\n- JOIN: Combines rows from two or more tables (INNER, LEFT, RIGHT, FULL)\n- GROUP BY: Groups rows by column values (used with aggregates)\n- HAVING: Filters groups (like WHERE but for groups)\n- ORDER BY: Sorts results (ASC or DESC)\n\n## Important Formulas\n\n- `SELECT columns FROM table WHERE condition GROUP BY col HAVING condition ORDER BY col`\n- `INNER JOIN: Only matching rows from both tables`\n- `LEFT JOIN: All rows from left + matching from right`\n- `COUNT(*), SUM(col), AVG(col), MIN(col), MAX(col) — aggregate functions`\n\n## Code Examples\n\n### Example\n\n```sql\n-- Create a table\nCREATE TABLE Student (\n  roll_no INT PRIMARY KEY,\n  name VARCHAR(50) NOT NULL,\n  email VARCHAR(100) UNIQUE,\n  dept_id INT,\n  FOREIGN KEY (dept_id) REFERENCES Department(id)\n);\n\n-- Insert data\nINSERT INTO Student (roll_no, name, email, dept_id)\nVALUES (1, 'John', 'john@college.edu', 101);\n\n-- Query with JOIN\nSELECT s.name, d.dept_name\nFROM Student s\nINNER JOIN Department d ON s.dept_id = d.id\nWHERE d.dept_name = 'Computer Engineering'\nORDER BY s.name;\n\n-- Aggregate query\nSELECT dept_id, COUNT(*) as student_count\nFROM Student\nGROUP BY dept_id\nHAVING COUNT(*) > 10;\n```\n\n## Summary\n\nSQL (Structured Query Language) is the standard language for managing and manipulating relational databases. It is divided into DDL (Data Definition Language), DML (Data Manipulation Language), DCL (Data Control Language), and TCL (Transaction Control Language). SQL allows you to create tables, insert/update/delete data, query data with joins, and manage permissions.",
+          "theory": "## Introduction\n\nSQL (Structured Query Language) is the standard language for managing and manipulating relational databases. It is divided into DDL (Data Definition Language), DML (Data Manipulation Language), DCL (Data Control Language), and TCL (Transaction Control Language). SQL allows you to create tables, insert/update/delete data, query data with joins, and manage permissions.\n## Key Concepts\n\n- DDL: CREATE, ALTER, DROP, TRUNCATE — defines structure\n- DML: INSERT, UPDATE, DELETE — manipulates data\n- DCL: GRANT, REVOKE — controls access\n- TCL: COMMIT, ROLLBACK, SAVEPOINT — manages transactions\n- SELECT: The most important query — retrieves data\n- WHERE: Filters rows based on conditions\n- JOIN: Combines rows from two or more tables (INNER, LEFT, RIGHT, FULL)\n- GROUP BY: Groups rows by column values (used with aggregates)\n- HAVING: Filters groups (like WHERE but for groups)\n- ORDER BY: Sorts results (ASC or DESC)\n\n## Important Formulas\n\n- `SELECT columns FROM table WHERE condition GROUP BY col HAVING condition ORDER BY col`\n- `INNER JOIN: Only matching rows from both tables`\n- `LEFT JOIN: All rows from left + matching from right`\n- `COUNT(*), SUM(col), AVG(col), MIN(col), MAX(col) — aggregate functions`\n\n## Code Examples\n\n### Example\n\n```sql\n-- Create a table\nCREATE TABLE Student (\n  roll_no INT PRIMARY KEY,\n  name VARCHAR(50) NOT NULL,\n  email VARCHAR(100) UNIQUE,\n  dept_id INT,\n  FOREIGN KEY (dept_id) REFERENCES Department(id)\n);\n\n-- Insert data\nINSERT INTO Student (roll_no, name, email, dept_id)\nVALUES (1, 'John', 'john@college.edu', 101);\n\n-- Query with JOIN\nSELECT s.name, d.dept_name\nFROM Student s\nINNER JOIN Department d ON s.dept_id = d.id\nWHERE d.dept_name = 'Computer Engineering'\nORDER BY s.name;\n\n-- Aggregate query\nSELECT dept_id, COUNT(*) as student_count\nFROM Student\nGROUP BY dept_id\nHAVING COUNT(*) > 10;\n```\n\n## Summary\n\nSQL (Structured Query Language) is the standard language for managing and manipulating relational databases. It is divided into DDL (Data Definition Language), DML (Data Manipulation Language), DCL (Data Control Language), and TCL (Transaction Control Language). SQL allows you to create tables, insert/update/delete data, query data with joins, and manage permissions.\n\nExam focus: Oracle exam examples use VARCHAR2, NUMBER and DATE. WHERE filters rows before grouping; HAVING filters groups. UNION combines distinct rows, INTERSECT keeps row values present in both inputs, and MINUS keeps distinct rows from the first input absent from the second. Oracle set-query arms must return compatible corresponding columns. A primary key identifies rows, a foreign key enforces referenced valid values, and a domain constraint restricts values. GRANT/REVOKE manage privileges; they do not replace application validation.",
           "analogies": [
             {
               "scenario": "A library catalogue is like a database",
@@ -1596,16 +1480,15 @@
           },
           "workedExamples": [
             {
-              "title": "Worked example",
-              "problem": "Write SQL to create a Student table with primary key and foreign key.",
-              "solution": "Refer to the theory section above and the key concepts. Structure your answer as: definition → explanation → example → conclusion.",
-              "explanation": "This is a sample answer outline. Expand each section with details from the lesson."
-            },
-            {
               "title": "Exam-style worked example",
               "problem": "Explain SQL — DDL, DML, and Queries with reference to the key concepts.",
               "solution": "Write complete SQL syntax including semicolons → Use table aliases (s, d) for readability in JOINs → Show the output of each query as a sample table",
               "explanation": "Use these tips to structure your written answer for maximum marks."
+            },
+            {
+              "title": "Worked trace",
+              "problem": "Find departments with at least three current employees in Employee(department_id, active_flag).",
+              "solution": "SELECT department_id, COUNT(*) FROM Employee WHERE active_flag = 1 GROUP BY department_id HAVING COUNT(*) >= 3; The row filter runs before group filtering."
             }
           ],
           "vivaQuestions": [
@@ -1687,6 +1570,11 @@
                 "Use at least one code example",
                 "Mention real-world use case"
               ]
+            },
+            {
+              "marks": 4,
+              "question": "Find departments with at least three current employees in Employee(department_id, active_flag).",
+              "modelAnswer": "SELECT department_id, COUNT(*) FROM Employee WHERE active_flag = 1 GROUP BY department_id HAVING COUNT(*) >= 3; The row filter runs before group filtering."
             }
           ],
           "revisionSummary": "# Revision Summary — SQL — DDL, DML, and Queries\n\n**One-line definition:** SQL (Structured Query Language) is the standard language for managing and manipulating relational databases. It is divided into DDL (Data Definition Language), DML (Data Manipulation Language), DCL (D\n\n**Key points:**\n\n- DDL: CREATE, ALTER, DROP, TRUNCATE — defines structure\n- DML: INSERT, UPDATE, DELETE — manipulates data\n- DCL: GRANT, REVOKE — controls access\n- TCL: COMMIT, ROLLBACK, SAVEPOINT — manages transactions\n- SELECT: The most important query — retrieves data\n\n**Important formulas:**\n\n- `SELECT columns FROM table WHERE condition GROUP BY col HAVING condition ORDER BY col`\n- `INNER JOIN: Only matching rows from both tables`\n- `LEFT JOIN: All rows from left + matching from right`\n- `COUNT(*), SUM(col), AVG(col), MIN(col), MAX(col) — aggregate functions`\n\n**Common mistake to avoid:** Using WHERE instead of HAVING for aggregate conditions\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
@@ -1804,7 +1692,7 @@
     {
       "number": 4,
       "title": "Procedural Language/Structured Query Language",
-      "weightage": 0,
+      "weightage": 15,
       "lessons": [
         {
           "slug": "plsql-blocks-and-exceptions",
@@ -1817,7 +1705,7 @@
             "A block has an optional declaration section, a required executable section and an optional exception section.",
             "SELECT INTO expects one row. Handle missing rows and excessive rows as distinct situations."
           ],
-          "theory": "A PL/SQL block can declare a variable, run statements in BEGIN … END, and handle expected exceptional conditions in an EXCEPTION section. Use %TYPE to tie a variable type to a table column, and use unambiguous names when SQL column names resemble variables. Validate inputs before making a change.\n\nFor a query by primary key, at most one row can match. A SELECT … INTO statement that finds none raises NO_DATA_FOUND. A query with more than one matching row raises TOO_MANY_ROWS. Use a single-row query when the business problem requires one row. A collection or cursor is appropriate when every matching row must be visited. Keep transaction boundaries explicit and avoid hiding failures behind a blanket exception handler.",
+          "theory": "A PL/SQL block can declare a variable, run statements in BEGIN … END, and handle expected exceptional conditions in an EXCEPTION section. Use %TYPE to tie a variable type to a table column, and use unambiguous names when SQL column names resemble variables. Validate inputs before making a change.\n\nFor a query by primary key, at most one row can match. A SELECT … INTO statement that finds none raises NO_DATA_FOUND. A query with more than one matching row raises TOO_MANY_ROWS. Use a single-row query when the business problem requires one row. A collection or cursor is appropriate when every matching row must be visited. Keep transaction boundaries explicit and avoid hiding failures behind a blanket exception handler.\n\nExam focus: An anonymous PL/SQL block has optional DECLARE, required BEGIN/END and optional EXCEPTION sections. SELECT INTO expects exactly one resulting row: zero rows raises NO_DATA_FOUND; more than one raises TOO_MANY_ROWS. An exception declared locally can be raised explicitly when a business rule fails. Use DBMS_OUTPUT.PUT_LINE for a client-visible teaching example when server output is enabled.",
           "formulas": [],
           "tables": [],
           "diagrams": [],
@@ -1827,6 +1715,11 @@
               "title": "Worked example",
               "problem": "A block reads a student’s name by ID and then prints it. The ID does not exist. Why does the print statement not run?",
               "solution": "The SELECT INTO raises NO_DATA_FOUND before execution reaches the print. Catch that specific condition if missing students are an expected case, and return a message suited to the application."
+            },
+            {
+              "title": "Worked trace",
+              "problem": "A SELECT INTO by student ID returns no row. Where should this be handled?",
+              "solution": "Add WHEN NO_DATA_FOUND in the EXCEPTION section for a meaningful message or controlled response. Do not silently ignore unrelated exceptions."
             }
           ],
           "commonMistakes": [
@@ -1845,12 +1738,41 @@
               ],
               "answer": 2,
               "explanation": "The statement expects exactly one row. If more than one is returned, the block needs a different query or a multi-row mechanism."
+            },
+            {
+              "question": "What should a block handle when SELECT INTO returns two rows?",
+              "options": [
+                "NO_DATA_FOUND",
+                "ZERO_DIVIDE",
+                "INVALID_NUMBER",
+                "TOO_MANY_ROWS"
+              ],
+              "answer": 3,
+              "explanation": "Plain SELECT INTO is scalar; a cursor or aggregate is suitable when multiple source rows are intended."
+            },
+            {
+              "question": "Which PL/SQL section is mandatory in an anonymous block?",
+              "options": [
+                "DECLARE",
+                "EXCEPTION",
+                "A cursor declaration",
+                "BEGIN … END executable section"
+              ],
+              "answer": 3,
+              "explanation": "Declarations and exception handling are optional when the block does not need them."
             }
           ],
           "flashcards": [
             {
               "front": "What happens if SELECT INTO returns two rows for one scalar variable?",
               "back": "TOO_MANY_ROWS is raised\n\nThe statement expects exactly one row. If more than one is returned, the block needs a different query or a multi-row mechanism."
+            }
+          ],
+          "examQuestions": [
+            {
+              "marks": 4,
+              "question": "A SELECT INTO by student ID returns no row. Where should this be handled?",
+              "modelAnswer": "Add WHEN NO_DATA_FOUND in the EXCEPTION section for a meaningful message or controlled response. Do not silently ignore unrelated exceptions."
             }
           ]
         }
@@ -1859,7 +1781,7 @@
     {
       "number": 5,
       "title": "Cursors, Transactions and Concurrency Control",
-      "weightage": 0,
+      "weightage": 10,
       "lessons": [
         {
           "slug": "plsql-cursors-and-row-processing",
@@ -1872,7 +1794,7 @@
             "An explicit cursor can be opened, fetched and closed manually, or managed through a cursor FOR loop.",
             "Use set-based SQL when one operation expresses the same update for all qualifying rows."
           ],
-          "theory": "In manual cursor processing, open the query, fetch one row at a time and exit when the next fetch finds none. Check %NOTFOUND immediately after fetching before using the row variable. A cursor FOR loop performs open, fetch and close implicitly. Parameters can specialize the result for one class or range.\n\nFor DML, an implicit cursor attribute such as SQL%ROWCOUNT reports affected rows for the last applicable statement. Concurrency control is separate from traversal. A cursor does not automatically give every operation exclusive access. If a task updates records while other sessions might update them, define the transaction and isolation requirements.",
+          "theory": "In manual cursor processing, open the query, fetch one row at a time and exit when the next fetch finds none. Check %NOTFOUND immediately after fetching before using the row variable. A cursor FOR loop performs open, fetch and close implicitly. Parameters can specialize the result for one class or range.\n\nFor DML, an implicit cursor attribute such as SQL%ROWCOUNT reports affected rows for the last applicable statement. Concurrency control is separate from traversal. A cursor does not automatically give every operation exclusive access. If a task updates records while other sessions might update them, define the transaction and isolation requirements.\n\nExam focus: Implicit SQL cursor attributes include SQL%ROWCOUNT. For manual explicit cursors use DECLARE, OPEN, FETCH, stop on %NOTFOUND, and CLOSE. A cursor FOR loop manages open/fetch/close automatically. Parameters can filter the cursor query without duplicating its declaration.",
           "formulas": [],
           "tables": [],
           "diagrams": [
@@ -1888,6 +1810,11 @@
               "title": "Worked example",
               "problem": "A cursor returns three overdue items. Trace a manual loop that processes a row only after checking %NOTFOUND.",
               "solution": "The first, second and third fetches each produce one item. The fourth fetch finds no row. The condition exits before processing a fourth item. The cursor is then closed."
+            },
+            {
+              "title": "Worked trace",
+              "problem": "A loop uses FETCH then prints the record, but prints an extra line after the last row. Fix the order.",
+              "solution": "Place EXIT WHEN c%NOTFOUND immediately after FETCH and before using fetched variables. Alternatively use a cursor FOR loop."
             }
           ],
           "commonMistakes": [
@@ -1906,12 +1833,41 @@
               ],
               "answer": 2,
               "explanation": "SQL%ROWCOUNT exposes the affected-row count of the implicit SQL cursor."
+            },
+            {
+              "question": "Which value tells how many rows the most recent implicit UPDATE affected?",
+              "options": [
+                "SQL%ROWCOUNT",
+                "SQL%ISOPEN",
+                "c%NOTFOUND for an unrelated cursor",
+                "The number of table columns"
+              ],
+              "answer": 0,
+              "explanation": "SQL%ROWCOUNT reflects affected rows for the most recent SQL operation."
+            },
+            {
+              "question": "When should a manual cursor loop check c%NOTFOUND?",
+              "options": [
+                "Only before OPEN",
+                "Only after COMMIT",
+                "Immediately after FETCH and before using the record",
+                "Only after printing the record"
+              ],
+              "answer": 2,
+              "explanation": "Checking after FETCH avoids processing stale data when the fetch finds no row."
             }
           ],
           "flashcards": [
             {
               "front": "Which value tells you how many rows the immediately preceding UPDATE affected in PL/SQL?",
               "back": "SQL%ROWCOUNT\n\nSQL%ROWCOUNT exposes the affected-row count of the implicit SQL cursor."
+            }
+          ],
+          "examQuestions": [
+            {
+              "marks": 4,
+              "question": "A loop uses FETCH then prints the record, but prints an extra line after the last row. Fix the order.",
+              "modelAnswer": "Place EXIT WHEN c%NOTFOUND immediately after FETCH and before using fetched variables. Alternatively use a cursor FOR loop."
             }
           ]
         },
@@ -1950,59 +1906,26 @@
           ],
           "practiceQuestions": [
             {
-              "question": "Explain the ACID properties with examples.",
+              "question": "Which property means a successfully committed transfer survives a crash?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "Isolation",
+                "Durability",
+                "Atomicity",
+                "Referential integrity"
               ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
+              "answer": 1,
+              "explanation": "Durability applies after commit; atomicity coordinates whether all parts of the transfer take effect."
             },
             {
-              "question": "What is a transaction? Explain its states.",
+              "question": "What specifically characterizes a logical database backup?",
               "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
+                "A copy of only the monitor settings",
+                "Export of database objects and data in a logical form",
+                "An exact copy of all physical files by definition",
+                "A list of user passwords"
               ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
-            },
-            {
-              "question": "What are dirty reads? How can they be prevented?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
-            },
-            {
-              "question": "Explain shared lock and exclusive lock.",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
-            },
-            {
-              "question": "What is the difference between COMMIT and ROLLBACK?",
-              "options": [
-                "Option A",
-                "Option B",
-                "Option C",
-                "Option D"
-              ],
-              "answer": 0,
-              "explanation": "Refer to the theory section above for the correct answer."
+              "answer": 1,
+              "explanation": "Logical exports are distinct from physical backups of database files."
             }
           ],
           "objectives": [
@@ -2019,7 +1942,7 @@
             "Familiarity with tables, rows, and columns (spreadsheet intuition)",
             "Completion of the previous lesson in this unit"
           ],
-          "theory": "## Introduction\n\nA transaction is a sequence of database operations treated as a single logical unit of work. The ACID properties ensure that transactions are processed reliably, even in the presence of failures, errors, or concurrent access. Understanding transactions is critical for building robust database applications.\n## Key Concepts\n\n- Transaction: A logical unit of work (e.g., money transfer = debit + credit)\n- Atomicity: All operations execute completely or none do (all-or-nothing)\n- Consistency: Database remains in a valid state before and after transaction\n- Isolation: Concurrent transactions don't interfere with each other\n- Durability: Committed changes are permanent, even after system failure\n- Commit: Permanently save transaction changes\n- Rollback: Undo all changes since the last commit\n- Savepoint: A point within a transaction that you can roll back to\n- Concurrency Control: Mechanisms to ensure isolation (locking, timestamping, MVCC)\n\n## Important Formulas\n\n- `Transaction = BEGIN → Operations → COMMIT or ROLLBACK`\n- `Isolation Levels: Read Uncommitted < Read Committed < Repeatable Read < Serializable`\n- `Lock types: Shared (read), Exclusive (write)`\n\n## Summary\n\nA transaction is a sequence of database operations treated as a single logical unit of work. The ACID properties ensure that transactions are processed reliably, even in the presence of failures, errors, or concurrent access. Understanding transactions is critical for building robust database applications.",
+          "theory": "## Introduction\n\nA transaction is a sequence of database operations treated as a single logical unit of work. The ACID properties ensure that transactions are processed reliably, even in the presence of failures, errors, or concurrent access. Understanding transactions is critical for building robust database applications.\n## Key Concepts\n\n- Transaction: A logical unit of work (e.g., money transfer = debit + credit)\n- Atomicity: All operations execute completely or none do (all-or-nothing)\n- Consistency: Database remains in a valid state before and after transaction\n- Isolation: Concurrent transactions don't interfere with each other\n- Durability: Committed changes are permanent, even after system failure\n- Commit: Permanently save transaction changes\n- Rollback: Undo all changes since the last commit\n- Savepoint: A point within a transaction that you can roll back to\n- Concurrency Control: Mechanisms to ensure isolation (locking, timestamping, MVCC)\n\n## Important Formulas\n\n- `Transaction = BEGIN → Operations → COMMIT or ROLLBACK`\n- `Isolation Levels: Read Uncommitted < Read Committed < Repeatable Read < Serializable`\n- `Lock types: Shared (read), Exclusive (write)`\n\n## Summary\n\nA transaction is a sequence of database operations treated as a single logical unit of work. The ACID properties ensure that transactions are processed reliably, even in the presence of failures, errors, or concurrent access. Understanding transactions is critical for building robust database applications.\n\nExam focus: An active transaction executes statements, may become partially committed after its final statement, and is committed after commit completes. Failure leads to rollback and abortion, or a restart when appropriate. Shared locks commonly coexist; exclusive locks conflict with incompatible owners. A wait-for cycle identifies deadlock among transactions; recovery can roll back one participant. A logical backup exports database objects and data; a physical backup copies database files. Test a restore rather than assuming a backup is recoverable.",
           "analogies": [
             {
               "scenario": "A library catalogue is like a database",
@@ -2050,16 +1973,15 @@
           },
           "workedExamples": [
             {
-              "title": "Worked example",
-              "problem": "Explain the ACID properties with examples.",
-              "solution": "Refer to the theory section above and the key concepts. Structure your answer as: definition → explanation → example → conclusion.",
-              "explanation": "This is a sample answer outline. Expand each section with details from the lesson."
-            },
-            {
               "title": "Exam-style worked example",
               "problem": "Explain Transactions and ACID Properties with reference to the key concepts.",
               "solution": "Explain each ACID property with a real-world example (bank transfer) → Draw a transaction state diagram (Active → Partially Committed → Committed → Failed → Terminated) → List the 4 isolation levels and the problems they prevent",
               "explanation": "Use these tips to structure your written answer for maximum marks."
+            },
+            {
+              "title": "Worked trace",
+              "problem": "T1 holds exclusive row A and wants B; T2 holds exclusive B and wants A. Explain and resolve.",
+              "solution": "The wait-for graph forms a cycle T1→T2→T1. The DBMS can choose a victim, roll it back, release its locks, and permit the other transaction to proceed. A consistent lock order prevents this pattern."
             }
           ],
           "vivaQuestions": [
@@ -2141,6 +2063,11 @@
                 "Use at least one code example",
                 "Mention real-world use case"
               ]
+            },
+            {
+              "marks": 4,
+              "question": "T1 holds exclusive row A and wants B; T2 holds exclusive B and wants A. Explain and resolve.",
+              "modelAnswer": "The wait-for graph forms a cycle T1→T2→T1. The DBMS can choose a victim, roll it back, release its locks, and permit the other transaction to proceed. A consistent lock order prevents this pattern."
             }
           ],
           "revisionSummary": "# Revision Summary — Transactions and ACID Properties\n\n**One-line definition:** A transaction is a sequence of database operations treated as a single logical unit of work. The ACID properties ensure that transactions are processed reliably, even in the presence of failures, erro\n\n**Key points:**\n\n- Transaction: A logical unit of work (e.g., money transfer = debit + credit)\n- Atomicity: All operations execute completely or none do (all-or-nothing)\n- Consistency: Database remains in a valid state before and after transaction\n- Isolation: Concurrent transactions don't interfere with each other\n- Durability: Committed changes are permanent, even after system failure\n\n**Important formulas:**\n\n- `Transaction = BEGIN → Operations → COMMIT or ROLLBACK`\n- `Isolation Levels: Read Uncommitted < Read Committed < Repeatable Read < Serializable`\n- `Lock types: Shared (read), Exclusive (write)`\n\n**Common mistake to avoid:** Confusing atomicity with isolation — atomicity is about all-or-nothing, isolation is about concurrency\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
@@ -2254,8 +2181,8 @@
     },
     {
       "number": 6,
-      "title": "PL/SQL Database Objects",
-      "weightage": 0,
+      "title": "Stored Functions and Distributed and Advanced Databases",
+      "weightage": 10,
       "lessons": [
         {
           "slug": "plsql-procedures-functions-and-triggers",
@@ -2268,7 +2195,7 @@
             "A trigger runs in response to a defined event such as a table update.",
             "A constraint is suitable for enforcing a declarative rule that the database already supports."
           ],
-          "theory": "A stored procedure can perform a multi-step administration task and return status through parameters as appropriate. A function computes a return value, for example a loan fee based on validated inputs. A trigger responds automatically to a qualifying event. Use triggers carefully because their effect may be less visible from application code than an explicit call.\n\nDesign the database to enforce straightforward invariants. A CHECK constraint can require an amount to be nonnegative and a foreign key can require a matching parent row. If an approved design uses a trigger to record changes, specify the event, row versus statement scope and what it does on rollback in the ordinary transaction. Advanced database topics such as replication and distributed storage are distinct from these PL/SQL program units.",
+          "theory": "A stored procedure can perform a multi-step administration task and return status through parameters as appropriate. A function computes a return value, for example a loan fee based on validated inputs. A trigger responds automatically to a qualifying event. Use triggers carefully because their effect may be less visible from application code than an explicit call.\n\nDesign the database to enforce straightforward invariants. A CHECK constraint can require an amount to be nonnegative and a foreign key can require a matching parent row. If an approved design uses a trigger to record changes, specify the event, row versus statement scope and what it does on rollback in the ordinary transaction. Advanced database topics such as replication and distributed storage are distinct from these PL/SQL program units.\n\nExam focus: The official Unit 6 emphasizes stored functions and distributed or advanced databases. A stored function lives as a schema object, returns a value and can be removed with DROP FUNCTION; procedures and triggers are useful comparisons. A homogeneous distributed database uses compatible DBMS technology across sites; a heterogeneous one integrates differing systems. Distribution may improve locality or availability, but network failures and cross-site coordination complicate transactions. A warehouse curates analytical data; a lake commonly stores raw or varied data; data mining looks for patterns. MongoDB is document-oriented, while DynamoDB supports key-value and document access patterns. NoSQL is a broad family, not one common data model.",
           "formulas": [],
           "tables": [],
           "diagrams": [],
@@ -2278,6 +2205,11 @@
               "title": "Worked example",
               "problem": "An equipment record always needs a valid category ID. Would you use a trigger to check another table on every insert?",
               "solution": "Use a foreign key for the parent relation. The database can enforce valid category references declaratively. A suitable trigger could serve a separate purpose, such as recording an audit event under the project’s retention policy."
+            },
+            {
+              "title": "Worked trace",
+              "problem": "Two branch databases use different products but must share a stock view. Classify the setup and name one tradeoff.",
+              "solution": "It is heterogeneous. Integrating the products may require mapping data models and transaction semantics; a single branch failure can affect a cross-site operation."
             }
           ],
           "commonMistakes": [
@@ -2296,6 +2228,28 @@
               ],
               "answer": 2,
               "explanation": "The foreign key expresses and enforces referential integrity at the database layer."
+            },
+            {
+              "question": "Which fact distinguishes a stored PL/SQL function from an ordinary procedure?",
+              "options": [
+                "A function can never take inputs",
+                "A procedure is automatically a trigger",
+                "The function declares a return type and returns a value",
+                "A function exists only outside its schema"
+              ],
+              "answer": 2,
+              "explanation": "A function explicitly returns a value; a procedure can use OUT parameters but is not a function."
+            },
+            {
+              "question": "Two participating sites use different DBMS products. What is the system called?",
+              "options": [
+                "Heterogeneous distributed database",
+                "Single-disk file system",
+                "Homogeneous distributed database",
+                "Local cache only"
+              ],
+              "answer": 0,
+              "explanation": "Different participating DBMS technologies make the deployment heterogeneous."
             }
           ],
           "flashcards": [
@@ -2303,12 +2257,19 @@
               "front": "Which mechanism should express a required referenced parent row?",
               "back": "A foreign key constraint\n\nThe foreign key expresses and enforces referential integrity at the database layer."
             }
+          ],
+          "examQuestions": [
+            {
+              "marks": 4,
+              "question": "Two branch databases use different products but must share a stock view. Classify the setup and name one tradeoff.",
+              "modelAnswer": "It is heterogeneous. Integrating the products may require mapping data models and transaction semantics; a single branch failure can affect a cross-site operation."
+            }
           ]
         }
       ]
     }
   ],
-  "revisionNotes": "# Database Management System — Quick Revision\n\n**Subject code:** R23CP2407  \n**Semester:** 3  \n**Credits:** 4  \n\n## Unit 1: Introduction to DBMS (12%)\n### Introduction to DBMS\nA Database Management System (DBMS) is software that enables users to create, maintain, and manage databases. It provides an interface between the database and end-users or application programs, ensuring data is organized, secure, and accessible. DBMS replaces traditional file sy...\n\n**Formulas:**\n- `Degree of relation = Number of columns (attributes)`\n- `Cardinality of relation = Number of rows (tuples)`\n- `Data Independence = Logical Independence + Physical Independence`\n\n### DBMS Architecture and Data Models\nDBMS architecture defines how data is viewed and managed at different levels. The three-schema architecture separates user views from physical storage, providing data independence. Data models define the logical structure of the database — relational being the most widely used.\n\n**Formulas:**\n- `Number of tuples = Cardinality`\n- `Number of attributes = Degree / Arity`\n- `Primary Key = Candidate Key chosen by designer`\n\n## Unit 2: ER Model and Normalization (18%)\n### Entity-Relationship Model\nThe Entity-Relationship (ER) model is a high-level conceptual data model that uses diagrams to represent the structure of a database. It identifies entities (real-world objects), their attributes (properties), and relationships (associations between entities). ER diagrams are the...\n\n**Formulas:**\n- `1:1 — One entity maps to exactly one other`\n- `1:N — One entity maps to many others`\n- `M:N — Many entities map to many others (requires junction table)`\n\n### Normalization\nNormalization is the process of organizing data in a database to reduce redundancy and improve data integrity. It involves decomposing tables into smaller, well-structured tables and defining relationships between them. Each normal form adds a constraint to eliminate specific typ...\n\n**Formulas:**\n- `1NF: All attributes are atomic`\n- `2NF: 1NF + No partial dependency (for composite keys only)`\n- `3NF: 2NF + No transitive dependency (X→Y, Y→Z implies X→Z is bad if Y is not a key)`\n\n## Unit 3: SQL and Transactions (20%)\n### SQL — DDL, DML, and Queries\nSQL (Structured Query Language) is the standard language for managing and manipulating relational databases. It is divided into DDL (Data Definition Language), DML (Data Manipulation Language), DCL (Data Control Language), and TCL (Transaction Control Language). SQL allows you to...\n\n**Formulas:**\n- `SELECT columns FROM table WHERE condition GROUP BY col HAVING condition ORDER BY col`\n- `INNER JOIN: Only matching rows from both tables`\n- `LEFT JOIN: All rows from left + matching from right`\n\n### Transactions and ACID Properties\nA transaction is a sequence of database operations treated as a single logical unit of work. The ACID properties ensure that transactions are processed reliably, even in the presence of failures, errors, or concurrent access. Understanding transactions is critical for building ro...\n\n**Formulas:**\n- `Transaction = BEGIN → Operations → COMMIT or ROLLBACK`\n- `Isolation Levels: Read Uncommitted < Read Committed < Repeatable Read < Serializable`\n- `Lock types: Shared (read), Exclusive (write)`\n",
+  "revisionNotes": "# Database Management System — Quick Revision\n\n**Subject code:** R23CP2407  \n**Semester:** 4  \n**Credits:** 4\n\n## Unit 1: Introduction to DBMS (10 theory marks)\n\n### Introduction to DBMS\nA database is the stored data; a DBMS is the software that controls it. A schema defines structure and constraints; the instance is the current contents. DDL changes definitions; DML reads or modifies data; DCL changes privileges; TCL commits or rolls back transactions.\n\n### DBMS Architecture and Data Models\nThe query processor parses and optimizes statements, and the execution engine runs the plan. The storage manager handles data access through components such as the buffer manager and file manager. External views can expose different data to different roles; the conceptual schema describes the database globally; the internal schema describes storage. A DBA controls access, backup/recovery and maintenance.\n\n## Unit 2: ER Model and Normalization (10 theory marks)\n\n### Entity-Relationship Model\nDistinguish participation (whether participation is mandatory) from cardinality (how many matches are allowed). A weak entity is identified using its owner key and its own partial key. A many-to-many relationship normally becomes a junction table carrying foreign keys and any relationship attributes.\n\n### Normalization\nFunctional dependencies should come from business rules rather than coincidental sample values. First normal form stores atomic values; second normal form removes dependencies of non-prime attributes on only part of a candidate key; third normal form further restricts transitive/non-key dependencies. A useful decomposition avoids spurious tuples when its tables are joined.\n\n## Unit 3: Structured Query Language (15 theory marks)\n\n### SQL — DDL, DML, and Queries\nOracle exam examples use VARCHAR2, NUMBER and DATE. WHERE filters rows before grouping; HAVING filters groups. UNION combines distinct rows, INTERSECT keeps row values present in both inputs, and MINUS keeps distinct rows from the first input absent from the second. Oracle set-query arms must return compatible corresponding columns. A primary key identifies rows, a foreign key enforces referenced valid values, and a domain constraint restricts values. GRANT/REVOKE manage privileges; they do not replace application validation.\n\n## Unit 4: Procedural Language/Structured Query Language (15 theory marks)\n\n### PL/SQL blocks, control flow and exception handling\nAn anonymous PL/SQL block has optional DECLARE, required BEGIN/END and optional EXCEPTION sections. SELECT INTO expects exactly one resulting row: zero rows raises NO_DATA_FOUND; more than one raises TOO_MANY_ROWS. An exception declared locally can be raised explicitly when a business rule fails. Use DBMS_OUTPUT.PUT_LINE for a client-visible teaching example when server output is enabled.\n\n## Unit 5: Cursors, Transactions and Concurrency Control (10 theory marks)\n\n### PL/SQL cursors and row processing\nImplicit SQL cursor attributes include SQL%ROWCOUNT. For manual explicit cursors use DECLARE, OPEN, FETCH, stop on %NOTFOUND, and CLOSE. A cursor FOR loop manages open/fetch/close automatically. Parameters can filter the cursor query without duplicating its declaration.\n\n### Transactions and ACID Properties\nAn active transaction executes statements, may become partially committed after its final statement, and is committed after commit completes. Failure leads to rollback and abortion, or a restart when appropriate. Shared locks commonly coexist; exclusive locks conflict with incompatible owners. A wait-for cycle identifies deadlock among transactions; recovery can roll back one participant. A logical backup exports database objects and data; a physical backup copies database files. Test a restore rather than assuming a backup is recoverable.\n\n## Unit 6: Stored Functions and Distributed and Advanced Databases (10 theory marks)\n\n### Stored procedures, functions and triggers\nThe official Unit 6 emphasizes stored functions and distributed or advanced databases. A stored function lives as a schema object, returns a value and can be removed with DROP FUNCTION; procedures and triggers are useful comparisons. A homogeneous distributed database uses compatible DBMS technology across sites; a heterogeneous one integrates differing systems. Distribution may improve locality or availability, but network failures and cross-site coordination complicate transactions. A warehouse curates analytical data; a lake commonly stores raw or varied data; data mining looks for patterns. MongoDB is document-oriented, while DynamoDB supports key-value and document access patterns. NoSQL is a broad family, not one common data model.\n",
   "interviewBank": [
     {
       "marks": 5,
@@ -2413,83 +2374,7 @@
       "modelAnswer": "X → Y means Y is determined by X (Roll_No → Name)"
     }
   ],
-  "pyqBank": [
-    {
-      "marks": 10,
-      "question": "Explain Introduction to DBMS in detail with a diagram.",
-      "modelAnswer": "A Database Management System (DBMS) is software that enables users to create, maintain, and manage databases. It provides an interface between the database and end-users or application programs, ensuring data is organized, secure, and accessible. DBMS replaces traditional file systems by offering centralized control, data independence, and concurrent access."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss Introduction to DBMS with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use at least one code example",
-        "Mention real-world use case"
-      ]
-    },
-    {
-      "marks": 10,
-      "question": "Explain DBMS Architecture and Data Models in detail with a diagram.",
-      "modelAnswer": "DBMS architecture defines how data is viewed and managed at different levels. The three-schema architecture separates user views from physical storage, providing data independence. Data models define the logical structure of the database — relational being the most widely used."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss DBMS Architecture and Data Models with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use at least one code example",
-        "Mention real-world use case"
-      ]
-    },
-    {
-      "marks": 10,
-      "question": "Explain Entity-Relationship Model in detail with a diagram.",
-      "modelAnswer": "The Entity-Relationship (ER) model is a high-level conceptual data model that uses diagrams to represent the structure of a database. It identifies entities (real-world objects), their attributes (properties), and relationships (associations between entities). ER diagrams are the first step in database design."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss Entity-Relationship Model with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use at least one code example",
-        "Mention real-world use case"
-      ]
-    },
-    {
-      "marks": 10,
-      "question": "Explain Normalization in detail with a diagram.",
-      "modelAnswer": "Normalization is the process of organizing data in a database to reduce redundancy and improve data integrity. It involves decomposing tables into smaller, well-structured tables and defining relationships between them. Each normal form adds a constraint to eliminate specific types of anomalies."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss Normalization with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use at least one code example",
-        "Mention real-world use case"
-      ]
-    },
-    {
-      "marks": 10,
-      "question": "Explain SQL — DDL, DML, and Queries in detail with a diagram.",
-      "modelAnswer": "SQL (Structured Query Language) is the standard language for managing and manipulating relational databases. It is divided into DDL (Data Definition Language), DML (Data Manipulation Language), DCL (Data Control Language), and TCL (Transaction Control Language). SQL allows you to create tables, insert/update/delete data, query data with joins, and manage permissions."
-    },
-    {
-      "marks": 15,
-      "question": "Discuss SQL — DDL, DML, and Queries with examples, advantages, and applications.",
-      "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-      "tips": [
-        "Draw a diagram",
-        "Use at least one code example",
-        "Mention real-world use case"
-      ]
-    }
-  ],
+  "pyqBank": [],
   "sourceReferences": [
     {
       "localPath": "content-import/official/COMP_R23_curriculum.pdf",

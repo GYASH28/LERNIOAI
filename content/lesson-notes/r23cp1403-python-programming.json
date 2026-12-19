@@ -6,9 +6,91 @@
   "units": [
     {
       "number": 1,
-      "title": "Python Basics",
-      "weightage": 20,
+      "title": "Python runtime and first program",
+      "weightage": 15,
       "lessons": [
+        {
+          "slug": "python-runtime-and-first-program",
+          "title": "Python runtime and first program",
+          "durationMin": 17,
+          "difficulty": "medium",
+          "overview": "The interpreter evaluates Python source.",
+          "theory": "The interpreter evaluates Python source. Use its interactive prompt for one expression, or save several instructions in a .py script and run them in sequence. In the terminal, check python --version (or python3 --version) and move into the folder containing your file. Indentation is part of the grammar: align sibling instructions and indent the body of a block.\n\nNames refer to values and can be rebound. A name is case-sensitive, cannot begin with a digit, and cannot be a reserved keyword. Comments begin with # outside a string. print(7 + 2) displays 9, whereas print('7' + '2') displays 72 because the second operation combines strings.",
+          "keyConcepts": [
+            "The interpreter evaluates Python source.",
+            "Names refer to values and can be rebound.",
+            "Running the file from the wrong working directory can look like a code problem; check the path before editing."
+          ],
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Trace the example",
+              "code": "label = 'Lab'\ncount = 3\nprint(label, count + 2)",
+              "explanation": "Expected result: Lab 5."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Run your first Python file",
+              "problem": "Which command runs the saved file in this example?",
+              "solution": "python hello.py",
+              "explanation": "The python command passes the named source file to the interpreter."
+            }
+          ],
+          "commonMistakes": [
+            "Running the file from the wrong working directory can look like a code problem; check the path before editing."
+          ],
+          "examTips": [
+            "State the rule, show the relevant intermediate values, and explain the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which command runs the saved file in this example?",
+              "options": [
+                "python hello.py",
+                "print hello.py",
+                "hello.py = python"
+              ],
+              "answer": 0,
+              "explanation": "The python command passes the named source file to the interpreter."
+            },
+            {
+              "question": "What does this code print under normal execution?\nlabel = 'Lab'\ncount = 3\nprint(label, count + 2)",
+              "options": [
+                "Lab 5",
+                "No output is produced",
+                "A compilation or syntax error"
+              ],
+              "answer": 0,
+              "explanation": "Follow the code in order to get: Lab 5."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "Running the file from the wrong working directory can look like a code problem; check the path before editing."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which command runs the saved file in this example?",
+              "back": "python hello.py — The python command passes the named source file to the interpreter."
+            },
+            {
+              "front": "What should you watch for when using this technique?",
+              "back": "Running the file from the wrong working directory can look like a code problem; check the path before editing."
+            }
+          ],
+          "revisionSummary": "Names refer to values and can be rebound. A name is case-sensitive, cannot begin with a digit, and cannot be a reserved keyword. Comments begin with # outside a string. print(7 + 2) displays 9, whereas print('7' + '2') displays 72 because the second operation combines strings."
+        },
         {
           "slug": "introduction-to-python",
           "title": "Introduction to Python",
@@ -380,9 +462,712 @@
     },
     {
       "number": 2,
-      "title": "Data Structures in Python",
-      "weightage": 25,
+      "title": "Python Data Types and Their Use",
+      "weightage": 10,
       "lessons": [
+        {
+          "slug": "python-types-and-slicing",
+          "title": "Python data types, operators and slicing",
+          "durationMin": 15,
+          "difficulty": "easy",
+          "overview": "Choose a numeric or sequence type and predict what indexing and slicing return.",
+          "theory": "Python integers, floating-point values and complex numbers represent different numeric domains. Arithmetic operations combine numbers; comparisons produce a Boolean. Strings are character sequences, lists are mutable sequences, and tuples have fixed element references. Assignment to an index of a string or tuple is not supported. A slice selects positions starting at its first bound and stops before its second; an omitted bound extends to an end of the sequence. Negative indices count from the right. A list slice produces a new outer list, not a deep copy.",
+          "keyConcepts": [
+            "int, float and complex",
+            "Sequence indices are zero-based",
+            "The stop bound of a slice is exclusive"
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "objectives": [
+            "Predict the result of an expression mixing numeric values.",
+            "Trace a string, tuple or list slice."
+          ],
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Slice a reading sequence",
+              "code": "values = [10, 20, 30, 40]\nprint(values[1:3])\nprint(values[-1])",
+              "explanation": "The slice prints [20, 30]; the negative index prints 40."
+            }
+          ],
+          "commonMistakes": [
+            "Treating the stop index as part of the resulting slice."
+          ],
+          "examTips": [
+            "Write the indices above the items, then mark the first included index and the first excluded index."
+          ],
+          "workedExamples": [
+            {
+              "title": "Read a slice",
+              "problem": "What is ('A', 'B', 'C', 'D')[1:3]?",
+              "solution": "('B', 'C')",
+              "explanation": "Indices 1 and 2 are selected; index 3 is excluded."
+            }
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What does 'CWIT'[1:3] return?",
+              "options": [
+                "WI",
+                "WIT",
+                "CW"
+              ],
+              "answer": 0,
+              "explanation": "Positions 1 and 2 contain W and I; position 3 is excluded."
+            },
+            {
+              "question": "Which operation is supported for a list but not for a tuple?",
+              "options": [
+                "Reading index 0",
+                "Replacing the item at index 0",
+                "Taking a slice"
+              ],
+              "answer": 1,
+              "explanation": "Index assignment changes a list in place. Tuple element references cannot be reassigned."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What does a[1:3] include?",
+              "back": "Indices 1 and 2, not index 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Program Flow Control Statements",
+      "weightage": 10,
+      "lessons": [
+        {
+          "slug": "python-operators-and-control-flow",
+          "title": "Values, operators and control flow",
+          "durationMin": 17,
+          "difficulty": "medium",
+          "overview": "input returns text.",
+          "theory": "input returns text. Convert with int or float before numeric arithmetic. Use / for division, // for floor division, % for remainder and ** for exponentiation. Comparisons return Boolean values; and, or and not combine them. Bitwise operators act on integer bit patterns, not truth values. Parenthesize mixed expressions when their intent is unclear.\n\nif/elif/else selects the first true branch. for visits items; range excludes its stop. while retests a condition and must make progress toward termination. break exits the innermost loop; continue skips the rest of its current iteration. Trace initialized values, branch decisions and totals in a table before running unfamiliar code.",
+          "keyConcepts": [
+            "input returns text.",
+            "if/elif/else selects the first true branch.",
+            "Treating the stop in range as inclusive silently adds a nonexistent iteration."
+          ],
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Trace the example",
+              "code": "total = 0\nfor n in range(1, 6):\n    if n % 2 == 0:\n        total += n\nprint(total)",
+              "explanation": "Expected result: 6."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Pick out even numbers",
+              "problem": "What does 3 % 2 return?",
+              "solution": "1",
+              "explanation": "Two fits into three once, leaving a remainder of one."
+            }
+          ],
+          "commonMistakes": [
+            "Treating the stop in range as inclusive silently adds a nonexistent iteration."
+          ],
+          "examTips": [
+            "State the rule, show the relevant intermediate values, and explain the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What does 3 % 2 return?",
+              "options": [
+                "0",
+                "1",
+                "1.5"
+              ],
+              "answer": 1,
+              "explanation": "Two fits into three once, leaving a remainder of one."
+            },
+            {
+              "question": "What does this code print under normal execution?\ntotal = 0\nfor n in range(1, 6):\n    if n % 2 == 0:\n        total += n\nprint(total)",
+              "options": [
+                "6",
+                "No output is produced",
+                "A compilation or syntax error"
+              ],
+              "answer": 0,
+              "explanation": "Follow the code in order to get: 6."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "Treating the stop in range as inclusive silently adds a nonexistent iteration."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What does 3 % 2 return?",
+              "back": "1 — Two fits into three once, leaving a remainder of one."
+            },
+            {
+              "front": "What should you watch for when using this technique?",
+              "back": "Treating the stop in range as inclusive silently adds a nonexistent iteration."
+            }
+          ],
+          "revisionSummary": "if/elif/else selects the first true branch. for visits items; range excludes its stop. while retests a condition and must make progress toward termination. break exits the innermost loop; continue skips the rest of its current iteration. Trace initialized values, branch decisions and totals in a table before running unfamiliar code."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Functions, modules and packages",
+      "weightage": 10,
+      "lessons": [
+        {
+          "slug": "python-functions-modules-packages",
+          "title": "Functions, modules and packages",
+          "durationMin": 17,
+          "difficulty": "medium",
+          "overview": "Define a reusable operation with def and return its result instead of only printing it.",
+          "theory": "Define a reusable operation with def and return its result instead of only printing it. Positional, keyword and default arguments bind inputs to parameters. Assignment inside a function normally creates a local name. A lambda is a single expression useful for small keys or transformations. Pass explicit inputs so the result is easy to test.\n\nAn import makes a module or selected names available. A module groups related functions; a package groups modules and traditionally contains an __init__.py. Built-ins like len and sum do not require imports. math offers arithmetic helpers; random is useful for repeatable simulations when a seed is controlled, not for security features.",
+          "keyConcepts": [
+            "Define a reusable operation with def and return its result instead of only printing it.",
+            "An import makes a module or selected names available.",
+            "Avoid mutable objects as default arguments unless sharing one object across calls is deliberate."
+          ],
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Trace the example",
+              "code": "import math\n\ndef distance(x, y=0):\n    return math.sqrt(x*x + y*y)\n\nprint(distance(3, y=4))",
+              "explanation": "Expected result: 5.0."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Reuse a function from another file",
+              "problem": "What does double(4) return before print displays it?",
+              "solution": "8",
+              "explanation": "The function multiplies the integer by two and returns an integer."
+            }
+          ],
+          "commonMistakes": [
+            "Avoid mutable objects as default arguments unless sharing one object across calls is deliberate."
+          ],
+          "examTips": [
+            "State the rule, show the relevant intermediate values, and explain the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What does double(4) return before print displays it?",
+              "options": [
+                "4",
+                "8",
+                "'8'"
+              ],
+              "answer": 1,
+              "explanation": "The function multiplies the integer by two and returns an integer."
+            },
+            {
+              "question": "What does this code print under normal execution?\nimport math\n\ndef distance(x, y=0):\n    return math.sqrt(x*x + y*y)\n\nprint(distance(3, y=4))",
+              "options": [
+                "5.0",
+                "No output is produced",
+                "A compilation or syntax error"
+              ],
+              "answer": 0,
+              "explanation": "Follow the code in order to get: 5.0."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "Avoid mutable objects as default arguments unless sharing one object across calls is deliberate."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What does double(4) return before print displays it?",
+              "back": "8 — The function multiplies the integer by two and returns an integer."
+            },
+            {
+              "front": "What should you watch for when using this technique?",
+              "back": "Avoid mutable objects as default arguments unless sharing one object across calls is deliberate."
+            }
+          ],
+          "revisionSummary": "An import makes a module or selected names available. A module groups related functions; a package groups modules and traditionally contains an __init__.py. Built-ins like len and sum do not require imports. math offers arithmetic helpers; random is useful for repeatable simulations when a seed is controlled, not for security features."
+        },
+        {
+          "slug": "functions-and-oop",
+          "title": "Functions and Object-Oriented Programming",
+          "durationMin": 35,
+          "difficulty": "medium",
+          "overview": "Python functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Python supports OOP with classes, inheritance, polymorphism, and encapsulation via access conventions (_protected, __private).",
+          "keyConcepts": [
+            "def: keyword to define a function",
+            "Lambda: anonymous one-line function — lambda x: x*2",
+            "*args: variable positional arguments (tuple)",
+            "**kwargs: variable keyword arguments (dict)",
+            "Class: blueprint with attributes and methods — class Dog:",
+            "__init__: constructor method",
+            "self: reference to the instance (like 'this' in Java)",
+            "Inheritance: class Dog(Animal) — Dog inherits from Animal"
+          ],
+          "formulas": [
+            "Function definition: def name(params): body",
+            "Lambda: lambda params: expression",
+            "Class: class ClassName(BaseClass):",
+            "Constructor: def __init__(self, args):"
+          ],
+          "tables": [
+            {
+              "title": "Access conventions",
+              "headers": [
+                "Prefix",
+                "Meaning",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "(none)",
+                  "Public",
+                  "self.name"
+                ],
+                [
+                  "_",
+                  "Protected (convention only)",
+                  "self._name"
+                ],
+                [
+                  "__",
+                  "Private (name-mangled)",
+                  "self.__name"
+                ],
+                [
+                  "__x__",
+                  "Dunder (magic method)",
+                  "self.__init__()"
+                ]
+              ]
+            }
+          ],
+          "commonMistakes": [
+            "Forgetting self as the first parameter of instance methods",
+            "Using mutable default arguments (def f(x=[]) — the list is shared across calls!)",
+            "Confusing class attributes with instance attributes",
+            "Not calling super().__init__() when overriding"
+          ],
+          "examTips": [
+            "Always mention that Python uses name-mangling for __private (not true privacy)",
+            "Show a lambda example alongside a regular def to contrast",
+            "Mention first-class functions when asked about Python's flexibility"
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What is the first parameter of an instance method?",
+              "options": [
+                "this",
+                "self",
+                "instance",
+                "obj"
+              ],
+              "answer": 1,
+              "explanation": "By convention, the first parameter is 'self' (a reference to the instance)."
+            },
+            {
+              "question": "What does *args collect?",
+              "options": [
+                "A dict of keyword args",
+                "A tuple of positional args",
+                "A list of args",
+                "Nothing"
+              ],
+              "answer": 1,
+              "explanation": "*args collects extra positional arguments as a tuple."
+            },
+            {
+              "question": "What is a lambda in Python?",
+              "options": [
+                "A loop construct",
+                "An anonymous function",
+                "A class type",
+                "A module"
+              ],
+              "answer": 1,
+              "explanation": "lambda creates a small anonymous function in a single expression."
+            },
+            {
+              "question": "Which prefix makes an attribute 'private' in Python?",
+              "options": [
+                "_",
+                "__",
+                "private",
+                "static"
+              ],
+              "answer": 1,
+              "explanation": "Double underscore __ triggers name-mangling, providing a form of privacy."
+            }
+          ],
+          "objectives": [
+            "Understand def and explain its significance",
+            "Understand Lambda and explain its significance",
+            "Understand *args and explain its significance",
+            "Understand **kwargs and explain its significance",
+            "Understand Class and explain its significance",
+            "Attempt the practice quiz and viva questions on Functions and Object-Oriented Programming"
+          ],
+          "prerequisites": [
+            "Basic computer literacy",
+            "Familiarity with programming concepts (variables, loops, conditionals)",
+            "Understanding of what an algorithm is",
+            "Completion of the previous lesson in this unit"
+          ],
+          "theory": "## Introduction\n\nPython functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Python supports OOP with classes, inheritance, polymorphism, and encapsulation via access conventions (_protected, __private).\n## Key Concepts\n\n- def: keyword to define a function\n- Lambda: anonymous one-line function — lambda x: x*2\n- *args: variable positional arguments (tuple)\n- **kwargs: variable keyword arguments (dict)\n- Class: blueprint with attributes and methods — class Dog:\n- __init__: constructor method\n- self: reference to the instance (like 'this' in Java)\n- Inheritance: class Dog(Animal) — Dog inherits from Animal\n\n## Important Formulas\n\n- `Function definition: def name(params): body`\n- `Lambda: lambda params: expression`\n- `Class: class ClassName(BaseClass):`\n- `Constructor: def __init__(self, args):`\n\n## Comparison Tables\n\n### Access conventions\n\n| Prefix | Meaning | Example |\n| --- | --- | --- |\n| (none) | Public | self.name |\n| _ | Protected (convention only) | self._name |\n| __ | Private (name-mangled) | self.__name |\n| __x__ | Dunder (magic method) | self.__init__() |\n\n\n## Summary\n\nPython functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Python supports OOP with classes, inheritance, polymorphism, and encapsulation via access conventions (_protected, __private).",
+          "analogies": [
+            {
+              "scenario": "Python interpreter like a translator",
+              "mapping": "Source code = original text, Bytecode = intermediate notes, PVM = the speaker reading notes. The translator (interpreter) processes each line at runtime, unlike C which translates everything up-front."
+            },
+            {
+              "scenario": "List like a shopping list",
+              "mapping": "List = paper, Items = entries, Append = add at end, Slice = tear off a section. Mutable: you can cross out and rewrite items."
+            }
+          ],
+          "flowcharts": [
+            {
+              "type": "mermaid",
+              "title": "Functions and Object-Oriented Programming — Process Flow",
+              "content": "flowchart LR\n    A[.py Source] -->|Compiler| B[.pyc Bytecode]\n    B -->|PVM| C[Execution]\n    C --> D[Output]"
+            }
+          ],
+          "mindMaps": [
+            {
+              "type": "mermaid",
+              "title": "Functions and Object-Oriented Programming — Concept Map",
+              "content": "mindmap\n  root((Functions and Object-Oriented ))\n    Basics\n      Syntax\n      Variables\n      Operators\n    Data\n      List\n      Tuple\n      Dict\n      Set\n    OOP\n      Class\n      Inheritance\n    Advanced\n      Decorators\n      Exceptions"
+            }
+          ],
+          "complexity": {
+            "time": "O(1) primitive ops, O(n) for sequence traversal",
+            "space": "O(1) for scalars, O(n) for collections"
+          },
+          "workedExamples": [
+            {
+              "title": "Worked example: MCQ walkthrough",
+              "problem": "What is the first parameter of an instance method?",
+              "solution": "Correct answer: self",
+              "explanation": "By convention, the first parameter is 'self' (a reference to the instance)."
+            },
+            {
+              "title": "Exam-style worked example",
+              "problem": "Explain Functions and Object-Oriented Programming with reference to the key concepts.",
+              "solution": "Always mention that Python uses name-mangling for __private (not true privacy) → Show a lambda example alongside a regular def to contrast → Mention first-class functions when asked about Python's flexibility",
+              "explanation": "Use these tips to structure your written answer for maximum marks."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Define def.",
+              "modelAnswer": "keyword to define a function"
+            },
+            {
+              "marks": 2,
+              "question": "Define Lambda.",
+              "modelAnswer": "anonymous one-line function — lambda x: x*2"
+            },
+            {
+              "marks": 2,
+              "question": "Define *args.",
+              "modelAnswer": "variable positional arguments (tuple)"
+            },
+            {
+              "marks": 2,
+              "question": "What is the Zen of Python?",
+              "modelAnswer": "A set of 19 guiding principles for Python's design, accessible via 'import this'. Includes 'Beautiful is better than ugly' and 'Readability counts.'"
+            },
+            {
+              "marks": 2,
+              "question": "Define a decorator.",
+              "modelAnswer": "A decorator is a function that takes another function and extends its behaviour without modifying it, using the @decorator syntax."
+            }
+          ],
+          "interviewQuestions": [
+            {
+              "marks": 5,
+              "question": "Explain the formula: Function definition: def name(params): body",
+              "modelAnswer": "Break down each term, explain when to use it, and give one example."
+            },
+            {
+              "marks": 10,
+              "question": "Explain the difference between deep and shallow copy in Python.",
+              "modelAnswer": "Shallow copy (copy.copy / list.copy()) creates a new container but references the same elements. Deep copy (copy.deepcopy()) recursively copies all nested objects. Modify a nested list in a shallow copy → both see the change. With deep copy → only the copy changes."
+            },
+            {
+              "marks": 5,
+              "question": "What is the difference between @staticmethod and @classmethod?",
+              "modelAnswer": "@staticmethod: no implicit first arg. @classmethod: receives the class (cls) as first arg. Use @classmethod for factory methods, @staticmethod for utility functions that don't need class/instance access."
+            }
+          ],
+          "examQuestions": [
+            {
+              "marks": 2,
+              "question": "Define def.",
+              "modelAnswer": "See key concepts section."
+            },
+            {
+              "marks": 2,
+              "question": "Define Lambda.",
+              "modelAnswer": "See key concepts section."
+            },
+            {
+              "marks": 5,
+              "question": "Explain: Function definition: def name(params): body",
+              "modelAnswer": "Define each term, give an example, and state when it is used."
+            },
+            {
+              "marks": 5,
+              "question": "Explain: Lambda: lambda params: expression",
+              "modelAnswer": "Define each term, give an example, and state when it is used."
+            },
+            {
+              "marks": 10,
+              "question": "Explain Functions and Object-Oriented Programming in detail with a diagram.",
+              "modelAnswer": "Python functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Python supports OOP with classes, inheritance, polymorphism, and encapsulation via access conventions (_protected, __private)."
+            },
+            {
+              "marks": 15,
+              "question": "Discuss Functions and Object-Oriented Programming with examples, advantages, and applications.",
+              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
+              "tips": [
+                "Draw a diagram",
+                "Use at least one code example",
+                "Mention real-world use case"
+              ]
+            }
+          ],
+          "revisionSummary": "# Revision Summary — Functions and Object-Oriented Programming\n\n**One-line definition:** Python functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Python supports OOP with classes, inheritance, polymorphism, and e\n\n**Key points:**\n\n- def: keyword to define a function\n- Lambda: anonymous one-line function — lambda x: x*2\n- *args: variable positional arguments (tuple)\n- **kwargs: variable keyword arguments (dict)\n- Class: blueprint with attributes and methods — class Dog:\n\n**Important formulas:**\n\n- `Function definition: def name(params): body`\n- `Lambda: lambda params: expression`\n- `Class: class ClassName(BaseClass):`\n- `Constructor: def __init__(self, args):`\n\n**Common mistake to avoid:** Forgetting self as the first parameter of instance methods\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
+          "cheatSheet": [
+            "def: keyword to define a function",
+            "Lambda: anonymous one-line function — lambda x: x*2",
+            "*args: variable positional arguments (tuple)",
+            "**kwargs: variable keyword arguments (dict)",
+            "Class: blueprint with attributes and methods — class Dog:",
+            "Formula: Function definition: def name(params): body",
+            "Formula: Lambda: lambda params: expression",
+            "Formula: Class: class ClassName(BaseClass):",
+            "Formula: Constructor: def __init__(self, args):",
+            "print(*objects, sep=' ', end='\\n')",
+            "range(start, stop, step) — stop exclusive",
+            "List comp: [x for x in iter if cond]"
+          ],
+          "mnemonics": [
+            {
+              "phrase": "DRY",
+              "expansion": "Don't Repeat Yourself",
+              "meaning": "Use functions and modules to avoid duplicating code."
+            },
+            {
+              "phrase": "PEP",
+              "expansion": "Python Enhancement Proposal",
+              "meaning": "PEP 8 is the style guide; PEP 20 is the Zen of Python."
+            }
+          ],
+          "callouts": [
+            {
+              "type": "exam-tip",
+              "content": "Always mention that Python uses name-mangling for __private (not true privacy)"
+            },
+            {
+              "type": "exam-tip",
+              "content": "Show a lambda example alongside a regular def to contrast"
+            },
+            {
+              "type": "warning",
+              "content": "Forgetting self as the first parameter of instance methods"
+            },
+            {
+              "type": "warning",
+              "content": "Using mutable default arguments (def f(x=[]) — the list is shared across calls!)"
+            },
+            {
+              "type": "info",
+              "title": "Why this matters",
+              "content": "Python functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Python supports OOP with classes, inheritance, polymorphism, and encapsulation via access conventions (_protected, __private)."
+            },
+            {
+              "type": "definition",
+              "content": "def: keyword to define a function"
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What is def?",
+              "back": "keyword to define a function",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is Lambda?",
+              "back": "anonymous one-line function — lambda x: x*2",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is *args?",
+              "back": "variable positional arguments (tuple)",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is **kwargs?",
+              "back": "variable keyword arguments (dict)",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is Class?",
+              "back": "blueprint with attributes and methods — class Dog:",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is __init__?",
+              "back": "constructor method",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is self?",
+              "back": "reference to the instance (like 'this' in Java)",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is Inheritance?",
+              "back": "class Dog(Animal) — Dog inherits from Animal",
+              "hint": "Refer to the definition in key concepts."
+            }
+          ],
+          "aiSummaries": [
+            {
+              "style": "short",
+              "content": "Python functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Python supports OOP with classes, inheritance, polymorphism, and encapsulation via access conventions (_protected, __private)."
+            },
+            {
+              "style": "detailed",
+              "content": "Python functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Python supports OOP with classes, inheritance, polymorphism, and encapsulation via access conventions (_protected, __private).\n\nKey concepts: def: keyword to define a function, Lambda: anonymous one-line function — lambda x: x*2, *args: variable positional arguments (tuple)."
+            }
+          ],
+          "recommendedNextLessons": [
+            "files-and-modules",
+            "exceptions-and-decorators"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "String, List, Dictionary and Set Manipulations",
+      "weightage": 10,
+      "lessons": [
+        {
+          "slug": "python-collections",
+          "title": "Strings, lists, tuples, sets and dictionaries",
+          "durationMin": 17,
+          "difficulty": "medium",
+          "overview": "String and tuple positions cannot be reassigned; a list supports append, extend, pop and in-place sort.",
+          "theory": "String and tuple positions cannot be reassigned; a list supports append, extend, pop and in-place sort. Index zero is the first item; slice stops are exclusive. Assigning another name to a list shares it rather than copying it. A shallow copy separates the outer list, not objects nested inside it.\n\nA set represents membership and uniqueness; union combines elements and intersection retains common values. A dictionary maps keys to values. Use get(key, fallback) for missing data and items() to iterate over pairs. Pick a container for the operation you need, not because all of them contain several values.\n\nFor column-based work, NumPy arrays support element-wise operations: np.array([1, 2, 3]) * 2 yields an array containing 2, 4 and 6. Pandas Series and DataFrames add labels or columns, as in a table of temperature readings. A plain Python list is enough when the task only requires collecting and iterating.",
+          "keyConcepts": [
+            "String and tuple positions cannot be reassigned; a list supports append, extend, pop and in-place sort.",
+            "A set represents membership and uniqueness; union combines elements and intersection retains common values.",
+            "Do not write values = values.sort(); sort rearranges the list and returns None."
+          ],
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
+          ],
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
+            {
+              "language": "python",
+              "title": "Trace the example",
+              "code": "counts = {}\nfor ch in 'aba':\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts['a'], counts['b'])",
+              "explanation": "Expected result: 2 1."
+            },
+            {
+              "language": "python",
+              "title": "Double numeric measurements",
+              "code": "import numpy as np\nvalues = np.array([1, 2, 3])\nprint(values * 2)",
+              "explanation": "NumPy applies multiplication to each cell rather than repeating the list."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Count repeated words",
+              "problem": "What does counts.get('green', 0) return after the loop?",
+              "solution": "0",
+              "explanation": "The key is absent, so get returns the supplied default."
+            }
+          ],
+          "commonMistakes": [
+            "Do not write values = values.sort(); sort rearranges the list and returns None."
+          ],
+          "examTips": [
+            "State the rule, show the relevant intermediate values, and explain the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What does counts.get('green', 0) return after the loop?",
+              "options": [
+                "1",
+                "None",
+                "0"
+              ],
+              "answer": 2,
+              "explanation": "The key is absent, so get returns the supplied default."
+            },
+            {
+              "question": "What does this code print under normal execution?\ncounts = {}\nfor ch in 'aba':\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts['a'], counts['b'])",
+              "options": [
+                "2 1",
+                "No output is produced",
+                "A compilation or syntax error"
+              ],
+              "answer": 0,
+              "explanation": "Follow the code in order to get: 2 1."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "Do not write values = values.sort(); sort rearranges the list and returns None."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What does counts.get('green', 0) return after the loop?",
+              "back": "0 — The key is absent, so get returns the supplied default."
+            },
+            {
+              "front": "What should you watch for when using this technique?",
+              "back": "Do not write values = values.sort(); sort rearranges the list and returns None."
+            }
+          ],
+          "revisionSummary": "A set represents membership and uniqueness; union combines elements and intersection retains common values. A dictionary maps keys to values. Use get(key, fallback) for missing data and items() to iterate over pairs. Pick a container for the operation you need, not because all of them contain several values."
+        },
         {
           "slug": "lists-tuples-dicts",
           "title": "Lists, Tuples, and Dictionaries",
@@ -751,377 +1536,92 @@
       ]
     },
     {
-      "number": 3,
-      "title": "Functions and OOP in Python",
-      "weightage": 25,
+      "number": 6,
+      "title": "Files and exception handling",
+      "weightage": 15,
       "lessons": [
         {
-          "slug": "functions-and-oop",
-          "title": "Functions and Object-Oriented Programming",
-          "durationMin": 35,
+          "slug": "python-files-and-exceptions",
+          "title": "Files and exception handling",
+          "durationMin": 17,
           "difficulty": "medium",
-          "overview": "Python functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Python supports OOP with classes, inheritance, polymorphism, and encapsulation via access conventions (_protected, __private).",
+          "overview": "Use r to read, w to create or truncate, and a to append.",
+          "theory": "Use r to read, w to create or truncate, and a to append. Text mode decodes bytes; add b for binary data. with closes the handle after the block, even if an exception occurs. For large text files, iterate over lines instead of loading everything. Set text encoding explicitly.\n\nCatch the specific failures you can handle. else runs after the try succeeds; finally is for cleanup regardless of success. Use raise to reject invalid input; an application-specific exception can subclass Exception. A missing file raises FileNotFoundError; a present file containing a nonnumeric value can raise ValueError during parsing.",
           "keyConcepts": [
-            "def: keyword to define a function",
-            "Lambda: anonymous one-line function — lambda x: x*2",
-            "*args: variable positional arguments (tuple)",
-            "**kwargs: variable keyword arguments (dict)",
-            "Class: blueprint with attributes and methods — class Dog:",
-            "__init__: constructor method",
-            "self: reference to the instance (like 'this' in Java)",
-            "Inheritance: class Dog(Animal) — Dog inherits from Animal"
+            "Use r to read, w to create or truncate, and a to append.",
+            "Catch the specific failures you can handle.",
+            "Do not use w when you intend to preserve earlier readings."
           ],
-          "formulas": [
-            "Function definition: def name(params): body",
-            "Lambda: lambda params: expression",
-            "Class: class ClassName(BaseClass):",
-            "Constructor: def __init__(self, args):"
+          "objectives": [
+            "Trace and explain the worked example.",
+            "Write and test a small variation of the example."
           ],
-          "tables": [
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [
             {
-              "title": "Access conventions",
-              "headers": [
-                "Prefix",
-                "Meaning",
-                "Example"
-              ],
-              "rows": [
-                [
-                  "(none)",
-                  "Public",
-                  "self.name"
-                ],
-                [
-                  "_",
-                  "Protected (convention only)",
-                  "self._name"
-                ],
-                [
-                  "__",
-                  "Private (name-mangled)",
-                  "self.__name"
-                ],
-                [
-                  "__x__",
-                  "Dunder (magic method)",
-                  "self.__init__()"
-                ]
-              ]
+              "language": "python",
+              "title": "Trace the example",
+              "code": "from pathlib import Path\n\npath = Path('reading.txt')\npath.write_text('23\\n', encoding='utf-8')\ntry:\n    with path.open(encoding='utf-8') as source:\n        print(int(source.readline()))\nexcept (FileNotFoundError, ValueError):\n    print('Reading unavailable')",
+              "explanation": "Expected result: 23."
+            }
+          ],
+          "workedExamples": [
+            {
+              "title": "Handle a missing file",
+              "problem": "Which exception is handled if score.txt is absent?",
+              "solution": "FileNotFoundError",
+              "explanation": "Opening a nonexistent path in read mode raises FileNotFoundError."
             }
           ],
           "commonMistakes": [
-            "Forgetting self as the first parameter of instance methods",
-            "Using mutable default arguments (def f(x=[]) — the list is shared across calls!)",
-            "Confusing class attributes with instance attributes",
-            "Not calling super().__init__() when overriding"
+            "Do not use w when you intend to preserve earlier readings."
           ],
           "examTips": [
-            "Always mention that Python uses name-mangling for __private (not true privacy)",
-            "Show a lambda example alongside a regular def to contrast",
-            "Mention first-class functions when asked about Python's flexibility"
+            "State the rule, show the relevant intermediate values, and explain the result."
           ],
           "practiceQuestions": [
             {
-              "question": "What is the first parameter of an instance method?",
+              "question": "Which exception is handled if score.txt is absent?",
               "options": [
-                "this",
-                "self",
-                "instance",
-                "obj"
+                "ValueError",
+                "TypeError",
+                "FileNotFoundError"
               ],
-              "answer": 1,
-              "explanation": "By convention, the first parameter is 'self' (a reference to the instance)."
+              "answer": 2,
+              "explanation": "Opening a nonexistent path in read mode raises FileNotFoundError."
             },
             {
-              "question": "What does *args collect?",
+              "question": "What does this code print under normal execution?\nfrom pathlib import Path\n\npath = Path('reading.txt')\npath.write_text('23\\n', encoding='utf-8')\ntry:\n    with path.open(encoding='utf-8') as source:\n        print(int(source.readline()))\nexcept (FileNotFoundError, ValueError):\n    print('Reading unavailable')",
               "options": [
-                "A dict of keyword args",
-                "A tuple of positional args",
-                "A list of args",
-                "Nothing"
+                "23",
+                "No output is produced",
+                "A compilation or syntax error"
               ],
-              "answer": 1,
-              "explanation": "*args collects extra positional arguments as a tuple."
-            },
-            {
-              "question": "What is a lambda in Python?",
-              "options": [
-                "A loop construct",
-                "An anonymous function",
-                "A class type",
-                "A module"
-              ],
-              "answer": 1,
-              "explanation": "lambda creates a small anonymous function in a single expression."
-            },
-            {
-              "question": "Which prefix makes an attribute 'private' in Python?",
-              "options": [
-                "_",
-                "__",
-                "private",
-                "static"
-              ],
-              "answer": 1,
-              "explanation": "Double underscore __ triggers name-mangling, providing a form of privacy."
-            }
-          ],
-          "objectives": [
-            "Understand def and explain its significance",
-            "Understand Lambda and explain its significance",
-            "Understand *args and explain its significance",
-            "Understand **kwargs and explain its significance",
-            "Understand Class and explain its significance",
-            "Attempt the practice quiz and viva questions on Functions and Object-Oriented Programming"
-          ],
-          "prerequisites": [
-            "Basic computer literacy",
-            "Familiarity with programming concepts (variables, loops, conditionals)",
-            "Understanding of what an algorithm is",
-            "Completion of the previous lesson in this unit"
-          ],
-          "theory": "## Introduction\n\nPython functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Python supports OOP with classes, inheritance, polymorphism, and encapsulation via access conventions (_protected, __private).\n## Key Concepts\n\n- def: keyword to define a function\n- Lambda: anonymous one-line function — lambda x: x*2\n- *args: variable positional arguments (tuple)\n- **kwargs: variable keyword arguments (dict)\n- Class: blueprint with attributes and methods — class Dog:\n- __init__: constructor method\n- self: reference to the instance (like 'this' in Java)\n- Inheritance: class Dog(Animal) — Dog inherits from Animal\n\n## Important Formulas\n\n- `Function definition: def name(params): body`\n- `Lambda: lambda params: expression`\n- `Class: class ClassName(BaseClass):`\n- `Constructor: def __init__(self, args):`\n\n## Comparison Tables\n\n### Access conventions\n\n| Prefix | Meaning | Example |\n| --- | --- | --- |\n| (none) | Public | self.name |\n| _ | Protected (convention only) | self._name |\n| __ | Private (name-mangled) | self.__name |\n| __x__ | Dunder (magic method) | self.__init__() |\n\n\n## Summary\n\nPython functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Python supports OOP with classes, inheritance, polymorphism, and encapsulation via access conventions (_protected, __private).",
-          "analogies": [
-            {
-              "scenario": "Python interpreter like a translator",
-              "mapping": "Source code = original text, Bytecode = intermediate notes, PVM = the speaker reading notes. The translator (interpreter) processes each line at runtime, unlike C which translates everything up-front."
-            },
-            {
-              "scenario": "List like a shopping list",
-              "mapping": "List = paper, Items = entries, Append = add at end, Slice = tear off a section. Mutable: you can cross out and rewrite items."
-            }
-          ],
-          "flowcharts": [
-            {
-              "type": "mermaid",
-              "title": "Functions and Object-Oriented Programming — Process Flow",
-              "content": "flowchart LR\n    A[.py Source] -->|Compiler| B[.pyc Bytecode]\n    B -->|PVM| C[Execution]\n    C --> D[Output]"
-            }
-          ],
-          "mindMaps": [
-            {
-              "type": "mermaid",
-              "title": "Functions and Object-Oriented Programming — Concept Map",
-              "content": "mindmap\n  root((Functions and Object-Oriented ))\n    Basics\n      Syntax\n      Variables\n      Operators\n    Data\n      List\n      Tuple\n      Dict\n      Set\n    OOP\n      Class\n      Inheritance\n    Advanced\n      Decorators\n      Exceptions"
-            }
-          ],
-          "complexity": {
-            "time": "O(1) primitive ops, O(n) for sequence traversal",
-            "space": "O(1) for scalars, O(n) for collections"
-          },
-          "workedExamples": [
-            {
-              "title": "Worked example: MCQ walkthrough",
-              "problem": "What is the first parameter of an instance method?",
-              "solution": "Correct answer: self",
-              "explanation": "By convention, the first parameter is 'self' (a reference to the instance)."
-            },
-            {
-              "title": "Exam-style worked example",
-              "problem": "Explain Functions and Object-Oriented Programming with reference to the key concepts.",
-              "solution": "Always mention that Python uses name-mangling for __private (not true privacy) → Show a lambda example alongside a regular def to contrast → Mention first-class functions when asked about Python's flexibility",
-              "explanation": "Use these tips to structure your written answer for maximum marks."
+              "answer": 0,
+              "explanation": "Follow the code in order to get: 23."
             }
           ],
           "vivaQuestions": [
             {
               "marks": 2,
-              "question": "Define def.",
-              "modelAnswer": "keyword to define a function"
-            },
-            {
-              "marks": 2,
-              "question": "Define Lambda.",
-              "modelAnswer": "anonymous one-line function — lambda x: x*2"
-            },
-            {
-              "marks": 2,
-              "question": "Define *args.",
-              "modelAnswer": "variable positional arguments (tuple)"
-            },
-            {
-              "marks": 2,
-              "question": "What is the Zen of Python?",
-              "modelAnswer": "A set of 19 guiding principles for Python's design, accessible via 'import this'. Includes 'Beautiful is better than ugly' and 'Readability counts.'"
-            },
-            {
-              "marks": 2,
-              "question": "Define a decorator.",
-              "modelAnswer": "A decorator is a function that takes another function and extends its behaviour without modifying it, using the @decorator syntax."
-            }
-          ],
-          "interviewQuestions": [
-            {
-              "marks": 5,
-              "question": "Explain the formula: Function definition: def name(params): body",
-              "modelAnswer": "Break down each term, explain when to use it, and give one example."
-            },
-            {
-              "marks": 10,
-              "question": "Explain the difference between deep and shallow copy in Python.",
-              "modelAnswer": "Shallow copy (copy.copy / list.copy()) creates a new container but references the same elements. Deep copy (copy.deepcopy()) recursively copies all nested objects. Modify a nested list in a shallow copy → both see the change. With deep copy → only the copy changes."
-            },
-            {
-              "marks": 5,
-              "question": "What is the difference between @staticmethod and @classmethod?",
-              "modelAnswer": "@staticmethod: no implicit first arg. @classmethod: receives the class (cls) as first arg. Use @classmethod for factory methods, @staticmethod for utility functions that don't need class/instance access."
-            }
-          ],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Define def.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 2,
-              "question": "Define Lambda.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Function definition: def name(params): body",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Lambda: lambda params: expression",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain Functions and Object-Oriented Programming in detail with a diagram.",
-              "modelAnswer": "Python functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Python supports OOP with classes, inheritance, polymorphism, and encapsulation via access conventions (_protected, __private)."
-            },
-            {
-              "marks": 15,
-              "question": "Discuss Functions and Object-Oriented Programming with examples, advantages, and applications.",
-              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-              "tips": [
-                "Draw a diagram",
-                "Use at least one code example",
-                "Mention real-world use case"
-              ]
-            }
-          ],
-          "revisionSummary": "# Revision Summary — Functions and Object-Oriented Programming\n\n**One-line definition:** Python functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Python supports OOP with classes, inheritance, polymorphism, and e\n\n**Key points:**\n\n- def: keyword to define a function\n- Lambda: anonymous one-line function — lambda x: x*2\n- *args: variable positional arguments (tuple)\n- **kwargs: variable keyword arguments (dict)\n- Class: blueprint with attributes and methods — class Dog:\n\n**Important formulas:**\n\n- `Function definition: def name(params): body`\n- `Lambda: lambda params: expression`\n- `Class: class ClassName(BaseClass):`\n- `Constructor: def __init__(self, args):`\n\n**Common mistake to avoid:** Forgetting self as the first parameter of instance methods\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
-          "cheatSheet": [
-            "def: keyword to define a function",
-            "Lambda: anonymous one-line function — lambda x: x*2",
-            "*args: variable positional arguments (tuple)",
-            "**kwargs: variable keyword arguments (dict)",
-            "Class: blueprint with attributes and methods — class Dog:",
-            "Formula: Function definition: def name(params): body",
-            "Formula: Lambda: lambda params: expression",
-            "Formula: Class: class ClassName(BaseClass):",
-            "Formula: Constructor: def __init__(self, args):",
-            "print(*objects, sep=' ', end='\\n')",
-            "range(start, stop, step) — stop exclusive",
-            "List comp: [x for x in iter if cond]"
-          ],
-          "mnemonics": [
-            {
-              "phrase": "DRY",
-              "expansion": "Don't Repeat Yourself",
-              "meaning": "Use functions and modules to avoid duplicating code."
-            },
-            {
-              "phrase": "PEP",
-              "expansion": "Python Enhancement Proposal",
-              "meaning": "PEP 8 is the style guide; PEP 20 is the Zen of Python."
-            }
-          ],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Always mention that Python uses name-mangling for __private (not true privacy)"
-            },
-            {
-              "type": "exam-tip",
-              "content": "Show a lambda example alongside a regular def to contrast"
-            },
-            {
-              "type": "warning",
-              "content": "Forgetting self as the first parameter of instance methods"
-            },
-            {
-              "type": "warning",
-              "content": "Using mutable default arguments (def f(x=[]) — the list is shared across calls!)"
-            },
-            {
-              "type": "info",
-              "title": "Why this matters",
-              "content": "Python functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Python supports OOP with classes, inheritance, polymorphism, and encapsulation via access conventions (_protected, __private)."
-            },
-            {
-              "type": "definition",
-              "content": "def: keyword to define a function"
+              "question": "Explain one pitfall shown in this lesson.",
+              "modelAnswer": "Do not use w when you intend to preserve earlier readings."
             }
           ],
           "flashcards": [
             {
-              "front": "What is def?",
-              "back": "keyword to define a function",
-              "hint": "Refer to the definition in key concepts."
+              "front": "Which exception is handled if score.txt is absent?",
+              "back": "FileNotFoundError — Opening a nonexistent path in read mode raises FileNotFoundError."
             },
             {
-              "front": "What is Lambda?",
-              "back": "anonymous one-line function — lambda x: x*2",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is *args?",
-              "back": "variable positional arguments (tuple)",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is **kwargs?",
-              "back": "variable keyword arguments (dict)",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Class?",
-              "back": "blueprint with attributes and methods — class Dog:",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is __init__?",
-              "back": "constructor method",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is self?",
-              "back": "reference to the instance (like 'this' in Java)",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Inheritance?",
-              "back": "class Dog(Animal) — Dog inherits from Animal",
-              "hint": "Refer to the definition in key concepts."
+              "front": "What should you watch for when using this technique?",
+              "back": "Do not use w when you intend to preserve earlier readings."
             }
           ],
-          "aiSummaries": [
-            {
-              "style": "short",
-              "content": "Python functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Python supports OOP with classes, inheritance, polymorphism, and encapsulation via access conventions (_protected, __private)."
-            },
-            {
-              "style": "detailed",
-              "content": "Python functions are first-class objects — they can be assigned to variables, passed as arguments, and returned from other functions. Python supports OOP with classes, inheritance, polymorphism, and encapsulation via access conventions (_protected, __private).\n\nKey concepts: def: keyword to define a function, Lambda: anonymous one-line function — lambda x: x*2, *args: variable positional arguments (tuple)."
-            }
-          ],
-          "recommendedNextLessons": [
-            "files-and-modules",
-            "exceptions-and-decorators"
-          ]
-        }
-      ]
-    },
-    {
-      "number": 4,
-      "title": "File Handling and Modules",
-      "weightage": 20,
-      "lessons": [
+          "revisionSummary": "Catch the specific failures you can handle. else runs after the try succeeds; finally is for cleanup regardless of success. Use raise to reject invalid input; an application-specific exception can subclass Exception. A missing file raises FileNotFoundError; a present file containing a nonnumeric value can raise ValueError during parsing."
+        },
         {
           "slug": "files-and-modules",
           "title": "File Handling and Modules",
@@ -1477,14 +1977,7 @@
           "recommendedNextLessons": [
             "exceptions-and-decorators"
           ]
-        }
-      ]
-    },
-    {
-      "number": 5,
-      "title": "Advanced Python",
-      "weightage": 10,
-      "lessons": [
+        },
         {
           "slug": "exceptions-and-decorators",
           "title": "Exceptions and Decorators",
