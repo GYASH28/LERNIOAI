@@ -101,7 +101,8 @@
 .leo-reader-modal{width:calc(100vw - 1.2rem);max-width:min(100vw - 1.2rem,57rem);height:min(86dvh,62rem);max-height:calc(100dvh - 1.2rem);grid-template-rows:auto minmax(0,1fr);gap:.75rem;padding:clamp(.75rem,2.7vw,1.5rem)}
 .leo-reader-content{min-height:0;overflow:auto;overscroll-behavior:contain;padding:.15rem .35rem .7rem .08rem}
 .leo-reader-content:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
-body:has(.leo-study-desk) button[aria-label='Open focus timer']{bottom:calc(6rem + env(safe-area-inset-bottom,0px))!important}
+/* The app-level floating timer must not cover the tutor composer or its controls. */
+body:has(.leo-study-desk) button[aria-label='Open focus timer']{display:none!important}
 @media(min-width:1024px){
  .leo-study-desk{grid-template-columns:minmax(13.75rem,16rem) minmax(0,1fr);align-items:stretch}
  .leo-history,.leo-history.leo-history-open{display:flex;flex-direction:column;position:relative;inset:auto;width:auto;border-radius:1rem;z-index:auto;padding:.95rem}
