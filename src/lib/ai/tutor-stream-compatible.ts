@@ -17,6 +17,7 @@ import {
   type Citation,
   type TutorMessage as ProviderMessage,
 } from '@/lib/ai/provider'
+import { tutorFollowUpMode, tutorRetrievalQuery } from '@/lib/ai/tutor-follow-up'
 import { GroqStreamError, streamGroqChat } from '@/lib/ai/groq-stream'
 import { GatewayFailure } from '@/lib/leo/inference/gateway'
 import { isStudyTodayRequest, readStudyToday } from '@/lib/leo/tools/study-today'
@@ -90,7 +91,8 @@ export async function handleTutorStream(req: NextRequest) {
       maxBytes: 32 * 1024,
     })) as ChatBody
     const cleanMessage = body.message.trim()
-    const mode = body.mode || 'explain_simple'
+    const requestedMode = body.mode || 'explain_simple'
+    const mode = tutorFollowUpMode(cleanMessage) || requestedMode
     const demo = isDemoMode()
 
     const session = demo
@@ -117,7 +119,7 @@ export async function handleTutorStream(req: NextRequest) {
           where: { sessionId:body.sessionId, role:'user', clientMessageId:body.clientMessageId },
           select: { id:true, createdAt:true, content:true, mode:true },
         })
-        if (existingUser && (existingUser.content!==cleanMessage || existingUser.mode!==mode)) {
+        if (existingUser && (existingUser.content!==cleanMessage || existingUser.mode!==requestedMode)) {
           throw new ApiError('REQUEST_MISMATCH','This request ID belongs to a different tutor message.',409,false)
         }
         const existingAssistant = await db.tutorMessage.findFirst({
@@ -182,7 +184,7 @@ export async function handleTutorStream(req: NextRequest) {
           sessionId: body.sessionId,
           clientMessageId: body.clientMessageId,
           content: cleanMessage,
-          mode,
+          mode: requestedMode,
           includeClientMessageId: idempotencySupported,
         })
       } catch (error) {
@@ -192,7 +194,7 @@ export async function handleTutorStream(req: NextRequest) {
             sessionId: body.sessionId,
             clientMessageId: body.clientMessageId,
             content: cleanMessage,
-            mode,
+            mode: requestedMode,
             includeClientMessageId: false,
           })
         } else {
@@ -203,6 +205,8 @@ export async function handleTutorStream(req: NextRequest) {
       }
     }
 
+    const eligibleHistory = session.messages.filter(row=>row.clientMessageId!==body.clientMessageId &&
+      (!resumeCreatedAt || !row.createdAt || row.createdAt<resumeCreatedAt))
     const leo=isLeoGatewayEnabled()
     const studyTools=isLeoStudyToolsEnabled()
     const memoryCommand=studyTools&&!demo&&(memoryRecall(cleanMessage)||extractStudentMemory(cleanMessage)?.explicit===true)
@@ -222,7 +226,7 @@ export async function handleTutorStream(req: NextRequest) {
         unitTitle: session.unitNumber ? undefined : body.unitTitle,
         topicTitle: session.topicId ? undefined : body.topicTitle,
         allowedSubjectIds: subjectIdsForLearningScope(learningScope),
-        ...(studyTools?{query:cleanMessage}:{}),
+        ...(studyTools?{query:tutorRetrievalQuery(cleanMessage,eligibleHistory)}:{}),
       })
     } catch (error) {
       console.error('[tutor/stream] course retrieval unavailable; continuing with general knowledge', error)
@@ -260,8 +264,7 @@ export async function handleTutorStream(req: NextRequest) {
       .filter(Boolean)
       .join('\n')
 
-    const history: ProviderMessage[] = session.messages
-      .filter(row=>row.clientMessageId!==body.clientMessageId && (!resumeCreatedAt || !row.createdAt || row.createdAt<resumeCreatedAt))
+    const history: ProviderMessage[] = eligibleHistory.slice()
       .reverse()
       .map((stored) => ({
         role: stored.role === 'assistant' ? 'assistant' : 'user',
@@ -320,7 +323,7 @@ export async function handleTutorStream(req: NextRequest) {
             const result=await getLeoGateway().generate({ ...inference, mode },publish)
             publicInference=result?.provider==='gemini'
           } else {
-            for await (const token of streamGroqChat({ ...inference, profile: modelProfile })) publish(token)
+            for await (const token of streamGroqChat({ ...inference, profile: modelProfile, recoverEmpty: true })) publish(token)
           }
           const finalContent = content.trim()
           if (!finalContent) {
@@ -328,7 +331,7 @@ export async function handleTutorStream(req: NextRequest) {
               'EMPTY_AI_RESPONSE',
               502,
               true,
-              'LEO returned an empty response. Please retry.',
+              'LEO couldn’t generate a reply. Your question is still here; try again.',
             )
           }
 

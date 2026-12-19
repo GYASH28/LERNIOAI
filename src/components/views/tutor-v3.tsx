@@ -35,6 +35,7 @@ import { TutorPlannerConfirm } from './tutor-planner-confirm'
 import { TutorMemory } from './tutor-memory'
 import { TutorPreferences } from './tutor-preferences'
 import { useTtsPlayer } from '@/hooks/use-tts-player'
+import { tutorFollowUpMode } from '@/lib/ai/tutor-follow-up'
 import { consumeTutorStream, type TutorStreamEvent } from '@/lib/ai/stream-protocol'
 import { cn } from '@/lib/utils'
 import { TUTOR_MODES, type TutorMessage, type TutorMode, type TutorSession } from '@/lib/types'
@@ -408,8 +409,8 @@ export function TutorView() {
     if (!clean || sendingRef.current) return
 
     sendingRef.current = true
-    const activeMode = forcedMode || mode
-    if (forcedMode) setMode(forcedMode)
+    const activeMode = forcedMode || tutorFollowUpMode(clean) || mode
+    if (forcedMode || activeMode === 'ask_me') setMode(activeMode)
 
     const controller = new AbortController()
     abortRef.current = controller

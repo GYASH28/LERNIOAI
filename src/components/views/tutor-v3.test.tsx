@@ -39,6 +39,7 @@ function streamResponse() {
         content: 'Here is your plan for today.',
         mode: 'explain_simple',
         groundingStatus: 'general',
+        followUps: JSON.stringify(['Quiz me']),
       },
       sessionTitle: 'Plan my work for today',
       firstTokenMs: 120,
@@ -114,6 +115,18 @@ describe('TutorView send flow', () => {
     await user.keyboard('{Escape}')
     expect(open).toHaveAttribute('aria-expanded', 'false')
     expect(open).toHaveFocus()
+  })
+
+  it('switches a Quiz me follow-up into interactive quiz mode',async()=>{
+    const user=userEvent.setup()
+    render(<TutorView />)
+    await user.type(await screen.findByRole('textbox',{name:'Ask LEO'}),'Teach me the JVM')
+    await user.click(screen.getByRole('button',{name:'Send message to LEO'}))
+    const buttons=await screen.findAllByRole('button',{name:'Quiz me',exact:true})
+    await user.click(buttons[0])
+    const posts=vi.mocked(fetch).mock.calls.filter(([url])=>url==='/api/tutor/chat/stream')
+    expect(JSON.parse(String(posts.at(-1)?.[1]?.body))).toMatchObject({mode:'ask_me',message:'Quiz me',sessionId:'session-1'})
+    expect(screen.getByRole('combobox',{name:'Composer answer style'})).toHaveValue('ask_me')
   })
 
   it('uses the composer answer style for the next request', async () => {
