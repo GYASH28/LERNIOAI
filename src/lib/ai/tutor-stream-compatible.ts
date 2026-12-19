@@ -5,6 +5,7 @@ import { db } from '@/lib/db'
 import { ApiError, requireUser, withApi } from '@/lib/auth'
 import { parseBody, tutorChatSchema } from '@/lib/schemas'
 import { checkRateLimit } from '@/lib/rate-limit'
+import { rateLimitKey } from '@/lib/rate-limit-key'
 import { awardXp } from '@/lib/xp'
 import {
   retrieveLessonContext,
@@ -17,6 +18,17 @@ import {
   type TutorMessage as ProviderMessage,
 } from '@/lib/ai/provider'
 import { GroqStreamError, streamGroqChat } from '@/lib/ai/groq-stream'
+import { GatewayFailure } from '@/lib/leo/inference/gateway'
+import { isStudyTodayRequest, readStudyToday } from '@/lib/leo/tools/study-today'
+import { adaptiveTeachingHint, isTutorGreeting, resolveTutorLabLink } from '@/lib/leo/tools/lab-links'
+import { tutorMemoryForTurn } from '@/lib/leo/memory/service'
+import { extractStudentMemory, memoryRecall } from '@/lib/leo/memory/policy'
+import { formatPlannerProposal, isPlannerRequest, parsePlannerProposal } from '@/lib/leo/tools/planner-intent'
+import { academicToolRequest, runAcademicRead } from '@/lib/leo/tools/academic'
+import { budgetTutorHistory } from '@/lib/leo/core/context'
+import { tutorStudentContext } from '@/lib/leo/student/context'
+import { getLeoGateway, isLeoGatewayEnabled, isLeoStudyToolsEnabled } from '@/lib/leo/inference/runtime'
+import { getStudentLearningScope, isSubjectIdInLearningScope, subjectIdsForLearningScope, findScopedTopic, findScopedUnit } from '@/features/learning/server/get-student-learning-scope'
 import {
   buildTutorSystemPrompt,
   createTutorSessionTitle,
@@ -44,7 +56,7 @@ interface ResolvedTutorSession {
   subjectId?: string | null
   unitNumber?: number | null
   topicId?: string | null
-  messages: Array<{ role: string; content: string }>
+  messages: Array<{ role: string; content: string; clientMessageId?: string | null; createdAt?: Date }>
 }
 
 type SafeStoredMessage = {
@@ -89,15 +101,31 @@ export async function handleTutorStream(req: NextRequest) {
       throw new ApiError('NOT_FOUND', 'Tutor session not found.', 404, false)
     }
 
+    const learningScope = await getStudentLearningScope(user.id)
+    if (!demo && session.subjectId && (
+      !isSubjectIdInLearningScope(learningScope,session.subjectId) ||
+      (session.unitNumber && !await findScopedUnit(learningScope!,{subjectId:session.subjectId,unitNumber:session.unitNumber})) ||
+      (session.topicId && !await findScopedTopic(learningScope!,{subjectId:session.subjectId,unitNumber:session.unitNumber,topicId:session.topicId}))
+    )) throw new ApiError('NOT_FOUND','Tutor session not found.',404,false)
+
     let idempotencySupported = !demo
+    let resumeCreatedAt: Date | undefined
 
     if (!demo) {
       try {
+        const existingUser = await db.tutorMessage.findFirst({
+          where: { sessionId:body.sessionId, role:'user', clientMessageId:body.clientMessageId },
+          select: { id:true, createdAt:true, content:true, mode:true },
+        })
+        if (existingUser && (existingUser.content!==cleanMessage || existingUser.mode!==mode)) {
+          throw new ApiError('REQUEST_MISMATCH','This request ID belongs to a different tutor message.',409,false)
+        }
         const existingAssistant = await db.tutorMessage.findFirst({
           where: {
             sessionId: body.sessionId,
             role: 'assistant',
             clientMessageId: body.clientMessageId,
+            OR:[{groundingStatus:null},{groundingStatus:{not:'interrupted'}}],
           },
           orderBy: { createdAt: 'desc' },
           select: safeMessageSelect,
@@ -111,27 +139,7 @@ export async function handleTutorStream(req: NextRequest) {
           })
         }
 
-        const existingUser = await db.tutorMessage.findFirst({
-          where: {
-            sessionId: body.sessionId,
-            role: 'user',
-            clientMessageId: body.clientMessageId,
-          },
-          select: { id: true, createdAt: true },
-        })
-
-        if (existingUser) {
-          const stale = Date.now() - existingUser.createdAt.getTime() > 2 * 60 * 1000
-          if (!stale) {
-            throw new ApiError(
-              'REQUEST_IN_PROGRESS',
-              'This tutor request is already being processed. Please wait a moment.',
-              409,
-              true,
-            )
-          }
-          await db.tutorMessage.delete({ where: { id: existingUser.id } })
-        }
+        resumeCreatedAt = existingUser?.createdAt
       } catch (error) {
         if (isMissingClientMessageIdColumn(error)) {
           idempotencySupported = false
@@ -157,12 +165,20 @@ export async function handleTutorStream(req: NextRequest) {
       )
     }
 
-    let userMessageId: string | null = null
+    let attemptLease: {key:string; resetAt:Date} | undefined
+    if (!demo && idempotencySupported) {
+      const action='ai_tutor_message_attempt'
+      const identifier=JSON.stringify([user.id,body.sessionId,body.clientMessageId])
+      const attempt=await checkRateLimit({action,identifier,limit:1,windowMs:65_000})
+      if (!attempt.allowed) throw new ApiError('REQUEST_IN_PROGRESS',
+        `This tutor request is still settling. Retry in ${attempt.retryAfterSec} seconds.`,409,true)
+      if (attempt.backend==='database') attemptLease={key:rateLimitKey(action,identifier),resetAt:attempt.resetAt}
+    }
     let persistenceAvailable = !demo
 
     if (!demo) {
       try {
-        userMessageId = await createUserMessage({
+        if (!resumeCreatedAt) await createUserMessage({
           sessionId: body.sessionId,
           clientMessageId: body.clientMessageId,
           content: cleanMessage,
@@ -172,7 +188,7 @@ export async function handleTutorStream(req: NextRequest) {
       } catch (error) {
         if (idempotencySupported && isMissingClientMessageIdColumn(error)) {
           idempotencySupported = false
-          userMessageId = await createUserMessage({
+          await createUserMessage({
             sessionId: body.sessionId,
             clientMessageId: body.clientMessageId,
             content: cleanMessage,
@@ -180,30 +196,57 @@ export async function handleTutorStream(req: NextRequest) {
             includeClientMessageId: false,
           })
         } else {
+          if (isLeoStudyToolsEnabled()) throw new ApiError('PERSISTENCE_UNAVAILABLE','LEO could not save your question. Please retry.',503,true)
           persistenceAvailable = false
           console.error('[tutor/stream] user message persistence unavailable; continuing ephemerally', error)
         }
       }
     }
 
+    const leo=isLeoGatewayEnabled()
+    const studyTools=isLeoStudyToolsEnabled()
+    const memoryCommand=studyTools&&!demo&&(memoryRecall(cleanMessage)||extractStudentMemory(cleanMessage)?.explicit===true)
+    const planner=studyTools&&!demo&&idempotencySupported&&isPlannerRequest(cleanMessage)
+    const plannerProposal=planner?parsePlannerProposal(cleanMessage):null
+    const academicTool=studyTools&&!demo?academicToolRequest(cleanMessage):null
+    const labLink=studyTools?resolveTutorLabLink(cleanMessage):null
+    const isGreeting=isLeoGatewayEnabled()&&isTutorGreeting(cleanMessage)
+    const studyToday=!demo&&studyTools&&isStudyTodayRequest(cleanMessage)
     let chunks: Awaited<ReturnType<typeof retrieveLessonContext>> = []
     try {
-      chunks = await retrieveLessonContext({
+      if (!labLink && !isGreeting && !studyToday && !memoryCommand && !academicTool && !planner) chunks = await retrieveLessonContext({
         subjectId: session.subjectId ?? undefined,
         unitNumber: session.unitNumber ?? undefined,
         topicId: session.topicId ?? undefined,
         subjectName: session.subjectId ? undefined : body.subjectName,
         unitTitle: session.unitNumber ? undefined : body.unitTitle,
         topicTitle: session.topicId ? undefined : body.topicTitle,
+        allowedSubjectIds: subjectIdsForLearningScope(learningScope),
+        ...(leo?{query:cleanMessage}:{}),
       })
     } catch (error) {
       console.error('[tutor/stream] course retrieval unavailable; continuing with general knowledge', error)
     }
 
+    if (isLeoGatewayEnabled()) {
+      let bytes=0
+      const encoder=new TextEncoder()
+      chunks=chunks.filter(chunk=>{
+        const cost=encoder.encode(chunk.snippet).byteLength+160
+        if (bytes+cost>4600) return false
+        bytes+=cost
+        return true
+      })
+    }
     const contextBlock = chunksToContextBlock(chunks)
     const citations: Citation[] = chunksToCitations(chunks)
     const primaryCitation = citations[0]
+    const studentContext = !demo && isLeoGatewayEnabled() ? await tutorStudentContext({
+      userId:user.id,scope:learningScope,mode,topicId:session.topicId,
+    }) : ''
     const academicContext = [
+      studentContext,
+      adaptiveTeachingHint(cleanMessage),
       primaryCitation?.subject || body.subjectName
         ? `Subject: ${primaryCitation?.subject || body.subjectName}`
         : '',
@@ -217,14 +260,8 @@ export async function handleTutorStream(req: NextRequest) {
       .filter(Boolean)
       .join('\n')
 
-    const systemPrompt = buildTutorSystemPrompt({
-      mode,
-      academicContext,
-      contextBlock,
-      citations,
-    })
     const history: ProviderMessage[] = session.messages
-      .slice()
+      .filter(row=>row.clientMessageId!==body.clientMessageId && (!resumeCreatedAt || !row.createdAt || row.createdAt<resumeCreatedAt))
       .reverse()
       .map((stored) => ({
         role: stored.role === 'assistant' ? 'assistant' : 'user',
@@ -233,32 +270,58 @@ export async function handleTutorStream(req: NextRequest) {
     const modelProfile = tutorModelProfile(mode)
     const requestId = crypto.randomUUID()
     const startedAt = Date.now()
+    const cancellation = new AbortController()
+    const streamSignal = AbortSignal.any([req.signal,cancellation.signal])
 
     const stream = new ReadableStream<Uint8Array>({
       async start(controller) {
         let content = ''
         let firstTokenAt: number | null = null
-        let completed = false
+        let publicInference=false
 
         const push = (event: TutorStreamEvent) => {
-          controller.enqueue(encoder.encode(encodeTutorStreamEvent(event)))
+          if (!streamSignal.aborted) controller.enqueue(encoder.encode(encodeTutorStreamEvent(event)))
         }
 
         push({ type: 'meta', requestId, modelProfile, startedAt })
 
         try {
-          for await (const token of streamGroqChat({
-            systemPrompt,
-            messages: [...history, { role: 'user', content: cleanMessage }],
-            maxTokens: tutorMaxTokens(mode),
-            profile: modelProfile,
-            signal: req.signal,
-          })) {
+          const publish = (token: string) => {
             if (!firstTokenAt) firstTokenAt = Date.now()
             content += token
             push({ type: 'delta', text: token })
           }
-
+          const memory = studyTools && !demo && !labLink && !studyToday && !isGreeting && !academicTool && !planner
+            ? await tutorMemoryForTurn({userId:user.id,sessionId:session.id,message:cleanMessage,mode,allowCapture:idempotencySupported&&persistenceAvailable&&!resumeCreatedAt})
+              .catch(()=>({context:'',reply:memoryCommand?'Tutor memory is temporarily unavailable. Nothing was confirmed saved. Please retry.':null}))
+            : {context:'',reply:null}
+          const inference = {
+            systemPrompt:buildTutorSystemPrompt({mode,
+              academicContext:[academicContext,leo?memory.context:''].filter(Boolean).join('\n'),
+              contextBlock,citations,leo}),
+            messages: [...(leo?budgetTutorHistory(history):history), { role: 'user' as const, content: cleanMessage }],
+            maxTokens: tutorMaxTokens(mode),
+            signal: streamSignal,
+          }
+          if (planner) {
+            publish(plannerProposal?formatPlannerProposal(plannerProposal):
+              'Use this format: “Add to my planner: Review recursion; YYYY-MM-DD; 25 min”. Pick a current or future date and 5–180 minutes. I’ll ask before saving.')
+          } else if (memory.reply) {
+            publish(memory.reply)
+          } else if (academicTool) {
+            const result = await runAcademicRead(academicTool,{userId:user.id,scope:learningScope,subjectId:session.subjectId,topicId:session.topicId})
+              .catch(()=> 'I couldn’t check the Lernio records just now. Please retry; I don’t want to guess.')
+            publish(result)
+          } else if (labLink) {
+            publish(`Here’s Lernio’s [${labLink.label}](${labLink.path}).`)
+          } else if (studyToday) {
+            publish(await readStudyToday({userId:user.id,scope:learningScope}))
+          } else if (isLeoGatewayEnabled()) {
+            const result=await getLeoGateway().generate({ ...inference, mode },publish)
+            publicInference=result?.provider==='gemini'
+          } else {
+            for await (const token of streamGroqChat({ ...inference, profile: modelProfile })) publish(token)
+          }
           const finalContent = content.trim()
           if (!finalContent) {
             throw new GroqStreamError(
@@ -269,8 +332,9 @@ export async function handleTutorStream(req: NextRequest) {
             )
           }
 
-          const grounded = mapCitationsToAnswer(finalContent, citations)
-          const followUps = buildFollowUps(mode, primaryCitation?.topic || body.topicTitle)
+          const grounded = mapCitationsToAnswer(finalContent,publicInference?[]:citations)
+          const groundingStatus=plannerProposal?'planner_preview':grounded.groundingStatus
+          const followUps = planner?[]:buildFollowUps(mode, primaryCitation?.topic || body.topicTitle)
           const shouldRename = !session.title || session.title === 'New session'
           const sessionTitle = shouldRename
             ? createTutorSessionTitle(cleanMessage)
@@ -282,7 +346,7 @@ export async function handleTutorStream(req: NextRequest) {
             role: 'assistant',
             content: grounded.content,
             mode,
-            groundingStatus: grounded.groundingStatus,
+            groundingStatus,
             citations: grounded.citations.length
               ? JSON.stringify(grounded.citations)
               : null,
@@ -299,7 +363,7 @@ export async function handleTutorStream(req: NextRequest) {
                 clientMessageId: body.clientMessageId,
                 mode,
                 content: grounded.content,
-                groundingStatus: grounded.groundingStatus,
+                groundingStatus,
                 citations: saved.citations ?? null,
                 followUps: saved.followUps ?? null,
                 sessionTitle,
@@ -316,7 +380,7 @@ export async function handleTutorStream(req: NextRequest) {
                     clientMessageId: body.clientMessageId,
                     mode,
                     content: grounded.content,
-                    groundingStatus: grounded.groundingStatus,
+                    groundingStatus,
                     citations: saved.citations ?? null,
                     followUps: saved.followUps ?? null,
                     sessionTitle,
@@ -346,7 +410,8 @@ export async function handleTutorStream(req: NextRequest) {
             })
           }
 
-          completed = true
+          if (plannerProposal&&!persisted) throw new GatewayFailure('outage')
+
           push({
             type: 'done',
             message: saved,
@@ -355,23 +420,28 @@ export async function handleTutorStream(req: NextRequest) {
             totalMs: Date.now() - startedAt,
           })
         } catch (error) {
-          // Audit fix #26 (CVSS 2.2): previously, this catch path deleted the
-          // user message even when the client had disconnected mid-stream.
-          // That was the wrong behaviour — we want to KEEP the user message
-          // and delete the partial assistant response instead, so the user
-          // can resume the conversation. The client-disconnect case is now
-          // detected via req.signal.aborted and handled differently.
-          const clientAborted = req.signal.aborted
-          if (!demo && userMessageId && !completed && !clientAborted) {
-            await db.tutorMessage.delete({ where: { id: userMessageId } }).catch(() => {})
+          // Retain the student's prompt on every outcome. A partial answer never
+          // emits a done event and cannot be mistaken for a saved completion.
+          const clientAborted = streamSignal.aborted
+          if (!demo && persistenceAvailable && idempotencySupported && content.trim() && isLeoGatewayEnabled()) {
+            const partial = { sessionId:body.sessionId,clientMessageId:body.clientMessageId,role:'assistant',mode,
+              content:content.trim(),groundingStatus:'interrupted' }
+            await db.tutorMessage.upsert({
+              where:{sessionId_role_clientMessageId:{sessionId:partial.sessionId,role:partial.role,clientMessageId:partial.clientMessageId}},
+              create:partial, update:{content:partial.content,groundingStatus:partial.groundingStatus,citations:null,followUps:null},
+            }).catch(()=>{})
           }
           if (!clientAborted) {
             push(normaliseStreamError(error, requestId))
           }
         } finally {
-          controller.close()
+          if (attemptLease) await db.rateLimitBucket.deleteMany({where:attemptLease}).catch(()=>{})
+          if (!streamSignal.aborted) {
+            try { controller.close() } catch { /* Reader already stopped. */ }
+          }
         }
       },
+      cancel() { cancellation.abort('reader_cancelled') },
     })
 
     return new Response(stream, {
@@ -397,10 +467,10 @@ async function resolvePersistedSession(sessionId: string): Promise<ResolvedTutor
       unitNumber: true,
       topicId: true,
       messages: {
-        where: { role: { in: ['user', 'assistant'] } },
+        where: { role: { in: ['user', 'assistant'] }, OR:[{groundingStatus:null},{groundingStatus:{not:'interrupted'}}] },
         orderBy: { createdAt: 'desc' },
         take: 16,
-        select: { role: true, content: true },
+        select: { role: true, content: true, createdAt: true },
       },
     },
   })
@@ -443,20 +513,21 @@ async function persistAssistant(input: {
   includeClientMessageId: boolean
 }): Promise<SafeStoredMessage> {
   return db.$transaction(async (tx) => {
-    const assistant = await tx.tutorMessage.create({
-      data: {
-        sessionId: input.sessionId,
-        role: 'assistant',
-        content: input.content,
-        mode: input.mode,
-        groundingStatus: input.groundingStatus,
-        citations: input.citations,
-        followUps: input.followUps,
-        ...(input.includeClientMessageId
-          ? { clientMessageId: input.clientMessageId }
-          : {}),
-      },
-      select: safeMessageSelect,
+    const content = {
+      content: input.content,
+      mode: input.mode,
+      groundingStatus: input.groundingStatus,
+      citations: input.citations,
+      followUps: input.followUps,
+    }
+    const assistant = input.includeClientMessageId ? await tx.tutorMessage.upsert({
+      where:{sessionId_role_clientMessageId:{sessionId:input.sessionId,role:'assistant',clientMessageId:input.clientMessageId}},
+      create:{sessionId:input.sessionId,role:'assistant',clientMessageId:input.clientMessageId,...content},
+      update:content,
+      select:safeMessageSelect,
+    }) : await tx.tutorMessage.create({
+      data:{sessionId:input.sessionId,role:'assistant',...content},
+      select:safeMessageSelect,
     })
 
     await tx.tutorSession.update({
@@ -542,6 +613,17 @@ function normaliseStreamError(
   error: unknown,
   requestId: string,
 ): Extract<TutorStreamEvent, { type: 'error' }> {
+  if (error instanceof GatewayFailure) {
+    return {
+      type:'error',
+      code:'AI_'+error.kind.toUpperCase(),
+      message:error.kind==='quota'
+        ? 'LEO has reached its current AI limit. Your question is saved; try again shortly.'
+        : 'LEO could not finish this answer. Your question is saved; please retry.',
+      retryable:error.kind!=='cancelled',
+      requestId,
+    }
+  }
   if (error instanceof GroqStreamError) {
     return {
       type: 'error',

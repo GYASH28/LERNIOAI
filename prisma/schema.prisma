@@ -1120,7 +1120,10 @@ model User {
   revisionAttempts            RevisionAttempt[]
   studyTasks                  StudyTask[]
   studySessions               StudySession[]
+  tutorMemory                 TutorMemoryState?
+  tutorPlannerReceipts        TutorPlannerReceipt[]
   tutorSessions               TutorSession[]
+  tutorPreference             TutorPreference?
   videoWatchProgress          VideoWatchProgress[]
   electiveSelections          StudentElectiveSelection[]
   codingSubmissions           CodingSubmission[]
@@ -1762,6 +1765,36 @@ model StudySession {
 // ============================================================
 // AI TUTOR
 // ============================================================
+
+model TutorPreference {
+  userId      String   @id
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  language    String   @default("default")
+  depth       String   @default("default")
+  example     String   @default("default")
+  useProgress Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+}
+
+// Opt-in derived learning memory, separate from saved conversations.
+model TutorMemoryState {
+  userId    String   @id
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  enabled   Boolean  @default(false)
+  epoch     Int      @default(0)
+  entries   Json     @default("[]")
+  updatedAt DateTime @updatedAt
+}
+
+model TutorPlannerReceipt {
+  messageId String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taskId    String
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
 
 model TutorSession {
   id         String         @id @default(cuid())

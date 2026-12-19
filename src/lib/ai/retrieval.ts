@@ -19,6 +19,7 @@
  */
 import 'server-only'
 import type { Prisma } from '@prisma/client'
+import { rankEvidence, relevanceTerms } from '@/lib/leo/core/relevance'
 import { db } from '@/lib/db'
 import type { Citation } from '@/lib/ai/provider'
 import {
@@ -64,6 +65,7 @@ export interface RetrieveParams {
   maxLessons?: number
   /** Cap on number of chunks returned (default 12). */
   maxChunks?: number
+  query?: string
 }
 
 // ============================================================
@@ -128,7 +130,10 @@ export async function retrieveLessonContext(
   params: RetrieveParams,
 ): Promise<RetrievedChunk[]> {
   const { lessonId, subjectId, unitNumber, topicId, subjectName, unitTitle, topicTitle, allowedSubjectIds } = params
-  if (!lessonId && !subjectId && !unitNumber && !topicId && !subjectName && !unitTitle && !topicTitle) return []
+  const search = params.query?.slice(0,1000) ?? ''
+  const terms = relevanceTerms(search)
+  const hasContext=Boolean(lessonId||subjectId||unitNumber||topicId||subjectName||unitTitle||topicTitle)
+  if (!hasContext && (!terms.length || !allowedSubjectIds?.length)) return []
   if (allowedSubjectIds && allowedSubjectIds.length === 0) return []
 
   const lessons = await fetchLessons({
@@ -140,6 +145,7 @@ export async function retrieveLessonContext(
     unitTitle,
     topicTitle,
     allowedSubjectIds,
+    terms,
   })
   if (lessons.length === 0) return []
 
@@ -152,7 +158,7 @@ export async function retrieveLessonContext(
   }
 
   const maxChunks = params.maxChunks ?? 12
-  return chunks.slice(0, maxChunks)
+  return (search ? rankEvidence(chunks,search,hasContext) : chunks).slice(0, maxChunks)
 }
 
 /**
@@ -203,6 +209,7 @@ async function fetchLessons(params: {
   unitTitle?: string
   topicTitle?: string
   allowedSubjectIds?: string[]
+  terms: string[]
 }) {
   const idScoped: Prisma.LessonWhereInput[] = [
     params.lessonId ? { id: params.lessonId } : null,
@@ -262,13 +269,17 @@ async function fetchLessons(params: {
       : null,
   ].filter(Boolean) as Prisma.LessonWhereInput[]
 
+  const lexical: Prisma.LessonWhereInput[] = params.terms.flatMap(term => [
+    { title: containsInsensitive(term) },
+    { topic: { title: containsInsensitive(term) } },
+  ])
   // Prefer exact IDs owned by TutorSession. Text matching is a legacy fallback
   // for older sessions and deliberately remains case-insensitive.
   const where: Prisma.LessonWhereInput = {
     status: { in: ['published', 'verified'] },
     archivedAt: null,
     AND: [
-      { OR: idScoped.length ? idScoped : textScoped },
+      { OR: idScoped.length ? idScoped : textScoped.length ? textScoped : lexical },
       params.allowedSubjectIds
         ? {
             OR: [
@@ -363,6 +374,8 @@ async function fetchLessons(params: {
       const subjName = l.topic?.unit?.subject?.name || l.unit?.subject?.name
       if (subjName?.toLowerCase().includes(params.subjectName.toLowerCase())) s += 10
     }
+    const title=`${l.title} ${l.topic?.title ?? ''}`.toLowerCase()
+    s += params.terms.filter(term=>title.includes(term)).length*4
     return s
   }
 

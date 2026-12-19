@@ -8,6 +8,7 @@ export interface RateLimitInput {
   identifier: string
   limit: number
   windowMs: number
+  cost?: number
 }
 
 export interface RateLimitResult {
@@ -26,6 +27,10 @@ const memoryBuckets = globalRateLimit.__lernioRateLimit ?? new Map<string, Memor
 globalRateLimit.__lernioRateLimit = memoryBuckets
 
 export async function checkRateLimit(input: RateLimitInput): Promise<RateLimitResult> {
+  const cost = input.cost ?? 1
+  if (!Number.isSafeInteger(cost) || cost < 1 || cost > input.limit) {
+    return { allowed: false, remaining: 0, resetAt: new Date(Date.now() + input.windowMs), retryAfterSec: Math.max(1, Math.ceil(input.windowMs / 1000)), backend: 'database' }
+  }
   const now = new Date()
   const resetAt = new Date(now.getTime() + input.windowMs)
   const key = rateLimitKey(input.action, input.identifier)
@@ -33,12 +38,12 @@ export async function checkRateLimit(input: RateLimitInput): Promise<RateLimitRe
   try {
     const result = await db.$queryRaw<Array<{ count: number; resetAt: Date }>>`
       INSERT INTO "RateLimitBucket" ("key", "count", "resetAt", "createdAt", "updatedAt")
-      VALUES (${key}, 1, ${resetAt}, NOW(), NOW())
+      VALUES (${key}, ${cost}, ${resetAt}, NOW(), NOW())
       ON CONFLICT ("key") DO UPDATE
       SET
         "count" = CASE
-          WHEN "RateLimitBucket"."resetAt" <= NOW() THEN 1
-          ELSE "RateLimitBucket"."count" + 1
+          WHEN "RateLimitBucket"."resetAt" <= NOW() THEN ${cost}
+          ELSE LEAST("RateLimitBucket"."count"::bigint + ${cost}, ${input.limit}::bigint + 1)::integer
         END,
         "resetAt" = CASE
           WHEN "RateLimitBucket"."resetAt" <= NOW() THEN ${resetAt}::timestamp
@@ -91,25 +96,25 @@ export async function checkRateLimit(input: RateLimitInput): Promise<RateLimitRe
     }
 
     console.warn('[rate-limit] database limiter unavailable; using local development fallback', error)
-    return checkMemoryRateLimit(key, input.limit, input.windowMs)
+    return checkMemoryRateLimit(key, input.limit, input.windowMs, cost)
   }
 }
 
-function checkMemoryRateLimit(key: string, limit: number, windowMs: number): RateLimitResult {
+function checkMemoryRateLimit(key: string, limit: number, windowMs: number, cost: number): RateLimitResult {
   const now = Date.now()
   const current = memoryBuckets.get(key)
   if (!current || current.resetAt <= now) {
     const resetAtMs = now + windowMs
-    memoryBuckets.set(key, { count: 1, resetAt: resetAtMs })
+    memoryBuckets.set(key, { count: cost, resetAt: resetAtMs })
     return {
       allowed: true,
-      remaining: limit - 1,
+      remaining: limit - cost,
       resetAt: new Date(resetAtMs),
       retryAfterSec: 0,
       backend: 'memory',
     }
   }
-  if (current.count >= limit) {
+  if (current.count + cost > limit) {
     return {
       allowed: false,
       remaining: 0,
@@ -118,7 +123,7 @@ function checkMemoryRateLimit(key: string, limit: number, windowMs: number): Rat
       backend: 'memory',
     }
   }
-  current.count += 1
+  current.count += cost
   return {
     allowed: true,
     remaining: Math.max(0, limit - current.count),

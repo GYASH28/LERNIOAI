@@ -116,5 +116,6 @@ if (skipDbSetup) {
 }
 
 // ─── Step 3: Next.js build ────────────────────────────────────────────────
+runCommand('node', ['scripts/check-leo-production-storage.mjs'])
 console.log('[vercel-build] Building Next.js...')
 runCommand('npx', ['next', 'build'])

@@ -1,4 +1,6 @@
 import 'server-only'
+import { getLeoGateway, isLeoGatewayEnabled } from '@/lib/leo/inference/runtime'
+import { GatewayFailure } from '@/lib/leo/inference/gateway'
 
 export interface Citation {
   sourceId: string
@@ -21,6 +23,7 @@ export interface TutorRequest {
   systemPrompt: string
   messages: TutorMessage[]
   maxTokens?: number
+  mode?: string
   signal?: AbortSignal
   citations?: Citation[]
 }
@@ -122,6 +125,19 @@ export class GroqProvider implements AiProvider {
   async chat(input: TutorRequest): Promise<TutorResponse> {
     const citations = input.citations ?? []
 
+    if (isLeoGatewayEnabled()) {
+      try {
+        const result = await getLeoGateway().generate(input)
+        const content = polishTutorContent(result.content)
+        if (!content) return fallbackTutorResponse()
+        return { ...mapCitationsToAnswer(content,result.provider==='gemini'?[]:citations), followUps: buildFollowUps(content), usedFallback: false }
+      } catch (error) {
+        if (input.signal?.aborted) return fallbackTutorResponse()
+        console.warn('[ai:leo] chat unavailable:', error instanceof GatewayFailure ? error.kind : 'unavailable')
+        return fallbackTutorResponse()
+      }
+    }
+
     try {
       this.assertConfigured()
       const response = await this.requestJson<GroqChatResponse>(
@@ -158,6 +174,18 @@ export class GroqProvider implements AiProvider {
   }
 
   async evaluate(input: EvaluationRequest): Promise<EvaluationResponse> {
+    if (isLeoGatewayEnabled()) {
+      try {
+        const result = await getLeoGateway().generate({
+          systemPrompt: buildEvaluatorPrompt(input), mode: 'check_answer', signal: input.signal, json: true,
+          messages: [{ role: 'user', content: `Question (${input.maxMarks} marks):\n${input.question}\n\nStudent answer:\n${input.studentAnswer}` }],
+          validate: isEvaluationPayload, maxTokens: 1500,
+        })
+        return parseEvaluationJson(result.content, input.maxMarks)
+      } catch {
+        return fallbackEvaluation(input.maxMarks)
+      }
+    }
     try {
       this.assertConfigured()
       const response = await this.requestJson<GroqChatResponse>(
@@ -186,6 +214,18 @@ export class GroqProvider implements AiProvider {
   }
 
   async generateHint(input: HintRequest): Promise<string> {
+    if (isLeoGatewayEnabled()) {
+      try {
+        const result = await getLeoGateway().generate({
+          systemPrompt: 'You are LEO, Lernio’s diploma tutor. Give one practical hint in no more than two sentences. Do not reveal the final answer.',
+          messages: [{ role: 'user', content: `Topic: ${input.topic ?? ''}\nStudent attempt: ${input.studentAnswer ?? ''}\nQuestion: ${input.question}` }],
+          maxTokens: 180, signal: input.signal, mode: 'hint_only',
+        })
+        return result.content
+      } catch {
+        return 'LEO couldn’t generate a hint right now. Try again in a moment.'
+      }
+    }
     try {
       this.assertConfigured()
       const context = input.topic ? `Topic: ${input.topic}\n` : ''
@@ -372,19 +412,17 @@ export function mapCitationsToAnswer(
   content: string,
   citations: Citation[],
 ): { content: string; groundingStatus: GroundingStatus; citations: Citation[] } {
-  if (!citations.length) {
-    return { content, groundingStatus: 'general', citations: [] }
-  }
-
-  const validNumbers = new Set(citations.map((_, index) => index + 1))
   const usedNumbers: number[] = []
-  const cleaned = content.replace(/\[(\d{1,3})\]/g, (match, value: string) => {
-    const citationNumber = Number(value)
-    if (!validNumbers.has(citationNumber)) return ''
-    if (!usedNumbers.includes(citationNumber)) usedNumbers.push(citationNumber)
-    return match
-  })
-
+  // Renumber in order of appearance to match the displayed source cards.
+  // Preserve inline/fenced code and Markdown link labels, which aren't citations.
+  const cleaned = content.split(/(```[\s\S]*?(?:```|$)|`[^`\n]*`)/g).map((part,index) =>
+    index%2===1?part:part.replace(/(?<![!\\])\[(\d{1,4})\](?![(:])/g, (_mark,value:string) => {
+      const n=Number(value)
+      if (n<1||n>citations.length) return ''
+      let position=usedNumbers.indexOf(n)
+      if (position===-1) position=usedNumbers.push(n)-1
+      return `[${position+1}]`
+    })).join('')
   if (!usedNumbers.length) {
     return { content: cleaned, groundingStatus: 'general', citations: [] }
   }
@@ -482,6 +520,18 @@ function buildEvaluatorPrompt(input: EvaluationRequest): string {
   ]
     .filter(Boolean)
     .join('\n\n')
+}
+
+function isEvaluationPayload(raw: string): boolean {
+  try {
+    const p = JSON.parse(raw) as Record<string, unknown>
+    const scores = p?.criterionScores as Record<string, unknown> | undefined
+    return typeof p?.estimatedMarks === 'number' && Number.isFinite(p.estimatedMarks) &&
+      typeof p?.confidence === 'number' && Number.isFinite(p.confidence) &&
+      ['correctness', 'completeness', 'structure', 'clarity'].every(k => typeof scores?.[k] === 'number' && Number.isFinite(scores[k])) &&
+      ['correctPoints', 'missingPoints', 'incorrectClaims'].every(k => Array.isArray(p[k]) && (p[k] as unknown[]).every(v => typeof v === 'string')) &&
+      typeof p.structureFeedback === 'string' && typeof p.suggestedImprovedAnswer === 'string'
+  } catch { return false }
 }
 
 function parseEvaluationJson(raw: string, maxMarks: number): EvaluationResponse {

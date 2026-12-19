@@ -111,6 +111,21 @@ describe('TutorView send flow', () => {
     expect(screen.queryByRole('button', { name: 'Send message to LEO' })).not.toBeInTheDocument()
   })
 
+  it('keeps memory controls and deterministic tools usable without an AI provider', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
+      const url=String(input)
+      if (url==='/api/ai/status') return Response.json({ok:true,data:{available:false,preferences:true}})
+      if (url==='/api/tutor/memory') return Response.json({ok:true,data:{enabled:false,entries:[]}})
+      return Response.json({ok:true,data:[]})
+    }))
+    render(<TutorView />)
+    expect(await screen.findByText('Tutor memory',{exact:true})).toBeVisible()
+    expect(screen.getByRole('button',{name:'Send message to LEO'})).toBeInTheDocument()
+    expect(screen.getByRole('searchbox',{name:'Search lesson notes'})).toBeVisible()
+    await userEvent.click(screen.getByText('Tutor memory',{exact:true}))
+    expect(await screen.findByRole('button',{name:'Turn memory on'})).toBeVisible()
+  })
+
   it('creates the first session and sends when the Send button is clicked', async () => {
     const user = userEvent.setup()
     render(<TutorView />)

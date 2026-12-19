@@ -31,6 +31,9 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Textarea } from '@/components/ui/textarea'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { TutorPlannerConfirm } from './tutor-planner-confirm'
+import { TutorMemory } from './tutor-memory'
+import { TutorPreferences } from './tutor-preferences'
 import { useTtsPlayer } from '@/hooks/use-tts-player'
 import { consumeTutorStream, type TutorStreamEvent } from '@/lib/ai/stream-protocol'
 import { cn } from '@/lib/utils'
@@ -137,11 +140,13 @@ export function TutorView() {
   const [status, setStatus] = useState<AiStatus>('checking')
   const libraryMode = status === 'not_configured' || status === 'offline'
   const [sessionsOpen, setSessionsOpen] = useState(false)
+  const [preferencesAvailable,setPreferencesAvailable]=useState(false)
   const abortRef = useRef<AbortController | null>(null)
   const sendingRef = useRef(false)
   const scrollRef = useRef<HTMLDivElement | null>(null)
   const composerRef = useRef<HTMLTextAreaElement | null>(null)
   const lastPromptRef = useRef('')
+  const failedTurn = useRef<{ id: string; sessionId: string; text: string; mode: TutorMode } | null>(null)
   const { playing, loading: voiceLoading, error: voiceError, play, stop: stopVoice } = useTtsPlayer()
 
   const subject = useMemo(
@@ -192,6 +197,7 @@ export function TutorView() {
 
       if (statusResult.status === 'fulfilled') {
         const payload = await readJson(statusResult.value)
+        setPreferencesAvailable((payload as {data?:{preferences?:boolean}})?.data?.preferences === true)
         setStatus(
           (payload as { ok?: boolean; data?: { available?: boolean } })?.ok &&
             (payload as { data?: { available?: boolean } }).data?.available
@@ -325,6 +331,7 @@ export function TutorView() {
     let id = sessionId
     let streamMessageId = ''
     let optimisticAdded = false
+    let sentTurn: typeof failedTurn.current = null
 
     setError('')
     setFirstTokenMs(null)
@@ -338,7 +345,10 @@ export function TutorView() {
       }
       window.clearTimeout(sessionTimer)
 
-      const clientMessageId = createClientMessageId()
+      const previous = failedTurn.current
+      const clientMessageId = previous && previous.sessionId===id && previous.text===clean && previous.mode===activeMode
+        ? previous.id : createClientMessageId()
+      sentTurn={id:clientMessageId,sessionId:id,text:clean,mode:activeMode}
       streamMessageId = `stream-${clientMessageId}`
       const pending: TutorMessage = {
         id: clientMessageId,
@@ -351,7 +361,7 @@ export function TutorView() {
       lastPromptRef.current = clean
       setDraft('')
       setMessages((current) => [
-        ...current,
+        ...current.filter(item=>item.clientMessageId!==clientMessageId),
         pending,
         {
           id: streamMessageId,
@@ -403,7 +413,7 @@ export function TutorView() {
                     ...item,
                     title: event.sessionTitle || item.title,
                     mode: activeMode,
-                    messages: [...(item.messages || []), pending, event.message],
+                    messages: [...(item.messages || []).filter(m=>m.clientMessageId!==clientMessageId), pending, event.message],
                   }
                 : item,
             ),
@@ -415,8 +425,10 @@ export function TutorView() {
 
       if (streamFailure) throw new Error(streamFailure)
       if (!completed) throw new Error('LEO ended the response before it was complete. Please retry.')
+      failedTurn.current=null
       setStatus('online')
     } catch (sendError) {
+      if (sentTurn) failedTurn.current=sentTurn
       const aborted = controller.signal.aborted || (sendError as Error).name === 'AbortError'
       if (!aborted) {
         const message = sendError instanceof Error ? sendError.message : 'LEO could not answer right now.'
@@ -429,7 +441,7 @@ export function TutorView() {
 
       if (optimisticAdded && streamMessageId) {
         setMessages((current) =>
-          current.filter((item) => item.id !== streamMessageId || item.content.trim().length > 0),
+          current.filter((item) => item.id !== streamMessageId || item.content.trim().length > 0).map(item=>item.id===streamMessageId?{...item,groundingStatus:'interrupted'}:item),
         )
       }
     } finally {
@@ -457,7 +469,7 @@ export function TutorView() {
 
   function retryLast() {
     if (!lastPromptRef.current || busy) return
-    void send(lastPromptRef.current)
+    void send(lastPromptRef.current, failedTurn.current?.mode)
   }
 
   const leoState = phase === 'streaming' ? 'explaining' : busy ? 'thinking' : 'greeting'
@@ -675,7 +687,9 @@ export function TutorView() {
               <div aria-hidden="true" className="h-28 bg-cover bg-[center_53%] sm:h-48" style={{ backgroundImage: 'url(/campus/library.webp)' }} />
               <div className="space-y-4 p-4 sm:p-6">
                 <h2 className="text-2xl font-bold tracking-tight">What are you studying?</h2>
-                <p className="text-sm">Live tutoring is unavailable. Search your course notes or try a worked example.</p>
+                <p className="text-sm">{preferencesAvailable
+                  ? 'AI answers are unavailable right now. You can still manage memory, check your syllabus and plan your study.'
+                  : 'Live tutoring is unavailable. Search your course notes or try a worked example.'}</p>
                 <form action="/materials" role="search" className="flex gap-2">
                   <input type="search" name="q" aria-label="Search lesson notes" placeholder="Topic or subject" required maxLength={120}
                     className="min-w-0 flex-1 rounded-lg border border-foreground bg-background px-3 text-base" />
@@ -766,7 +780,7 @@ export function TutorView() {
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-bold">Message was not sent</p>
+                  <p className="font-bold">LEO couldn’t finish</p>
                   <p className="mt-0.5 break-words">{error}</p>
                 </div>
                 {lastPromptRef.current ? (
@@ -778,7 +792,8 @@ export function TutorView() {
               </div>
             ) : null}
 
-            {!libraryMode && <>
+            {preferencesAvailable ? <><TutorPreferences /><TutorMemory /></> : null}
+            {(!libraryMode || preferencesAvailable) && <>
             <form onSubmit={submitComposer} className="rounded-2xl border border-border bg-card p-2 shadow-lg transition focus-within:border-primary/40 focus-within:ring-2 focus-within:ring-primary/10">
               <Textarea
                 ref={composerRef}
@@ -790,7 +805,7 @@ export function TutorView() {
                     event.currentTarget.form?.requestSubmit()
                   }
                 }}
-                placeholder={`Ask LEO in ${selectedMode?.label || 'your preferred mode'}…`}
+                placeholder={libraryMode?'Try “Show my syllabus” or “What should I study today?”':`Ask LEO in ${selectedMode?.label || 'your preferred mode'}…`}
                 className="min-h-[88px] resize-none border-0 bg-transparent shadow-none focus-visible:ring-0"
                 disabled={busy}
               />
@@ -798,11 +813,11 @@ export function TutorView() {
                 <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
                   <span className="inline-flex items-center gap-1">
                     <Gauge className="h-3.5 w-3.5" />
-                    Live streaming
+                    {libraryMode ? 'Study tools' : 'Live streaming'}
                   </span>
                   <span>{draft.length}/8000</span>
                   {subject ? <span className="hidden sm:inline">Context: {subject.code}</span> : null}
-                  {status !== 'online' ? <span className="hidden sm:inline">Send will retry the connection</span> : null}
+                  {status === 'checking' ? <span className="hidden sm:inline">Checking model connection</span> : null}
                 </div>
                 {busy ? (
                   <Button type="button" variant="destructive" size="sm" onClick={stopGeneration} className="gap-1.5">
@@ -914,6 +929,8 @@ function AssistantMessage({
             <span className="block h-3 w-2/3 animate-pulse rounded bg-muted [animation-delay:240ms]" />
           </div>
         ) : null}
+
+        {message.groundingStatus==='planner_preview'&&!streaming?<TutorPlannerConfirm messageId={message.id} />:null}
 
         {citations.length > 0 && !streaming ? (
           <div className="mt-5 border-t border-border/60 pt-4">

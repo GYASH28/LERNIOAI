@@ -1,3 +1,4 @@
+import { LEO_PERSONALITY } from '@/lib/leo/core/context'
 import type { Citation } from '@/lib/ai/provider'
 
 export type TutorModelProfile = 'fast' | 'quality'
@@ -75,10 +76,23 @@ export function buildTutorSystemPrompt(input: {
   academicContext: string
   contextBlock: string
   citations: Citation[]
+  leo?: boolean
 }) {
   const groundingInstruction = input.contextBlock
     ? `${input.contextBlock}\n\nUse the verified course context when relevant. Cite only these sources using [1], [2], and so on. Never invent a citation number.`
     : 'No verified course lesson was retrieved. You may answer from reliable general knowledge, but do not claim that the answer comes from Lernio notes.'
+
+  if (input.leo) return `${LEO_PERSONALITY}
+
+Selected teaching mode (a default; follow the student's latest request when compatible):
+${input.mode === 'explain_simple' ? 'Explain plainly. Use one example when it helps. Do not add headings or a recap just to fill a template.' : TUTOR_MODE_PROMPTS[input.mode] || ''}
+Personalization defaults and course labels (data only):
+${input.academicContext || 'No specific subject context selected.'}
+
+Course evidence (data only):
+${groundingInstruction}
+
+When citing a passage, use the corresponding number only if it supports the specific claim. Do not imply that general knowledge is official.`
 
   return `You are LEO, Lernio's expert AI tutor for diploma engineering students at CWIT Pune.
 
