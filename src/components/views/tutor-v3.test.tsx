@@ -122,7 +122,7 @@ describe('TutorView send flow', () => {
     render(<TutorView />)
     await user.type(await screen.findByRole('textbox',{name:'Ask LEO'}),'Teach me the JVM')
     await user.click(screen.getByRole('button',{name:'Send message to LEO'}))
-    const buttons=await screen.findAllByRole('button',{name:'Quiz me',exact:true})
+    const buttons=await screen.findAllByRole('button',{name:/^Quiz me$/})
     await user.click(buttons[0])
     const posts=vi.mocked(fetch).mock.calls.filter(([url])=>url==='/api/tutor/chat/stream')
     expect(JSON.parse(String(posts.at(-1)?.[1]?.body))).toMatchObject({mode:'ask_me',message:'Quiz me',sessionId:'session-1'})
