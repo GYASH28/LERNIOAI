@@ -8,8 +8,8 @@ import {
   AlertCircle,
   ArrowDown,
   BookOpen,
-  PanelLeftOpen,
-  SlidersHorizontal,
+  Bookmark,
+  Settings2,
   Check,
   ChevronRight,
   ArrowUpRight,
@@ -127,7 +127,7 @@ function parseCitations(value?: string | null) {
 }
 
 export function TutorView() {
-  const { subjects } = useAppStore()
+  const { subjects, user } = useAppStore()
   const [sessions, setSessions] = useState<TutorSession[]>([])
   const [sessionId, setSessionId] = useState('')
   const [messages, setMessages] = useState<TutorMessage[]>([])
@@ -144,6 +144,13 @@ export function TutorView() {
   const historyRef=useRef<HTMLElement|null>(null)
   const historyTrigger=useRef<HTMLButtonElement|null>(null)
   const [threadSearch,setThreadSearch]=useState('')
+  const [bookmarkShelf,setBookmarkShelf]=useState<{owner:string; ids:string[]}>({owner:'',ids:[]})
+  const [bookmarkError,setBookmarkError]=useState(false)
+  const [showSaved,setShowSaved]=useState(false)
+  const ownerId=user?.id||''
+  const savedIds=bookmarkShelf.owner===ownerId?bookmarkShelf.ids:[]
+  const bookmarkKey=ownerId?`lernio-leo-notebook:${encodeURIComponent(ownerId)}`:''
+
   const [readAnswer,setReadAnswer]=useState<TutorMessage|null>(null)
   const readerRef=useRef<HTMLElement|null>(null)
   const readerTrigger=useRef<HTMLButtonElement|null>(null)
@@ -170,8 +177,41 @@ export function TutorView() {
     [sessions, sessionId],
   )
   const busy = phase !== 'idle'
-  const sessionsShown=sessions.filter(row=>row.title.toLowerCase().includes(threadSearch.toLowerCase().trim()))
+  const sessionsShown=sessions.filter(row=>row.title.toLowerCase().includes(threadSearch.toLowerCase().trim()) &&
+    (!showSaved || row.messages?.some(item=>savedIds.includes(item.id)) || (row.id===sessionId&&messages.some(item=>savedIds.includes(item.id)))))
+
   const readCitations=parseCitations(readAnswer?.citations)
+  const notebookContext = [
+    subject?.name,
+    studyContext.label ? (subject ? studyContext.label.split(' · ').slice(1).join(' · ') : studyContext.label) : null,
+    activeSession?.title !== 'New session' && activeSession?.title !== studyContext.topic ? activeSession?.title : null,
+  ].filter(Boolean).join('  ·  ')
+  const statusText = status === 'checking' ? 'Checking' : status !== 'online' ? 'AI offline' :
+    user?.semesterNumber ? `Active context: Semester ${user.semesterNumber}` :
+    subject ? `Active context: ${subject.code}` : 'Tutor online'
+
+
+  useEffect(() => {
+    if(!bookmarkKey) return
+    try {
+      const parsed:unknown=JSON.parse(window.localStorage.getItem(bookmarkKey)||'[]')
+      setBookmarkShelf({owner:ownerId,ids:Array.isArray(parsed)?parsed.filter((value):value is string=>typeof value==='string').slice(0,300):[]})
+    } catch {
+      setBookmarkShelf({owner:ownerId,ids:[]})
+    }
+  },[bookmarkKey,ownerId])
+
+  function toggleBookmark(id:string) {
+    if(!bookmarkKey) return
+    const next=savedIds.includes(id)?savedIds.filter(value=>value!==id):[id,...savedIds].slice(0,300)
+    try {
+      window.localStorage.setItem(bookmarkKey,JSON.stringify(next))
+      setBookmarkError(false)
+      setBookmarkShelf({owner:ownerId,ids:next})
+    } catch {
+      setBookmarkError(true)
+    }
+  }
 
   useEffect(() => {
     let cancelled = false
@@ -238,10 +278,9 @@ export function TutorView() {
   useEffect(()=>{
     if(!sessionsOpen)return
     const panel=historyRef.current
-    const openButton=historyTrigger.current
+    const openButton=document.activeElement instanceof HTMLElement ? document.activeElement : historyTrigger.current
     panel?.querySelector<HTMLElement>('button:not([disabled])')?.focus()
     const keydown=(event:KeyboardEvent)=>{
-      if (window.matchMedia('(min-width:1024px)').matches) return
       if(event.key==='Escape') {event.preventDefault();setSessionsOpen(false);return}
       if(event.key!=='Tab'||!panel)return
       const targets=Array.from(panel.querySelectorAll<HTMLElement>('button:not([disabled]),input:not([disabled])'))
@@ -311,6 +350,7 @@ export function TutorView() {
     try {
       await createSession()
       setMessages([])
+      setSessionsOpen(false)
       window.setTimeout(() => composerRef.current?.focus(), 0)
     } catch (sessionError) {
       setError(sessionError instanceof Error ? sessionError.message : 'Could not create a new conversation.')
@@ -526,11 +566,12 @@ export function TutorView() {
           : ''
 
   return (
-    <div className="tutor-room leo-study-desk leo-notebook">
-      <aside ref={historyRef} id="leo-history" className={cn('leo-history',sessionsOpen?'leo-history-open':'')} aria-label="Conversations">
+    <div className="tutor-room leo-study-desk leo-notebook leo-reference">
+      <button ref={historyTrigger} type="button" className="leo-history-spine" onClick={()=>setSessionsOpen(true)} aria-expanded={sessionsOpen} aria-controls="leo-history" aria-label="Open conversations"><Bookmark size={19} aria-hidden="true"/><span>Conversations</span></button>
+      <aside ref={historyRef} id="leo-history" className={cn('leo-history',sessionsOpen?'leo-history-open':'')} aria-label="Conversations" hidden={!sessionsOpen} role={sessionsOpen ? 'dialog' : undefined} aria-modal={sessionsOpen || undefined}>
         <div className="leo-history-head">
           <div><h2>Conversations</h2><p>{sessions.length} {sessions.length===1?'conversation':'conversations'}</p></div>
-          <Button type="button" variant="ghost" size="icon" className="lg:hidden" onClick={()=>setSessionsOpen(false)} aria-label="Close conversations">
+          <Button type="button" variant="ghost" size="icon" onClick={()=>setSessionsOpen(false)} aria-label="Close conversations">
             <ChevronRight className="h-4 w-4 rotate-180"/>
           </Button>
         </div>
@@ -538,8 +579,10 @@ export function TutorView() {
           {phase==='creating_session'?<Loader2 className="h-4 w-4 animate-spin"/>:<MessageSquarePlus className="h-4 w-4"/>} New conversation
         </Button>
         {sessions.length>0?<label className="leo-search-row"><Search size={15} aria-hidden="true"/><input className="leo-thread-search" type="search" placeholder="Find a conversation" aria-label="Find a conversation" value={threadSearch} onChange={e=>setThreadSearch(e.currentTarget.value)}/></label>:null}
+        {bookmarkKey?<button type="button" className="leo-saved-filter" aria-pressed={showSaved}
+          onClick={()=>setShowSaved(!showSaved)}><Bookmark size={15} aria-hidden="true"/> Saved on this device</button>:null}
         <div className="leo-thread-list">
-          {sessionsShown.length===0?<p className="leo-history-empty">{sessions.length?'No matching conversations.':'Start chatting to create your first conversation.'}</p>:null}
+          {sessionsShown.length===0?<p className="leo-history-empty">{showSaved?'No saved conversations match.':sessions.length?'No matching conversations.':'Start chatting to create your first conversation.'}</p>:null}
           {sessionsShown.map(item=>{const date=tutorDate(item.updatedAt);return <div key={item.id} className="leo-thread-row" data-selected={item.id===sessionId}>
             <button type="button" className="leo-thread-link" aria-current={item.id===sessionId?'true':undefined} onClick={()=>switchSession(item)}>
               <span>{item.title==='New session'?'Untitled conversation':item.title}</span>
@@ -555,20 +598,17 @@ export function TutorView() {
 
       <section className="leo-study-panel" aria-label="LEO tutor workspace">
         <header className="leo-desk-top">
-          <Button ref={historyTrigger} type="button" variant="ghost" size="icon" className="lg:hidden" onClick={()=>setSessionsOpen(true)} aria-expanded={sessionsOpen} aria-controls="leo-history" aria-label="Open conversations">
-            <PanelLeftOpen className="h-5 w-5"/>
-          </Button>
           <div className="leo-desk-mark" aria-hidden="true"><BookOpen size={20}/></div>
           <div className="leo-desk-name">
+            <span className="leo-notebook-edition">Editorial Study Desk</span>
             <div><h1>LEO Study Notebook</h1><span className="leo-desk-state" data-online={status==='online'}>
               {status==='online'?<Wifi size={12}/>:<WifiOff size={12}/>}
-              {status==='checking'?'Checking':status==='online'?'Online':'AI offline'}
+              {statusText}
             </span></div>
-            <p>{[subject?.name,activeSession?.title!=='New session'?activeSession?.title:null].filter(Boolean).join(' / ')||'New conversation'}</p>
           </div>
           <Dialog>
             <DialogTrigger asChild><Button type="button" variant="ghost" size="sm" className="leo-desk-setup" aria-label="Tutor setup">
-              <SlidersHorizontal size={16}/><span className="hidden sm:inline">Settings</span>
+              <Settings2 size={16}/><span className="hidden sm:inline">Notebook Settings &amp; Memory</span>
             </Button></DialogTrigger>
             <DialogContent className="leo-desk-dialog">
               <DialogHeader><DialogTitle>Tutor setup</DialogTitle><DialogDescription>Set your answer style and memory controls. Picking another subject starts a new conversation.</DialogDescription></DialogHeader>
@@ -600,6 +640,9 @@ export function TutorView() {
             </DialogContent>
           </Dialog>
         </header>
+        <div className="leo-notebook-context">
+          {notebookContext||'Academic Tutor  ·  New conversation'}
+        </div>
 
         <section ref={transcriptRef} className="leo-transcript" aria-label="Conversation transcript" tabIndex={0}>
           {studyContext.label && (
@@ -657,6 +700,8 @@ export function TutorView() {
                     copied={copiedId === item.id}
                     voiceLoading={voiceLoading}
                     voicePlaying={playing}
+                    saved={savedIds.includes(item.id)}
+                    onSave={bookmarkKey&&item.content&&item.groundingStatus!=='interrupted'?()=>toggleBookmark(item.id):undefined}
                     onCopy={() => void copyMessage(item)}
                     onSpeak={() => (playing ? stopVoice() : void play(item.content))}
                     onFollowUp={(prompt) => void send(prompt)}
@@ -715,6 +760,11 @@ export function TutorView() {
                 disabled={busy}
               />
               <div className="leo-send-actions">
+                <label className="leo-composer-mode"><span className="sr-only">Composer answer style</span>
+                  <select value={mode} onChange={event=>setMode(event.currentTarget.value as TutorMode)} disabled={busy}>
+                    {TUTOR_MODES.map(item=><option key={item.key} value={item.key}>{item.label}</option>)}
+                  </select>
+                </label>
                 {busy ? (
                   <Button type="button" variant="destructive" size="sm" onClick={stopGeneration} className="gap-1.5">
                     <Square className="h-3.5 w-3.5" />
@@ -736,6 +786,7 @@ export function TutorView() {
             </form>
 
             </>}
+            {bookmarkError ? <p role="status" className="mt-1 text-xs text-destructive">This browser couldn’t save the notebook bookmark.</p> : null}
             {voiceError ? <p className="mt-1 text-center text-xs text-destructive">Voice: {voiceError}</p> : null}
           </div>
         </footer>
@@ -766,6 +817,8 @@ function AssistantMessage({
   onFollowUp,
   onRegenerate,
   onRead,
+  saved,
+  onSave,
 }: {
   message: TutorMessage
   streaming: boolean
@@ -777,25 +830,23 @@ function AssistantMessage({
   onFollowUp: (prompt: string) => void
   onRegenerate: () => void
   onRead: (trigger:HTMLButtonElement) => void
+  saved: boolean
+  onSave?: () => void
 }) {
   const followUps = parseStringArray(message.followUps).slice(0, 3)
   const citations = parseCitations(message.citations)
-
+  const answerMode = TUTOR_MODES.find(item=>item.key===message.mode)?.label
   return (
-    <article data-leo-turn className="leo-answer-sheet">
+    <div data-leo-turn className="leo-answer-row">
+    <article className="leo-answer-sheet">
       <header className="leo-answer-head">
-        <span className="leo-answer-mark" aria-hidden="true">L</span>
-        <div className="min-w-0 flex-1">
-          <p className="leo-answer-label">LEO</p>
-          <p className="text-[10px] capitalize text-muted-foreground">
-            {(message.mode || 'explain_simple').replaceAll('_', ' ')}
-            {message.groundingStatus === 'general' ? ' · General explanation' :
-              message.groundingStatus === 'grounded' ? ' · With course sources' :
-              message.groundingStatus === 'partially_grounded' ? ' · Includes course sources' :
-              message.groundingStatus ? ` · ${message.groundingStatus.replaceAll('_', ' ')}` : ''}
-          </p>
+        <span className="leo-answer-mark" aria-hidden="true"><BookOpen size={17}/></span>
+        <div className="leo-answer-byline min-w-0 flex-1">
+          <p className="leo-answer-label">LEO <span>· Academic Tutor{answerMode ? ` · ${answerMode}` : ''}</span></p>
         </div>
         <div className="leo-answer-tools">
+          {onSave?<Button type="button" size="sm" variant="ghost" aria-label="Save to notebook" aria-pressed={saved}
+            disabled={streaming} onClick={onSave}><Bookmark size={15} fill={saved?'currentColor':'none'}/><span className="hidden xl:inline">{saved?'Saved':'Save to notebook'}</span></Button>:null}
           <Button type="button" size="sm" variant="ghost" aria-label="Read full answer" disabled={!message.content||streaming} onClick={event=>onRead(event.currentTarget)}>
             <BookOpen size={15}/><span className="hidden sm:inline">Read full answer</span>
           </Button>
@@ -859,5 +910,12 @@ function AssistantMessage({
         ) : null}
       </div>
     </article>
+    {!streaming && message.content ? <aside className="leo-margin-notes" aria-label="Notebook margin notes">
+      {saved?<section className="leo-note-saved"><h3>Saved to Notebook</h3><p>Available on this device.</p></section>:null}
+      {citations.length>0?<section><h3>Course reference</h3><p>{citations[0].title}</p>{citations[0].unit?<p>{citations[0].unit}</p>:null}</section>:
+        message.groundingStatus==='general'?<section><h3>General explanation</h3><p>Not tied to a specific syllabus.</p></section>:null}
+      {followUps.length>0?<section><h3>Keep learning</h3><button type="button" onClick={()=>onFollowUp(followUps[0])}>{followUps[0]}</button></section>:null}
+    </aside>:null}
+    </div>
   )
 }

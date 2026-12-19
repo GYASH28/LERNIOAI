@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { TutorView } from './tutor-v3'
 import { useAppStore } from '@/store/app-store'
+import type { User } from '@/lib/types'
 import { encodeTutorStreamEvent } from '@/lib/ai/stream-protocol'
 
 vi.mock('@/components/mascots/mascot', () => ({
@@ -100,6 +101,51 @@ describe('TutorView send flow', () => {
     vi.unstubAllGlobals()
     vi.clearAllMocks()
     useAppStore.setState({ subjects: [] })
+  })
+
+  it('opens and dismisses the conversation spine without losing keyboard focus', async () => {
+    const user = userEvent.setup()
+    render(<TutorView />)
+    const open = await screen.findByRole('button', { name: 'Open conversations' })
+    expect(open).toHaveAttribute('aria-expanded', 'false')
+    await user.click(open)
+    expect(open).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('button', { name: 'Close conversations' })).toHaveFocus()
+    await user.keyboard('{Escape}')
+    expect(open).toHaveAttribute('aria-expanded', 'false')
+    expect(open).toHaveFocus()
+  })
+
+  it('uses the composer answer style for the next request', async () => {
+    const user = userEvent.setup()
+    render(<TutorView />)
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'Composer answer style' }), 'explain_deep')
+    await user.type(screen.getByRole('textbox', { name: 'Ask LEO' }), 'Explain thermostat hysteresis')
+    await user.click(screen.getByRole('button', { name: 'Send message to LEO' }))
+    expect(await screen.findByText('Here is your plan for today.')).toBeVisible()
+    const streamCall = vi.mocked(fetch).mock.calls.find(([url]) => url === '/api/tutor/chat/stream')
+    expect(JSON.parse(String(streamCall?.[1]?.body))).toMatchObject({ mode: 'explain_deep' })
+  })
+
+  it('saves only answer IDs in the signed-in student’s device notebook', async () => {
+    localStorage.clear()
+    useAppStore.setState({ user: { id:'fixture-student' } as User })
+    const user=userEvent.setup()
+    try {
+      render(<TutorView />)
+      await user.type(await screen.findByRole('textbox', { name: 'Ask LEO' }), 'A study plan')
+      await user.click(screen.getByRole('button', { name: 'Send message to LEO' }))
+      await screen.findByText('Here is your plan for today.')
+      const bookmark=screen.getByRole('button', { name: 'Save to notebook' })
+      await user.click(bookmark)
+      expect(bookmark).toHaveAttribute('aria-pressed','true')
+      expect(JSON.parse(localStorage.getItem('lernio-leo-notebook:fixture-student')||'[]')).toEqual(['assistant-1'])
+      await user.click(bookmark)
+      expect(bookmark).toHaveAttribute('aria-pressed','false')
+    } finally {
+      localStorage.clear()
+      useAppStore.setState({user:null})
+    }
   })
 
   it('opens course tools instead of an unusable composer without a provider', async () => {

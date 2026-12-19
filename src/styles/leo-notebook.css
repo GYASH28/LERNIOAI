@@ -129,3 +129,146 @@
 }
 .leo-reader-modal [data-slot='dialog-title']{font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;letter-spacing:-.015em}
 .leo-reader-modal [data-slot='dialog-description']{font-size:.78rem}
+
+
+/* Selected reference: cream editorial pages with a narrow history spine and
+   responsive marginalia. Existing interactions and scroll ownership stay intact. */
+.leo-reference{
+ --leo-spine:2.55rem;--leo-margin:clamp(11rem,16%,14.5rem);--leo-body:min(55rem,74%);--leo-gap:1rem;
+ --leo-sheet:var(--card);--leo-rule:color-mix(in srgb,var(--foreground) 19%,var(--background));
+ --leo-section:color-mix(in srgb,var(--foreground) 4%,var(--card));
+ grid-template-columns:var(--leo-spine) minmax(0,1fr);gap:0;
+ align-items:stretch
+}
+:root[data-palette="aurora"]:not(.dark):not([data-contrast="high"]) .leo-reference{
+ --leo-sheet:#fdfaf1;--leo-section:#f5efdf;--leo-rule:#d7cebb
+}
+.leo-reference .leo-study-panel{grid-column:2;grid-row:1;min-width:0}
+.leo-history-spine{
+ grid-row:1;grid-column:1;display:flex;flex-direction:column;align-items:center;gap:.48rem;padding:.95rem .3rem;
+ border-inline:1px solid var(--leo-rule);background:var(--leo-sheet);color:var(--foreground);min-height:44px
+}
+.leo-history-spine span{writing-mode:vertical-rl;font-size:.78rem;font-weight:600}
+.leo-history-spine:hover{background:var(--leo-section)}
+.leo-history-spine:focus-visible{outline:2px solid var(--primary);outline-offset:-3px}
+.leo-reference .leo-history{display:none}
+.leo-reference .leo-history.leo-history-open{
+ display:flex;position:fixed;inset:0 auto 0 0;width:min(21rem,calc(100vw - 2.4rem));height:100dvh;z-index:71;
+ padding:1rem;border-inline-end:1px solid var(--leo-rule);background:var(--leo-sheet)
+}
+.leo-reference .leo-history-scrim{position:fixed;display:block;z-index:70;inset:0}
+.leo-reference .leo-desk-top,.leo-notebook-context{
+ width:100%;margin:0;padding-inline:clamp(.75rem,2.35vw,2.15rem)
+}
+.leo-reference .leo-desk-top{padding-block:.72rem;gap:.65rem}
+.leo-reference .leo-desk-mark{display:grid;width:32px;height:32px;border:0;color:var(--foreground)}
+.leo-reference .leo-desk-name h1{font-weight:600;font-size:clamp(1.52rem,2.4vw,2.16rem)}
+.leo-reference .leo-desk-state{border-radius:999px;padding:.27rem .5rem;background:var(--leo-section)}
+.leo-reference .leo-desk-state[data-online=true]{background:color-mix(in srgb,var(--success) 14%,var(--background))}
+.leo-reference .leo-desk-setup{
+ border:1px solid var(--leo-rule);border-radius:.4rem;background:var(--leo-sheet);font-weight:550;min-height:36px
+}
+.leo-notebook-context{border-bottom:1px solid var(--leo-rule);padding-block:.5rem;overflow-wrap:anywhere;font-size:.89rem;font-weight:620}
+.leo-reference .leo-transcript{padding:1.15rem clamp(.75rem,2.35vw,2.15rem);scrollbar-gutter:auto}
+.leo-reference .leo-thread{display:grid;max-width:none;width:100%;gap:.95rem;grid-template-columns:minmax(0,1fr)}
+.leo-reference .leo-student-turn,.leo-reference .leo-answer-sheet{
+ background:var(--leo-sheet);border:1px solid var(--leo-rule);border-radius:.63rem;
+ box-shadow:0 2px 4px color-mix(in srgb,var(--foreground) 6%,transparent);
+ width:100%;padding:.9rem clamp(.7rem,2vw,1.24rem)
+}
+.leo-reference .leo-student-turn>span{font-weight:780;font-size:.9rem;color:var(--foreground)}
+.leo-reference .leo-student-turn p{
+ font-family:inherit;font-size:1rem;font-weight:530;line-height:1.5;letter-spacing:normal;margin:.18rem 0 0
+}
+.leo-reference .leo-answer-head{padding:0;border:0;gap:.55rem;margin-bottom:.6rem;flex-wrap:wrap}
+.leo-reference .leo-answer-label{margin:0!important;font-size:.91rem}
+.leo-reference .leo-answer-label span{font-size:.79rem;font-weight:520;color:var(--muted-foreground)}
+.leo-reference .leo-answer-mark{border:1px solid var(--leo-rule);background:var(--leo-section);border-radius:50%;color:var(--foreground)}
+.leo-reference .leo-answer-tools{flex-wrap:wrap;max-width:100%;margin-inline-start:auto}
+.leo-reference .leo-reply{max-inline-size:none;font-size:1rem;line-height:1.62}
+.leo-reference .leo-reply>p:first-child{
+ font-family:var(--leo-notebook-serif);font-size:clamp(1.19rem,1.75vw,1.48rem);
+ font-weight:600;letter-spacing:-.018em;line-height:1.36;max-inline-size:none
+}
+.leo-reference .leo-reply table :is(th,td){border:1px solid var(--leo-rule)}
+.leo-reference .leo-reply table th{background:var(--leo-section)}
+.leo-reference .leo-flow{
+ border:1px solid var(--leo-rule);border-radius:.55rem;background:var(--leo-section);padding:.8rem .9rem
+}
+.leo-reference .leo-flow li div{
+ border:1px solid var(--leo-rule);border-radius:.37rem;background:var(--leo-sheet);padding:.45rem .58rem
+}
+.leo-answer-row{display:grid;min-width:0;align-items:start}
+.leo-margin-notes{display:grid;gap:1.3rem;grid-column:1;min-width:0;margin:1rem .2rem 0;color:var(--muted-foreground);font-size:.8rem}
+.leo-margin-notes:empty{display:none}
+.leo-margin-notes section{border-inline-start:2px solid var(--leo-rule);padding-inline-start:.7rem;overflow-wrap:anywhere}
+.leo-margin-notes h3{font-weight:720;font-size:.81rem;color:var(--foreground);margin-bottom:.1rem}
+.leo-margin-notes button{display:block;text-align:start;color:var(--primary);font-weight:550;min-height:36px;text-decoration:underline;text-underline-offset:2px}
+.leo-reference .leo-desk-composer{width:100%;padding:.25rem clamp(.75rem,2.35vw,2.15rem) max(.65rem,env(safe-area-inset-bottom));border:0}
+.leo-reference .leo-compose-inner{width:100%;margin:0}
+.leo-reference .leo-input-bar{
+ background:var(--leo-sheet);border:1px solid var(--leo-rule);border-radius:.53rem;padding:.16rem .35rem;
+ box-shadow:0 4px 14px color-mix(in srgb,var(--foreground) 12%,transparent)
+}
+.leo-reference .leo-question-input{padding-inline:.52rem}
+.leo-reference .leo-send-actions{gap:.45rem}
+.leo-composer-mode select{
+ max-inline-size:10.5rem;min-height:39px;padding:.25rem .42rem;border:1px solid var(--leo-rule);border-radius:.37rem;
+ color:var(--foreground);background:var(--leo-section);font-size:.8rem
+}
+.leo-composer-mode select:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+@media(min-width:1250px){
+ .leo-reference .leo-thread{grid-template-columns:minmax(0,1fr) minmax(0,var(--leo-body)) minmax(var(--leo-margin),1.5fr);column-gap:var(--leo-gap)}
+ .leo-reference .leo-student-turn{grid-column:2}
+ .leo-answer-row{grid-column:2/4;grid-template-columns:subgrid;gap:var(--leo-gap)}
+ .leo-margin-notes{grid-column:2;margin:3.8rem 0 0}
+ .leo-reference .leo-compose-inner{width:min(75%,56rem);margin-inline:auto}
+}
+@media(max-width:780px){
+ .leo-reference{--leo-spine:2.65rem}
+ .leo-history-spine{padding:.8rem .25rem}
+ .leo-reference .leo-desk-mark{display:none}
+ .leo-reference .leo-desk-name h1{font-size:clamp(1.29rem,4vw,1.67rem)}
+ .leo-reference .leo-desk-top,.leo-notebook-context,.leo-reference .leo-transcript,.leo-reference .leo-desk-composer{padding-inline:.65rem}
+}
+@media(max-width:560px){
+ .leo-reference{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+ .leo-reference .leo-study-panel{grid-column:1;grid-row:2}
+ .leo-history-spine{grid-column:1;grid-row:1;flex-direction:row;justify-content:flex-start;padding:.45rem .65rem}
+ .leo-history-spine span{writing-mode:horizontal-tb}
+ .leo-reference .leo-input-bar{flex-wrap:wrap}
+ .leo-reference .leo-question-input{flex:1 0 100%;height:2.5rem;min-height:2.5rem}
+ .leo-reference .leo-send-actions{margin-inline-start:auto}
+ .leo-reference .leo-student-turn,.leo-reference .leo-answer-sheet{padding:.62rem}
+ .leo-reference .leo-answer-tools button{min-width:44px;min-height:44px}
+}
+.study-nav~main .app-main-scroll:has(.leo-reference){padding-inline:0}
+@media(min-width:1024px) and (min-height:700px){
+ .study-nav~main .app-main-scroll:has(.leo-reference){padding-bottom:0}
+ .leo-reference{height:calc(100dvh - 64px)}
+}
+
+@media(min-width:1250px){
+ :root:not([data-dock='compact']):has(.leo-reference){--dock-width:clamp(212px,15.8vw,265px)}
+ :root:not([data-dock='compact']):has(.leo-reference) .study-rail>.campus-line{width:100%;height:auto}
+}
+.leo-saved-filter{display:flex;gap:.5rem;align-items:center;min-height:44px;text-align:start;font-size:.85rem;color:var(--primary)}
+.leo-saved-filter[aria-pressed=true]{background:var(--leo-section);padding-inline:.45rem;border-inline-start:2px solid var(--primary)}
+.leo-margin-notes section.leo-note-saved{padding:.6rem .7rem;background:var(--leo-section);border:1px solid var(--leo-rule);border-radius:.42rem}
+@media(max-width:640px){.leo-reference .leo-desk-setup{min-height:44px}}
+.study-nav~main .app-main-scroll:has(.leo-reference){padding-block-start:0}
+.leo-reference .leo-reply .leo-table-wrap{width:100%;display:block}
+.leo-reference .leo-reply .leo-table-wrap table{width:100%}
+.leo-notebook-edition{display:block;margin-bottom:.3rem;color:var(--muted-foreground);font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+@media(min-width:1250px){
+ .leo-reference{--leo-columns:minmax(0,.48fr) minmax(0,var(--leo-body)) minmax(var(--leo-margin),1.52fr)}
+ .leo-reference :is(.leo-thread,.leo-desk-composer){grid-template-columns:var(--leo-columns);column-gap:var(--leo-gap)}
+ .leo-reference .leo-desk-composer{display:grid}
+ .leo-reference .leo-compose-inner{grid-column:2;width:calc(100% + 1.5rem);margin-inline:-.75rem}
+}
+@media(max-width:640px){.leo-notebook-edition{display:none}}
+@media(max-width:720px){
+ .leo-reference .leo-answer-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:.65rem;row-gap:.2rem}
+ .leo-reference .leo-answer-byline{min-width:0;grid-column:2}
+ .leo-reference .leo-answer-tools{grid-column:1/-1;justify-content:flex-start;margin-inline:0;padding-top:.22rem;border-top:1px solid var(--leo-rule)}
+}
