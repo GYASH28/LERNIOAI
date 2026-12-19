@@ -35,7 +35,7 @@ export interface MaterialSubject {
   lessons: MaterialLessonLink[]
 }
 
-export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
+export function MaterialsList({ pdfs, currentSemester }: { pdfs: MaterialSubject[]; currentSemester?: number | null }) {
   const params = useSearchParams()
   const search = params.get('q') ?? ''
   const semester = params.get('semester') ?? ''
@@ -273,8 +273,12 @@ export function MaterialsList({ pdfs }: { pdfs: MaterialSubject[] }) {
           <option value="">All formats</option><option value="notes">Interactive notes</option><option value="pdf">PDF guides</option><option value="videos">Video examples</option>
         </select>
       </div>
-      <div className="my-6 flex items-center justify-between gap-2">
+      <div className="my-6 flex flex-wrap items-center justify-between gap-2">
         <p role="status">{filtered.length} {filtered.length===1?'subject':'subjects'}</p>
+        {currentSemester && <button className="min-h-11 font-semibold text-primary underline" aria-pressed={semester === String(currentSemester)}
+          onClick={() => update('semester', semester === String(currentSemester) ? '' : String(currentSemester))}>
+          My semester · {currentSemester}
+        </button>}
         {(search || semester || kind) && <Link href="/materials" className="text-primary underline">Clear filters</Link>}
       </div>
       {!filtered.length && <p>Try a shorter keyword or clear the semester and format filters.</p>}

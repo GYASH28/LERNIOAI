@@ -39,7 +39,7 @@ test('palette switching produces stable, distinct visual output', async ({ page 
   test.setTimeout(60_000)
 
   await page.addInitScript(() => {
-    window.sessionStorage.setItem('lernio-cinematic-intro-v4', 'complete')
+    window.sessionStorage.setItem('lernio-cinematic-intro-v5', 'complete')
   })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/', { waitUntil: 'networkidle' })

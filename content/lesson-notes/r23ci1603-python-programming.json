@@ -1,0 +1,73 @@
+{
+  "subjectCode": "R23CI1603",
+  "subjectName": "Python Programming",
+  "semester": 4,
+  "credits": 3,
+  "units": [
+    {
+      "number": 3,
+      "title": "Data Structures in Python",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "python-lists-tuples-and-dicts",
+          "title": "Choose a list, tuple or dictionary",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "A list supports mutable ordered entries. A tuple keeps its element references in a fixed order.",
+          "keyConcepts": [
+            "A list supports mutable ordered entries. A tuple keeps its element references in a fixed order.",
+            "A dictionary associates unique keys with values.",
+            "Assignment usually creates another reference to the object. It does not copy a list."
+          ],
+          "theory": "Choose a list for the order of incoming measurements, a tuple for a fixed pair such as (timestamp, value), and a dictionary for a lookup by sensor ID. Lists and tuples allow index-based access and iteration. A value stored inside a tuple can still be mutable; a tuple does not make nested data immutable.\n\nWhen readings = samples assigns another reference, appending through either name changes the same list. A shallow copy created with list(samples) makes a separate outer list. Nested objects remain shared unless they are copied as well.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A program runs readings = [2, 4]; copied = readings; copied.append(6). What does readings contain?",
+              "solution": "It contains [2, 4, 6] because both names refer to the same list."
+            }
+          ],
+          "commonMistakes": [
+            "Calling a tuple deeply immutable even when it contains a list."
+          ],
+          "examTips": [
+            "Trace the object and its names after assignment, then show the update."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What structure best represents a mapping from roll number to exactly one score?",
+              "options": [
+                "Tuple of unnamed columns only",
+                "A string containing all scores",
+                "Dictionary"
+              ],
+              "answer": 2,
+              "explanation": "A dictionary supports a direct mapping from each distinct key to its associated value."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What structure best represents a mapping from roll number to exactly one score?",
+              "back": "Dictionary\n\nA dictionary supports a direct mapping from each distinct key to its associated value."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        31,
+        32,
+        33
+      ]
+    }
+  ]
+}

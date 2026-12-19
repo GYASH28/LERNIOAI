@@ -1,0 +1,73 @@
+{
+  "subjectCode": "R23CI6405",
+  "subjectName": "Entrepreneurship Development & Marketing Management",
+  "semester": 4,
+  "credits": 2,
+  "units": [
+    {
+      "number": 2,
+      "title": "Business Opportunity Identification",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "validate-business-opportunity",
+          "title": "Evaluate a business opportunity with a small trial",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "An opportunity joins a defined customer need with a feasible way to meet it.",
+          "keyConcepts": [
+            "An opportunity joins a defined customer need with a feasible way to meet it.",
+            "Validation combines discovery interviews with observable behavior.",
+            "Compare demand, cost, access and competing alternatives before scaling."
+          ],
+          "theory": "Start with a customer and a recurring obstacle. For example, students may need short access to plotting calculators before lab sessions. Interview potential users about how often it occurs, then run a limited loan trial with an explicit collection and return process. Record reservations attempted, fulfilled and returned. Consider alternatives such as a shared lab device or a no-cost spreadsheet workflow.\n\nEstimate variable expense and fixed costs for each option. A popular idea can still be infeasible if staff cannot operate it. Keep one larger decision contingent on evidence from the trial.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A pilot is capped at 20 bookings. Twelve students reserve, nine collect and eight return on time. Which results matter?",
+              "solution": "Report each interval in the funnel with its own denominator. Collection is 9/12 of bookings and on-time return is 8/9 of collected devices. The numbers describe this pilot only."
+            }
+          ],
+          "commonMistakes": [
+            "Using expressions of interest as confirmed sales or transactions."
+          ],
+          "examTips": [
+            "Name the users, problem, alternatives, measured demand and operational constraint."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which evidence best tests whether borrowers will actually collect reserved devices?",
+              "options": [
+                "Interest without a reservation",
+                "The number of slides in the proposal",
+                "Collection records from a limited real trial"
+              ],
+              "answer": 2,
+              "explanation": "Observed collection measures the behavior of interest, while surveys can only indicate intent."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which evidence best tests whether borrowers will actually collect reserved devices?",
+              "back": "Collection records from a limited real trial\n\nObserved collection measures the behavior of interest, while surveys can only indicate intent."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        108,
+        109,
+        110
+      ]
+    }
+  ]
+}

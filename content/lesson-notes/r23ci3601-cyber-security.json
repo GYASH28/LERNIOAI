@@ -1,0 +1,72 @@
+{
+  "subjectCode": "R23CI3601",
+  "subjectName": "Cyber Security",
+  "semester": 5,
+  "credits": 2,
+  "units": [
+    {
+      "number": 1,
+      "title": "Introduction to Cyber Security",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "cia-triad-and-defensive-controls",
+          "title": "Security objectives and choosing defensive controls",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "Confidentiality limits unauthorized disclosure. Integrity protects correctness. Availability keeps legitimate use possible.",
+          "keyConcepts": [
+            "Confidentiality limits unauthorized disclosure. Integrity protects correctness. Availability keeps legitimate use possible.",
+            "An asset, a threat and a vulnerability describe different parts of a risk.",
+            "A mitigation test should measure whether the intended control reduces the specified risk."
+          ],
+          "theory": "A shared grade register carries confidentiality and integrity requirements. Access control can restrict who reads the file, validation and authorized change logs can help detect improper edits, and tested recovery procedures can reduce downtime. A control may address more than one goal, but specify which property is actually demonstrated by a test.\n\nDescribe the asset, bad outcome, exposed weakness and control. For example, accidental replacement of a coursework file can be addressed by storing version history and checking recovery for a dummy file. A backup claim is stronger when an authorized person verifies a restoration.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A student group loses a worksheet after a drive failure. What control and test address the immediate service impact?",
+              "solution": "Keep appropriate backups or version history. Restore a dummy worksheet in an approved practice location and check time to recovery and content integrity."
+            }
+          ],
+          "commonMistakes": [
+            "Assuming that a confidentiality safeguard also guarantees recovery after data loss."
+          ],
+          "examTips": [
+            "Map each proposed protection to one stated threat and give a measurable verification."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which security objective is most directly affected when authorized users cannot retrieve records?",
+              "options": [
+                "Confidentiality",
+                "Availability",
+                "Color contrast"
+              ],
+              "answer": 1,
+              "explanation": "Availability concerns being able to use a system or its data when authorized users need it."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which security objective is most directly affected when authorized users cannot retrieve records?",
+              "back": "Availability\n\nAvailability concerns being able to use a system or its data when authorized users need it."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        257,
+        258
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "subjectCode": "R23CI1604",
+  "subjectName": "Java Programming",
+  "semester": 4,
+  "credits": 3,
+  "units": [
+    {
+      "number": 3,
+      "title": "Inheritance and Interfaces",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "java-interface-and-dynamic-dispatch",
+          "title": "Interfaces and runtime method selection",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "A Java interface defines a contract a class can implement.",
+          "keyConcepts": [
+            "A Java interface defines a contract a class can implement.",
+            "An overriding instance method is selected from the object’s runtime type.",
+            "Overload selection and overriding are different mechanisms."
+          ],
+          "theory": "An interface Printable can declare void print(). A class Report can implement Printable and provide the method. Code that receives Printable can call print() without depending on the concrete representation of Report. A class can implement several interfaces, while it has at most one direct superclass.\n\nIf two implementations override the same method differently, the runtime object determines which implementation executes. An overload has another parameter list and selection depends on compile-time argument and receiver types. Use @Override to have the compiler check the intended override.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A variable Printable p contains a new Report(). Which implementation executes inside p.print()? ",
+              "solution": "Report’s instance method executes, because p refers to a Report at runtime. The Printable type determines that print is callable."
+            }
+          ],
+          "commonMistakes": [
+            "Assuming the variable’s declared interface name selects the runtime method body."
+          ],
+          "examTips": [
+            "Label the declared reference type, runtime class and method signature in a trace."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which construct lets a class satisfy a method contract without extending that contract as its single superclass?",
+              "options": [
+                "A package import",
+                "An interface it implements",
+                "A local variable declaration"
+              ],
+              "answer": 1,
+              "explanation": "A class implements interfaces independently of its class inheritance chain."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which construct lets a class satisfy a method contract without extending that contract as its single superclass?",
+              "back": "An interface it implements\n\nA class implements interfaces independently of its class inheritance chain."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        38,
+        39,
+        40
+      ]
+    }
+  ]
+}

@@ -9,15 +9,15 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { Separator } from '@/components/ui/separator'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {
   RotateCw, Clock, Brain, Zap, CheckCircle2, AlertCircle, Calendar,
-  Layers, BookOpen, Star, ChevronRight, RefreshCw, Sparkles, ArrowUpRight
+  Layers, ChevronRight, ArrowUpRight
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { cn } from '@/lib/utils'
 import { FlashcardPlayer } from '@/components/ui/flashcard-player'
+import { LessonFlashcards } from '@/components/ui/lesson-flashcards'
 
 interface RevisionScheduleItem {
   id: string
@@ -60,8 +60,8 @@ export function RevisionView() {
   const [data, setData] = useState<{ dueToday: RevisionScheduleItem[]; overdue: RevisionScheduleItem[]; upcoming: RevisionScheduleItem[]; all: RevisionScheduleItem[] } | null>(null)
   const [session, setSession] = useState<{ items: RevisionScheduleItem[]; idx: number; phase: 'study' | 'rate' } | null>(null)
   const [showFront, setShowFront] = useState(true)
-  const [mode, setMode] = useState<'classic' | 'flashcards'>('classic')
-  const { pushMascotToast } = useAppStore()
+  const [mode, setMode] = useState<'classic' | 'flashcards' | 'drill'>('flashcards')
+  const { pushMascotToast, user } = useAppStore()
 
   const [failure,setFailure] = useState('')
   const [saving,setSaving] = useState(false)
@@ -213,39 +213,36 @@ export function RevisionView() {
           <h1 className="mt-2">Revision</h1>
           <p className="mt-2 text-muted-foreground">Review due topics or practise with flashcards.</p>
         </div>
-        <div className="hidden sm:block">
+        {mode === 'classic' && <div className="hidden sm:block">
           <div className="text-right">
             <p className="text-2xl font-bold text-amber-500 tabular-nums leading-none">{Math.round((mastered / Math.max(total, 1)) * 100)}%</p>
             <p className="text-meta text-muted-foreground">mastered</p>
           </div>
-        </div>
+        </div>}
       </div>
 
-      {failure && <p role="alert">{failure} <button className="underline" onClick={load}>Retry</button></p>}
-      {/* Stats — premium tiles */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <StatTile icon={<Clock className="h-4 w-4" />} value={dueToday.length} label="Due Today" tint="amber" />
-        <StatTile icon={<AlertCircle className="h-4 w-4" />} value={overdue.length} label="Overdue" tint="rose" />
-        <StatTile icon={<CheckCircle2 className="h-4 w-4" />} value={mastered} label="Mastered" tint="emerald" />
-        <StatTile icon={<Brain className="h-4 w-4" />} value={total} label="Total Topics" tint="primary" />
-      </div>
-
-      {/* Mode tabs — Classic list vs. 3D Flashcards */}
-      <Tabs value={mode} onValueChange={(v) => setMode(v as 'classic' | 'flashcards')}>
-        <TabsList className="grid w-full max-w-md grid-cols-2">
-          <TabsTrigger value="classic" className="gap-1.5">
-            <Layers className="h-3.5 w-3.5" /> Classic List
-          </TabsTrigger>
-          <TabsTrigger value="flashcards" className="gap-1.5">
-            <Sparkles className="h-3.5 w-3.5" /> 3D Flashcards
-          </TabsTrigger>
+      <Tabs value={mode} onValueChange={(value) => setMode(value as typeof mode)}>
+        <TabsList className="grid h-auto w-full max-w-lg grid-cols-3">
+          <TabsTrigger value="flashcards" className="min-h-11">Flashcards</TabsTrigger>
+          <TabsTrigger value="classic" className="min-h-11">Topic list</TabsTrigger>
+          <TabsTrigger value="drill" className="min-h-11">Topic drill</TabsTrigger>
         </TabsList>
 
         <TabsContent value="flashcards" className="mt-4">
-          <FlashcardPlayer onExit={() => { setMode('classic'); load() }} />
+          {user ? <LessonFlashcards key={user.id} studentId={user.id} /> : <p role="status">Loading your student profile…</p>}
+        </TabsContent>
+        <TabsContent value="drill" className="mt-4">
+          <FlashcardPlayer key={user?.id} onExit={() => { setMode('classic'); load() }} />
         </TabsContent>
 
         <TabsContent value="classic" className="mt-4 space-y-4">
+          {failure && <p role="alert">{failure} <button className="underline" onClick={load}>Retry</button></p>}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <StatTile icon={<Clock className="h-4 w-4" />} value={dueToday.length} label="Due Today" tint="amber" />
+            <StatTile icon={<AlertCircle className="h-4 w-4" />} value={overdue.length} label="Overdue" tint="rose" />
+            <StatTile icon={<CheckCircle2 className="h-4 w-4" />} value={mastered} label="Mastered" tint="emerald" />
+            <StatTile icon={<Brain className="h-4 w-4" />} value={total} label="Total Topics" tint="primary" />
+          </div>
       {/* Due Today */}
       <Card className={cn('card-lift', dueToday.length > 0 && 'border-amber-500/30')}>
         <CardHeader>

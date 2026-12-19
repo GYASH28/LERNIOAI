@@ -23,6 +23,7 @@ export default async function SettingsPage() {
       preferredLang: true,
       examDate: true,
       dailyMins: true,
+      semesterNumber: true,
       avatar: true,
     },
   })

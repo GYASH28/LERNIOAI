@@ -1,0 +1,73 @@
+{
+  "subjectCode": "R23CI6603",
+  "subjectName": "Web Page Designing",
+  "semester": 2,
+  "credits": 4,
+  "units": [
+    {
+      "number": 4,
+      "title": "Tables, Frames and Forms",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "semantic-forms-and-tables",
+          "title": "Accessible form controls and table headings",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "A table expresses relationships between row and column headers and data cells.",
+          "keyConcepts": [
+            "A table expresses relationships between row and column headers and data cells.",
+            "A label associated with its input gives the control a usable accessible name.",
+            "Browser validation helps the user and the server still validates submitted data."
+          ],
+          "theory": "Use a table for a timetable, with a caption describing the dataset and header cells for periods or days. For simple tables, use scope=\"col\" or scope=\"row\" so automated readers can associate data with the right heading. Use layout CSS for positioning ordinary page sections.\n\nFor a room-booking form, pair <label for=\"room\">Room</label> with <select id=\"room\" name=\"room\">. The name is sent with the chosen value, while the id links the label. A field marked required can still be bypassed by direct requests, so check the value again before storing it.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A form displays the word “Email” but clicking it does not focus the input. Its label uses for=\"contact-email\", and the input uses id=\"email\".",
+              "solution": "Make both values identical, for example for=\"email\" and id=\"email\". Preserve the submitted name separately."
+            }
+          ],
+          "commonMistakes": [
+            "Using placeholder text as the only label."
+          ],
+          "examTips": [
+            "Distinguish id for label association from name for form submission."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which attribute on a label is matched with the input’s id?",
+              "options": [
+                "name",
+                "scope",
+                "for"
+              ],
+              "answer": 2,
+              "explanation": "The for attribute identifies the control by its id. The name attribute identifies the submitted field."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which attribute on a label is matched with the input’s id?",
+              "back": "for\n\nThe for attribute identifies the control by its id. The name attribute identifies the submitted field."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        89,
+        90,
+        91
+      ]
+    }
+  ]
+}

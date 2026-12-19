@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { SemesterSettings } from '@/components/learning/semester-field'
 import Link from 'next/link'
 import { User, Bell, Palette, Shield, Download, HelpCircle } from 'lucide-react'
 import { usePrefs } from '@/components/theme-provider'
@@ -14,6 +15,7 @@ interface SettingsTabsProps {
     preferredLang: string
     examDate: string | null
     dailyMins: number
+    semesterNumber: number | null
     avatar: string | null
   }
 }
@@ -57,6 +59,7 @@ export function SettingsTabs({ initialUser }: SettingsTabsProps) {
       <div className="mt-6">
         {tab === 'profile' && (
           <div className="space-y-4">
+            <SemesterSettings current={initialUser.semesterNumber} />
             <div>
               <label className="text-xs font-medium text-muted-foreground">Name</label>
               <p className="mt-1 rounded-md border border-border bg-card px-3 py-2 text-sm">{initialUser.name}</p>

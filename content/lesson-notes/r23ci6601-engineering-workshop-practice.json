@@ -1,0 +1,72 @@
+{
+  "subjectCode": "R23CI6601",
+  "subjectName": "Engineering Workshop Practice",
+  "semester": 1,
+  "credits": 2,
+  "units": [
+    {
+      "number": 1,
+      "title": "Workshop Practical: Computer Hardware",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "pc-component-identification",
+          "title": "Identify desktop components and trace a diagnostic check",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "A desktop separates processing, memory, storage, power and I/O into visible components.",
+          "keyConcepts": [
+            "A desktop separates processing, memory, storage, power and I/O into visible components.",
+            "Identify connectors using documentation and labels before touching hardware.",
+            "Workshop observations should distinguish an observed symptom from a proposed cause."
+          ],
+          "theory": "On an approved training computer, locate the motherboard, socket, removable memory and storage connector using the service diagram. Trace the path from the power supply to the main board and drives. Record the connector type and function for each labeled part. Keep disassembly under instructor supervision, with power disconnected and the workshop’s static-protection procedures.\n\nA missing storage device can have several causes. First record whether devices and messages appear in setup, then compare cable, port and device observations under the approved procedure. A working power indicator establishes only that some power is available.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "The screen shows setup but lists no storage device. Outline two observations before diagnosing a failed drive.",
+              "solution": "Record whether the model appears in the inventory page and compare the documented data and power connections on the training unit. A missing entry alone does not distinguish a drive fault from a disabled or disconnected path."
+            }
+          ],
+          "commonMistakes": [
+            "Replacing a drive solely because it is absent from the boot menu."
+          ],
+          "examTips": [
+            "Connect each observed component to one function and record the evidence for your diagnosis."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What component normally provides persistent storage for installed files?",
+              "options": [
+                "CPU register",
+                "Ordinary RAM",
+                "SSD or hard drive"
+              ],
+              "answer": 2,
+              "explanation": "SSD and hard drive media retain files when power is removed. Ordinary system RAM does not."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What component normally provides persistent storage for installed files?",
+              "back": "SSD or hard drive\n\nSSD and hard drive media retain files when power is removed. Ordinary system RAM does not."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        71,
+        72
+      ]
+    }
+  ]
+}

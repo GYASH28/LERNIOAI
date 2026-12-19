@@ -5,7 +5,7 @@ for (const palette of ['aurora', 'paper']) {
     await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
     await page.addInitScript((storedPalette) => {
       localStorage.setItem('lernio-theme-prefs', JSON.stringify({ appearance: 'system', palette: storedPalette }))
-      sessionStorage.setItem('lernio-cinematic-intro-v4', 'complete')
+      sessionStorage.setItem('lernio-cinematic-intro-v5', 'complete')
     }, palette)
     await page.goto('/')
     const root = page.locator('html')

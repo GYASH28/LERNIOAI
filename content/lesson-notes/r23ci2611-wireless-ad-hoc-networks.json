@@ -1,0 +1,362 @@
+{
+  "subjectCode": "R23CI2611",
+  "subjectName": "Wireless Ad Hoc Networks",
+  "semester": 5,
+  "credits": 2,
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        181,
+        183,
+        184,
+        185,
+        188
+      ]
+    }
+  ],
+  "units": [
+    {
+      "number": 1,
+      "title": "Introduction to Wireless Ad Hoc Networks",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "ad-hoc-multihop",
+          "title": "Ad hoc networking and multihop delivery",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Ad hoc nodes can form a network without relying on a fixed access point for their local delivery.",
+          "keyConcepts": [
+            "Ad hoc nodes can form a network without relying on a fixed access point for their local delivery.",
+            "Nodes beyond direct radio range can communicate through relays.",
+            "Mobility can change which links a route uses while a flow remains active."
+          ],
+          "theory": "If A hears B and B hears C, A can send to C through B when the network supports forwarding and an appropriate route exists. The path has two hops. Both links consume airtime, and failure of either breaks the route. An infrastructure network usually relies on a fixed AP for its access service. An ad hoc topology distributes more coordination across peers.\n\nA mobile ad hoc network emphasizes changing membership or links. A sensor network emphasizes measurement and can also use ad hoc multihop delivery. Consider whether peers are stationary, how often links change, and whether an Internet gateway exists before selecting an architecture.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [
+            {
+              "type": "ascii",
+              "title": "Two-hop path",
+              "content": "A ── B ── C\nA and C have no direct radio link."
+            }
+          ],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A school fair uses an isolated wireless demo where A–B and B–C hear one another. A and C cannot exchange frames directly. What is required for A to reach C?",
+              "solution": "B must forward packets, and A must use a route that names B as its next hop. If B leaves and no alternate path exists, A cannot reach C."
+            }
+          ],
+          "commonMistakes": [
+            "Assuming that every pair of nodes in the same ad hoc network is within direct radio range."
+          ],
+          "examTips": [
+            "Draw the radio links and mark the next hop separately from the final destination."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "How many hops are in the path A → B → C → D?",
+              "options": [
+                "Two",
+                "Three",
+                "Four"
+              ],
+              "answer": 1,
+              "explanation": "Each arrow represents one link transfer. Four nodes connected in this path have three link transfers."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "How many hops are in the path A → B → C → D?",
+              "back": "Three\n\nEach arrow represents one link transfer. Four nodes connected in this path have three link transfers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Ad Hoc Network Architecture",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "ad-hoc-node-architecture",
+          "title": "Node blocks, architectures and mobility",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "An ad hoc node has radio and link functions plus software that can route packets for other nodes.",
+          "keyConcepts": [
+            "An ad hoc node has radio and link functions plus software that can route packets for other nodes.",
+            "A flat architecture gives nodes similar routing roles. A hierarchical design can designate cluster roles.",
+            "Changing node positions can make a link unstable before it disappears."
+          ],
+          "theory": "The radio converts bits to signals. The MAC decides when to transmit on the shared channel. The network layer chooses a next hop, and transport and application layers provide end-to-end behavior. A forwarding node therefore needs radio access, power and a consistent routing table.\n\nA flat architecture is easy to reason about for a small peer group, but routing control traffic can grow with network size. Cluster-based designs can aggregate routing information and limit some control overhead. A cluster head can become a bottleneck or weak point if it moves or loses power. A link can also be asymmetric, so receiving a beacon from a neighbor does not prove the reverse path is usable.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Ten nodes move together indoors while two groups communicate intermittently across a hallway. Compare flat and clustered routing.",
+              "solution": "A flat scheme can treat all ten nodes as peers and adapt without electing leaders. Clustering can summarize local routes but needs a suitable inter-cluster link and a way to replace a roaming leader. Measure the control traffic and path stability."
+            }
+          ],
+          "commonMistakes": [
+            "Using a strong received signal as proof that the neighbor can reliably receive the return signal."
+          ],
+          "examTips": [
+            "Trace one packet through radio, MAC and forwarding at an intermediate node."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which function chooses a next hop for a packet destined beyond one radio link?",
+              "options": [
+                "Battery charging",
+                "Application rendering",
+                "Network-layer routing"
+              ],
+              "answer": 2,
+              "explanation": "Routing determines the next node. MAC then coordinates access to the shared link."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which function chooses a next hop for a packet destined beyond one radio link?",
+              "back": "Network-layer routing\n\nRouting determines the next node. MAC then coordinates access to the shared link."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Routing Protocols in Ad Hoc Networks",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "proactive-reactive-and-hybrid-routing",
+          "title": "Proactive, reactive and hybrid routing",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Proactive protocols maintain routes before data is sent. OLSR is an example.",
+          "keyConcepts": [
+            "Proactive protocols maintain routes before data is sent. OLSR is an example.",
+            "Reactive protocols discover routes on demand. AODV and DSR are examples.",
+            "A hybrid protocol such as ZRP can maintain nearby routes proactively and discover farther routes when needed."
+          ],
+          "theory": "A proactive route may be available immediately when a packet arrives, but updates consume airtime even when applications are quiet. A reactive design saves some idle overhead and adds discovery delay to the first packet of a new flow. DSR can carry the source route in a packet, while AODV installs next-hop route entries discovered on demand. Link breaks trigger protocol-specific repairs or new discovery.\n\nEvaluate the schemes by control bytes, initial delay, route lifetime and loss while a broken route is repaired. A single shortest-hop path can perform worse than a longer but stable one. Describe the workload before arguing for a routing family.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "An isolated class network goes idle for minutes, then starts a new peer transfer occasionally. Which approach could reduce idle control traffic, and what must you measure?",
+              "solution": "Consider on-demand routing. Measure the first-packet delay and discovery success, and compare total control traffic under the expected mobility."
+            }
+          ],
+          "commonMistakes": [
+            "Calling on-demand routing free of overhead. Route discovery can traverse many nodes."
+          ],
+          "examTips": [
+            "Compare first-packet delay, control traffic and behavior after a route break in the same table."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which protocol is an example of on-demand routing?",
+              "options": [
+                "AODV",
+                "OLSR",
+                "A fixed switch port"
+              ],
+              "answer": 0,
+              "explanation": "AODV establishes routes when needed. OLSR keeps route information proactively."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which protocol is an example of on-demand routing?",
+              "back": "AODV\n\nAODV establishes routes when needed. OLSR keeps route information proactively."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Medium Access Control",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "contention-scheduling-hidden-terminals",
+          "title": "Medium access and hidden terminals",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Contention-based MAC lets stations compete for shared airtime. Scheduling can allocate transmission opportunities.",
+          "keyConcepts": [
+            "Contention-based MAC lets stations compete for shared airtime. Scheduling can allocate transmission opportunities.",
+            "Hidden terminals can collide at a common receiver even if the senders cannot hear one another.",
+            "IEEE 802.11 contention uses carrier sense and backoff. Optional RTS/CTS may reduce some hidden-terminal collisions at extra overhead."
+          ],
+          "theory": "In a contention network, stations listen and then wait according to contention rules. Two stations can still transmit together when local sensing cannot detect the competing sender. A scheduled design coordinates transmission windows but needs a schedule, timing and a way to adapt as membership changes.\n\nSuppose A and C cannot hear each other but both can send to B. Both may conclude that the channel is free. Their simultaneous transmissions can overlap at B. A successful handshake can help alert stations that hear the receiver, but it consumes airtime and does not remove every interference problem.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [
+            {
+              "type": "ascii",
+              "title": "Hidden-terminal geometry",
+              "content": "A → B ← C\nA and C cannot hear each other."
+            }
+          ],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Two classroom nodes repeatedly collide at the receiver despite sensing before sending. What would establish a hidden-terminal diagnosis?",
+              "solution": "Check which pairs can actually decode each other, then compare reception under separate and simultaneous transmissions. The diagnosis needs evidence that both senders reach the receiver but cannot effectively sense each other."
+            }
+          ],
+          "commonMistakes": [
+            "Placing the collision at the two senders. In the hidden-terminal example the relevant interference is at the receiver."
+          ],
+          "examTips": [
+            "Label who hears whom and identify the receiver before proposing a MAC change."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What does a time-slot schedule trade for less contention?",
+              "options": [
+                "Elimination of physical interference",
+                "Unlimited airtime per node",
+                "Synchronization and scheduling overhead"
+              ],
+              "answer": 2,
+              "explanation": "Nodes need a shared timing and slot-allocation scheme to avoid overlapping scheduled transmissions."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What does a time-slot schedule trade for less contention?",
+              "back": "Synchronization and scheduling overhead\n\nNodes need a shared timing and slot-allocation scheme to avoid overlapping scheduled transmissions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Energy, QoS and Security",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "ad-hoc-energy-delay-and-trust",
+          "title": "Energy budgets, QoS and forwarding trust",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Relaying, listening and retries consume energy even when a node sends little own data.",
+          "keyConcepts": [
+            "Relaying, listening and retries consume energy even when a node sends little own data.",
+            "QoS can be measured as delay, jitter, delivery ratio or throughput.",
+            "Peer authentication and explicit forwarding trust limit unintended participation."
+          ],
+          "theory": "A relay may use more power than a source because it receives and retransmits other nodes’ packets. Sleeping can reduce idle listening and extend runtime, but a sleeping next hop can delay delivery. Choose metrics from the application: a status display may tolerate seconds, while a responsive control interface needs a tighter budget and a safe fallback.\n\nTreat unexpected route changes and loss as observable symptoms. Compare health measurements with authenticated device membership and known topology. Track delay distribution and percentiles as well as the mean, especially when brief outages matter. Log radio, queue and application effects separately when possible.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Over 100 readings, 96 arrive and 12 of the delivered readings arrive beyond a 300 ms deadline. Report both delivery and on-time delivery.",
+              "solution": "Delivery is 96%. On-time delivery among all attempted readings is (96 − 12)/100 = 84%. The 12 late arrivals did reach the receiver."
+            }
+          ],
+          "commonMistakes": [
+            "Reporting delivered frames as all meeting their timing requirements."
+          ],
+          "examTips": [
+            "State denominators for delivery ratio and deadline success, and name the measurement window."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which metric captures variability between packet delays?",
+              "options": [
+                "Battery capacity",
+                "Network name",
+                "Jitter"
+              ],
+              "answer": 2,
+              "explanation": "Jitter describes variation in delay. It can grow even when the average stays similar."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which metric captures variability between packet delays?",
+              "back": "Jitter\n\nJitter describes variation in delay. It can grow even when the average stays similar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Emerging Trends and Applications",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "ad-hoc-mesh-and-iot-integration",
+          "title": "Mesh sensor integration and evaluation",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A mesh can offer multiple paths, while gateway placement determines which paths can carry external traffic.",
+          "keyConcepts": [
+            "A mesh can offer multiple paths, while gateway placement determines which paths can carry external traffic.",
+            "Local data aggregation reduces traffic at the cost of losing some detail.",
+            "Simulation results depend on the radio, traffic and mobility assumptions."
+          ],
+          "theory": "In a campus environmental monitor, fixed sensor nodes may form a multihop mesh and use one or more gateways to reach a server. A relay near the gateway can become more loaded than a distant sensor. Moving a gateway or adding a second can change energy use, route diversity and congestion.\n\nEvaluate a design with normal and stressed scenarios: run at typical traffic, remove a relay and raise event activity. Hold offered load and radio assumptions fixed when comparing designs. AI-assisted analysis can identify patterns in traces, but the results still need a labeled baseline and checks on a new run.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "An experiment compares two routing schemes, but only one is given a second gateway. How can you make the comparison interpretable?",
+              "solution": "Use both schemes with the same gateway placement in the primary comparison. Then run a separate matched comparison of one versus two gateways so routing and gateway effects can be assessed."
+            }
+          ],
+          "commonMistakes": [
+            "Interpreting a result from one topology as a universal ranking."
+          ],
+          "examTips": [
+            "List node placement, traffic, mobility and evaluation metrics before interpreting results."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which trial specifically checks service if a relay stops forwarding?",
+              "options": [
+                "Rename the graph axes",
+                "Remove that relay during a matched run",
+                "Add unrelated sensors to only one run"
+              ],
+              "answer": 1,
+              "explanation": "Removing the relay tests how alternate paths and route repair affect delivery under a controlled change."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which trial specifically checks service if a relay stops forwarding?",
+              "back": "Remove that relay during a matched run\n\nRemoving the relay tests how alternate paths and route repair affect delivery under a controlled change."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

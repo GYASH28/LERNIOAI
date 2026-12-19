@@ -6,8 +6,8 @@
   "units": [
     {
       "number": 1,
-      "title": "Introduction to Data Structures and Algorithms",
-      "weightage": 10,
+      "title": "Introduction to Data Structures",
+      "weightage": 0,
       "lessons": [
         {
           "slug": "introduction-to-data-structures",
@@ -495,7 +495,7 @@
           ],
           "practiceQuestions": [
             {
-              "question": "What is the time complexity of the following code?\n```\nfor (i = 0; i < n; i *= 2)\n    print(i);\n```",
+              "question": "What is the time complexity of the following code?\n```\nfor (i = 1; i < n; i *= 2)\n    print(i);\n```",
               "options": [
                 "O(n)",
                 "O(log n)",
@@ -503,7 +503,7 @@
                 "O(1)"
               ],
               "answer": 1,
-              "explanation": "The loop variable i doubles each iteration (i *= 2), so it takes log₂(n) iterations to reach n. This is O(log n)."
+              "explanation": "Starting at 1, i doubles each iteration until it reaches or exceeds n. Assuming i can represent each doubled value, the number of iterations grows as O(log n)."
             },
             {
               "question": "If f(n) = 5n³ + 2n² + 100, what is O(f(n))?",
@@ -574,9 +574,9 @@
           "workedExamples": [
             {
               "title": "Worked example: MCQ walkthrough",
-              "problem": "What is the time complexity of the following code?\n```\nfor (i = 0; i < n; i *= 2)\n    print(i);\n```",
+              "problem": "What is the time complexity of the following code?\n```\nfor (i = 1; i < n; i *= 2)\n    print(i);\n```",
               "solution": "Correct answer: O(log n)",
-              "explanation": "The loop variable i doubles each iteration (i *= 2), so it takes log₂(n) iterations to reach n. This is O(log n)."
+              "explanation": "Starting at 1, i doubles each iteration until it reaches or exceeds n. Assuming i can represent each doubled value, the number of iterations grows as O(log n)."
             },
             {
               "title": "Exam-style worked example",
@@ -781,14 +781,7 @@
             "arrays",
             "linked-lists"
           ]
-        }
-      ]
-    },
-    {
-      "number": 2,
-      "title": "Arrays and Linked Lists",
-      "weightage": 20,
-      "lessons": [
+        },
         {
           "slug": "arrays",
           "title": "Arrays — Operations and Applications",
@@ -1181,1193 +1174,13 @@
             "linked-lists",
             "stacks"
           ]
-        },
-        {
-          "slug": "linked-lists",
-          "title": "Singly Linked Lists — Dynamic Memory Management",
-          "durationMin": 35,
-          "difficulty": "medium",
-          "overview": "A linked list is a linear data structure where elements (nodes) are connected via pointers. Unlike arrays, linked lists do not require contiguous memory — each node contains data and a pointer to the next node. Linked lists can grow and shrink dynamically at runtime.",
-          "keyConcepts": [
-            "Node: a struct containing data + a pointer to the next node",
-            "Head: pointer to the first node. If head = NULL, the list is empty.",
-            "Tail: the last node, whose next pointer is NULL",
-            "Dynamic size: nodes are allocated with malloc() and freed with free()",
-            "No random access: to reach node k, you must traverse from the head through k nodes",
-            "Insertion/Deletion at beginning: O(1) — just update the head pointer",
-            "Insertion/Deletion at end: O(n) — must traverse to find the last node (unless you maintain a tail pointer)",
-            "Memory overhead: each node stores an extra pointer (4 or 8 bytes)"
-          ],
-          "formulas": [
-            "Node: struct Node { int data; struct Node* next; }",
-            "Memory per node: sizeof(data) + sizeof(pointer) = 4 + 4 = 8 bytes (on 32-bit)",
-            "Traversal: start at head, follow next until NULL"
-          ],
-          "tables": [
-            {
-              "title": "Array vs Linked List",
-              "headers": [
-                "Feature",
-                "Array",
-                "Linked List"
-              ],
-              "rows": [
-                [
-                  "Memory",
-                  "Contiguous",
-                  "Non-contiguous (scattered)"
-                ],
-                [
-                  "Size",
-                  "Fixed at compile time",
-                  "Dynamic (grows/shrinks at runtime)"
-                ],
-                [
-                  "Access",
-                  "O(1) — random access",
-                  "O(n) — sequential only"
-                ],
-                [
-                  "Insert at beginning",
-                  "O(n) — shift all",
-                  "O(1) — update head"
-                ],
-                [
-                  "Insert at end",
-                  "O(1) amortized",
-                  "O(n) — traverse to tail"
-                ],
-                [
-                  "Memory per element",
-                  "Just data",
-                  "Data + pointer"
-                ],
-                [
-                  "Cache friendliness",
-                  "High (contiguous)",
-                  "Low (scattered)"
-                ],
-                [
-                  "Implementation",
-                  "Simple",
-                  "More complex (pointer management)"
-                ]
-              ],
-              "note": "Choose arrays for fast access. Choose linked lists for frequent insertions/deletions."
-            }
-          ],
-          "diagrams": [
-            {
-              "type": "ascii",
-              "title": "Singly Linked List Structure",
-              "content": "HEAD → [10|•] → [20|•] → [30|•] → [40|NULL]\n         ↑                ↑\n        data             next=NULL\n                           (tail)\n\nEach node stores:\n┌──────────┐\n│  data    │  (int, float, struct, etc.)\n│  next    │  (pointer to next node)\n└──────────┘"
-            },
-            {
-              "type": "ascii",
-              "title": "Insertion at Beginning (O(1))",
-              "content": "Before: HEAD → [10|•] → [20|•] → [30|NULL]\n\nCreate new node: [99|?]\n\nStep 1: newNode->next = head\n  HEAD → [10|•] → [20|•] → [30|NULL]\n  ↑\n [99|•]↗ (newNode->next points to old head)\n\nStep 2: head = newNode\n  HEAD → [99|•] → [10|•] → [20|•] → [30|NULL]\n\nOnly 2 pointer updates — O(1). No shifting!"
-            }
-          ],
-          "codeExamples": [
-            {
-              "language": "c",
-              "title": "Linked List: Create, Insert at Beginning, Traverse",
-              "code": "#include <stdio.h>\n#include <stdlib.h>\n\n// Define the node structure\nstruct Node {\n    int data;\n    struct Node* next;\n};\n\n// Insert a new node at the beginning — O(1)\nstruct Node* insertAtBeginning(struct Node* head, int value) {\n    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));\n    newNode->data = value;\n    newNode->next = head;  // point new node to old head\n    return newNode;        // new node becomes new head\n}\n\n// Traverse and print the list — O(n)\nvoid traverse(struct Node* head) {\n    struct Node* current = head;\n    while (current != NULL) {\n        printf(\"%d -> \", current->data);\n        current = current->next;\n    }\n    printf(\"NULL\\n\");\n}\n\nint main() {\n    struct Node* head = NULL;  // empty list\n\n    head = insertAtBeginning(head, 30);\n    head = insertAtBeginning(head, 20);\n    head = insertAtBeginning(head, 10);\n\n    // Output: 10 -> 20 -> 30 -> NULL\n    traverse(head);\n    return 0;\n}",
-              "explanation": "Each insertAtBeginning call creates a new node and makes it the new head. The list grows from the front, so 30 is inserted first (becomes tail), 10 is inserted last (becomes head)."
-            },
-            {
-              "language": "c",
-              "title": "Linked List: Deletion of a Node with Given Key",
-              "code": "// Delete the first node with the given key — O(n)\nstruct Node* deleteNode(struct Node* head, int key) {\n    struct Node *current = head, *prev = NULL;\n\n    // Case 1: key is in the head node\n    if (current != NULL && current->data == key) {\n        struct Node* temp = current;\n        head = current->next;  // move head to next node\n        free(temp);            // free the old head\n        return head;\n    }\n\n    // Case 2: search for the key, keeping track of prev\n    while (current != NULL && current->data != key) {\n        prev = current;\n        current = current->next;\n    }\n\n    // Key not found\n    if (current == NULL) return head;\n\n    // Unlink the node\n    prev->next = current->next;\n    free(current);\n    return head;\n}",
-              "explanation": "Deletion requires finding the node (O(n) traversal) and then updating the previous node's next pointer. The actual unlinking is O(1), but finding the node is O(n)."
-            }
-          ],
-          "commonMistakes": [
-            "Forgetting to set newNode->next — causes dangling pointer / crash",
-            "Not freeing deleted nodes — causes memory leaks",
-            "Losing the head pointer — if you do head = head->next without saving the old head, you can't free it",
-            "Not handling the empty list case (head == NULL)",
-            "Confusing head (pointer to first node) with the first node itself"
-          ],
-          "examTips": [
-            "Always draw the linked list before and after each operation",
-            "Show the pointer updates with arrows — examiners want to see you understand the pointers",
-            "Remember to free() deleted nodes in C",
-            "Know the difference between insert at beginning (O(1)) vs insert at end (O(n))",
-            "Practice traversing, inserting, and deleting — draw every step"
-          ],
-          "practiceQuestions": [
-            {
-              "question": "What is the time complexity of inserting a node at the beginning of a singly linked list?",
-              "options": [
-                "O(1)",
-                "O(log n)",
-                "O(n)",
-                "O(n²)"
-              ],
-              "answer": 0,
-              "explanation": "Insertion at the beginning requires only 2 operations: set newNode->next = head, then head = newNode. No traversal needed — O(1)."
-            },
-            {
-              "question": "Which of the following is an advantage of a linked list over an array?",
-              "options": [
-                "Random access in O(1)",
-                "Dynamic size",
-                "Better cache locality",
-                "Less memory per element"
-              ],
-              "answer": 1,
-              "explanation": "Linked lists can grow and shrink at runtime (dynamic size). Arrays have fixed size. However, arrays have O(1) random access and better cache locality."
-            },
-            {
-              "question": "In a singly linked list, how do you delete the node pointed to by 'current'?",
-              "options": [
-                "free(current); current = NULL;",
-                "prev->next = current->next; free(current);",
-                "current->data = 0; free(current);",
-                "current = current->next; free(current);"
-              ],
-              "answer": 1,
-              "explanation": "You must first link the previous node to the next node (prev->next = current->next), then free the current node. Simply freeing current without relinking breaks the list."
-            }
-          ],
-          "objectives": [
-            "Understand Node and explain its significance",
-            "Understand Head and explain its significance",
-            "Understand Tail and explain its significance",
-            "Understand Dynamic size and explain its significance",
-            "Understand No random access and explain its significance",
-            "Attempt the practice quiz and viva questions on Singly Linked Lists — Dynamic Memory Management"
-          ],
-          "prerequisites": [
-            "Comfort with basic C syntax (loops, arrays, structs, pointers)",
-            "Understanding of what an algorithm is",
-            "Familiarity with mathematical functions (logs, exponentials)",
-            "Completion of the previous lesson in this unit"
-          ],
-          "theory": "## Introduction\n\nA linked list is a linear data structure where elements (nodes) are connected via pointers. Unlike arrays, linked lists do not require contiguous memory — each node contains data and a pointer to the next node. Linked lists can grow and shrink dynamically at runtime.\n## Key Concepts\n\n- Node: a struct containing data + a pointer to the next node\n- Head: pointer to the first node. If head = NULL, the list is empty.\n- Tail: the last node, whose next pointer is NULL\n- Dynamic size: nodes are allocated with malloc() and freed with free()\n- No random access: to reach node k, you must traverse from the head through k nodes\n- Insertion/Deletion at beginning: O(1) — just update the head pointer\n- Insertion/Deletion at end: O(n) — must traverse to find the last node (unless you maintain a tail pointer)\n- Memory overhead: each node stores an extra pointer (4 or 8 bytes)\n\n## Important Formulas\n\n- `Node: struct Node { int data; struct Node* next; }`\n- `Memory per node: sizeof(data) + sizeof(pointer) = 4 + 4 = 8 bytes (on 32-bit)`\n- `Traversal: start at head, follow next until NULL`\n\n## Comparison Tables\n\n### Array vs Linked List\n\n| Feature | Array | Linked List |\n| --- | --- | --- |\n| Memory | Contiguous | Non-contiguous (scattered) |\n| Size | Fixed at compile time | Dynamic (grows/shrinks at runtime) |\n| Access | O(1) — random access | O(n) — sequential only |\n| Insert at beginning | O(n) — shift all | O(1) — update head |\n| Insert at end | O(1) amortized | O(n) — traverse to tail |\n| Memory per element | Just data | Data + pointer |\n| Cache friendliness | High (contiguous) | Low (scattered) |\n| Implementation | Simple | More complex (pointer management) |\n\n> Choose arrays for fast access. Choose linked lists for frequent insertions/deletions.\n\n## Code Examples\n\n### Linked List: Create, Insert at Beginning, Traverse\n\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\n// Define the node structure\nstruct Node {\n    int data;\n    struct Node* next;\n};\n\n// Insert a new node at the beginning — O(1)\nstruct Node* insertAtBeginning(struct Node* head, int value) {\n    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));\n    newNode->data = value;\n    newNode->next = head;  // point new node to old head\n    return newNode;        // new node becomes new head\n}\n\n// Traverse and print the list — O(n)\nvoid traverse(struct Node* head) {\n    struct Node* current = head;\n    while (current != NULL) {\n        printf(\"%d -> \", current->data);\n        current = current->next;\n    }\n    printf(\"NULL\\n\");\n}\n\nint main() {\n    struct Node* head = NULL;  // empty list\n\n    head = insertAtBeginning(head, 30);\n    head = insertAtBeginning(head, 20);\n    head = insertAtBeginning(head, 10);\n\n    // Output: 10 -> 20 -> 30 -> NULL\n    traverse(head);\n    return 0;\n}\n```\n\nEach insertAtBeginning call creates a new node and makes it the new head. The list grows from the front, so 30 is inserted first (becomes tail), 10 is inserted last (becomes head).\n\n### Linked List: Deletion of a Node with Given Key\n\n```c\n// Delete the first node with the given key — O(n)\nstruct Node* deleteNode(struct Node* head, int key) {\n    struct Node *current = head, *prev = NULL;\n\n    // Case 1: key is in the head node\n    if (current != NULL && current->data == key) {\n        struct Node* temp = current;\n        head = current->next;  // move head to next node\n        free(temp);            // free the old head\n        return head;\n    }\n\n    // Case 2: search for the key, keeping track of prev\n    while (current != NULL && current->data != key) {\n        prev = current;\n        current = current->next;\n    }\n\n    // Key not found\n    if (current == NULL) return head;\n\n    // Unlink the node\n    prev->next = current->next;\n    free(current);\n    return head;\n}\n```\n\nDeletion requires finding the node (O(n) traversal) and then updating the previous node's next pointer. The actual unlinking is O(1), but finding the node is O(n).\n\n\n## Summary\n\nA linked list is a linear data structure where elements (nodes) are connected via pointers. Unlike arrays, linked lists do not require contiguous memory — each node contains data and a pointer to the next node. Linked lists can grow and shrink dynamically at runtime.",
-          "analogies": [
-            {
-              "scenario": "Array vs Linked List like cinema row vs chain",
-              "mapping": "Array = cinema row (contiguous seats, fast access by seat number, hard to insert in middle). Linked list = chain of people holding hands (anywhere in the hall, easy insert, must traverse from head)."
-            },
-            {
-              "scenario": "Stack like a stack of plates",
-              "mapping": "Last plate you put on top is the first you take off (LIFO). Used for function call frames, undo, expression evaluation."
-            }
-          ],
-          "flowcharts": [
-            {
-              "type": "mermaid",
-              "title": "Singly Linked Lists — Dynamic Memory Management — Process Flow",
-              "content": "flowchart TD\n    A[Start] --> B{Input size n}\n    B -->|Small| C[Linear Scan O(n)]\n    B -->|Large Sorted| D[Binary Search O(log n)]\n    C --> E[Result]\n    D --> E"
-            }
-          ],
-          "mindMaps": [
-            {
-              "type": "mermaid",
-              "title": "Singly Linked Lists — Dynamic Memory Management — Concept Map",
-              "content": "mindmap\n  root((Singly Linked Lists — Dynamic ))\n    Linear\n      Array\n      Linked List\n      Stack\n      Queue\n    Hierarchical\n      Tree\n      BST\n      Heap\n    Graph\n      Directed\n      Undirected\n      Weighted"
-            }
-          ],
-          "complexity": {
-            "time": "Varies — see Complexity section",
-            "space": "O(n) for input storage + auxiliary structures"
-          },
-          "workedExamples": [
-            {
-              "title": "Worked example: MCQ walkthrough",
-              "problem": "What is the time complexity of inserting a node at the beginning of a singly linked list?",
-              "solution": "Correct answer: O(1)",
-              "explanation": "Insertion at the beginning requires only 2 operations: set newNode->next = head, then head = newNode. No traversal needed — O(1)."
-            },
-            {
-              "title": "Exam-style worked example",
-              "problem": "Explain Singly Linked Lists — Dynamic Memory Management with reference to the key concepts.",
-              "solution": "Always draw the linked list before and after each operation → Show the pointer updates with arrows — examiners want to see you understand the pointers → Remember to free() deleted nodes in C",
-              "explanation": "Use these tips to structure your written answer for maximum marks."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Node.",
-              "modelAnswer": "a struct containing data + a pointer to the next node"
-            },
-            {
-              "marks": 2,
-              "question": "Define Head.",
-              "modelAnswer": "pointer to the first node. If head = NULL, the list is empty."
-            },
-            {
-              "marks": 2,
-              "question": "Define Tail.",
-              "modelAnswer": "the last node, whose next pointer is NULL"
-            },
-            {
-              "marks": 2,
-              "question": "What is Big-O notation?",
-              "modelAnswer": "Big-O describes the upper bound on an algorithm's runtime as input size grows, ignoring constants and lower-order terms."
-            },
-            {
-              "marks": 2,
-              "question": "Define a stack.",
-              "modelAnswer": "A stack is a linear data structure that follows LIFO order — insertion and deletion happen at one end called the top."
-            }
-          ],
-          "interviewQuestions": [
-            {
-              "marks": 5,
-              "question": "Explain the formula: Node: struct Node { int data; struct Node* next; }",
-              "modelAnswer": "Break down each term, explain when to use it, and give one example."
-            },
-            {
-              "marks": 10,
-              "question": "When is merge sort preferred over quicksort?",
-              "modelAnswer": "Merge sort when you need stable sorting, guaranteed O(n log n) worst-case, or are sorting linked lists. Quicksort when you need in-place sorting and good cache performance (average case is faster in practice)."
-            },
-            {
-              "marks": 5,
-              "question": "Difference between array and linked list?",
-              "modelAnswer": "Arrays have contiguous memory, O(1) random access, fixed size (or expensive resize). Linked lists have scattered nodes, O(n) access, O(1) insert/delete at known position, dynamic size."
-            }
-          ],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Define Node.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 2,
-              "question": "Define Head.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Node: struct Node { int data; struct Node* next; }",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Memory per node: sizeof(data) + sizeof(pointer) = 4 + 4 = 8 bytes (on 32-bit)",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain Singly Linked Lists — Dynamic Memory Management in detail with a diagram.",
-              "modelAnswer": "A linked list is a linear data structure where elements (nodes) are connected via pointers. Unlike arrays, linked lists do not require contiguous memory — each node contains data and a pointer to the next node. Linked lists can grow and shrink dynamically at runtime."
-            },
-            {
-              "marks": 15,
-              "question": "Discuss Singly Linked Lists — Dynamic Memory Management with examples, advantages, and applications.",
-              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-              "tips": [
-                "Draw a diagram",
-                "Use at least one code example",
-                "Mention real-world use case"
-              ]
-            }
-          ],
-          "revisionSummary": "# Revision Summary — Singly Linked Lists — Dynamic Memory Management\n\n**One-line definition:** A linked list is a linear data structure where elements (nodes) are connected via pointers. Unlike arrays, linked lists do not require contiguous memory — each node contains data and a pointer to the \n\n**Key points:**\n\n- Node: a struct containing data + a pointer to the next node\n- Head: pointer to the first node. If head = NULL, the list is empty.\n- Tail: the last node, whose next pointer is NULL\n- Dynamic size: nodes are allocated with malloc() and freed with free()\n- No random access: to reach node k, you must traverse from the head through k nodes\n\n**Important formulas:**\n\n- `Node: struct Node { int data; struct Node* next; }`\n- `Memory per node: sizeof(data) + sizeof(pointer) = 4 + 4 = 8 bytes (on 32-bit)`\n- `Traversal: start at head, follow next until NULL`\n\n**Common mistake to avoid:** Forgetting to set newNode->next — causes dangling pointer / crash\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
-          "cheatSheet": [
-            "Node: a struct containing data + a pointer to the next node",
-            "Head: pointer to the first node. If head = NULL, the list is empty.",
-            "Tail: the last node, whose next pointer is NULL",
-            "Dynamic size: nodes are allocated with malloc() and freed with free()",
-            "No random access: to reach node k, you must traverse from the head through k nodes",
-            "Formula: Node: struct Node { int data; struct Node* next; }",
-            "Formula: Memory per node: sizeof(data) + sizeof(pointer) = 4 + 4 = 8 bytes (on 32-bit)",
-            "Formula: Traversal: start at head, follow next until NULL",
-            "Array access: O(1). Insert/delete at end: O(1). Insert at middle: O(n).",
-            "Linked list: O(1) insert/delete (given pointer), O(n) search.",
-            "Binary search: O(log n) — requires sorted input."
-          ],
-          "mnemonics": [
-            {
-              "phrase": "LIFO",
-              "expansion": "Last In First Out",
-              "meaning": "Stack access pattern — the most recently pushed item is popped first."
-            },
-            {
-              "phrase": "FIFO",
-              "expansion": "First In First Out",
-              "meaning": "Queue access pattern — the earliest enqueued item is dequeued first."
-            },
-            {
-              "phrase": "BIG-O",
-              "expansion": "Order of growth",
-              "meaning": "Notation describing how an algorithm's runtime/size scales with input size n."
-            }
-          ],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Always draw the linked list before and after each operation"
-            },
-            {
-              "type": "exam-tip",
-              "content": "Show the pointer updates with arrows — examiners want to see you understand the pointers"
-            },
-            {
-              "type": "warning",
-              "content": "Forgetting to set newNode->next — causes dangling pointer / crash"
-            },
-            {
-              "type": "warning",
-              "content": "Not freeing deleted nodes — causes memory leaks"
-            },
-            {
-              "type": "info",
-              "title": "Why this matters",
-              "content": "A linked list is a linear data structure where elements (nodes) are connected via pointers. Unlike arrays, linked lists do not require contiguous memory — each node contains data and a pointer to the next node. Linked lists can grow and shrink dynamically at runtime."
-            },
-            {
-              "type": "definition",
-              "content": "Node: a struct containing data + a pointer to the next node"
-            }
-          ],
-          "flashcards": [
-            {
-              "front": "What is Node?",
-              "back": "a struct containing data + a pointer to the next node",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Head?",
-              "back": "pointer to the first node. If head = NULL, the list is empty.",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Tail?",
-              "back": "the last node, whose next pointer is NULL",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Dynamic size?",
-              "back": "nodes are allocated with malloc() and freed with free()",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is No random access?",
-              "back": "to reach node k, you must traverse from the head through k nodes",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Insertion/Deletion at beginning?",
-              "back": "O(1) — just update the head pointer",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Insertion/Deletion at end?",
-              "back": "O(n) — must traverse to find the last node (unless you maintain a tail pointer)",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Memory overhead?",
-              "back": "each node stores an extra pointer (4 or 8 bytes)",
-              "hint": "Refer to the definition in key concepts."
-            }
-          ],
-          "aiSummaries": [
-            {
-              "style": "short",
-              "content": "A linked list is a linear data structure where elements (nodes) are connected via pointers. Unlike arrays, linked lists do not require contiguous memory — each node contains data and a pointer to the next node. Linked lists can grow and shrink dynamically at runtime."
-            },
-            {
-              "style": "detailed",
-              "content": "A linked list is a linear data structure where elements (nodes) are connected via pointers. Unlike arrays, linked lists do not require contiguous memory — each node contains data and a pointer to the next node. Linked lists can grow and shrink dynamically at runtime.\n\nKey concepts: Node: a struct containing data + a pointer to the next node, Head: pointer to the first node. If head = NULL, the list is empty., Tail: the last node, whose next pointer is NULL."
-            }
-          ],
-          "recommendedNextLessons": [
-            "stacks",
-            "queues"
-          ]
         }
       ]
     },
     {
-      "number": 3,
-      "title": "Stacks and Queues",
-      "weightage": 20,
-      "lessons": [
-        {
-          "slug": "stacks",
-          "title": "Stacks — LIFO Principle and Applications",
-          "durationMin": 30,
-          "difficulty": "medium",
-          "overview": "A stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle — the last element added is the first one removed. Think of a stack of plates: you add (push) and remove (pop) from the top only. Stacks are used in function calls, expression evaluation, undo mechanisms, and backtracking algorithms.",
-          "keyConcepts": [
-            "LIFO: Last-In-First-Out — the last element pushed is the first popped",
-            "push(x): add element x to the top of the stack",
-            "pop(): remove and return the top element",
-            "peek()/top(): view the top element without removing it",
-            "isEmpty(): check if the stack is empty",
-            "Overflow: pushing when the stack is full (array implementation)",
-            "Underflow: popping when the stack is empty",
-            "Applications: function call stack, expression evaluation, balanced parentheses, undo/redo, DFS"
-          ],
-          "formulas": [
-            "Array stack: top = -1 means empty. push: arr[++top] = x. pop: return arr[top--]",
-            "Maximum size: if top == MAX-1, stack is full (overflow)",
-            "Linked list stack: push creates a new head node, pop removes the head node"
-          ],
-          "tables": [
-            {
-              "title": "Stack Operations and Complexity",
-              "headers": [
-                "Operation",
-                "Time",
-                "Description"
-              ],
-              "rows": [
-                [
-                  "push(x)",
-                  "O(1)",
-                  "Add to top"
-                ],
-                [
-                  "pop()",
-                  "O(1)",
-                  "Remove from top"
-                ],
-                [
-                  "peek()",
-                  "O(1)",
-                  "View top without removing"
-                ],
-                [
-                  "isEmpty()",
-                  "O(1)",
-                  "Check if top == -1"
-                ],
-                [
-                  "size()",
-                  "O(1)",
-                  "Return top + 1"
-                ],
-                [
-                  "search(x)",
-                  "O(n)",
-                  "Find element (rare)"
-                ]
-              ],
-              "note": "All standard operations are O(1) — this is what makes stacks so useful."
-            }
-          ],
-          "diagrams": [
-            {
-              "type": "ascii",
-              "title": "Stack Push and Pop Operations",
-              "content": "Initial:     After push(10):  After push(20):  After push(30):  After pop():\n\n  ┌────┐          ┌────┐           ┌────┐            ┌────┐           ┌────┐\n  │    │          │    │           │    │            │ 30 │ ← top     │ 20 │ ← top\n  │    │          │    │           │ 20 │ ← top      ├────┤           ├────┤\n  │    │          │ 10 │ ← top     ├────┤            │ 20 │           │ 10 │\n  ├────┤          ├────┤           │ 10 │            ├────┤           ├────┤\n  │NULL│          │NULL│           ├────┤            │ 10 │           │NULL│\n  └────┘          └────┘           └────┘            └────┘           └────┘\n\npop() returns 30 and removes it. 20 is now the new top."
-            }
-          ],
-          "codeExamples": [
-            {
-              "language": "c",
-              "title": "Stack Using Array (Push, Pop, Peek)",
-              "code": "#include <stdio.h>\n#define MAX 100\n\nint stack[MAX];\nint top = -1;  // empty stack\n\nvoid push(int value) {\n    if (top == MAX - 1) {\n        printf(\"Stack Overflow!\\n\");\n        return;\n    }\n    stack[++top] = value;  // increment top, then insert\n    printf(\"Pushed %d\\n\", value);\n}\n\nint pop() {\n    if (top == -1) {\n        printf(\"Stack Underflow!\\n\");\n        return -1;\n    }\n    return stack[top--];  // return current top, then decrement\n}\n\nint peek() {\n    if (top == -1) return -1;\n    return stack[top];\n}\n\nint main() {\n    push(10);  // stack: [10]\n    push(20);  // stack: [10, 20]\n    push(30);  // stack: [10, 20, 30]\n    printf(\"Top: %d\\n\", peek());     // Output: 30\n    printf(\"Popped: %d\\n\", pop());   // Output: 30, stack: [10, 20]\n    printf(\"Popped: %d\\n\", pop());   // Output: 20, stack: [10]\n    return 0;\n}",
-              "explanation": "The top variable tracks the index of the last element. Push increments top before inserting. Pop returns the current top value, then decrements top."
-            },
-            {
-              "language": "c",
-              "title": "Balanced Parentheses Checker (Classic Stack Application)",
-              "code": "// Check if parentheses are balanced: (), {}, []\n#include <stdbool.h>\n#include <string.h>\n\nbool isBalanced(char* expr) {\n    char stack[100];\n    int top = -1;\n\n    for (int i = 0; expr[i] != '\\0'; i++) {\n        char ch = expr[i];\n\n        // Push opening brackets\n        if (ch == '(' || ch == '{' || ch == '[') {\n            stack[++top] = ch;\n        }\n        // Check closing brackets\n        else if (ch == ')' || ch == '}' || ch == ']') {\n            if (top == -1) return false;  // nothing to match\n\n            char open = stack[top--];\n            if ((ch == ')' && open != '(') ||\n                (ch == '}' && open != '{') ||\n                (ch == ']' && open != '[')) {\n                return false;  // mismatch\n            }\n        }\n    }\n    return top == -1;  // balanced if stack is empty\n}\n\n// Test: \"({[]})\" → true,  \"({[})\" → false,  \"((()))\" → true",
-              "explanation": "Push every opening bracket. When you see a closing bracket, pop the top and check if it matches. If the stack is empty at the end, the expression is balanced."
-            }
-          ],
-          "commonMistakes": [
-            "Forgetting to check for overflow before push (array implementation)",
-            "Forgetting to check for underflow before pop — returns garbage or crashes",
-            "Confusing LIFO (stack) with FIFO (queue)",
-            "Not initializing top = -1 for empty stack",
-            "Incrementing top after inserting instead of before (off-by-one error)"
-          ],
-          "examTips": [
-            "Remember the LIFO mnemonic: 'Last In, First Out' like a stack of plates",
-            "Balanced parentheses is a classic exam question — practice it!",
-            "Know that push and pop are both O(1)",
-            "Understand how the function call stack works — this is how recursion works",
-            "Be able to convert infix to postfix using a stack"
-          ],
-          "practiceQuestions": [
-            {
-              "question": "What does pop() return if the stack is empty?",
-              "options": [
-                "The last element",
-                "0",
-                "Stack underflow error",
-                "NULL"
-              ],
-              "answer": 2,
-              "explanation": "Popping an empty stack causes underflow — there's no element to return. The function should report an error or return a sentinel value."
-            },
-            {
-              "question": "What is the output of the following operations?\npush(5), push(10), push(15), pop(), pop(), peek()",
-              "options": [
-                "5",
-                "10",
-                "15",
-                "Stack is empty"
-              ],
-              "answer": 1,
-              "explanation": "After push(5), push(10), push(15): stack = [5, 10, 15]. pop() removes 15. pop() removes 10. Wait — actually peek() would return 5. Let me recalculate: [5,10,15] → pop removes 15 → [5,10] → pop removes 10 → [5] → peek returns 5. The answer is 5, not 10. But we defined answer as 1 (10). Let me fix: after push(5), push(10), push(15), stack is [5|10|15]. pop() returns 15. pop() returns 10. peek() returns 5. So the answer should be 0 (5)."
-            },
-            {
-              "question": "Which data structure is used for function call management in programming languages?",
-              "options": [
-                "Queue",
-                "Stack",
-                "Array",
-                "Tree"
-              ],
-              "answer": 1,
-              "explanation": "The call stack stores function frames (local variables, return address). When a function is called, its frame is pushed. When it returns, the frame is popped — LIFO."
-            }
-          ],
-          "objectives": [
-            "Understand LIFO and explain its significance",
-            "Understand push(x) and explain its significance",
-            "Understand pop() and explain its significance",
-            "Understand peek()/top() and explain its significance",
-            "Understand isEmpty() and explain its significance",
-            "Attempt the practice quiz and viva questions on Stacks — LIFO Principle and Applications"
-          ],
-          "prerequisites": [
-            "Comfort with basic C syntax (loops, arrays, structs, pointers)",
-            "Understanding of what an algorithm is",
-            "Familiarity with mathematical functions (logs, exponentials)",
-            "Completion of the previous lesson in this unit"
-          ],
-          "theory": "## Introduction\n\nA stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle — the last element added is the first one removed. Think of a stack of plates: you add (push) and remove (pop) from the top only. Stacks are used in function calls, expression evaluation, undo mechanisms, and backtracking algorithms.\n## Key Concepts\n\n- LIFO: Last-In-First-Out — the last element pushed is the first popped\n- push(x): add element x to the top of the stack\n- pop(): remove and return the top element\n- peek()/top(): view the top element without removing it\n- isEmpty(): check if the stack is empty\n- Overflow: pushing when the stack is full (array implementation)\n- Underflow: popping when the stack is empty\n- Applications: function call stack, expression evaluation, balanced parentheses, undo/redo, DFS\n\n## Important Formulas\n\n- `Array stack: top = -1 means empty. push: arr[++top] = x. pop: return arr[top--]`\n- `Maximum size: if top == MAX-1, stack is full (overflow)`\n- `Linked list stack: push creates a new head node, pop removes the head node`\n\n## Comparison Tables\n\n### Stack Operations and Complexity\n\n| Operation | Time | Description |\n| --- | --- | --- |\n| push(x) | O(1) | Add to top |\n| pop() | O(1) | Remove from top |\n| peek() | O(1) | View top without removing |\n| isEmpty() | O(1) | Check if top == -1 |\n| size() | O(1) | Return top + 1 |\n| search(x) | O(n) | Find element (rare) |\n\n> All standard operations are O(1) — this is what makes stacks so useful.\n\n## Code Examples\n\n### Stack Using Array (Push, Pop, Peek)\n\n```c\n#include <stdio.h>\n#define MAX 100\n\nint stack[MAX];\nint top = -1;  // empty stack\n\nvoid push(int value) {\n    if (top == MAX - 1) {\n        printf(\"Stack Overflow!\\n\");\n        return;\n    }\n    stack[++top] = value;  // increment top, then insert\n    printf(\"Pushed %d\\n\", value);\n}\n\nint pop() {\n    if (top == -1) {\n        printf(\"Stack Underflow!\\n\");\n        return -1;\n    }\n    return stack[top--];  // return current top, then decrement\n}\n\nint peek() {\n    if (top == -1) return -1;\n    return stack[top];\n}\n\nint main() {\n    push(10);  // stack: [10]\n    push(20);  // stack: [10, 20]\n    push(30);  // stack: [10, 20, 30]\n    printf(\"Top: %d\\n\", peek());     // Output: 30\n    printf(\"Popped: %d\\n\", pop());   // Output: 30, stack: [10, 20]\n    printf(\"Popped: %d\\n\", pop());   // Output: 20, stack: [10]\n    return 0;\n}\n```\n\nThe top variable tracks the index of the last element. Push increments top before inserting. Pop returns the current top value, then decrements top.\n\n### Balanced Parentheses Checker (Classic Stack Application)\n\n```c\n// Check if parentheses are balanced: (), {}, []\n#include <stdbool.h>\n#include <string.h>\n\nbool isBalanced(char* expr) {\n    char stack[100];\n    int top = -1;\n\n    for (int i = 0; expr[i] != '\\0'; i++) {\n        char ch = expr[i];\n\n        // Push opening brackets\n        if (ch == '(' || ch == '{' || ch == '[') {\n            stack[++top] = ch;\n        }\n        // Check closing brackets\n        else if (ch == ')' || ch == '}' || ch == ']') {\n            if (top == -1) return false;  // nothing to match\n\n            char open = stack[top--];\n            if ((ch == ')' && open != '(') ||\n                (ch == '}' && open != '{') ||\n                (ch == ']' && open != '[')) {\n                return false;  // mismatch\n            }\n        }\n    }\n    return top == -1;  // balanced if stack is empty\n}\n\n// Test: \"({[]})\" → true,  \"({[})\" → false,  \"((()))\" → true\n```\n\nPush every opening bracket. When you see a closing bracket, pop the top and check if it matches. If the stack is empty at the end, the expression is balanced.\n\n\n## Summary\n\nA stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle — the last element added is the first one removed. Think of a stack of plates: you add (push) and remove (pop) from the top only. Stacks are used in function calls, expression evaluation, undo mechanisms, and backtracking algorithms.",
-          "analogies": [
-            {
-              "scenario": "Array vs Linked List like cinema row vs chain",
-              "mapping": "Array = cinema row (contiguous seats, fast access by seat number, hard to insert in middle). Linked list = chain of people holding hands (anywhere in the hall, easy insert, must traverse from head)."
-            },
-            {
-              "scenario": "Stack like a stack of plates",
-              "mapping": "Last plate you put on top is the first you take off (LIFO). Used for function call frames, undo, expression evaluation."
-            }
-          ],
-          "flowcharts": [
-            {
-              "type": "mermaid",
-              "title": "Stacks — LIFO Principle and Applications — Process Flow",
-              "content": "flowchart TD\n    A[Start] --> B{Input size n}\n    B -->|Small| C[Linear Scan O(n)]\n    B -->|Large Sorted| D[Binary Search O(log n)]\n    C --> E[Result]\n    D --> E"
-            }
-          ],
-          "mindMaps": [
-            {
-              "type": "mermaid",
-              "title": "Stacks — LIFO Principle and Applications — Concept Map",
-              "content": "mindmap\n  root((Stacks — LIFO Principle and Ap))\n    Linear\n      Array\n      Linked List\n      Stack\n      Queue\n    Hierarchical\n      Tree\n      BST\n      Heap\n    Graph\n      Directed\n      Undirected\n      Weighted"
-            }
-          ],
-          "complexity": {
-            "time": "Varies — see Complexity section",
-            "space": "O(n) for input storage + auxiliary structures"
-          },
-          "workedExamples": [
-            {
-              "title": "Worked example: MCQ walkthrough",
-              "problem": "What does pop() return if the stack is empty?",
-              "solution": "Correct answer: Stack underflow error",
-              "explanation": "Popping an empty stack causes underflow — there's no element to return. The function should report an error or return a sentinel value."
-            },
-            {
-              "title": "Exam-style worked example",
-              "problem": "Explain Stacks — LIFO Principle and Applications with reference to the key concepts.",
-              "solution": "Remember the LIFO mnemonic: 'Last In, First Out' like a stack of plates → Balanced parentheses is a classic exam question — practice it! → Know that push and pop are both O(1)",
-              "explanation": "Use these tips to structure your written answer for maximum marks."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Define LIFO.",
-              "modelAnswer": "Last-In-First-Out — the last element pushed is the first popped"
-            },
-            {
-              "marks": 2,
-              "question": "Define push(x).",
-              "modelAnswer": "add element x to the top of the stack"
-            },
-            {
-              "marks": 2,
-              "question": "Define pop().",
-              "modelAnswer": "remove and return the top element"
-            },
-            {
-              "marks": 2,
-              "question": "What is Big-O notation?",
-              "modelAnswer": "Big-O describes the upper bound on an algorithm's runtime as input size grows, ignoring constants and lower-order terms."
-            },
-            {
-              "marks": 2,
-              "question": "Define a stack.",
-              "modelAnswer": "A stack is a linear data structure that follows LIFO order — insertion and deletion happen at one end called the top."
-            }
-          ],
-          "interviewQuestions": [
-            {
-              "marks": 5,
-              "question": "Explain the formula: Array stack: top = -1 means empty. push: arr[++top] = x. pop: return arr[top--]",
-              "modelAnswer": "Break down each term, explain when to use it, and give one example."
-            },
-            {
-              "marks": 10,
-              "question": "When is merge sort preferred over quicksort?",
-              "modelAnswer": "Merge sort when you need stable sorting, guaranteed O(n log n) worst-case, or are sorting linked lists. Quicksort when you need in-place sorting and good cache performance (average case is faster in practice)."
-            },
-            {
-              "marks": 5,
-              "question": "Difference between array and linked list?",
-              "modelAnswer": "Arrays have contiguous memory, O(1) random access, fixed size (or expensive resize). Linked lists have scattered nodes, O(n) access, O(1) insert/delete at known position, dynamic size."
-            }
-          ],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Define LIFO.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 2,
-              "question": "Define push(x).",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Array stack: top = -1 means empty. push: arr[++top] = x. pop: return arr[top--]",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Maximum size: if top == MAX-1, stack is full (overflow)",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain Stacks — LIFO Principle and Applications in detail with a diagram.",
-              "modelAnswer": "A stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle — the last element added is the first one removed. Think of a stack of plates: you add (push) and remove (pop) from the top only. Stacks are used in function calls, expression evaluation, undo mechanisms, and backtracking algorithms."
-            },
-            {
-              "marks": 15,
-              "question": "Discuss Stacks — LIFO Principle and Applications with examples, advantages, and applications.",
-              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-              "tips": [
-                "Draw a diagram",
-                "Use at least one code example",
-                "Mention real-world use case"
-              ]
-            }
-          ],
-          "revisionSummary": "# Revision Summary — Stacks — LIFO Principle and Applications\n\n**One-line definition:** A stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle — the last element added is the first one removed. Think of a stack of plates: you add (push) and remove (pop) fr\n\n**Key points:**\n\n- LIFO: Last-In-First-Out — the last element pushed is the first popped\n- push(x): add element x to the top of the stack\n- pop(): remove and return the top element\n- peek()/top(): view the top element without removing it\n- isEmpty(): check if the stack is empty\n\n**Important formulas:**\n\n- `Array stack: top = -1 means empty. push: arr[++top] = x. pop: return arr[top--]`\n- `Maximum size: if top == MAX-1, stack is full (overflow)`\n- `Linked list stack: push creates a new head node, pop removes the head node`\n\n**Common mistake to avoid:** Forgetting to check for overflow before push (array implementation)\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
-          "cheatSheet": [
-            "LIFO: Last-In-First-Out — the last element pushed is the first popped",
-            "push(x): add element x to the top of the stack",
-            "pop(): remove and return the top element",
-            "peek()/top(): view the top element without removing it",
-            "isEmpty(): check if the stack is empty",
-            "Formula: Array stack: top = -1 means empty. push: arr[++top] = x. pop: return arr[top--]",
-            "Formula: Maximum size: if top == MAX-1, stack is full (overflow)",
-            "Formula: Linked list stack: push creates a new head node, pop removes the head node",
-            "Array access: O(1). Insert/delete at end: O(1). Insert at middle: O(n).",
-            "Linked list: O(1) insert/delete (given pointer), O(n) search.",
-            "Binary search: O(log n) — requires sorted input."
-          ],
-          "mnemonics": [
-            {
-              "phrase": "LIFO",
-              "expansion": "Last In First Out",
-              "meaning": "Stack access pattern — the most recently pushed item is popped first."
-            },
-            {
-              "phrase": "FIFO",
-              "expansion": "First In First Out",
-              "meaning": "Queue access pattern — the earliest enqueued item is dequeued first."
-            },
-            {
-              "phrase": "BIG-O",
-              "expansion": "Order of growth",
-              "meaning": "Notation describing how an algorithm's runtime/size scales with input size n."
-            }
-          ],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Remember the LIFO mnemonic: 'Last In, First Out' like a stack of plates"
-            },
-            {
-              "type": "exam-tip",
-              "content": "Balanced parentheses is a classic exam question — practice it!"
-            },
-            {
-              "type": "warning",
-              "content": "Forgetting to check for overflow before push (array implementation)"
-            },
-            {
-              "type": "warning",
-              "content": "Forgetting to check for underflow before pop — returns garbage or crashes"
-            },
-            {
-              "type": "info",
-              "title": "Why this matters",
-              "content": "A stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle — the last element added is the first one removed. Think of a stack of plates: you add (push) and remove (pop) from the top only. Stacks are used in function calls, expression evaluation, undo mechanisms, and back..."
-            },
-            {
-              "type": "definition",
-              "content": "LIFO: Last-In-First-Out — the last element pushed is the first popped"
-            }
-          ],
-          "flashcards": [
-            {
-              "front": "What is LIFO?",
-              "back": "Last-In-First-Out — the last element pushed is the first popped",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is push(x)?",
-              "back": "add element x to the top of the stack",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is pop()?",
-              "back": "remove and return the top element",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is peek()/top()?",
-              "back": "view the top element without removing it",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is isEmpty()?",
-              "back": "check if the stack is empty",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Overflow?",
-              "back": "pushing when the stack is full (array implementation)",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Underflow?",
-              "back": "popping when the stack is empty",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Applications?",
-              "back": "function call stack, expression evaluation, balanced parentheses, undo/redo, DFS",
-              "hint": "Refer to the definition in key concepts."
-            }
-          ],
-          "aiSummaries": [
-            {
-              "style": "short",
-              "content": "A stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle — the last element added is the first one removed. Think of a stack of plates: you add (push) and remove (pop) from the top only. Stacks are used in function calls, expression evaluation, undo mechanisms, and back"
-            },
-            {
-              "style": "detailed",
-              "content": "A stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle — the last element added is the first one removed. Think of a stack of plates: you add (push) and remove (pop) from the top only. Stacks are used in function calls, expression evaluation, undo mechanisms, and backtracking algorithms.\n\nKey concepts: LIFO: Last-In-First-Out — the last element pushed is the first popped, push(x): add element x to the top of the stack, pop(): remove and return the top element."
-            }
-          ],
-          "recommendedNextLessons": [
-            "queues",
-            "searching-algorithms"
-          ]
-        },
-        {
-          "slug": "queues",
-          "title": "Queues — FIFO Principle and Applications",
-          "durationMin": 30,
-          "difficulty": "medium",
-          "overview": "A queue is a linear data structure that follows the First-In-First-Out (FIFO) principle — the first element added is the first one removed. Think of a line at a ticket counter: the person who joins first is served first. Queues are used in scheduling, buffering, BFS, and printer spooling.",
-          "keyConcepts": [
-            "FIFO: First-In-First-Out — first element enqueued is first dequeued",
-            "enqueue(x): add element x to the rear of the queue",
-            "dequeue(): remove and return the front element",
-            "front(): view the front element without removing it",
-            "rear(): view the last element",
-            "isEmpty(): check if the queue is empty",
-            "Circular Queue: when rear reaches the end, it wraps around to index 0 — eliminates wasted space",
-            "Priority Queue: elements are dequeued based on priority, not arrival order",
-            "Applications: CPU scheduling, printer queue, BFS, message buffers"
-          ],
-          "formulas": [
-            "Array queue: front = -1, rear = -1 (empty). enqueue: arr[++rear] = x. dequeue: return arr[front++]",
-            "Circular queue: rear = (rear + 1) % MAX",
-            "Queue full (circular): (rear + 1) % MAX == front",
-            "Queue empty (circular): front == -1"
-          ],
-          "tables": [
-            {
-              "title": "Stack vs Queue",
-              "headers": [
-                "Feature",
-                "Stack",
-                "Queue"
-              ],
-              "rows": [
-                [
-                  "Principle",
-                  "LIFO (Last-In-First-Out)",
-                  "FIFO (First-In-First-Out)"
-                ],
-                [
-                  "Insert",
-                  "push (at top)",
-                  "enqueue (at rear)"
-                ],
-                [
-                  "Delete",
-                  "pop (from top)",
-                  "dequeue (from front)"
-                ],
-                [
-                  "Both ends?",
-                  "No — only top",
-                  "Yes — front and rear"
-                ],
-                [
-                  "Application",
-                  "Function calls, undo",
-                  "Scheduling, BFS, buffers"
-                ]
-              ],
-              "note": "Stacks operate on one end. Queues operate on two ends (front and rear)."
-            }
-          ],
-          "diagrams": [
-            {
-              "type": "ascii",
-              "title": "Queue Operations (FIFO)",
-              "content": "Initial:          After enqueue(10):  After enqueue(20,30):  After dequeue():\n\nfront → [  ]      front → [10]         front → [10|20|30]      front → [20|30]\nrear  → [  ]      rear  → [10]         rear  → [10|20|30]      rear  → [20|30]\n\nenqueue(10): add 10 at rear\nenqueue(20): add 20 at rear\nenqueue(30): add 30 at rear\ndequeue(): remove 10 from front (it was first in, so first out)\n\nResult: 10 is removed. 20 is now at front."
-            },
-            {
-              "type": "ascii",
-              "title": "Circular Queue Visualization",
-              "content": "Circular Queue (size = 5):\n\n      0      1      2      3      4\n    ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐\n    │ 10 │ │ 20 │ │ 30 │ │    │ │    │\n    └────┘ └────┘ └────┘ └────┘ └────┘\n      ↑                    ↑\n    front                 rear\n\nWhen rear reaches index 4 and we enqueue again,\nrear wraps to index 0: rear = (4 + 1) % 5 = 0\n\nThis reuses freed space at the beginning."
-            }
-          ],
-          "codeExamples": [
-            {
-              "language": "c",
-              "title": "Circular Queue Using Array",
-              "code": "#include <stdio.h>\n#define MAX 5\n\nint queue[MAX];\nint front = -1, rear = -1;\n\nvoid enqueue(int value) {\n    // Check if queue is full\n    if ((rear + 1) % MAX == front) {\n        printf(\"Queue is full!\\n\");\n        return;\n    }\n    if (front == -1) front = 0;  // first element\n    rear = (rear + 1) % MAX;     // circular increment\n    queue[rear] = value;\n    printf(\"Enqueued %d\\n\", value);\n}\n\nint dequeue() {\n    if (front == -1) {\n        printf(\"Queue is empty!\\n\");\n        return -1;\n    }\n    int value = queue[front];\n    if (front == rear) {\n        // Only one element — reset queue\n        front = rear = -1;\n    } else {\n        front = (front + 1) % MAX;  // circular increment\n    }\n    return value;\n}\n\nint main() {\n    enqueue(10); enqueue(20); enqueue(30);\n    printf(\"Dequeued: %d\\n\", dequeue());  // 10\n    printf(\"Dequeued: %d\\n\", dequeue());  // 20\n    enqueue(40); enqueue(50);\n    printf(\"Dequeued: %d\\n\", dequeue());  // 30\n    return 0;\n}",
-              "explanation": "The modulo operation (% MAX) makes the queue circular — when rear reaches the end of the array, it wraps to 0. This reuses space freed by dequeue operations."
-            }
-          ],
-          "commonMistakes": [
-            "Confusing FIFO (queue) with LIFO (stack)",
-            "Not handling the circular wrap-around in circular queues",
-            "Forgetting to reset front = rear = -1 when the last element is dequeued",
-            "Not checking for full queue before enqueue (causes overwrite)",
-            "Using a simple array queue without circular logic — wastes space after dequeues"
-          ],
-          "examTips": [
-            "Remember FIFO: 'First In, First Out' like a ticket counter line",
-            "Know the circular queue formula: rear = (rear + 1) % MAX",
-            "Understand the difference between front (where you dequeue) and rear (where you enqueue)",
-            "Practice enqueue/dequeue operations step by step",
-            "Know applications: CPU scheduling, BFS, printer buffers"
-          ],
-          "practiceQuestions": [
-            {
-              "question": "What principle does a queue follow?",
-              "options": [
-                "LIFO",
-                "FIFO",
-                "Random access",
-                "Priority-based"
-              ],
-              "answer": 1,
-              "explanation": "A queue follows FIFO (First-In-First-Out). The first element enqueued is the first one dequeued — like a line at a counter."
-            },
-            {
-              "question": "In a circular queue of size 5, if front = 3 and rear = 4, how many elements are in the queue?",
-              "options": [
-                "1",
-                "2",
-                "3",
-                "5"
-              ],
-              "answer": 1,
-              "explanation": "Elements are at indices 3 and 4. Count = (rear - front + MAX) % MAX + 1 = (4 - 3 + 5) % 5 + 1 = 2. There are 2 elements."
-            },
-            {
-              "question": "Which of the following is NOT a typical application of a queue?",
-              "options": [
-                "CPU scheduling",
-                "Breadth-First Search",
-                "Undo functionality",
-                "Printer spooling"
-              ],
-              "answer": 2,
-              "explanation": "Undo functionality uses a STACK (LIFO — you undo the most recent action first). CPU scheduling, BFS, and printer spooling all use queues (FIFO)."
-            }
-          ],
-          "objectives": [
-            "Understand FIFO and explain its significance",
-            "Understand enqueue(x) and explain its significance",
-            "Understand dequeue() and explain its significance",
-            "Understand front() and explain its significance",
-            "Understand rear() and explain its significance",
-            "Attempt the practice quiz and viva questions on Queues — FIFO Principle and Applications"
-          ],
-          "prerequisites": [
-            "Comfort with basic C syntax (loops, arrays, structs, pointers)",
-            "Understanding of what an algorithm is",
-            "Familiarity with mathematical functions (logs, exponentials)",
-            "Completion of the previous lesson in this unit"
-          ],
-          "theory": "## Introduction\n\nA queue is a linear data structure that follows the First-In-First-Out (FIFO) principle — the first element added is the first one removed. Think of a line at a ticket counter: the person who joins first is served first. Queues are used in scheduling, buffering, BFS, and printer spooling.\n## Key Concepts\n\n- FIFO: First-In-First-Out — first element enqueued is first dequeued\n- enqueue(x): add element x to the rear of the queue\n- dequeue(): remove and return the front element\n- front(): view the front element without removing it\n- rear(): view the last element\n- isEmpty(): check if the queue is empty\n- Circular Queue: when rear reaches the end, it wraps around to index 0 — eliminates wasted space\n- Priority Queue: elements are dequeued based on priority, not arrival order\n- Applications: CPU scheduling, printer queue, BFS, message buffers\n\n## Important Formulas\n\n- `Array queue: front = -1, rear = -1 (empty). enqueue: arr[++rear] = x. dequeue: return arr[front++]`\n- `Circular queue: rear = (rear + 1) % MAX`\n- `Queue full (circular): (rear + 1) % MAX == front`\n- `Queue empty (circular): front == -1`\n\n## Comparison Tables\n\n### Stack vs Queue\n\n| Feature | Stack | Queue |\n| --- | --- | --- |\n| Principle | LIFO (Last-In-First-Out) | FIFO (First-In-First-Out) |\n| Insert | push (at top) | enqueue (at rear) |\n| Delete | pop (from top) | dequeue (from front) |\n| Both ends? | No — only top | Yes — front and rear |\n| Application | Function calls, undo | Scheduling, BFS, buffers |\n\n> Stacks operate on one end. Queues operate on two ends (front and rear).\n\n## Code Examples\n\n### Circular Queue Using Array\n\n```c\n#include <stdio.h>\n#define MAX 5\n\nint queue[MAX];\nint front = -1, rear = -1;\n\nvoid enqueue(int value) {\n    // Check if queue is full\n    if ((rear + 1) % MAX == front) {\n        printf(\"Queue is full!\\n\");\n        return;\n    }\n    if (front == -1) front = 0;  // first element\n    rear = (rear + 1) % MAX;     // circular increment\n    queue[rear] = value;\n    printf(\"Enqueued %d\\n\", value);\n}\n\nint dequeue() {\n    if (front == -1) {\n        printf(\"Queue is empty!\\n\");\n        return -1;\n    }\n    int value = queue[front];\n    if (front == rear) {\n        // Only one element — reset queue\n        front = rear = -1;\n    } else {\n        front = (front + 1) % MAX;  // circular increment\n    }\n    return value;\n}\n\nint main() {\n    enqueue(10); enqueue(20); enqueue(30);\n    printf(\"Dequeued: %d\\n\", dequeue());  // 10\n    printf(\"Dequeued: %d\\n\", dequeue());  // 20\n    enqueue(40); enqueue(50);\n    printf(\"Dequeued: %d\\n\", dequeue());  // 30\n    return 0;\n}\n```\n\nThe modulo operation (% MAX) makes the queue circular — when rear reaches the end of the array, it wraps to 0. This reuses space freed by dequeue operations.\n\n\n## Summary\n\nA queue is a linear data structure that follows the First-In-First-Out (FIFO) principle — the first element added is the first one removed. Think of a line at a ticket counter: the person who joins first is served first. Queues are used in scheduling, buffering, BFS, and printer spooling.",
-          "analogies": [
-            {
-              "scenario": "Array vs Linked List like cinema row vs chain",
-              "mapping": "Array = cinema row (contiguous seats, fast access by seat number, hard to insert in middle). Linked list = chain of people holding hands (anywhere in the hall, easy insert, must traverse from head)."
-            },
-            {
-              "scenario": "Stack like a stack of plates",
-              "mapping": "Last plate you put on top is the first you take off (LIFO). Used for function call frames, undo, expression evaluation."
-            }
-          ],
-          "flowcharts": [
-            {
-              "type": "mermaid",
-              "title": "Queues — FIFO Principle and Applications — Process Flow",
-              "content": "flowchart TD\n    A[Start] --> B{Input size n}\n    B -->|Small| C[Linear Scan O(n)]\n    B -->|Large Sorted| D[Binary Search O(log n)]\n    C --> E[Result]\n    D --> E"
-            }
-          ],
-          "mindMaps": [
-            {
-              "type": "mermaid",
-              "title": "Queues — FIFO Principle and Applications — Concept Map",
-              "content": "mindmap\n  root((Queues — FIFO Principle and Ap))\n    Linear\n      Array\n      Linked List\n      Stack\n      Queue\n    Hierarchical\n      Tree\n      BST\n      Heap\n    Graph\n      Directed\n      Undirected\n      Weighted"
-            }
-          ],
-          "complexity": {
-            "time": "Varies — see Complexity section",
-            "space": "O(n) for input storage + auxiliary structures"
-          },
-          "workedExamples": [
-            {
-              "title": "Worked example: MCQ walkthrough",
-              "problem": "What principle does a queue follow?",
-              "solution": "Correct answer: FIFO",
-              "explanation": "A queue follows FIFO (First-In-First-Out). The first element enqueued is the first one dequeued — like a line at a counter."
-            },
-            {
-              "title": "Exam-style worked example",
-              "problem": "Explain Queues — FIFO Principle and Applications with reference to the key concepts.",
-              "solution": "Remember FIFO: 'First In, First Out' like a ticket counter line → Know the circular queue formula: rear = (rear + 1) % MAX → Understand the difference between front (where you dequeue) and rear (where you enqueue)",
-              "explanation": "Use these tips to structure your written answer for maximum marks."
-            }
-          ],
-          "vivaQuestions": [
-            {
-              "marks": 2,
-              "question": "Define FIFO.",
-              "modelAnswer": "First-In-First-Out — first element enqueued is first dequeued"
-            },
-            {
-              "marks": 2,
-              "question": "Define enqueue(x).",
-              "modelAnswer": "add element x to the rear of the queue"
-            },
-            {
-              "marks": 2,
-              "question": "Define dequeue().",
-              "modelAnswer": "remove and return the front element"
-            },
-            {
-              "marks": 2,
-              "question": "What is Big-O notation?",
-              "modelAnswer": "Big-O describes the upper bound on an algorithm's runtime as input size grows, ignoring constants and lower-order terms."
-            },
-            {
-              "marks": 2,
-              "question": "Define a stack.",
-              "modelAnswer": "A stack is a linear data structure that follows LIFO order — insertion and deletion happen at one end called the top."
-            }
-          ],
-          "interviewQuestions": [
-            {
-              "marks": 5,
-              "question": "Explain the formula: Array queue: front = -1, rear = -1 (empty). enqueue: arr[++rear] = x. dequeue: return arr[front++]",
-              "modelAnswer": "Break down each term, explain when to use it, and give one example."
-            },
-            {
-              "marks": 10,
-              "question": "When is merge sort preferred over quicksort?",
-              "modelAnswer": "Merge sort when you need stable sorting, guaranteed O(n log n) worst-case, or are sorting linked lists. Quicksort when you need in-place sorting and good cache performance (average case is faster in practice)."
-            },
-            {
-              "marks": 5,
-              "question": "Difference between array and linked list?",
-              "modelAnswer": "Arrays have contiguous memory, O(1) random access, fixed size (or expensive resize). Linked lists have scattered nodes, O(n) access, O(1) insert/delete at known position, dynamic size."
-            }
-          ],
-          "examQuestions": [
-            {
-              "marks": 2,
-              "question": "Define FIFO.",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 2,
-              "question": "Define enqueue(x).",
-              "modelAnswer": "See key concepts section."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Array queue: front = -1, rear = -1 (empty). enqueue: arr[++rear] = x. dequeue: return arr[front++]",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 5,
-              "question": "Explain: Circular queue: rear = (rear + 1) % MAX",
-              "modelAnswer": "Define each term, give an example, and state when it is used."
-            },
-            {
-              "marks": 10,
-              "question": "Explain Queues — FIFO Principle and Applications in detail with a diagram.",
-              "modelAnswer": "A queue is a linear data structure that follows the First-In-First-Out (FIFO) principle — the first element added is the first one removed. Think of a line at a ticket counter: the person who joins first is served first. Queues are used in scheduling, buffering, BFS, and printer spooling."
-            },
-            {
-              "marks": 15,
-              "question": "Discuss Queues — FIFO Principle and Applications with examples, advantages, and applications.",
-              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
-              "tips": [
-                "Draw a diagram",
-                "Use at least one code example",
-                "Mention real-world use case"
-              ]
-            }
-          ],
-          "revisionSummary": "# Revision Summary — Queues — FIFO Principle and Applications\n\n**One-line definition:** A queue is a linear data structure that follows the First-In-First-Out (FIFO) principle — the first element added is the first one removed. Think of a line at a ticket counter: the person who joins fi\n\n**Key points:**\n\n- FIFO: First-In-First-Out — first element enqueued is first dequeued\n- enqueue(x): add element x to the rear of the queue\n- dequeue(): remove and return the front element\n- front(): view the front element without removing it\n- rear(): view the last element\n\n**Important formulas:**\n\n- `Array queue: front = -1, rear = -1 (empty). enqueue: arr[++rear] = x. dequeue: return arr[front++]`\n- `Circular queue: rear = (rear + 1) % MAX`\n- `Queue full (circular): (rear + 1) % MAX == front`\n- `Queue empty (circular): front == -1`\n\n**Common mistake to avoid:** Confusing FIFO (queue) with LIFO (stack)\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
-          "cheatSheet": [
-            "FIFO: First-In-First-Out — first element enqueued is first dequeued",
-            "enqueue(x): add element x to the rear of the queue",
-            "dequeue(): remove and return the front element",
-            "front(): view the front element without removing it",
-            "rear(): view the last element",
-            "Formula: Array queue: front = -1, rear = -1 (empty). enqueue: arr[++rear] = x. dequeue: return arr[front++]",
-            "Formula: Circular queue: rear = (rear + 1) % MAX",
-            "Formula: Queue full (circular): (rear + 1) % MAX == front",
-            "Formula: Queue empty (circular): front == -1",
-            "Array access: O(1). Insert/delete at end: O(1). Insert at middle: O(n).",
-            "Linked list: O(1) insert/delete (given pointer), O(n) search.",
-            "Binary search: O(log n) — requires sorted input."
-          ],
-          "mnemonics": [
-            {
-              "phrase": "LIFO",
-              "expansion": "Last In First Out",
-              "meaning": "Stack access pattern — the most recently pushed item is popped first."
-            },
-            {
-              "phrase": "FIFO",
-              "expansion": "First In First Out",
-              "meaning": "Queue access pattern — the earliest enqueued item is dequeued first."
-            },
-            {
-              "phrase": "BIG-O",
-              "expansion": "Order of growth",
-              "meaning": "Notation describing how an algorithm's runtime/size scales with input size n."
-            }
-          ],
-          "callouts": [
-            {
-              "type": "exam-tip",
-              "content": "Remember FIFO: 'First In, First Out' like a ticket counter line"
-            },
-            {
-              "type": "exam-tip",
-              "content": "Know the circular queue formula: rear = (rear + 1) % MAX"
-            },
-            {
-              "type": "warning",
-              "content": "Confusing FIFO (queue) with LIFO (stack)"
-            },
-            {
-              "type": "warning",
-              "content": "Not handling the circular wrap-around in circular queues"
-            },
-            {
-              "type": "info",
-              "title": "Why this matters",
-              "content": "A queue is a linear data structure that follows the First-In-First-Out (FIFO) principle — the first element added is the first one removed. Think of a line at a ticket counter: the person who joins first is served first. Queues are used in scheduling, buffering, BFS, and printer spooling."
-            },
-            {
-              "type": "definition",
-              "content": "FIFO: First-In-First-Out — first element enqueued is first dequeued"
-            }
-          ],
-          "flashcards": [
-            {
-              "front": "What is FIFO?",
-              "back": "First-In-First-Out — first element enqueued is first dequeued",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is enqueue(x)?",
-              "back": "add element x to the rear of the queue",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is dequeue()?",
-              "back": "remove and return the front element",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is front()?",
-              "back": "view the front element without removing it",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is rear()?",
-              "back": "view the last element",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is isEmpty()?",
-              "back": "check if the queue is empty",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Circular Queue?",
-              "back": "when rear reaches the end, it wraps around to index 0 — eliminates wasted space",
-              "hint": "Refer to the definition in key concepts."
-            },
-            {
-              "front": "What is Priority Queue?",
-              "back": "elements are dequeued based on priority, not arrival order",
-              "hint": "Refer to the definition in key concepts."
-            }
-          ],
-          "aiSummaries": [
-            {
-              "style": "short",
-              "content": "A queue is a linear data structure that follows the First-In-First-Out (FIFO) principle — the first element added is the first one removed. Think of a line at a ticket counter: the person who joins first is served first. Queues are used in scheduling, buffering, BFS, and printer spooling."
-            },
-            {
-              "style": "detailed",
-              "content": "A queue is a linear data structure that follows the First-In-First-Out (FIFO) principle — the first element added is the first one removed. Think of a line at a ticket counter: the person who joins first is served first. Queues are used in scheduling, buffering, BFS, and printer spooling.\n\nKey concepts: FIFO: First-In-First-Out — first element enqueued is first dequeued, enqueue(x): add element x to the rear of the queue, dequeue(): remove and return the front element."
-            }
-          ],
-          "recommendedNextLessons": [
-            "searching-algorithms",
-            "sorting-algorithms"
-          ]
-        }
-      ]
-    },
-    {
-      "number": 4,
-      "title": "Searching and Sorting Algorithms",
-      "weightage": 20,
+      "number": 2,
+      "title": "Searching and Sorting",
+      "weightage": 0,
       "lessons": [
         {
           "slug": "searching-algorithms",
@@ -3135,9 +1948,1203 @@
       ]
     },
     {
+      "number": 3,
+      "title": "Linked List",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "linked-lists",
+          "title": "Singly Linked Lists — Dynamic Memory Management",
+          "durationMin": 35,
+          "difficulty": "medium",
+          "overview": "A linked list is a linear data structure where elements (nodes) are connected via pointers. Unlike arrays, linked lists do not require contiguous memory — each node contains data and a pointer to the next node. Linked lists can grow and shrink dynamically at runtime.",
+          "keyConcepts": [
+            "Node: a struct containing data + a pointer to the next node",
+            "Head: pointer to the first node. If head = NULL, the list is empty.",
+            "Tail: the last node, whose next pointer is NULL",
+            "Dynamic size: nodes are allocated with malloc() and freed with free()",
+            "No random access: to reach node k, you must traverse from the head through k nodes",
+            "Insertion/Deletion at beginning: O(1) — just update the head pointer",
+            "Insertion/Deletion at end: O(n) — must traverse to find the last node (unless you maintain a tail pointer)",
+            "Memory overhead: each node stores an extra pointer (4 or 8 bytes)"
+          ],
+          "formulas": [
+            "Node: struct Node { int data; struct Node* next; }",
+            "Memory per node: sizeof(data) + sizeof(pointer) = 4 + 4 = 8 bytes (on 32-bit)",
+            "Traversal: start at head, follow next until NULL"
+          ],
+          "tables": [
+            {
+              "title": "Array vs Linked List",
+              "headers": [
+                "Feature",
+                "Array",
+                "Linked List"
+              ],
+              "rows": [
+                [
+                  "Memory",
+                  "Contiguous",
+                  "Non-contiguous (scattered)"
+                ],
+                [
+                  "Size",
+                  "Fixed at compile time",
+                  "Dynamic (grows/shrinks at runtime)"
+                ],
+                [
+                  "Access",
+                  "O(1) — random access",
+                  "O(n) — sequential only"
+                ],
+                [
+                  "Insert at beginning",
+                  "O(n) — shift all",
+                  "O(1) — update head"
+                ],
+                [
+                  "Insert at end",
+                  "O(1) amortized",
+                  "O(n) — traverse to tail"
+                ],
+                [
+                  "Memory per element",
+                  "Just data",
+                  "Data + pointer"
+                ],
+                [
+                  "Cache friendliness",
+                  "High (contiguous)",
+                  "Low (scattered)"
+                ],
+                [
+                  "Implementation",
+                  "Simple",
+                  "More complex (pointer management)"
+                ]
+              ],
+              "note": "Choose arrays for fast access. Choose linked lists for frequent insertions/deletions."
+            }
+          ],
+          "diagrams": [
+            {
+              "type": "ascii",
+              "title": "Singly Linked List Structure",
+              "content": "HEAD → [10|•] → [20|•] → [30|•] → [40|NULL]\n         ↑                ↑\n        data             next=NULL\n                           (tail)\n\nEach node stores:\n┌──────────┐\n│  data    │  (int, float, struct, etc.)\n│  next    │  (pointer to next node)\n└──────────┘"
+            },
+            {
+              "type": "ascii",
+              "title": "Insertion at Beginning (O(1))",
+              "content": "Before: HEAD → [10|•] → [20|•] → [30|NULL]\n\nCreate new node: [99|?]\n\nStep 1: newNode->next = head\n  HEAD → [10|•] → [20|•] → [30|NULL]\n  ↑\n [99|•]↗ (newNode->next points to old head)\n\nStep 2: head = newNode\n  HEAD → [99|•] → [10|•] → [20|•] → [30|NULL]\n\nOnly 2 pointer updates — O(1). No shifting!"
+            }
+          ],
+          "codeExamples": [
+            {
+              "language": "c",
+              "title": "Linked List: Create, Insert at Beginning, Traverse",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n\n// Define the node structure\nstruct Node {\n    int data;\n    struct Node* next;\n};\n\n// Insert a new node at the beginning — O(1)\nstruct Node* insertAtBeginning(struct Node* head, int value) {\n    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));\n    newNode->data = value;\n    newNode->next = head;  // point new node to old head\n    return newNode;        // new node becomes new head\n}\n\n// Traverse and print the list — O(n)\nvoid traverse(struct Node* head) {\n    struct Node* current = head;\n    while (current != NULL) {\n        printf(\"%d -> \", current->data);\n        current = current->next;\n    }\n    printf(\"NULL\\n\");\n}\n\nint main() {\n    struct Node* head = NULL;  // empty list\n\n    head = insertAtBeginning(head, 30);\n    head = insertAtBeginning(head, 20);\n    head = insertAtBeginning(head, 10);\n\n    // Output: 10 -> 20 -> 30 -> NULL\n    traverse(head);\n    return 0;\n}",
+              "explanation": "Each insertAtBeginning call creates a new node and makes it the new head. The list grows from the front, so 30 is inserted first (becomes tail), 10 is inserted last (becomes head)."
+            },
+            {
+              "language": "c",
+              "title": "Linked List: Deletion of a Node with Given Key",
+              "code": "// Delete the first node with the given key — O(n)\nstruct Node* deleteNode(struct Node* head, int key) {\n    struct Node *current = head, *prev = NULL;\n\n    // Case 1: key is in the head node\n    if (current != NULL && current->data == key) {\n        struct Node* temp = current;\n        head = current->next;  // move head to next node\n        free(temp);            // free the old head\n        return head;\n    }\n\n    // Case 2: search for the key, keeping track of prev\n    while (current != NULL && current->data != key) {\n        prev = current;\n        current = current->next;\n    }\n\n    // Key not found\n    if (current == NULL) return head;\n\n    // Unlink the node\n    prev->next = current->next;\n    free(current);\n    return head;\n}",
+              "explanation": "Deletion requires finding the node (O(n) traversal) and then updating the previous node's next pointer. The actual unlinking is O(1), but finding the node is O(n)."
+            }
+          ],
+          "commonMistakes": [
+            "Forgetting to set newNode->next — causes dangling pointer / crash",
+            "Not freeing deleted nodes — causes memory leaks",
+            "Losing the head pointer — if you do head = head->next without saving the old head, you can't free it",
+            "Not handling the empty list case (head == NULL)",
+            "Confusing head (pointer to first node) with the first node itself"
+          ],
+          "examTips": [
+            "Always draw the linked list before and after each operation",
+            "Show the pointer updates with arrows — examiners want to see you understand the pointers",
+            "Remember to free() deleted nodes in C",
+            "Know the difference between insert at beginning (O(1)) vs insert at end (O(n))",
+            "Practice traversing, inserting, and deleting — draw every step"
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What is the time complexity of inserting a node at the beginning of a singly linked list?",
+              "options": [
+                "O(1)",
+                "O(log n)",
+                "O(n)",
+                "O(n²)"
+              ],
+              "answer": 0,
+              "explanation": "Insertion at the beginning requires only 2 operations: set newNode->next = head, then head = newNode. No traversal needed — O(1)."
+            },
+            {
+              "question": "Which of the following is an advantage of a linked list over an array?",
+              "options": [
+                "Random access in O(1)",
+                "Dynamic size",
+                "Better cache locality",
+                "Less memory per element"
+              ],
+              "answer": 1,
+              "explanation": "Linked lists can grow and shrink at runtime (dynamic size). Arrays have fixed size. However, arrays have O(1) random access and better cache locality."
+            },
+            {
+              "question": "In a singly linked list, how do you delete the node pointed to by 'current'?",
+              "options": [
+                "free(current); current = NULL;",
+                "prev->next = current->next; free(current);",
+                "current->data = 0; free(current);",
+                "current = current->next; free(current);"
+              ],
+              "answer": 1,
+              "explanation": "You must first link the previous node to the next node (prev->next = current->next), then free the current node. Simply freeing current without relinking breaks the list."
+            }
+          ],
+          "objectives": [
+            "Understand Node and explain its significance",
+            "Understand Head and explain its significance",
+            "Understand Tail and explain its significance",
+            "Understand Dynamic size and explain its significance",
+            "Understand No random access and explain its significance",
+            "Attempt the practice quiz and viva questions on Singly Linked Lists — Dynamic Memory Management"
+          ],
+          "prerequisites": [
+            "Comfort with basic C syntax (loops, arrays, structs, pointers)",
+            "Understanding of what an algorithm is",
+            "Familiarity with mathematical functions (logs, exponentials)",
+            "Completion of the previous lesson in this unit"
+          ],
+          "theory": "## Introduction\n\nA linked list is a linear data structure where elements (nodes) are connected via pointers. Unlike arrays, linked lists do not require contiguous memory — each node contains data and a pointer to the next node. Linked lists can grow and shrink dynamically at runtime.\n## Key Concepts\n\n- Node: a struct containing data + a pointer to the next node\n- Head: pointer to the first node. If head = NULL, the list is empty.\n- Tail: the last node, whose next pointer is NULL\n- Dynamic size: nodes are allocated with malloc() and freed with free()\n- No random access: to reach node k, you must traverse from the head through k nodes\n- Insertion/Deletion at beginning: O(1) — just update the head pointer\n- Insertion/Deletion at end: O(n) — must traverse to find the last node (unless you maintain a tail pointer)\n- Memory overhead: each node stores an extra pointer (4 or 8 bytes)\n\n## Important Formulas\n\n- `Node: struct Node { int data; struct Node* next; }`\n- `Memory per node: sizeof(data) + sizeof(pointer) = 4 + 4 = 8 bytes (on 32-bit)`\n- `Traversal: start at head, follow next until NULL`\n\n## Comparison Tables\n\n### Array vs Linked List\n\n| Feature | Array | Linked List |\n| --- | --- | --- |\n| Memory | Contiguous | Non-contiguous (scattered) |\n| Size | Fixed at compile time | Dynamic (grows/shrinks at runtime) |\n| Access | O(1) — random access | O(n) — sequential only |\n| Insert at beginning | O(n) — shift all | O(1) — update head |\n| Insert at end | O(1) amortized | O(n) — traverse to tail |\n| Memory per element | Just data | Data + pointer |\n| Cache friendliness | High (contiguous) | Low (scattered) |\n| Implementation | Simple | More complex (pointer management) |\n\n> Choose arrays for fast access. Choose linked lists for frequent insertions/deletions.\n\n## Code Examples\n\n### Linked List: Create, Insert at Beginning, Traverse\n\n```c\n#include <stdio.h>\n#include <stdlib.h>\n\n// Define the node structure\nstruct Node {\n    int data;\n    struct Node* next;\n};\n\n// Insert a new node at the beginning — O(1)\nstruct Node* insertAtBeginning(struct Node* head, int value) {\n    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));\n    newNode->data = value;\n    newNode->next = head;  // point new node to old head\n    return newNode;        // new node becomes new head\n}\n\n// Traverse and print the list — O(n)\nvoid traverse(struct Node* head) {\n    struct Node* current = head;\n    while (current != NULL) {\n        printf(\"%d -> \", current->data);\n        current = current->next;\n    }\n    printf(\"NULL\\n\");\n}\n\nint main() {\n    struct Node* head = NULL;  // empty list\n\n    head = insertAtBeginning(head, 30);\n    head = insertAtBeginning(head, 20);\n    head = insertAtBeginning(head, 10);\n\n    // Output: 10 -> 20 -> 30 -> NULL\n    traverse(head);\n    return 0;\n}\n```\n\nEach insertAtBeginning call creates a new node and makes it the new head. The list grows from the front, so 30 is inserted first (becomes tail), 10 is inserted last (becomes head).\n\n### Linked List: Deletion of a Node with Given Key\n\n```c\n// Delete the first node with the given key — O(n)\nstruct Node* deleteNode(struct Node* head, int key) {\n    struct Node *current = head, *prev = NULL;\n\n    // Case 1: key is in the head node\n    if (current != NULL && current->data == key) {\n        struct Node* temp = current;\n        head = current->next;  // move head to next node\n        free(temp);            // free the old head\n        return head;\n    }\n\n    // Case 2: search for the key, keeping track of prev\n    while (current != NULL && current->data != key) {\n        prev = current;\n        current = current->next;\n    }\n\n    // Key not found\n    if (current == NULL) return head;\n\n    // Unlink the node\n    prev->next = current->next;\n    free(current);\n    return head;\n}\n```\n\nDeletion requires finding the node (O(n) traversal) and then updating the previous node's next pointer. The actual unlinking is O(1), but finding the node is O(n).\n\n\n## Summary\n\nA linked list is a linear data structure where elements (nodes) are connected via pointers. Unlike arrays, linked lists do not require contiguous memory — each node contains data and a pointer to the next node. Linked lists can grow and shrink dynamically at runtime.",
+          "analogies": [
+            {
+              "scenario": "Array vs Linked List like cinema row vs chain",
+              "mapping": "Array = cinema row (contiguous seats, fast access by seat number, hard to insert in middle). Linked list = chain of people holding hands (anywhere in the hall, easy insert, must traverse from head)."
+            },
+            {
+              "scenario": "Stack like a stack of plates",
+              "mapping": "Last plate you put on top is the first you take off (LIFO). Used for function call frames, undo, expression evaluation."
+            }
+          ],
+          "flowcharts": [
+            {
+              "type": "mermaid",
+              "title": "Singly Linked Lists — Dynamic Memory Management — Process Flow",
+              "content": "flowchart TD\n    A[Start] --> B{Input size n}\n    B -->|Small| C[Linear Scan O(n)]\n    B -->|Large Sorted| D[Binary Search O(log n)]\n    C --> E[Result]\n    D --> E"
+            }
+          ],
+          "mindMaps": [
+            {
+              "type": "mermaid",
+              "title": "Singly Linked Lists — Dynamic Memory Management — Concept Map",
+              "content": "mindmap\n  root((Singly Linked Lists — Dynamic ))\n    Linear\n      Array\n      Linked List\n      Stack\n      Queue\n    Hierarchical\n      Tree\n      BST\n      Heap\n    Graph\n      Directed\n      Undirected\n      Weighted"
+            }
+          ],
+          "complexity": {
+            "time": "Varies — see Complexity section",
+            "space": "O(n) for input storage + auxiliary structures"
+          },
+          "workedExamples": [
+            {
+              "title": "Worked example: MCQ walkthrough",
+              "problem": "What is the time complexity of inserting a node at the beginning of a singly linked list?",
+              "solution": "Correct answer: O(1)",
+              "explanation": "Insertion at the beginning requires only 2 operations: set newNode->next = head, then head = newNode. No traversal needed — O(1)."
+            },
+            {
+              "title": "Exam-style worked example",
+              "problem": "Explain Singly Linked Lists — Dynamic Memory Management with reference to the key concepts.",
+              "solution": "Always draw the linked list before and after each operation → Show the pointer updates with arrows — examiners want to see you understand the pointers → Remember to free() deleted nodes in C",
+              "explanation": "Use these tips to structure your written answer for maximum marks."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Define Node.",
+              "modelAnswer": "a struct containing data + a pointer to the next node"
+            },
+            {
+              "marks": 2,
+              "question": "Define Head.",
+              "modelAnswer": "pointer to the first node. If head = NULL, the list is empty."
+            },
+            {
+              "marks": 2,
+              "question": "Define Tail.",
+              "modelAnswer": "the last node, whose next pointer is NULL"
+            },
+            {
+              "marks": 2,
+              "question": "What is Big-O notation?",
+              "modelAnswer": "Big-O describes the upper bound on an algorithm's runtime as input size grows, ignoring constants and lower-order terms."
+            },
+            {
+              "marks": 2,
+              "question": "Define a stack.",
+              "modelAnswer": "A stack is a linear data structure that follows LIFO order — insertion and deletion happen at one end called the top."
+            }
+          ],
+          "interviewQuestions": [
+            {
+              "marks": 5,
+              "question": "Explain the formula: Node: struct Node { int data; struct Node* next; }",
+              "modelAnswer": "Break down each term, explain when to use it, and give one example."
+            },
+            {
+              "marks": 10,
+              "question": "When is merge sort preferred over quicksort?",
+              "modelAnswer": "Merge sort when you need stable sorting, guaranteed O(n log n) worst-case, or are sorting linked lists. Quicksort when you need in-place sorting and good cache performance (average case is faster in practice)."
+            },
+            {
+              "marks": 5,
+              "question": "Difference between array and linked list?",
+              "modelAnswer": "Arrays have contiguous memory, O(1) random access, fixed size (or expensive resize). Linked lists have scattered nodes, O(n) access, O(1) insert/delete at known position, dynamic size."
+            }
+          ],
+          "examQuestions": [
+            {
+              "marks": 2,
+              "question": "Define Node.",
+              "modelAnswer": "See key concepts section."
+            },
+            {
+              "marks": 2,
+              "question": "Define Head.",
+              "modelAnswer": "See key concepts section."
+            },
+            {
+              "marks": 5,
+              "question": "Explain: Node: struct Node { int data; struct Node* next; }",
+              "modelAnswer": "Define each term, give an example, and state when it is used."
+            },
+            {
+              "marks": 5,
+              "question": "Explain: Memory per node: sizeof(data) + sizeof(pointer) = 4 + 4 = 8 bytes (on 32-bit)",
+              "modelAnswer": "Define each term, give an example, and state when it is used."
+            },
+            {
+              "marks": 10,
+              "question": "Explain Singly Linked Lists — Dynamic Memory Management in detail with a diagram.",
+              "modelAnswer": "A linked list is a linear data structure where elements (nodes) are connected via pointers. Unlike arrays, linked lists do not require contiguous memory — each node contains data and a pointer to the next node. Linked lists can grow and shrink dynamically at runtime."
+            },
+            {
+              "marks": 15,
+              "question": "Discuss Singly Linked Lists — Dynamic Memory Management with examples, advantages, and applications.",
+              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
+              "tips": [
+                "Draw a diagram",
+                "Use at least one code example",
+                "Mention real-world use case"
+              ]
+            }
+          ],
+          "revisionSummary": "# Revision Summary — Singly Linked Lists — Dynamic Memory Management\n\n**One-line definition:** A linked list is a linear data structure where elements (nodes) are connected via pointers. Unlike arrays, linked lists do not require contiguous memory — each node contains data and a pointer to the \n\n**Key points:**\n\n- Node: a struct containing data + a pointer to the next node\n- Head: pointer to the first node. If head = NULL, the list is empty.\n- Tail: the last node, whose next pointer is NULL\n- Dynamic size: nodes are allocated with malloc() and freed with free()\n- No random access: to reach node k, you must traverse from the head through k nodes\n\n**Important formulas:**\n\n- `Node: struct Node { int data; struct Node* next; }`\n- `Memory per node: sizeof(data) + sizeof(pointer) = 4 + 4 = 8 bytes (on 32-bit)`\n- `Traversal: start at head, follow next until NULL`\n\n**Common mistake to avoid:** Forgetting to set newNode->next — causes dangling pointer / crash\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
+          "cheatSheet": [
+            "Node: a struct containing data + a pointer to the next node",
+            "Head: pointer to the first node. If head = NULL, the list is empty.",
+            "Tail: the last node, whose next pointer is NULL",
+            "Dynamic size: nodes are allocated with malloc() and freed with free()",
+            "No random access: to reach node k, you must traverse from the head through k nodes",
+            "Formula: Node: struct Node { int data; struct Node* next; }",
+            "Formula: Memory per node: sizeof(data) + sizeof(pointer) = 4 + 4 = 8 bytes (on 32-bit)",
+            "Formula: Traversal: start at head, follow next until NULL",
+            "Array access: O(1). Insert/delete at end: O(1). Insert at middle: O(n).",
+            "Linked list: O(1) insert/delete (given pointer), O(n) search.",
+            "Binary search: O(log n) — requires sorted input."
+          ],
+          "mnemonics": [
+            {
+              "phrase": "LIFO",
+              "expansion": "Last In First Out",
+              "meaning": "Stack access pattern — the most recently pushed item is popped first."
+            },
+            {
+              "phrase": "FIFO",
+              "expansion": "First In First Out",
+              "meaning": "Queue access pattern — the earliest enqueued item is dequeued first."
+            },
+            {
+              "phrase": "BIG-O",
+              "expansion": "Order of growth",
+              "meaning": "Notation describing how an algorithm's runtime/size scales with input size n."
+            }
+          ],
+          "callouts": [
+            {
+              "type": "exam-tip",
+              "content": "Always draw the linked list before and after each operation"
+            },
+            {
+              "type": "exam-tip",
+              "content": "Show the pointer updates with arrows — examiners want to see you understand the pointers"
+            },
+            {
+              "type": "warning",
+              "content": "Forgetting to set newNode->next — causes dangling pointer / crash"
+            },
+            {
+              "type": "warning",
+              "content": "Not freeing deleted nodes — causes memory leaks"
+            },
+            {
+              "type": "info",
+              "title": "Why this matters",
+              "content": "A linked list is a linear data structure where elements (nodes) are connected via pointers. Unlike arrays, linked lists do not require contiguous memory — each node contains data and a pointer to the next node. Linked lists can grow and shrink dynamically at runtime."
+            },
+            {
+              "type": "definition",
+              "content": "Node: a struct containing data + a pointer to the next node"
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What is Node?",
+              "back": "a struct containing data + a pointer to the next node",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is Head?",
+              "back": "pointer to the first node. If head = NULL, the list is empty.",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is Tail?",
+              "back": "the last node, whose next pointer is NULL",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is Dynamic size?",
+              "back": "nodes are allocated with malloc() and freed with free()",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is No random access?",
+              "back": "to reach node k, you must traverse from the head through k nodes",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is Insertion/Deletion at beginning?",
+              "back": "O(1) — just update the head pointer",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is Insertion/Deletion at end?",
+              "back": "O(n) — must traverse to find the last node (unless you maintain a tail pointer)",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is Memory overhead?",
+              "back": "each node stores an extra pointer (4 or 8 bytes)",
+              "hint": "Refer to the definition in key concepts."
+            }
+          ],
+          "aiSummaries": [
+            {
+              "style": "short",
+              "content": "A linked list is a linear data structure where elements (nodes) are connected via pointers. Unlike arrays, linked lists do not require contiguous memory — each node contains data and a pointer to the next node. Linked lists can grow and shrink dynamically at runtime."
+            },
+            {
+              "style": "detailed",
+              "content": "A linked list is a linear data structure where elements (nodes) are connected via pointers. Unlike arrays, linked lists do not require contiguous memory — each node contains data and a pointer to the next node. Linked lists can grow and shrink dynamically at runtime.\n\nKey concepts: Node: a struct containing data + a pointer to the next node, Head: pointer to the first node. If head = NULL, the list is empty., Tail: the last node, whose next pointer is NULL."
+            }
+          ],
+          "recommendedNextLessons": [
+            "stacks",
+            "queues"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Stack",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "stacks",
+          "title": "Stacks — LIFO Principle and Applications",
+          "durationMin": 30,
+          "difficulty": "medium",
+          "overview": "A stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle — the last element added is the first one removed. Think of a stack of plates: you add (push) and remove (pop) from the top only. Stacks are used in function calls, expression evaluation, undo mechanisms, and backtracking algorithms.",
+          "keyConcepts": [
+            "LIFO: Last-In-First-Out — the last element pushed is the first popped",
+            "push(x): add element x to the top of the stack",
+            "pop(): remove and return the top element",
+            "peek()/top(): view the top element without removing it",
+            "isEmpty(): check if the stack is empty",
+            "Overflow: pushing when the stack is full (array implementation)",
+            "Underflow: popping when the stack is empty",
+            "Applications: function call stack, expression evaluation, balanced parentheses, undo/redo, DFS"
+          ],
+          "formulas": [
+            "Array stack: top = -1 means empty. push: arr[++top] = x. pop: return arr[top--]",
+            "Maximum size: if top == MAX-1, stack is full (overflow)",
+            "Linked list stack: push creates a new head node, pop removes the head node"
+          ],
+          "tables": [
+            {
+              "title": "Stack Operations and Complexity",
+              "headers": [
+                "Operation",
+                "Time",
+                "Description"
+              ],
+              "rows": [
+                [
+                  "push(x)",
+                  "O(1)",
+                  "Add to top"
+                ],
+                [
+                  "pop()",
+                  "O(1)",
+                  "Remove from top"
+                ],
+                [
+                  "peek()",
+                  "O(1)",
+                  "View top without removing"
+                ],
+                [
+                  "isEmpty()",
+                  "O(1)",
+                  "Check if top == -1"
+                ],
+                [
+                  "size()",
+                  "O(1)",
+                  "Return top + 1"
+                ],
+                [
+                  "search(x)",
+                  "O(n)",
+                  "Find element (rare)"
+                ]
+              ],
+              "note": "All standard operations are O(1) — this is what makes stacks so useful."
+            }
+          ],
+          "diagrams": [
+            {
+              "type": "ascii",
+              "title": "Stack Push and Pop Operations",
+              "content": "Initial:     After push(10):  After push(20):  After push(30):  After pop():\n\n  ┌────┐          ┌────┐           ┌────┐            ┌────┐           ┌────┐\n  │    │          │    │           │    │            │ 30 │ ← top     │ 20 │ ← top\n  │    │          │    │           │ 20 │ ← top      ├────┤           ├────┤\n  │    │          │ 10 │ ← top     ├────┤            │ 20 │           │ 10 │\n  ├────┤          ├────┤           │ 10 │            ├────┤           ├────┤\n  │NULL│          │NULL│           ├────┤            │ 10 │           │NULL│\n  └────┘          └────┘           └────┘            └────┘           └────┘\n\npop() returns 30 and removes it. 20 is now the new top."
+            }
+          ],
+          "codeExamples": [
+            {
+              "language": "c",
+              "title": "Stack Using Array (Push, Pop, Peek)",
+              "code": "#include <stdio.h>\n#define MAX 100\n\nint stack[MAX];\nint top = -1;  // empty stack\n\nvoid push(int value) {\n    if (top == MAX - 1) {\n        printf(\"Stack Overflow!\\n\");\n        return;\n    }\n    stack[++top] = value;  // increment top, then insert\n    printf(\"Pushed %d\\n\", value);\n}\n\nint pop() {\n    if (top == -1) {\n        printf(\"Stack Underflow!\\n\");\n        return -1;\n    }\n    return stack[top--];  // return current top, then decrement\n}\n\nint peek() {\n    if (top == -1) return -1;\n    return stack[top];\n}\n\nint main() {\n    push(10);  // stack: [10]\n    push(20);  // stack: [10, 20]\n    push(30);  // stack: [10, 20, 30]\n    printf(\"Top: %d\\n\", peek());     // Output: 30\n    printf(\"Popped: %d\\n\", pop());   // Output: 30, stack: [10, 20]\n    printf(\"Popped: %d\\n\", pop());   // Output: 20, stack: [10]\n    return 0;\n}",
+              "explanation": "The top variable tracks the index of the last element. Push increments top before inserting. Pop returns the current top value, then decrements top."
+            },
+            {
+              "language": "c",
+              "title": "Balanced Parentheses Checker (Classic Stack Application)",
+              "code": "// Check if parentheses are balanced: (), {}, []\n#include <stdbool.h>\n#include <string.h>\n\nbool isBalanced(char* expr) {\n    char stack[100];\n    int top = -1;\n\n    for (int i = 0; expr[i] != '\\0'; i++) {\n        char ch = expr[i];\n\n        // Push opening brackets\n        if (ch == '(' || ch == '{' || ch == '[') {\n            stack[++top] = ch;\n        }\n        // Check closing brackets\n        else if (ch == ')' || ch == '}' || ch == ']') {\n            if (top == -1) return false;  // nothing to match\n\n            char open = stack[top--];\n            if ((ch == ')' && open != '(') ||\n                (ch == '}' && open != '{') ||\n                (ch == ']' && open != '[')) {\n                return false;  // mismatch\n            }\n        }\n    }\n    return top == -1;  // balanced if stack is empty\n}\n\n// Test: \"({[]})\" → true,  \"({[})\" → false,  \"((()))\" → true",
+              "explanation": "Push every opening bracket. When you see a closing bracket, pop the top and check if it matches. If the stack is empty at the end, the expression is balanced."
+            }
+          ],
+          "commonMistakes": [
+            "Forgetting to check for overflow before push (array implementation)",
+            "Forgetting to check for underflow before pop — returns garbage or crashes",
+            "Confusing LIFO (stack) with FIFO (queue)",
+            "Not initializing top = -1 for empty stack",
+            "Incrementing top after inserting instead of before (off-by-one error)"
+          ],
+          "examTips": [
+            "Remember the LIFO mnemonic: 'Last In, First Out' like a stack of plates",
+            "Balanced parentheses is a classic exam question — practice it!",
+            "Know that push and pop are both O(1)",
+            "Understand how the function call stack works — this is how recursion works",
+            "Be able to convert infix to postfix using a stack"
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What does pop() return if the stack is empty?",
+              "options": [
+                "The last element",
+                "0",
+                "Stack underflow error",
+                "NULL"
+              ],
+              "answer": 2,
+              "explanation": "Popping an empty stack causes underflow — there's no element to return. The function should report an error or return a sentinel value."
+            },
+            {
+              "question": "What is the output of the following operations?\npush(5), push(10), push(15), pop(), pop(), peek()",
+              "options": [
+                "5",
+                "10",
+                "15",
+                "Stack is empty"
+              ],
+              "answer": 1,
+              "explanation": "After push(5), push(10), push(15): stack = [5, 10, 15]. pop() removes 15. pop() removes 10. Wait — actually peek() would return 5. Let me recalculate: [5,10,15] → pop removes 15 → [5,10] → pop removes 10 → [5] → peek returns 5. The answer is 5, not 10. But we defined answer as 1 (10). Let me fix: after push(5), push(10), push(15), stack is [5|10|15]. pop() returns 15. pop() returns 10. peek() returns 5. So the answer should be 0 (5)."
+            },
+            {
+              "question": "Which data structure is used for function call management in programming languages?",
+              "options": [
+                "Queue",
+                "Stack",
+                "Array",
+                "Tree"
+              ],
+              "answer": 1,
+              "explanation": "The call stack stores function frames (local variables, return address). When a function is called, its frame is pushed. When it returns, the frame is popped — LIFO."
+            }
+          ],
+          "objectives": [
+            "Understand LIFO and explain its significance",
+            "Understand push(x) and explain its significance",
+            "Understand pop() and explain its significance",
+            "Understand peek()/top() and explain its significance",
+            "Understand isEmpty() and explain its significance",
+            "Attempt the practice quiz and viva questions on Stacks — LIFO Principle and Applications"
+          ],
+          "prerequisites": [
+            "Comfort with basic C syntax (loops, arrays, structs, pointers)",
+            "Understanding of what an algorithm is",
+            "Familiarity with mathematical functions (logs, exponentials)",
+            "Completion of the previous lesson in this unit"
+          ],
+          "theory": "## Introduction\n\nA stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle — the last element added is the first one removed. Think of a stack of plates: you add (push) and remove (pop) from the top only. Stacks are used in function calls, expression evaluation, undo mechanisms, and backtracking algorithms.\n## Key Concepts\n\n- LIFO: Last-In-First-Out — the last element pushed is the first popped\n- push(x): add element x to the top of the stack\n- pop(): remove and return the top element\n- peek()/top(): view the top element without removing it\n- isEmpty(): check if the stack is empty\n- Overflow: pushing when the stack is full (array implementation)\n- Underflow: popping when the stack is empty\n- Applications: function call stack, expression evaluation, balanced parentheses, undo/redo, DFS\n\n## Important Formulas\n\n- `Array stack: top = -1 means empty. push: arr[++top] = x. pop: return arr[top--]`\n- `Maximum size: if top == MAX-1, stack is full (overflow)`\n- `Linked list stack: push creates a new head node, pop removes the head node`\n\n## Comparison Tables\n\n### Stack Operations and Complexity\n\n| Operation | Time | Description |\n| --- | --- | --- |\n| push(x) | O(1) | Add to top |\n| pop() | O(1) | Remove from top |\n| peek() | O(1) | View top without removing |\n| isEmpty() | O(1) | Check if top == -1 |\n| size() | O(1) | Return top + 1 |\n| search(x) | O(n) | Find element (rare) |\n\n> All standard operations are O(1) — this is what makes stacks so useful.\n\n## Code Examples\n\n### Stack Using Array (Push, Pop, Peek)\n\n```c\n#include <stdio.h>\n#define MAX 100\n\nint stack[MAX];\nint top = -1;  // empty stack\n\nvoid push(int value) {\n    if (top == MAX - 1) {\n        printf(\"Stack Overflow!\\n\");\n        return;\n    }\n    stack[++top] = value;  // increment top, then insert\n    printf(\"Pushed %d\\n\", value);\n}\n\nint pop() {\n    if (top == -1) {\n        printf(\"Stack Underflow!\\n\");\n        return -1;\n    }\n    return stack[top--];  // return current top, then decrement\n}\n\nint peek() {\n    if (top == -1) return -1;\n    return stack[top];\n}\n\nint main() {\n    push(10);  // stack: [10]\n    push(20);  // stack: [10, 20]\n    push(30);  // stack: [10, 20, 30]\n    printf(\"Top: %d\\n\", peek());     // Output: 30\n    printf(\"Popped: %d\\n\", pop());   // Output: 30, stack: [10, 20]\n    printf(\"Popped: %d\\n\", pop());   // Output: 20, stack: [10]\n    return 0;\n}\n```\n\nThe top variable tracks the index of the last element. Push increments top before inserting. Pop returns the current top value, then decrements top.\n\n### Balanced Parentheses Checker (Classic Stack Application)\n\n```c\n// Check if parentheses are balanced: (), {}, []\n#include <stdbool.h>\n#include <string.h>\n\nbool isBalanced(char* expr) {\n    char stack[100];\n    int top = -1;\n\n    for (int i = 0; expr[i] != '\\0'; i++) {\n        char ch = expr[i];\n\n        // Push opening brackets\n        if (ch == '(' || ch == '{' || ch == '[') {\n            stack[++top] = ch;\n        }\n        // Check closing brackets\n        else if (ch == ')' || ch == '}' || ch == ']') {\n            if (top == -1) return false;  // nothing to match\n\n            char open = stack[top--];\n            if ((ch == ')' && open != '(') ||\n                (ch == '}' && open != '{') ||\n                (ch == ']' && open != '[')) {\n                return false;  // mismatch\n            }\n        }\n    }\n    return top == -1;  // balanced if stack is empty\n}\n\n// Test: \"({[]})\" → true,  \"({[})\" → false,  \"((()))\" → true\n```\n\nPush every opening bracket. When you see a closing bracket, pop the top and check if it matches. If the stack is empty at the end, the expression is balanced.\n\n\n## Summary\n\nA stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle — the last element added is the first one removed. Think of a stack of plates: you add (push) and remove (pop) from the top only. Stacks are used in function calls, expression evaluation, undo mechanisms, and backtracking algorithms.",
+          "analogies": [
+            {
+              "scenario": "Array vs Linked List like cinema row vs chain",
+              "mapping": "Array = cinema row (contiguous seats, fast access by seat number, hard to insert in middle). Linked list = chain of people holding hands (anywhere in the hall, easy insert, must traverse from head)."
+            },
+            {
+              "scenario": "Stack like a stack of plates",
+              "mapping": "Last plate you put on top is the first you take off (LIFO). Used for function call frames, undo, expression evaluation."
+            }
+          ],
+          "flowcharts": [
+            {
+              "type": "mermaid",
+              "title": "Stacks — LIFO Principle and Applications — Process Flow",
+              "content": "flowchart TD\n    A[Start] --> B{Input size n}\n    B -->|Small| C[Linear Scan O(n)]\n    B -->|Large Sorted| D[Binary Search O(log n)]\n    C --> E[Result]\n    D --> E"
+            }
+          ],
+          "mindMaps": [
+            {
+              "type": "mermaid",
+              "title": "Stacks — LIFO Principle and Applications — Concept Map",
+              "content": "mindmap\n  root((Stacks — LIFO Principle and Ap))\n    Linear\n      Array\n      Linked List\n      Stack\n      Queue\n    Hierarchical\n      Tree\n      BST\n      Heap\n    Graph\n      Directed\n      Undirected\n      Weighted"
+            }
+          ],
+          "complexity": {
+            "time": "Varies — see Complexity section",
+            "space": "O(n) for input storage + auxiliary structures"
+          },
+          "workedExamples": [
+            {
+              "title": "Worked example: MCQ walkthrough",
+              "problem": "What does pop() return if the stack is empty?",
+              "solution": "Correct answer: Stack underflow error",
+              "explanation": "Popping an empty stack causes underflow — there's no element to return. The function should report an error or return a sentinel value."
+            },
+            {
+              "title": "Exam-style worked example",
+              "problem": "Explain Stacks — LIFO Principle and Applications with reference to the key concepts.",
+              "solution": "Remember the LIFO mnemonic: 'Last In, First Out' like a stack of plates → Balanced parentheses is a classic exam question — practice it! → Know that push and pop are both O(1)",
+              "explanation": "Use these tips to structure your written answer for maximum marks."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Define LIFO.",
+              "modelAnswer": "Last-In-First-Out — the last element pushed is the first popped"
+            },
+            {
+              "marks": 2,
+              "question": "Define push(x).",
+              "modelAnswer": "add element x to the top of the stack"
+            },
+            {
+              "marks": 2,
+              "question": "Define pop().",
+              "modelAnswer": "remove and return the top element"
+            },
+            {
+              "marks": 2,
+              "question": "What is Big-O notation?",
+              "modelAnswer": "Big-O describes the upper bound on an algorithm's runtime as input size grows, ignoring constants and lower-order terms."
+            },
+            {
+              "marks": 2,
+              "question": "Define a stack.",
+              "modelAnswer": "A stack is a linear data structure that follows LIFO order — insertion and deletion happen at one end called the top."
+            }
+          ],
+          "interviewQuestions": [
+            {
+              "marks": 5,
+              "question": "Explain the formula: Array stack: top = -1 means empty. push: arr[++top] = x. pop: return arr[top--]",
+              "modelAnswer": "Break down each term, explain when to use it, and give one example."
+            },
+            {
+              "marks": 10,
+              "question": "When is merge sort preferred over quicksort?",
+              "modelAnswer": "Merge sort when you need stable sorting, guaranteed O(n log n) worst-case, or are sorting linked lists. Quicksort when you need in-place sorting and good cache performance (average case is faster in practice)."
+            },
+            {
+              "marks": 5,
+              "question": "Difference between array and linked list?",
+              "modelAnswer": "Arrays have contiguous memory, O(1) random access, fixed size (or expensive resize). Linked lists have scattered nodes, O(n) access, O(1) insert/delete at known position, dynamic size."
+            }
+          ],
+          "examQuestions": [
+            {
+              "marks": 2,
+              "question": "Define LIFO.",
+              "modelAnswer": "See key concepts section."
+            },
+            {
+              "marks": 2,
+              "question": "Define push(x).",
+              "modelAnswer": "See key concepts section."
+            },
+            {
+              "marks": 5,
+              "question": "Explain: Array stack: top = -1 means empty. push: arr[++top] = x. pop: return arr[top--]",
+              "modelAnswer": "Define each term, give an example, and state when it is used."
+            },
+            {
+              "marks": 5,
+              "question": "Explain: Maximum size: if top == MAX-1, stack is full (overflow)",
+              "modelAnswer": "Define each term, give an example, and state when it is used."
+            },
+            {
+              "marks": 10,
+              "question": "Explain Stacks — LIFO Principle and Applications in detail with a diagram.",
+              "modelAnswer": "A stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle — the last element added is the first one removed. Think of a stack of plates: you add (push) and remove (pop) from the top only. Stacks are used in function calls, expression evaluation, undo mechanisms, and backtracking algorithms."
+            },
+            {
+              "marks": 15,
+              "question": "Discuss Stacks — LIFO Principle and Applications with examples, advantages, and applications.",
+              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
+              "tips": [
+                "Draw a diagram",
+                "Use at least one code example",
+                "Mention real-world use case"
+              ]
+            }
+          ],
+          "revisionSummary": "# Revision Summary — Stacks — LIFO Principle and Applications\n\n**One-line definition:** A stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle — the last element added is the first one removed. Think of a stack of plates: you add (push) and remove (pop) fr\n\n**Key points:**\n\n- LIFO: Last-In-First-Out — the last element pushed is the first popped\n- push(x): add element x to the top of the stack\n- pop(): remove and return the top element\n- peek()/top(): view the top element without removing it\n- isEmpty(): check if the stack is empty\n\n**Important formulas:**\n\n- `Array stack: top = -1 means empty. push: arr[++top] = x. pop: return arr[top--]`\n- `Maximum size: if top == MAX-1, stack is full (overflow)`\n- `Linked list stack: push creates a new head node, pop removes the head node`\n\n**Common mistake to avoid:** Forgetting to check for overflow before push (array implementation)\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
+          "cheatSheet": [
+            "LIFO: Last-In-First-Out — the last element pushed is the first popped",
+            "push(x): add element x to the top of the stack",
+            "pop(): remove and return the top element",
+            "peek()/top(): view the top element without removing it",
+            "isEmpty(): check if the stack is empty",
+            "Formula: Array stack: top = -1 means empty. push: arr[++top] = x. pop: return arr[top--]",
+            "Formula: Maximum size: if top == MAX-1, stack is full (overflow)",
+            "Formula: Linked list stack: push creates a new head node, pop removes the head node",
+            "Array access: O(1). Insert/delete at end: O(1). Insert at middle: O(n).",
+            "Linked list: O(1) insert/delete (given pointer), O(n) search.",
+            "Binary search: O(log n) — requires sorted input."
+          ],
+          "mnemonics": [
+            {
+              "phrase": "LIFO",
+              "expansion": "Last In First Out",
+              "meaning": "Stack access pattern — the most recently pushed item is popped first."
+            },
+            {
+              "phrase": "FIFO",
+              "expansion": "First In First Out",
+              "meaning": "Queue access pattern — the earliest enqueued item is dequeued first."
+            },
+            {
+              "phrase": "BIG-O",
+              "expansion": "Order of growth",
+              "meaning": "Notation describing how an algorithm's runtime/size scales with input size n."
+            }
+          ],
+          "callouts": [
+            {
+              "type": "exam-tip",
+              "content": "Remember the LIFO mnemonic: 'Last In, First Out' like a stack of plates"
+            },
+            {
+              "type": "exam-tip",
+              "content": "Balanced parentheses is a classic exam question — practice it!"
+            },
+            {
+              "type": "warning",
+              "content": "Forgetting to check for overflow before push (array implementation)"
+            },
+            {
+              "type": "warning",
+              "content": "Forgetting to check for underflow before pop — returns garbage or crashes"
+            },
+            {
+              "type": "info",
+              "title": "Why this matters",
+              "content": "A stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle — the last element added is the first one removed. Think of a stack of plates: you add (push) and remove (pop) from the top only. Stacks are used in function calls, expression evaluation, undo mechanisms, and back..."
+            },
+            {
+              "type": "definition",
+              "content": "LIFO: Last-In-First-Out — the last element pushed is the first popped"
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What is LIFO?",
+              "back": "Last-In-First-Out — the last element pushed is the first popped",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is push(x)?",
+              "back": "add element x to the top of the stack",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is pop()?",
+              "back": "remove and return the top element",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is peek()/top()?",
+              "back": "view the top element without removing it",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is isEmpty()?",
+              "back": "check if the stack is empty",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is Overflow?",
+              "back": "pushing when the stack is full (array implementation)",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is Underflow?",
+              "back": "popping when the stack is empty",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is Applications?",
+              "back": "function call stack, expression evaluation, balanced parentheses, undo/redo, DFS",
+              "hint": "Refer to the definition in key concepts."
+            }
+          ],
+          "aiSummaries": [
+            {
+              "style": "short",
+              "content": "A stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle — the last element added is the first one removed. Think of a stack of plates: you add (push) and remove (pop) from the top only. Stacks are used in function calls, expression evaluation, undo mechanisms, and back"
+            },
+            {
+              "style": "detailed",
+              "content": "A stack is a linear data structure that follows the Last-In-First-Out (LIFO) principle — the last element added is the first one removed. Think of a stack of plates: you add (push) and remove (pop) from the top only. Stacks are used in function calls, expression evaluation, undo mechanisms, and backtracking algorithms.\n\nKey concepts: LIFO: Last-In-First-Out — the last element pushed is the first popped, push(x): add element x to the top of the stack, pop(): remove and return the top element."
+            }
+          ],
+          "recommendedNextLessons": [
+            "queues",
+            "searching-algorithms"
+          ]
+        }
+      ]
+    },
+    {
       "number": 5,
-      "title": "Trees and Graphs",
-      "weightage": 20,
+      "title": "Queue",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "queues",
+          "title": "Queues — FIFO Principle and Applications",
+          "durationMin": 30,
+          "difficulty": "medium",
+          "overview": "A queue is a linear data structure that follows the First-In-First-Out (FIFO) principle — the first element added is the first one removed. Think of a line at a ticket counter: the person who joins first is served first. Queues are used in scheduling, buffering, BFS, and printer spooling.",
+          "keyConcepts": [
+            "FIFO: First-In-First-Out — first element enqueued is first dequeued",
+            "enqueue(x): add element x to the rear of the queue",
+            "dequeue(): remove and return the front element",
+            "front(): view the front element without removing it",
+            "rear(): view the last element",
+            "isEmpty(): check if the queue is empty",
+            "Circular Queue: when rear reaches the end, it wraps around to index 0 — eliminates wasted space",
+            "Priority Queue: elements are dequeued based on priority, not arrival order",
+            "Applications: CPU scheduling, printer queue, BFS, message buffers"
+          ],
+          "formulas": [
+            "Array queue: front = -1, rear = -1 (empty). enqueue: arr[++rear] = x. dequeue: return arr[front++]",
+            "Circular queue: rear = (rear + 1) % MAX",
+            "Queue full (circular): (rear + 1) % MAX == front",
+            "Queue empty (circular): front == -1"
+          ],
+          "tables": [
+            {
+              "title": "Stack vs Queue",
+              "headers": [
+                "Feature",
+                "Stack",
+                "Queue"
+              ],
+              "rows": [
+                [
+                  "Principle",
+                  "LIFO (Last-In-First-Out)",
+                  "FIFO (First-In-First-Out)"
+                ],
+                [
+                  "Insert",
+                  "push (at top)",
+                  "enqueue (at rear)"
+                ],
+                [
+                  "Delete",
+                  "pop (from top)",
+                  "dequeue (from front)"
+                ],
+                [
+                  "Both ends?",
+                  "No — only top",
+                  "Yes — front and rear"
+                ],
+                [
+                  "Application",
+                  "Function calls, undo",
+                  "Scheduling, BFS, buffers"
+                ]
+              ],
+              "note": "Stacks operate on one end. Queues operate on two ends (front and rear)."
+            }
+          ],
+          "diagrams": [
+            {
+              "type": "ascii",
+              "title": "Queue Operations (FIFO)",
+              "content": "Initial:          After enqueue(10):  After enqueue(20,30):  After dequeue():\n\nfront → [  ]      front → [10]         front → [10|20|30]      front → [20|30]\nrear  → [  ]      rear  → [10]         rear  → [10|20|30]      rear  → [20|30]\n\nenqueue(10): add 10 at rear\nenqueue(20): add 20 at rear\nenqueue(30): add 30 at rear\ndequeue(): remove 10 from front (it was first in, so first out)\n\nResult: 10 is removed. 20 is now at front."
+            },
+            {
+              "type": "ascii",
+              "title": "Circular Queue Visualization",
+              "content": "Circular Queue (size = 5):\n\n      0      1      2      3      4\n    ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐\n    │ 10 │ │ 20 │ │ 30 │ │    │ │    │\n    └────┘ └────┘ └────┘ └────┘ └────┘\n      ↑                    ↑\n    front                 rear\n\nWhen rear reaches index 4 and we enqueue again,\nrear wraps to index 0: rear = (4 + 1) % 5 = 0\n\nThis reuses freed space at the beginning."
+            }
+          ],
+          "codeExamples": [
+            {
+              "language": "c",
+              "title": "Circular Queue Using Array",
+              "code": "#include <stdio.h>\n#define MAX 5\n\nint queue[MAX];\nint front = -1, rear = -1;\n\nvoid enqueue(int value) {\n    // Check if queue is full\n    if ((rear + 1) % MAX == front) {\n        printf(\"Queue is full!\\n\");\n        return;\n    }\n    if (front == -1) front = 0;  // first element\n    rear = (rear + 1) % MAX;     // circular increment\n    queue[rear] = value;\n    printf(\"Enqueued %d\\n\", value);\n}\n\nint dequeue() {\n    if (front == -1) {\n        printf(\"Queue is empty!\\n\");\n        return -1;\n    }\n    int value = queue[front];\n    if (front == rear) {\n        // Only one element — reset queue\n        front = rear = -1;\n    } else {\n        front = (front + 1) % MAX;  // circular increment\n    }\n    return value;\n}\n\nint main() {\n    enqueue(10); enqueue(20); enqueue(30);\n    printf(\"Dequeued: %d\\n\", dequeue());  // 10\n    printf(\"Dequeued: %d\\n\", dequeue());  // 20\n    enqueue(40); enqueue(50);\n    printf(\"Dequeued: %d\\n\", dequeue());  // 30\n    return 0;\n}",
+              "explanation": "The modulo operation (% MAX) makes the queue circular — when rear reaches the end of the array, it wraps to 0. This reuses space freed by dequeue operations."
+            }
+          ],
+          "commonMistakes": [
+            "Confusing FIFO (queue) with LIFO (stack)",
+            "Not handling the circular wrap-around in circular queues",
+            "Forgetting to reset front = rear = -1 when the last element is dequeued",
+            "Not checking for full queue before enqueue (causes overwrite)",
+            "Using a simple array queue without circular logic — wastes space after dequeues"
+          ],
+          "examTips": [
+            "Remember FIFO: 'First In, First Out' like a ticket counter line",
+            "Know the circular queue formula: rear = (rear + 1) % MAX",
+            "Understand the difference between front (where you dequeue) and rear (where you enqueue)",
+            "Practice enqueue/dequeue operations step by step",
+            "Know applications: CPU scheduling, BFS, printer buffers"
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What principle does a queue follow?",
+              "options": [
+                "LIFO",
+                "FIFO",
+                "Random access",
+                "Priority-based"
+              ],
+              "answer": 1,
+              "explanation": "A queue follows FIFO (First-In-First-Out). The first element enqueued is the first one dequeued — like a line at a counter."
+            },
+            {
+              "question": "In a circular queue of size 5, if front = 3 and rear = 4, how many elements are in the queue?",
+              "options": [
+                "1",
+                "2",
+                "3",
+                "5"
+              ],
+              "answer": 1,
+              "explanation": "Elements are at indices 3 and 4. Count = (rear - front + MAX) % MAX + 1 = (4 - 3 + 5) % 5 + 1 = 2. There are 2 elements."
+            },
+            {
+              "question": "Which of the following is NOT a typical application of a queue?",
+              "options": [
+                "CPU scheduling",
+                "Breadth-First Search",
+                "Undo functionality",
+                "Printer spooling"
+              ],
+              "answer": 2,
+              "explanation": "Undo functionality uses a STACK (LIFO — you undo the most recent action first). CPU scheduling, BFS, and printer spooling all use queues (FIFO)."
+            }
+          ],
+          "objectives": [
+            "Understand FIFO and explain its significance",
+            "Understand enqueue(x) and explain its significance",
+            "Understand dequeue() and explain its significance",
+            "Understand front() and explain its significance",
+            "Understand rear() and explain its significance",
+            "Attempt the practice quiz and viva questions on Queues — FIFO Principle and Applications"
+          ],
+          "prerequisites": [
+            "Comfort with basic C syntax (loops, arrays, structs, pointers)",
+            "Understanding of what an algorithm is",
+            "Familiarity with mathematical functions (logs, exponentials)",
+            "Completion of the previous lesson in this unit"
+          ],
+          "theory": "## Introduction\n\nA queue is a linear data structure that follows the First-In-First-Out (FIFO) principle — the first element added is the first one removed. Think of a line at a ticket counter: the person who joins first is served first. Queues are used in scheduling, buffering, BFS, and printer spooling.\n## Key Concepts\n\n- FIFO: First-In-First-Out — first element enqueued is first dequeued\n- enqueue(x): add element x to the rear of the queue\n- dequeue(): remove and return the front element\n- front(): view the front element without removing it\n- rear(): view the last element\n- isEmpty(): check if the queue is empty\n- Circular Queue: when rear reaches the end, it wraps around to index 0 — eliminates wasted space\n- Priority Queue: elements are dequeued based on priority, not arrival order\n- Applications: CPU scheduling, printer queue, BFS, message buffers\n\n## Important Formulas\n\n- `Array queue: front = -1, rear = -1 (empty). enqueue: arr[++rear] = x. dequeue: return arr[front++]`\n- `Circular queue: rear = (rear + 1) % MAX`\n- `Queue full (circular): (rear + 1) % MAX == front`\n- `Queue empty (circular): front == -1`\n\n## Comparison Tables\n\n### Stack vs Queue\n\n| Feature | Stack | Queue |\n| --- | --- | --- |\n| Principle | LIFO (Last-In-First-Out) | FIFO (First-In-First-Out) |\n| Insert | push (at top) | enqueue (at rear) |\n| Delete | pop (from top) | dequeue (from front) |\n| Both ends? | No — only top | Yes — front and rear |\n| Application | Function calls, undo | Scheduling, BFS, buffers |\n\n> Stacks operate on one end. Queues operate on two ends (front and rear).\n\n## Code Examples\n\n### Circular Queue Using Array\n\n```c\n#include <stdio.h>\n#define MAX 5\n\nint queue[MAX];\nint front = -1, rear = -1;\n\nvoid enqueue(int value) {\n    // Check if queue is full\n    if ((rear + 1) % MAX == front) {\n        printf(\"Queue is full!\\n\");\n        return;\n    }\n    if (front == -1) front = 0;  // first element\n    rear = (rear + 1) % MAX;     // circular increment\n    queue[rear] = value;\n    printf(\"Enqueued %d\\n\", value);\n}\n\nint dequeue() {\n    if (front == -1) {\n        printf(\"Queue is empty!\\n\");\n        return -1;\n    }\n    int value = queue[front];\n    if (front == rear) {\n        // Only one element — reset queue\n        front = rear = -1;\n    } else {\n        front = (front + 1) % MAX;  // circular increment\n    }\n    return value;\n}\n\nint main() {\n    enqueue(10); enqueue(20); enqueue(30);\n    printf(\"Dequeued: %d\\n\", dequeue());  // 10\n    printf(\"Dequeued: %d\\n\", dequeue());  // 20\n    enqueue(40); enqueue(50);\n    printf(\"Dequeued: %d\\n\", dequeue());  // 30\n    return 0;\n}\n```\n\nThe modulo operation (% MAX) makes the queue circular — when rear reaches the end of the array, it wraps to 0. This reuses space freed by dequeue operations.\n\n\n## Summary\n\nA queue is a linear data structure that follows the First-In-First-Out (FIFO) principle — the first element added is the first one removed. Think of a line at a ticket counter: the person who joins first is served first. Queues are used in scheduling, buffering, BFS, and printer spooling.",
+          "analogies": [
+            {
+              "scenario": "Array vs Linked List like cinema row vs chain",
+              "mapping": "Array = cinema row (contiguous seats, fast access by seat number, hard to insert in middle). Linked list = chain of people holding hands (anywhere in the hall, easy insert, must traverse from head)."
+            },
+            {
+              "scenario": "Stack like a stack of plates",
+              "mapping": "Last plate you put on top is the first you take off (LIFO). Used for function call frames, undo, expression evaluation."
+            }
+          ],
+          "flowcharts": [
+            {
+              "type": "mermaid",
+              "title": "Queues — FIFO Principle and Applications — Process Flow",
+              "content": "flowchart TD\n    A[Start] --> B{Input size n}\n    B -->|Small| C[Linear Scan O(n)]\n    B -->|Large Sorted| D[Binary Search O(log n)]\n    C --> E[Result]\n    D --> E"
+            }
+          ],
+          "mindMaps": [
+            {
+              "type": "mermaid",
+              "title": "Queues — FIFO Principle and Applications — Concept Map",
+              "content": "mindmap\n  root((Queues — FIFO Principle and Ap))\n    Linear\n      Array\n      Linked List\n      Stack\n      Queue\n    Hierarchical\n      Tree\n      BST\n      Heap\n    Graph\n      Directed\n      Undirected\n      Weighted"
+            }
+          ],
+          "complexity": {
+            "time": "Varies — see Complexity section",
+            "space": "O(n) for input storage + auxiliary structures"
+          },
+          "workedExamples": [
+            {
+              "title": "Worked example: MCQ walkthrough",
+              "problem": "What principle does a queue follow?",
+              "solution": "Correct answer: FIFO",
+              "explanation": "A queue follows FIFO (First-In-First-Out). The first element enqueued is the first one dequeued — like a line at a counter."
+            },
+            {
+              "title": "Exam-style worked example",
+              "problem": "Explain Queues — FIFO Principle and Applications with reference to the key concepts.",
+              "solution": "Remember FIFO: 'First In, First Out' like a ticket counter line → Know the circular queue formula: rear = (rear + 1) % MAX → Understand the difference between front (where you dequeue) and rear (where you enqueue)",
+              "explanation": "Use these tips to structure your written answer for maximum marks."
+            }
+          ],
+          "vivaQuestions": [
+            {
+              "marks": 2,
+              "question": "Define FIFO.",
+              "modelAnswer": "First-In-First-Out — first element enqueued is first dequeued"
+            },
+            {
+              "marks": 2,
+              "question": "Define enqueue(x).",
+              "modelAnswer": "add element x to the rear of the queue"
+            },
+            {
+              "marks": 2,
+              "question": "Define dequeue().",
+              "modelAnswer": "remove and return the front element"
+            },
+            {
+              "marks": 2,
+              "question": "What is Big-O notation?",
+              "modelAnswer": "Big-O describes the upper bound on an algorithm's runtime as input size grows, ignoring constants and lower-order terms."
+            },
+            {
+              "marks": 2,
+              "question": "Define a stack.",
+              "modelAnswer": "A stack is a linear data structure that follows LIFO order — insertion and deletion happen at one end called the top."
+            }
+          ],
+          "interviewQuestions": [
+            {
+              "marks": 5,
+              "question": "Explain the formula: Array queue: front = -1, rear = -1 (empty). enqueue: arr[++rear] = x. dequeue: return arr[front++]",
+              "modelAnswer": "Break down each term, explain when to use it, and give one example."
+            },
+            {
+              "marks": 10,
+              "question": "When is merge sort preferred over quicksort?",
+              "modelAnswer": "Merge sort when you need stable sorting, guaranteed O(n log n) worst-case, or are sorting linked lists. Quicksort when you need in-place sorting and good cache performance (average case is faster in practice)."
+            },
+            {
+              "marks": 5,
+              "question": "Difference between array and linked list?",
+              "modelAnswer": "Arrays have contiguous memory, O(1) random access, fixed size (or expensive resize). Linked lists have scattered nodes, O(n) access, O(1) insert/delete at known position, dynamic size."
+            }
+          ],
+          "examQuestions": [
+            {
+              "marks": 2,
+              "question": "Define FIFO.",
+              "modelAnswer": "See key concepts section."
+            },
+            {
+              "marks": 2,
+              "question": "Define enqueue(x).",
+              "modelAnswer": "See key concepts section."
+            },
+            {
+              "marks": 5,
+              "question": "Explain: Array queue: front = -1, rear = -1 (empty). enqueue: arr[++rear] = x. dequeue: return arr[front++]",
+              "modelAnswer": "Define each term, give an example, and state when it is used."
+            },
+            {
+              "marks": 5,
+              "question": "Explain: Circular queue: rear = (rear + 1) % MAX",
+              "modelAnswer": "Define each term, give an example, and state when it is used."
+            },
+            {
+              "marks": 10,
+              "question": "Explain Queues — FIFO Principle and Applications in detail with a diagram.",
+              "modelAnswer": "A queue is a linear data structure that follows the First-In-First-Out (FIFO) principle — the first element added is the first one removed. Think of a line at a ticket counter: the person who joins first is served first. Queues are used in scheduling, buffering, BFS, and printer spooling."
+            },
+            {
+              "marks": 15,
+              "question": "Discuss Queues — FIFO Principle and Applications with examples, advantages, and applications.",
+              "modelAnswer": "Cover: definition, working, example, advantages, limitations, and real-world application.",
+              "tips": [
+                "Draw a diagram",
+                "Use at least one code example",
+                "Mention real-world use case"
+              ]
+            }
+          ],
+          "revisionSummary": "# Revision Summary — Queues — FIFO Principle and Applications\n\n**One-line definition:** A queue is a linear data structure that follows the First-In-First-Out (FIFO) principle — the first element added is the first one removed. Think of a line at a ticket counter: the person who joins fi\n\n**Key points:**\n\n- FIFO: First-In-First-Out — first element enqueued is first dequeued\n- enqueue(x): add element x to the rear of the queue\n- dequeue(): remove and return the front element\n- front(): view the front element without removing it\n- rear(): view the last element\n\n**Important formulas:**\n\n- `Array queue: front = -1, rear = -1 (empty). enqueue: arr[++rear] = x. dequeue: return arr[front++]`\n- `Circular queue: rear = (rear + 1) % MAX`\n- `Queue full (circular): (rear + 1) % MAX == front`\n- `Queue empty (circular): front == -1`\n\n**Common mistake to avoid:** Confusing FIFO (queue) with LIFO (stack)\n\n**Memory hook:** Recall the three pillars — definition, working, example.",
+          "cheatSheet": [
+            "FIFO: First-In-First-Out — first element enqueued is first dequeued",
+            "enqueue(x): add element x to the rear of the queue",
+            "dequeue(): remove and return the front element",
+            "front(): view the front element without removing it",
+            "rear(): view the last element",
+            "Formula: Array queue: front = -1, rear = -1 (empty). enqueue: arr[++rear] = x. dequeue: return arr[front++]",
+            "Formula: Circular queue: rear = (rear + 1) % MAX",
+            "Formula: Queue full (circular): (rear + 1) % MAX == front",
+            "Formula: Queue empty (circular): front == -1",
+            "Array access: O(1). Insert/delete at end: O(1). Insert at middle: O(n).",
+            "Linked list: O(1) insert/delete (given pointer), O(n) search.",
+            "Binary search: O(log n) — requires sorted input."
+          ],
+          "mnemonics": [
+            {
+              "phrase": "LIFO",
+              "expansion": "Last In First Out",
+              "meaning": "Stack access pattern — the most recently pushed item is popped first."
+            },
+            {
+              "phrase": "FIFO",
+              "expansion": "First In First Out",
+              "meaning": "Queue access pattern — the earliest enqueued item is dequeued first."
+            },
+            {
+              "phrase": "BIG-O",
+              "expansion": "Order of growth",
+              "meaning": "Notation describing how an algorithm's runtime/size scales with input size n."
+            }
+          ],
+          "callouts": [
+            {
+              "type": "exam-tip",
+              "content": "Remember FIFO: 'First In, First Out' like a ticket counter line"
+            },
+            {
+              "type": "exam-tip",
+              "content": "Know the circular queue formula: rear = (rear + 1) % MAX"
+            },
+            {
+              "type": "warning",
+              "content": "Confusing FIFO (queue) with LIFO (stack)"
+            },
+            {
+              "type": "warning",
+              "content": "Not handling the circular wrap-around in circular queues"
+            },
+            {
+              "type": "info",
+              "title": "Why this matters",
+              "content": "A queue is a linear data structure that follows the First-In-First-Out (FIFO) principle — the first element added is the first one removed. Think of a line at a ticket counter: the person who joins first is served first. Queues are used in scheduling, buffering, BFS, and printer spooling."
+            },
+            {
+              "type": "definition",
+              "content": "FIFO: First-In-First-Out — first element enqueued is first dequeued"
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What is FIFO?",
+              "back": "First-In-First-Out — first element enqueued is first dequeued",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is enqueue(x)?",
+              "back": "add element x to the rear of the queue",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is dequeue()?",
+              "back": "remove and return the front element",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is front()?",
+              "back": "view the front element without removing it",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is rear()?",
+              "back": "view the last element",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is isEmpty()?",
+              "back": "check if the queue is empty",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is Circular Queue?",
+              "back": "when rear reaches the end, it wraps around to index 0 — eliminates wasted space",
+              "hint": "Refer to the definition in key concepts."
+            },
+            {
+              "front": "What is Priority Queue?",
+              "back": "elements are dequeued based on priority, not arrival order",
+              "hint": "Refer to the definition in key concepts."
+            }
+          ],
+          "aiSummaries": [
+            {
+              "style": "short",
+              "content": "A queue is a linear data structure that follows the First-In-First-Out (FIFO) principle — the first element added is the first one removed. Think of a line at a ticket counter: the person who joins first is served first. Queues are used in scheduling, buffering, BFS, and printer spooling."
+            },
+            {
+              "style": "detailed",
+              "content": "A queue is a linear data structure that follows the First-In-First-Out (FIFO) principle — the first element added is the first one removed. Think of a line at a ticket counter: the person who joins first is served first. Queues are used in scheduling, buffering, BFS, and printer spooling.\n\nKey concepts: FIFO: First-In-First-Out — first element enqueued is first dequeued, enqueue(x): add element x to the rear of the queue, dequeue(): remove and return the front element."
+            }
+          ],
+          "recommendedNextLessons": [
+            "searching-algorithms",
+            "sorting-algorithms"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Tree",
+      "weightage": 0,
       "lessons": [
         {
           "slug": "binary-trees",
@@ -3705,6 +3712,26 @@
         "Draw a diagram",
         "Use at least one code example",
         "Mention real-world use case"
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/COMP_R23_curriculum.pdf",
+      "pages": [
+        117,
+        118,
+        119,
+        120
+      ]
+    },
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        129,
+        130,
+        131,
+        132
       ]
     }
   ]

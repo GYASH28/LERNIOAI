@@ -1,6 +1,7 @@
 import { libraryFilters, studyLink } from '@/app/materials/study-links'
 import { workedExampleFor } from '@/components/learning/worked-examples'
 import { ALL_PDFS } from '@/lib/curriculum/guides'
+import { db } from '@/lib/db'
 import { redirect } from 'next/navigation'
 import { getCurrentUser } from '@/lib/auth'
 import { MaterialsList, type MaterialSubject } from './materials-list'
@@ -18,13 +19,14 @@ export default async function MaterialsPage({ searchParams }: { searchParams: Pr
     redirect('/sign-in?callbackUrl=' + encodeURIComponent(callback))
   }
 
+  const profile = await db.user.findUnique({ where: { id: user.id }, select: { semesterNumber: true } })
   const materials = buildMaterialsCatalog()
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <TopBar />
       <main className="flex-1 page-wipe bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
-          <MaterialsList pdfs={materials} />
+          <MaterialsList pdfs={materials} currentSemester={profile?.semesterNumber} />
 
       </div>
     </main>

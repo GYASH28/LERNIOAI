@@ -1,0 +1,362 @@
+{
+  "subjectCode": "R23CI2609",
+  "subjectName": "IoT Architecture and Protocols",
+  "semester": 5,
+  "credits": 3,
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        175,
+        176,
+        177,
+        178,
+        179
+      ]
+    }
+  ],
+  "units": [
+    {
+      "number": 1,
+      "title": "IoT Overview and Technologies",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "m2m-rfid-and-cloud-services",
+          "title": "M2M, RFID and cloud service models",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "M2M links devices for automated data exchange. An IoT system may add common Internet interfaces, remote storage and user-facing services.",
+          "keyConcepts": [
+            "M2M links devices for automated data exchange. An IoT system may add common Internet interfaces, remote storage and user-facing services.",
+            "Passive RFID tags obtain operating energy from the reader field. The reader passes identification events to software.",
+            "IaaS exposes infrastructure, PaaS supplies an application platform, and SaaS delivers an application to its users."
+          ],
+          "theory": "A warehouse portal can report which tag passes an entrance, when it passed and which reader saw it. The RFID tag stores or returns an identifier. Software joins that identifier to shipment records. The reader or a gateway turns raw reads into events, and can collapse repeated reads during one passage. A tag read is evidence of detection within a reader zone. It need not be a continuous location fix.\n\nCloud responsibility changes with the service model. In IaaS you choose and maintain the OS and application on rented infrastructure. In PaaS you deploy your application onto a supported runtime. In SaaS you configure and use a maintained application. Data governance stays a design responsibility across the models.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A parcel is read four times by the same gate in 400 ms. How can the application count one crossing?",
+              "solution": "Keep the earliest read and coalesce repeated records with the same tag and gate within a defined passage window. Include enough timing and position information to recognize a later genuine crossing."
+            }
+          ],
+          "commonMistakes": [
+            "Counting reader packets as units of physical inventory movement."
+          ],
+          "examTips": [
+            "Draw tag, reader, gateway and backend. Label where filtering and record lookup occur."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Who normally maintains the OS when you deploy an app on a managed PaaS runtime?",
+              "options": [
+                "The RFID tag",
+                "The network switch",
+                "The platform provider"
+              ],
+              "answer": 2,
+              "explanation": "The platform provider manages the runtime infrastructure. The app operator still manages its code, data access and configuration."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Who normally maintains the OS when you deploy an app on a managed PaaS runtime?",
+              "back": "The platform provider\n\nThe platform provider manages the runtime infrastructure. The app operator still manages its code, data access and configuration."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "IoT Design Methodology",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "iot-requirements-and-communication-models",
+          "title": "Requirements, information models and messaging",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Design begins with purpose, actors, constraints and measurable requirements.",
+          "keyConcepts": [
+            "Design begins with purpose, actors, constraints and measurable requirements.",
+            "A domain model identifies entities and relationships. An information model describes fields, types and units.",
+            "Request–response suits on-demand queries. Publish–subscribe suits asynchronous delivery to independent consumers."
+          ],
+          "theory": "In the design methodology, describe who needs each observation and what action follows. Specify the process, domain and information models before choosing components. A room-temperature record needs a sensor ID, sample timestamp, value, unit and quality indicator. A functional design then assigns sensing, transport, storage and display to services, while an operational design decides where those services run.\n\nM2M, RFID, wireless sensor networks and supervisory control are related design building blocks discussed in this unit. A deployment can use a wireless sensor network for measurements and a separate control service for supervisory decisions. Use request–response to read current configuration. Use publish–subscribe to distribute independent sensor events to a dashboard and logger.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A grow-room must alert if temperature remains high for two minutes even when the Internet fails. Where should that rule run?",
+              "solution": "Evaluate the window on the controller or gateway that still receives sensor samples during an outage. Store alerts locally and forward them when connectivity returns."
+            }
+          ],
+          "commonMistakes": [
+            "Choosing cloud hosting before specifying which functions have offline deadlines."
+          ],
+          "examTips": [
+            "Carry one requirement through actor, data fields, communication model and acceptance test."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which field lets a receiver detect that a measurement arrived late?",
+              "options": [
+                "The user-interface font",
+                "The time of sampling",
+                "The number of subscriptions"
+              ],
+              "answer": 1,
+              "explanation": "The sample timestamp can be compared with receipt time using a defined clock policy. Receipt time alone loses the age of the measurement."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which field lets a receiver detect that a measurement arrived late?",
+              "back": "The time of sampling\n\nThe sample timestamp can be compared with receipt time using a defined clock policy. Receipt time alone loses the age of the measurement."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "IoT Protocols",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "iot-protocols-by-layer",
+          "title": "IoT protocols, interoperability and packet sizes",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Link, network and application protocols address different problems.",
+          "keyConcepts": [
+            "Link, network and application protocols address different problems.",
+            "6LoWPAN adapts IPv6 to constrained links such as IEEE 802.15.4 using mechanisms including header compression and fragmentation.",
+            "MQTT commonly uses TCP and a broker. CoAP commonly uses UDP and a request–response model."
+          ],
+          "theory": "A radio technology decides how local frames travel. A network protocol addresses packets across links. An application protocol sets the meaning of data exchange. A constrained radio cannot carry a large application message in one small frame, so overhead and payload size affect energy and reliability. IPv6 adaptation using 6LoWPAN reduces common header overhead and permits larger packets to be fragmented if necessary.\n\nMQTT subscribers can consume telemetry topics independently of a publishing sensor. CoAP exposes resources using familiar methods such as GET and PUT and its confirmable messages support acknowledgments with retransmission. Endpoints must agree on security, units, schema and identifier conventions even if they speak the same protocol.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A battery sensor sends one short reading every 15 minutes. It travels over a link with small frames. What would you measure before enlarging the payload?",
+              "solution": "Measure bytes on air per sample, frames per message, retransmissions and battery duty cycle. Larger payloads can cross a fragmentation boundary, making one reading depend on more frames."
+            }
+          ],
+          "commonMistakes": [
+            "Assuming an MQTT topic name guarantees a shared payload format or a common temperature unit."
+          ],
+          "examTips": [
+            "Compare two alternatives using the same constraints and specify the layer of each."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which mechanism adapts IPv6 to a small-frame IEEE 802.15.4 link?",
+              "options": [
+                "MQTT wildcard filters",
+                "6LoWPAN",
+                "SaaS provisioning"
+              ],
+              "answer": 1,
+              "explanation": "6LoWPAN sits between the IPv6 packet and constrained link, compressing known header fields and handling fragmentation when needed."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which mechanism adapts IPv6 to a small-frame IEEE 802.15.4 link?",
+              "back": "6LoWPAN\n\n6LoWPAN sits between the IPv6 packet and constrained link, compressing known header fields and handling fragmentation when needed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Layered Communication",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "iot-layered-communication",
+          "title": "From radio frames to application messages",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "PHY signaling and MAC channel access work below the IP layer.",
+          "keyConcepts": [
+            "PHY signaling and MAC channel access work below the IP layer.",
+            "IPv4 and IPv6 provide network-layer addressing. TCP and UDP provide transport-layer services.",
+            "Application sessions define meaningful exchanges such as publishing telemetry to a broker."
+          ],
+          "theory": "A signal crosses a link as a physical transmission structured into a link frame. On IP-enabled networks the frame can carry an IP packet whose destination may be beyond the local link. Transport ports identify application endpoints. TCP provides a reliable ordered byte stream and requires the application to define message boundaries. UDP preserves datagram boundaries and does not itself guarantee arrival.\n\nThe curriculum also names DCCP and SCTP. DCCP provides congestion-controlled datagrams without guaranteeing delivery. SCTP is message oriented with support for multiple streams. These choices illustrate that reliability, ordering and flow behavior are distinct design properties. Do not assume every constrained IoT device supports every transport.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [
+            {
+              "type": "ascii",
+              "title": "Telemetry encapsulation",
+              "content": "MQTT measurement → TCP bytes → IP packet → MAC frame → radio signal"
+            }
+          ],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A node has a strong radio signal and exchanges frames but reports that the destination network is unreachable. What should you inspect next?",
+              "solution": "Inspect IP address, prefix and gateway or routing entries. Successful link-layer exchanges establish local frame delivery only."
+            }
+          ],
+          "commonMistakes": [
+            "Putting MQTT in the network layer because its messages carry device information."
+          ],
+          "examTips": [
+            "For each layer, name what identifies the next endpoint or entity and what failure that layer can report."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which protocol offers an ordered stream with no application message boundaries?",
+              "options": [
+                "TCP",
+                "UDP",
+                "IEEE 802.15.4 PHY"
+              ],
+              "answer": 0,
+              "explanation": "TCP delivers bytes in order. Message framing belongs to the application protocol above it."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which protocol offers an ordered stream with no application message boundaries?",
+              "back": "TCP\n\nTCP delivers bytes in order. Message framing belongs to the application protocol above it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Industrial IoT",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "iiot-condition-monitoring",
+          "title": "IIoT uses, operational risks and condition monitoring",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Industrial IoT connects observations and decisions around industrial equipment.",
+          "keyConcepts": [
+            "Industrial IoT connects observations and decisions around industrial equipment.",
+            "Condition monitoring needs timestamps, units, operating context and a baseline.",
+            "Operational monitoring and safety interlocks have different reliability and assurance requirements."
+          ],
+          "theory": "An industrial system can use remote telemetry to identify abnormal vibration or temperature. It can also link quality records to batches and track where inventory is moving. Value comes from acting on an observation, such as scheduling inspection before a failure. Establish a baseline for each operating mode because a motor under high load may vibrate more than the same motor when idle.\n\nAdding network-connected monitoring introduces maintenance, latency, interoperability and security questions. Include behavior during connectivity loss, prevent stale dashboards from looking live, and keep safety measures local to equipment according to the approved design. An alert should lead to an inspection procedure rather than an unsupported claim about the cause.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A pump vibration measurement rises from 2 to 5 mm/s during a speed change. Should you diagnose a failing bearing from that reading alone?",
+              "solution": "Compare readings with the baseline at the new speed. Inspect duration, trend, sensor mounting and independent evidence. The change supports an investigation and may be expected under the new load."
+            }
+          ],
+          "commonMistakes": [
+            "Pooling measurements from different machine speeds into one baseline."
+          ],
+          "examTips": [
+            "State the asset, measured variable, decision, operational benefit and failure mode in your case study."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Why attach an operating mode to condition-monitoring readings?",
+              "options": [
+                "To replace sensor calibration",
+                "To guarantee the network is reliable",
+                "To compare against the right baseline"
+              ],
+              "answer": 2,
+              "explanation": "Expected readings depend on operating context. A comparison within the same mode is more informative."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Why attach an operating mode to condition-monitoring readings?",
+              "back": "To compare against the right baseline\n\nExpected readings depend on operating context. A comparison within the same mode is more informative."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Architecture of Industrial IoT",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "iiot-edge-services-and-security",
+          "title": "IIoT layers, edge processing and service boundaries",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A layered IIoT architecture separates sensing, communication, processing, applications and decision workflows.",
+          "keyConcepts": [
+            "A layered IIoT architecture separates sensing, communication, processing, applications and decision workflows.",
+            "Edge processing can reduce data volume and keep time-sensitive decisions near equipment.",
+            "A service boundary defines stable message and authorization contracts across components."
+          ],
+          "theory": "One five-stage path uses sensor and actuator interfaces, connectivity, local or remote processing, an application, and business decisions. An edge gateway can compute a moving average or detect a threshold locally. A backend joins events across machines and exposes dashboards. Document which stage owns timestamps, validates input, authenticates devices and forwards alerts.\n\nA service-oriented design separates collection, aggregation and presentation. Record formats must carry version and unit information so independent services can evolve. Segment the network, authenticate devices and constrain control permissions. Assess what happens while the gateway is offline: local processing may continue, historical batches can buffer, and remote commands should have explicit freshness rules.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [
+            {
+              "type": "ascii",
+              "title": "IIoT data and decision flow",
+              "content": "Sensor → gateway → aggregates → application → maintenance decision\n                 └→ local threshold alert"
+            }
+          ],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A machine produces 200 readings per second and operations wants a trend point per second, with raw readings retained only around an alarm.",
+              "solution": "Use a local buffer and publish one aggregate each second. On a validated alarm, retain a bounded raw window with timestamps. This reduces normal traffic from 200 reading records per second to one aggregate record per second."
+            }
+          ],
+          "commonMistakes": [
+            "Averaging away a short hazardous event before a local alarm can observe it."
+          ],
+          "examTips": [
+            "Mark raw samples, aggregates and commands differently on the architecture diagram."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Where should a subsecond alert run if the Internet path can fail unpredictably?",
+              "options": [
+                "Only in an offline reporting dashboard",
+                "On a local device or edge gateway with access to samples",
+                "In a once-a-day analytics export"
+              ],
+              "answer": 1,
+              "explanation": "Local processing can keep the alert path available during WAN downtime."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Where should a subsecond alert run if the Internet path can fail unpredictably?",
+              "back": "On a local device or edge gateway with access to samples\n\nLocal processing can keep the alert path available during WAN downtime."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "subjectCode": "R23CI3602",
+  "subjectName": "Cloud Computing",
+  "semester": 5,
+  "credits": 2,
+  "units": [
+    {
+      "number": 1,
+      "title": "Introduction to Cloud Computing",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "cloud-service-models-and-migration",
+          "title": "Cloud deployment, service models and a migration trial",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "Deployment models describe who uses and controls an environment.",
+          "keyConcepts": [
+            "Deployment models describe who uses and controls an environment.",
+            "Service models change the boundary between customer and provider responsibilities.",
+            "A migration plan sets a baseline, success criteria and a tested recovery path."
+          ],
+          "theory": "Compare public, private, community and hybrid deployment by users, ownership and operational constraints. Service choice is another axis: IaaS exposes infrastructure, PaaS provides a deployment runtime and SaaS exposes a complete application. An organization can still own data quality, identity configuration and access decisions when the provider operates the platform.\n\nFor a student app, first inventory data and integrations. Migrate an anonymized fixture, verify expected output and compare measured latency with the old environment. Plan how to restore service if validation fails. Avoid irreversible cutover before checking the migration.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A team can run a demo on a managed application runtime or a VM. Who handles OS administration?",
+              "solution": "On the VM the application team usually manages the guest OS. On a managed runtime the provider manages the underlying OS, while the team still supplies code and secure app configuration."
+            }
+          ],
+          "commonMistakes": [
+            "Confusing public deployment with SaaS. They describe different design choices."
+          ],
+          "examTips": [
+            "State the deployment model, service model and which responsibilities remain with the customer."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which model typically offers a managed runtime on which a customer deploys application code?",
+              "options": [
+                "An unmanaged guest VM",
+                "A customer-facing SaaS app",
+                "PaaS"
+              ],
+              "answer": 2,
+              "explanation": "PaaS provides the execution platform. The customer deploys and runs its application on that platform."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which model typically offers a managed runtime on which a customer deploys application code?",
+              "back": "PaaS\n\nPaaS provides the execution platform. The customer deploys and runs its application on that platform."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        241,
+        242
+      ]
+    }
+  ]
+}

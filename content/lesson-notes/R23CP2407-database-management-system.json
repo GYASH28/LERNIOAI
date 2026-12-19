@@ -1450,8 +1450,8 @@
     },
     {
       "number": 3,
-      "title": "SQL and Transactions",
-      "weightage": 20,
+      "title": "Structured Query Language",
+      "weightage": 0,
       "lessons": [
         {
           "slug": "sql-basics",
@@ -1798,6 +1798,122 @@
           "recommendedNextLessons": [
             "transactions-acid"
           ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Procedural Language/Structured Query Language",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "plsql-blocks-and-exceptions",
+          "title": "PL/SQL blocks, control flow and exception handling",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "PL/SQL adds procedural control to SQL operations in Oracle Database.",
+          "keyConcepts": [
+            "PL/SQL adds procedural control to SQL operations in Oracle Database.",
+            "A block has an optional declaration section, a required executable section and an optional exception section.",
+            "SELECT INTO expects one row. Handle missing rows and excessive rows as distinct situations."
+          ],
+          "theory": "A PL/SQL block can declare a variable, run statements in BEGIN … END, and handle expected exceptional conditions in an EXCEPTION section. Use %TYPE to tie a variable type to a table column, and use unambiguous names when SQL column names resemble variables. Validate inputs before making a change.\n\nFor a query by primary key, at most one row can match. A SELECT … INTO statement that finds none raises NO_DATA_FOUND. A query with more than one matching row raises TOO_MANY_ROWS. Use a single-row query when the business problem requires one row. A collection or cursor is appropriate when every matching row must be visited. Keep transaction boundaries explicit and avoid hiding failures behind a blanket exception handler.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A block reads a student’s name by ID and then prints it. The ID does not exist. Why does the print statement not run?",
+              "solution": "The SELECT INTO raises NO_DATA_FOUND before execution reaches the print. Catch that specific condition if missing students are an expected case, and return a message suited to the application."
+            }
+          ],
+          "commonMistakes": [
+            "Writing WHEN OTHERS THEN NULL so unexpected failures appear to succeed."
+          ],
+          "examTips": [
+            "Mark DECLARE, BEGIN, EXCEPTION and END, then show which statement triggers each expected handler."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What happens if SELECT INTO returns two rows for one scalar variable?",
+              "options": [
+                "The second value silently replaces the first",
+                "The rows are averaged",
+                "TOO_MANY_ROWS is raised"
+              ],
+              "answer": 2,
+              "explanation": "The statement expects exactly one row. If more than one is returned, the block needs a different query or a multi-row mechanism."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What happens if SELECT INTO returns two rows for one scalar variable?",
+              "back": "TOO_MANY_ROWS is raised\n\nThe statement expects exactly one row. If more than one is returned, the block needs a different query or a multi-row mechanism."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Cursors, Transactions and Concurrency Control",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "plsql-cursors-and-row-processing",
+          "title": "PL/SQL cursors and row processing",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A cursor represents the result or processing state of a SQL statement.",
+          "keyConcepts": [
+            "A cursor represents the result or processing state of a SQL statement.",
+            "An explicit cursor can be opened, fetched and closed manually, or managed through a cursor FOR loop.",
+            "Use set-based SQL when one operation expresses the same update for all qualifying rows."
+          ],
+          "theory": "In manual cursor processing, open the query, fetch one row at a time and exit when the next fetch finds none. Check %NOTFOUND immediately after fetching before using the row variable. A cursor FOR loop performs open, fetch and close implicitly. Parameters can specialize the result for one class or range.\n\nFor DML, an implicit cursor attribute such as SQL%ROWCOUNT reports affected rows for the last applicable statement. Concurrency control is separate from traversal. A cursor does not automatically give every operation exclusive access. If a task updates records while other sessions might update them, define the transaction and isolation requirements.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [
+            {
+              "type": "ascii",
+              "title": "Explicit cursor lifecycle",
+              "content": "OPEN → FETCH → no row? → CLOSE\n            ↑     no │\n            └─ process row"
+            }
+          ],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A cursor returns three overdue items. Trace a manual loop that processes a row only after checking %NOTFOUND.",
+              "solution": "The first, second and third fetches each produce one item. The fourth fetch finds no row. The condition exits before processing a fourth item. The cursor is then closed."
+            }
+          ],
+          "commonMistakes": [
+            "Feeding the fetched row to business logic before checking whether the fetch returned anything."
+          ],
+          "examTips": [
+            "Include OPEN, FETCH, exit condition and CLOSE in a trace. State when a cursor FOR loop handles them."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which value tells you how many rows the immediately preceding UPDATE affected in PL/SQL?",
+              "options": [
+                "The number of columns in the table",
+                "The procedure name",
+                "SQL%ROWCOUNT"
+              ],
+              "answer": 2,
+              "explanation": "SQL%ROWCOUNT exposes the affected-row count of the implicit SQL cursor."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which value tells you how many rows the immediately preceding UPDATE affected in PL/SQL?",
+              "back": "SQL%ROWCOUNT\n\nSQL%ROWCOUNT exposes the affected-row count of the implicit SQL cursor."
+            }
+          ]
         },
         {
           "slug": "transactions-acid",
@@ -2135,6 +2251,61 @@
           "recommendedNextLessons": []
         }
       ]
+    },
+    {
+      "number": 6,
+      "title": "PL/SQL Database Objects",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "plsql-procedures-functions-and-triggers",
+          "title": "Stored procedures, functions and triggers",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Procedures and functions are named program units. A function returns a value.",
+          "keyConcepts": [
+            "Procedures and functions are named program units. A function returns a value.",
+            "A trigger runs in response to a defined event such as a table update.",
+            "A constraint is suitable for enforcing a declarative rule that the database already supports."
+          ],
+          "theory": "A stored procedure can perform a multi-step administration task and return status through parameters as appropriate. A function computes a return value, for example a loan fee based on validated inputs. A trigger responds automatically to a qualifying event. Use triggers carefully because their effect may be less visible from application code than an explicit call.\n\nDesign the database to enforce straightforward invariants. A CHECK constraint can require an amount to be nonnegative and a foreign key can require a matching parent row. If an approved design uses a trigger to record changes, specify the event, row versus statement scope and what it does on rollback in the ordinary transaction. Advanced database topics such as replication and distributed storage are distinct from these PL/SQL program units.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "An equipment record always needs a valid category ID. Would you use a trigger to check another table on every insert?",
+              "solution": "Use a foreign key for the parent relation. The database can enforce valid category references declaratively. A suitable trigger could serve a separate purpose, such as recording an audit event under the project’s retention policy."
+            }
+          ],
+          "commonMistakes": [
+            "Writing a trigger for a rule that a standard constraint expresses directly."
+          ],
+          "examTips": [
+            "Compare how each of a procedure, a function and a trigger starts execution."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which mechanism should express a required referenced parent row?",
+              "options": [
+                "A standalone report view",
+                "A cursor loop in the user interface",
+                "A foreign key constraint"
+              ],
+              "answer": 2,
+              "explanation": "The foreign key expresses and enforces referential integrity at the database layer."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which mechanism should express a required referenced parent row?",
+              "back": "A foreign key constraint\n\nThe foreign key expresses and enforces referential integrity at the database layer."
+            }
+          ]
+        }
+      ]
     }
   ],
   "revisionNotes": "# Database Management System — Quick Revision\n\n**Subject code:** R23CP2407  \n**Semester:** 3  \n**Credits:** 4  \n\n## Unit 1: Introduction to DBMS (12%)\n### Introduction to DBMS\nA Database Management System (DBMS) is software that enables users to create, maintain, and manage databases. It provides an interface between the database and end-users or application programs, ensuring data is organized, secure, and accessible. DBMS replaces traditional file sy...\n\n**Formulas:**\n- `Degree of relation = Number of columns (attributes)`\n- `Cardinality of relation = Number of rows (tuples)`\n- `Data Independence = Logical Independence + Physical Independence`\n\n### DBMS Architecture and Data Models\nDBMS architecture defines how data is viewed and managed at different levels. The three-schema architecture separates user views from physical storage, providing data independence. Data models define the logical structure of the database — relational being the most widely used.\n\n**Formulas:**\n- `Number of tuples = Cardinality`\n- `Number of attributes = Degree / Arity`\n- `Primary Key = Candidate Key chosen by designer`\n\n## Unit 2: ER Model and Normalization (18%)\n### Entity-Relationship Model\nThe Entity-Relationship (ER) model is a high-level conceptual data model that uses diagrams to represent the structure of a database. It identifies entities (real-world objects), their attributes (properties), and relationships (associations between entities). ER diagrams are the...\n\n**Formulas:**\n- `1:1 — One entity maps to exactly one other`\n- `1:N — One entity maps to many others`\n- `M:N — Many entities map to many others (requires junction table)`\n\n### Normalization\nNormalization is the process of organizing data in a database to reduce redundancy and improve data integrity. It involves decomposing tables into smaller, well-structured tables and defining relationships between them. Each normal form adds a constraint to eliminate specific typ...\n\n**Formulas:**\n- `1NF: All attributes are atomic`\n- `2NF: 1NF + No partial dependency (for composite keys only)`\n- `3NF: 2NF + No transitive dependency (X→Y, Y→Z implies X→Z is bad if Y is not a key)`\n\n## Unit 3: SQL and Transactions (20%)\n### SQL — DDL, DML, and Queries\nSQL (Structured Query Language) is the standard language for managing and manipulating relational databases. It is divided into DDL (Data Definition Language), DML (Data Manipulation Language), DCL (Data Control Language), and TCL (Transaction Control Language). SQL allows you to...\n\n**Formulas:**\n- `SELECT columns FROM table WHERE condition GROUP BY col HAVING condition ORDER BY col`\n- `INNER JOIN: Only matching rows from both tables`\n- `LEFT JOIN: All rows from left + matching from right`\n\n### Transactions and ACID Properties\nA transaction is a sequence of database operations treated as a single logical unit of work. The ACID properties ensure that transactions are processed reliably, even in the presence of failures, errors, or concurrent access. Understanding transactions is critical for building ro...\n\n**Formulas:**\n- `Transaction = BEGIN → Operations → COMMIT or ROLLBACK`\n- `Isolation Levels: Read Uncommitted < Read Committed < Repeatable Read < Serializable`\n- `Lock types: Shared (read), Exclusive (write)`\n",
@@ -2316,6 +2487,28 @@
         "Draw a diagram",
         "Use at least one code example",
         "Mention real-world use case"
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/COMP_R23_curriculum.pdf",
+      "pages": [
+        177,
+        178,
+        179,
+        180,
+        181
+      ]
+    },
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        161,
+        162,
+        163,
+        164,
+        166
       ]
     }
   ]

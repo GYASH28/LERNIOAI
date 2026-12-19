@@ -1,0 +1,56 @@
+{
+  "R23CI2602": {
+    "sourceCode": "R23CP2402",
+    "subjectName": "Data Structures",
+    "semester": 3,
+    "credits": 4
+  },
+  "R23CI6604": {
+    "sourceCode": "R23CP6404",
+    "subjectName": "Object Oriented Programming With C++",
+    "semester": 3,
+    "credits": 3
+  },
+  "R23CI2605": {
+    "sourceCode": "R23CP2405",
+    "subjectName": "User Interface Programming",
+    "semester": 3,
+    "credits": 2
+  },
+  "R23CI1602": {
+    "sourceCode": "R23CP1402",
+    "subjectName": "Animation Techniques",
+    "semester": 3,
+    "credits": 4
+  },
+  "R23CI4602": {
+    "sourceCode": "R23CP4402",
+    "subjectName": "Indian Constitution",
+    "semester": 3,
+    "credits": 1
+  },
+  "R23CI1601": {
+    "sourceCode": "R23CP1401",
+    "subjectName": "Programming in C",
+    "semester": 2,
+    "credits": 5
+  },
+  "R23CI6602": {
+    "sourceCode": "R23CP6402",
+    "subjectName": "Fundamentals of ICT",
+    "semester": 1,
+    "credits": 3
+  },
+  "R23CI2607": {
+    "sourceCode": "R23CP2407",
+    "subjectName": "Database Management Systems",
+    "semester": 4,
+    "credits": 4
+  },
+  "R23CI2601": {
+    "sourceCode": "R23CP2401",
+    "subjectName": "Linux Basics",
+    "semester": 2,
+    "credits": 4
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "subjectCode": "R23CI4601",
+  "subjectName": "Social and Life Skills",
+  "semester": 2,
+  "credits": 1,
+  "units": [
+    {
+      "number": 2,
+      "title": "Value Education",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "values-and-responsible-choices",
+          "title": "Values, peer pressure and accountable choices",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "Personal values can guide decisions when time, approval and obligations conflict.",
+          "keyConcepts": [
+            "Personal values can guide decisions when time, approval and obligations conflict.",
+            "A decision affects stakeholders beyond the person making it.",
+            "Concrete consequences and a realistic alternative make a values analysis stronger."
+          ],
+          "theory": "Consider a team that has slightly late work and wants to submit someone else’s file under its own name. Identify the values in conflict: group loyalty, honesty, fairness and responsibility for the team’s agreement. Compare options such as submitting an honest partial result, asking for an approved extension, or documenting exactly who did each part.\n\nTo explain a defensible choice, mention affected students, the instructor and future users of the work. Give the likely consequences of each option and outline a respectful response if pressured to misrepresent it.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A group member asks you to claim that all survey responses were collected today. Some were collected last week. How would you respond?",
+              "solution": "Explain that the actual dates are relevant. Offer to present the data with accurate dates and state the difference between the two collection windows."
+            }
+          ],
+          "commonMistakes": [
+            "Listing values without showing where they change a decision."
+          ],
+          "examTips": [
+            "Choose one option, name a competing concern and give a way to address it honestly."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which action best preserves the integrity of the survey evidence?",
+              "options": [
+                "Present all dates as today",
+                "Report the actual collection dates",
+                "Remove dates so no one asks"
+              ],
+              "answer": 1,
+              "explanation": "Accurate dates let another person evaluate timing and compare the data fairly."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which action best preserves the integrity of the survey evidence?",
+              "back": "Report the actual collection dates\n\nAccurate dates let another person evaluate timing and compare the data fairly."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        219,
+        220
+      ]
+    }
+  ]
+}

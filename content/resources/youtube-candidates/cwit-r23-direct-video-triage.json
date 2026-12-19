@@ -1,0 +1,39 @@
+{
+  "status": "draft",
+  "reviewBasis": "Supplied guide PDF source pages and existing metadata titles. Candidate targets require viewing and curricular review before publication.",
+  "candidates": [
+    {
+      "id": "ytcand_84562c8f0abe",
+      "status": "mismatched",
+      "reason": "Tkinter with Python does not teach the VB.NET user-interface syllabus or C++ OOP syllabus on the guide page."
+    },
+    {
+      "id": "ytcand_241368c73df2",
+      "status": "mismatched",
+      "reason": "Swing uses Java. It does not teach VB.NET UI programming or C++ OOP. The guide identifiers give no exact Advanced Java lesson mapping."
+    },
+    {
+      "id": "ytcand_4c84ff42da79",
+      "status": "ambiguous",
+      "reason": "The title describes an entire Operating System course. The guide provides no topic segments or lesson identifiers."
+    },
+    {
+      "id": "ytcand_b2c318722364",
+      "status": "ambiguous",
+      "reason": "The title describes the first part of a broad Machine Learning course. It cannot be assigned to an individual syllabus topic from the title."
+    },
+    {
+      "id": "ytcand_994054d8eb02",
+      "status": "candidate",
+      "subjectCode": "R23CP3405",
+      "unitNumber": 1,
+      "lessonSlug": "cloud-computing-overview",
+      "reason": "The metadata names cloud evolution and applications. The guide lists Cloud Computing alongside Security, but the title only supports an introductory Cloud Computing mapping. Language, coverage and playability require review."
+    },
+    {
+      "id": "ytcand_d55e5c909300",
+      "status": "ambiguous",
+      "reason": "The metadata names a full Cloud Computing course. The grouped source covers multiple courses and gives no topic segments."
+    }
+  ]
+}

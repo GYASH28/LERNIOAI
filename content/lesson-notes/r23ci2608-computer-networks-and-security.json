@@ -1,0 +1,350 @@
+{
+  "subjectCode": "R23CI2608",
+  "subjectName": "Computer Networks and Security",
+  "semester": 4,
+  "credits": 3,
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        169,
+        170,
+        171,
+        172,
+        173
+      ]
+    }
+  ],
+  "units": [
+    {
+      "number": 1,
+      "title": "Introduction to Networks",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "network-topologies-and-devices",
+          "title": "Network devices and physical topology",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A switch forwards frames within a local network. A router forwards packets between networks.",
+          "keyConcepts": [
+            "A switch forwards frames within a local network. A router forwards packets between networks.",
+            "A star topology connects endpoints through a central device.",
+            "A LAN covers a local organization or site. A WAN interconnects farther networks."
+          ],
+          "theory": "Map the physical and logical paths of a school laboratory. A host sends a local frame to a destination on the same LAN and uses its default gateway for destinations outside the local network. A router can connect the LAN to another network, while the switch can continue local communication independently if the WAN path fails.\n\nIn a star, a disconnected host cable usually isolates one host; central device failure affects the attached hosts. A mesh offers alternate paths where links exist. A repeater extends physical signaling and does not choose inter-network packet routes.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Two lab PCs on the same VLAN exchange files, but neither can reach an external service. What failure domains should you check?",
+              "solution": "Local switching and host connectivity work for that exchange. Verify the default gateway, routing and WAN access. If the service was addressed by name, test name resolution separately."
+            }
+          ],
+          "commonMistakes": [
+            "Assuming Internet access failure proves the LAN switch is broken."
+          ],
+          "examTips": [
+            "Draw two LANs and a router. Label the boundary where the next-hop destination changes."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which device commonly routes IP packets between different subnets?",
+              "options": [
+                "Passive patch panel",
+                "Router",
+                "Network cable"
+              ],
+              "answer": 1,
+              "explanation": "The router looks up destination prefixes and selects an outgoing interface or next hop."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which device commonly routes IP packets between different subnets?",
+              "back": "Router\n\nThe router looks up destination prefixes and selects an outgoing interface or next hop."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Local Area Networks",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "ethernet-and-wireless-lans",
+          "title": "Ethernet standards and wireless LAN access",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Ethernet is standardized by IEEE 802.3. Wi-Fi LANs use the IEEE 802.11 family.",
+          "keyConcepts": [
+            "Ethernet is standardized by IEEE 802.3. Wi-Fi LANs use the IEEE 802.11 family.",
+            "Modern switched full-duplex Ethernet differs from old shared half-duplex Ethernet.",
+            "Infrastructure Wi-Fi typically uses access points to associate wireless stations with the network."
+          ],
+          "theory": "Older shared Ethernet used carrier sense and collision detection. Twisted pair links often use a switch with point-to-point full-duplex links, where ordinary shared-medium collisions do not arise. Know some legacy 10BASE examples, but avoid applying their physical topology to modern switched networks.\n\nWi-Fi stations share radio airtime. They commonly use carrier sensing with collision avoidance and acknowledgments. Stations cannot always detect the same transmissions, so airtime contention and hidden stations matter. Identify the access point, channels and client capabilities before interpreting throughput.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A 100 Mb/s wired port and an advertised 100 Mb/s radio link carry the same file. Must the transfer times be identical?",
+              "solution": "No. The nominal rates express different link conditions. Overhead, retransmissions, airtime competition and protocol performance all affect actual transfer time."
+            }
+          ],
+          "commonMistakes": [
+            "Interpreting radio PHY rate as application throughput."
+          ],
+          "examTips": [
+            "Compare medium access, link topology and sharing before comparing data rates."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which IEEE family defines wireless LANs used by Wi-Fi?",
+              "options": [
+                "802.11",
+                "802.3",
+                "802.1Q"
+              ],
+              "answer": 0,
+              "explanation": "IEEE 802.11 defines wireless LAN PHY and MAC conventions. IEEE 802.3 is Ethernet."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which IEEE family defines wireless LANs used by Wi-Fi?",
+              "back": "802.11\n\nIEEE 802.11 defines wireless LAN PHY and MAC conventions. IEEE 802.3 is Ethernet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Data Link and Network Layer Protocols",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "stop-and-wait-arp-and-ip",
+          "title": "Link reliability, IP datagrams and ARP",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Stop-and-wait sends one frame and waits for its acknowledgment before continuing.",
+          "keyConcepts": [
+            "Stop-and-wait sends one frame and waits for its acknowledgment before continuing.",
+            "An IP datagram carries a network-layer destination and can traverse multiple local links.",
+            "ARP resolves an IPv4 next-hop address to a local link-layer address."
+          ],
+          "theory": "A link protocol using stop-and-wait can retransmit after a timeout. Because an acknowledgment can be lost even if the data arrived, a sequence number helps the receiver recognize a retransmission. Sliding-window designs allow multiple outstanding frames so the sender can use more of a long-delay link.\n\nWhen sending IPv4 over Ethernet, resolve the destination’s MAC address if it is on the local subnet. For a remote destination, resolve the local gateway’s MAC address and leave the remote IP destination in the packet. Routers re-encapsulate the packet for successive links. ARP broadcasts remain local to the relevant link.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Host A sends to a server on another subnet. The ARP cache has no entry for the gateway. What address does it resolve?",
+              "solution": "It resolves the local gateway’s IPv4 address to a MAC address. The frame targets the gateway, while the IP datagram targets the remote server."
+            }
+          ],
+          "commonMistakes": [
+            "Trying to resolve a remote Internet host’s MAC address through ordinary ARP on your LAN."
+          ],
+          "examTips": [
+            "Trace both address layers for one local delivery and one routed delivery."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Why include a sequence bit in a stop-and-wait link that retransmits after a timeout?",
+              "options": [
+                "To replace the destination IP address",
+                "To eliminate uncertainty about delivery delays",
+                "To distinguish a new frame from a retransmission"
+              ],
+              "answer": 2,
+              "explanation": "An acknowledgment may be lost. The receiver uses the sequence bit to avoid delivering the repeated frame again."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Why include a sequence bit in a stop-and-wait link that retransmits after a timeout?",
+              "back": "To distinguish a new frame from a retransmission\n\nAn acknowledgment may be lost. The receiver uses the sequence bit to avoid delivering the repeated frame again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "IP Addressing and Routing",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "subnetting-dhcp-and-route-selection",
+          "title": "Subnet masks, DHCP and longest-prefix routing",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A prefix length gives the number of network bits in a CIDR address.",
+          "keyConcepts": [
+            "A prefix length gives the number of network bits in a CIDR address.",
+            "DHCP can lease an address and supply subnet, gateway and name-server settings.",
+            "A router normally selects the most specific matching prefix before applying route preferences among equals."
+          ],
+          "theory": "For IPv4 /26, six host bits remain, so there are 64 addresses per block. In an ordinary LAN subnet using /26, reserve the first address for the network identifier and the last for directed broadcast. A pool may exclude additional addresses assigned to infrastructure. DHCP supplies configuration to clients for a limited lease time.\n\nTo route a packet, find all containing prefixes. A match to 192.0.2.64/26 is more specific than a match to 192.0.2.0/24. If no dedicated route matches, the default prefix can provide a next hop. Treat IPv6 and special IPv4 prefix lengths separately from this typical LAN calculation.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A host uses 192.0.2.70/26. Give the ordinary network, broadcast and usable range.",
+              "solution": "The .64–.127 block contains .70. Network is 192.0.2.64, broadcast is 192.0.2.127, and the usable range is 192.0.2.65 through 192.0.2.126."
+            }
+          ],
+          "commonMistakes": [
+            "Using the classful default mask even though the problem gives a CIDR prefix."
+          ],
+          "examTips": [
+            "Write the subnet block arithmetic before listing usable addresses."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which matching route wins for 192.0.2.70: 192.0.2.0/24, 192.0.2.64/26 or the default?",
+              "options": [
+                "192.0.2.0/24",
+                "The default",
+                "192.0.2.64/26"
+              ],
+              "answer": 2,
+              "explanation": "The /26 shares the most prefix bits and contains the destination."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which matching route wins for 192.0.2.70: 192.0.2.0/24, 192.0.2.64/26 or the default?",
+              "back": "192.0.2.64/26\n\nThe /26 shares the most prefix bits and contains the destination."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Transport and Application Protocols",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "tcp-udp-mqtt-coap-dns",
+          "title": "Transport choices and application protocols",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "TCP offers ordered byte delivery with transport flow control. UDP delivers datagrams without transport retransmission.",
+          "keyConcepts": [
+            "TCP offers ordered byte delivery with transport flow control. UDP delivers datagrams without transport retransmission.",
+            "MQTT commonly uses a broker and TCP. CoAP commonly offers resource request–response over UDP.",
+            "DNS resolves names to resource records. SMTP handles sending or relaying mail."
+          ],
+          "theory": "A transport header lets the receiver direct data to the right application. TCP negotiates connection state and provides reliable ordered bytes, leaving message boundaries to the application. UDP datagrams retain message boundaries and let the application decide whether and how to retry. A CoAP confirmable exchange can retry even though UDP by itself does not.\n\nOn a sensor network, MQTT can distribute a measurement to multiple consumers through a broker. A GET on a CoAP resource can read a device’s current configuration. DNS lookup can fail while an application endpoint is reachable by address. SMTP and DNS serve different application functions.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A measurement should reach a dashboard and a data logger that can be restarted independently. Which application model fits?",
+              "solution": "A brokered publish–subscribe model lets the sensor publish once and both consumers subscribe. Select retention and delivery behavior based on how long a subscriber can be offline."
+            }
+          ],
+          "commonMistakes": [
+            "Assuming TCP preserves one message boundary per send call."
+          ],
+          "examTips": [
+            "Explain each protocol with both its transport role and the application problem it solves."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which protocol’s ordinary job is to resolve a hostname to an address record?",
+              "options": [
+                "DNS",
+                "SMTP",
+                "MQTT"
+              ],
+              "answer": 0,
+              "explanation": "DNS provides address and other resource records by name. SMTP transfers mail and MQTT brokers application messages."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which protocol’s ordinary job is to resolve a hostname to an address record?",
+              "back": "DNS\n\nDNS provides address and other resource records by name. SMTP transfers mail and MQTT brokers application messages."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "IoT Network Security",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "iot-network-security-goals",
+          "title": "IoT security goals and device identity",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Confidentiality limits disclosure, integrity preserves trustworthy data or detects changes, and availability keeps the service usable.",
+          "keyConcepts": [
+            "Confidentiality limits disclosure, integrity preserves trustworthy data or detects changes, and availability keeps the service usable.",
+            "Device authentication and authorization answer different questions.",
+            "Privacy and safe local fallback are important when monitoring or control links fail."
+          ],
+          "theory": "Inventory device identities, destinations and permitted actions. An authenticated sensor may publish its own measurements without permission to reconfigure other nodes. Protect traffic as appropriate, keep credentials separated, and ensure devices can receive authorized updates. Overlapping controls are useful because each layer addresses different failures.\n\nWhen evaluating a deployment, ask what happens if a device stops responding or data is stale. Mark timestamps and health indicators in the monitoring system. Use recorded synthetic events to exercise response and recovery. Give operators clear instructions for restoring authorized service without exposing stored secrets.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A dashboard records that Room A is at 22 °C, but the latest authenticated measurement is two hours old. Which issue should the interface expose?",
+              "solution": "Show the measurement age and a stale or unavailable status. Authentication indicates the reported source. It does not make an old reading current."
+            }
+          ],
+          "commonMistakes": [
+            "Confusing an encrypted channel with permission to perform every action."
+          ],
+          "examTips": [
+            "Connect each control to a specific goal and failure case."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which property lets the receiver detect an unauthorized modification to telemetry?",
+              "options": [
+                "Integrity",
+                "Availability",
+                "Signal strength"
+              ],
+              "answer": 0,
+              "explanation": "An authenticated integrity check lets the receiver detect changed bytes. Availability concerns whether the legitimate service can be used."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which property lets the receiver detect an unauthorized modification to telemetry?",
+              "back": "Integrity\n\nAn authenticated integrity check lets the receiver detect changed bytes. Availability concerns whether the legitimate service can be used."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

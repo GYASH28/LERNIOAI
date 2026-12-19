@@ -785,7 +785,7 @@
       ]
     },
     {
-      "number": 2,
+      "number": 4,
       "title": "IP Addressing and Routing",
       "weightage": 18,
       "lessons": [
@@ -1326,6 +1326,17 @@
       "marks": 10,
       "question": "Compare any two major concepts from Computer Networks in tabular form.",
       "modelAnswer": "Pick the two most important concepts (see lesson notes), build a 6-row comparison table covering meaning, working, advantages, limitations, complexity, and use case."
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/COMP_R23_curriculum.pdf",
+      "pages": [
+        186,
+        187,
+        188,
+        189
+      ]
     }
   ]
 }

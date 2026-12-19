@@ -3,6 +3,7 @@ import { requireUser, withApi, okResponse, ApiError } from '@/lib/auth'
 import { awardXp } from '@/lib/xp'
 import { evaluateAchievements } from '@/lib/achievements'
 import { z } from 'zod'
+import { nextFlashcardInterval } from '@/lib/revision/flashcard-schedule'
 import {
   firstLessonReferenceForTopic,
   getStudentLearningScope,
@@ -179,24 +180,8 @@ export async function POST(req: Request) {
       throw new ApiError('NOT_FOUND', 'Schedule not found.', 404, false)
     }
 
-    // SM-2 algorithm — same as the existing revision/due POST handler.
     const q = quality
-    const oldEase = schedule.easeFactor
-    const oldInterval = schedule.intervalDays
-    let newEase = oldEase
-    let newInterval = oldInterval
-
-    if (q < 3) {
-      // Lapse — reset to 1 day.
-      newInterval = 1
-      newEase = Math.max(1.3, oldEase - 0.2)
-    } else {
-      // Pass — grow interval by ease factor.
-      newInterval =
-        oldInterval <= 1 ? (q >= 4 ? 3 : 2) : Math.round(oldInterval * oldEase)
-      newEase = oldEase + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02))
-      newEase = Math.max(1.3, Math.min(2.8, newEase))
-    }
+    const { intervalDays: newInterval, easeFactor: newEase } = nextFlashcardInterval(schedule, q)
 
     // New state mapping: 0-2 = weak, 3 = revising, 4-5 = proficient (or mastered if interval > 21).
     const newState =

@@ -1,0 +1,126 @@
+{
+  "R23CP2402": {
+    "1": [
+      "introduction-to-data-structures",
+      "asymptotic-notation",
+      "arrays"
+    ],
+    "2": [
+      "searching-algorithms",
+      "sorting-algorithms"
+    ],
+    "3": [
+      "linked-lists"
+    ],
+    "4": [
+      "stacks"
+    ],
+    "5": [
+      "queues"
+    ],
+    "6": [
+      "binary-trees"
+    ]
+  },
+  "R23CI2602": {
+    "1": [
+      "introduction-to-data-structures",
+      "asymptotic-notation",
+      "arrays"
+    ],
+    "2": [
+      "searching-algorithms",
+      "sorting-algorithms"
+    ],
+    "3": [
+      "linked-lists"
+    ],
+    "4": [
+      "stacks"
+    ],
+    "5": [
+      "queues"
+    ],
+    "6": [
+      "binary-trees"
+    ]
+  },
+  "R23CP1401": {
+    "1": [
+      "c-program-structure",
+      "data-types-and-operators"
+    ],
+    "2": [
+      "if-else-and-switch",
+      "loops"
+    ],
+    "4": [
+      "functions"
+    ]
+  },
+  "R23CP2406": {
+    "1": [
+      "os-introduction"
+    ],
+    "2": [
+      "process-management"
+    ],
+    "5": [
+      "memory-management"
+    ]
+  },
+  "R23CP2407": {
+    "1": [
+      "introduction-to-dbms",
+      "dbms-architecture"
+    ],
+    "2": [
+      "er-model",
+      "normalization"
+    ],
+    "3": [
+      "sql-basics"
+    ],
+    "5": [
+      "transactions-acid"
+    ]
+  },
+  "R23CP2408": {
+    "1": [
+      "network-introduction",
+      "osi-model"
+    ],
+    "4": [
+      "ip-addressing"
+    ]
+  },
+  "R23CI1601": {
+    "1": [
+      "c-program-structure",
+      "data-types-and-operators"
+    ],
+    "2": [
+      "if-else-and-switch",
+      "loops"
+    ],
+    "4": [
+      "functions"
+    ]
+  },
+  "R23CI2607": {
+    "1": [
+      "introduction-to-dbms",
+      "dbms-architecture"
+    ],
+    "2": [
+      "er-model",
+      "normalization"
+    ],
+    "3": [
+      "sql-basics"
+    ],
+    "5": [
+      "transactions-acid"
+    ]
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "subjectCode": "R23CI4603",
+  "subjectName": "Problem Solving and Ethics",
+  "semester": 4,
+  "credits": 2,
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        235,
+        236,
+        237,
+        238,
+        239
+      ]
+    }
+  ],
+  "units": [
+    {
+      "number": 1,
+      "title": "Introduction to Problem Solving",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "problem-definition-and-acceptance",
+          "title": "Define a problem before choosing a solution",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A problem statement names an observable gap, affected people and the context.",
+          "keyConcepts": [
+            "A problem statement names an observable gap, affected people and the context.",
+            "Requirements specify outcomes or constraints. Candidate designs explain how to achieve them.",
+            "Review whether a tested solution removes the original problem."
+          ],
+          "theory": "Start with the condition students or staff observe, then collect evidence from the affected workflow. “Move reports to the cloud” describes a proposal. “The evening team waits ten minutes to retrieve the inventory list after a shift change” describes a possible problem to measure. Write a measurable target and note privacy, cost or access constraints.\n\nPlan an approach, test it with representative inputs and inspect side effects. If the trial reduces average wait while a small group still cannot retrieve records, the original problem is only partly addressed. Refine the requirements when new evidence shows that the earlier assumption was wrong.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A lab’s checkout forms occasionally disappear. Write a testable improvement goal.",
+              "solution": "During a one-week trial, match every one of 30 dummy checkouts to a dated record using only staff authorized to see it. Then ask whether missing forms arose at submission, hand-off or retrieval."
+            }
+          ],
+          "commonMistakes": [
+            "Assuming the first reported symptom establishes the root cause."
+          ],
+          "examTips": [
+            "State the current behavior, target, evidence and constraint in that order."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which statement is a requirement?",
+              "options": [
+                "Authorized staff can retrieve a known test record within ten seconds",
+                "Use a new cloud database",
+                "Buy a particular tablet"
+              ],
+              "answer": 0,
+              "explanation": "The first statement describes a measurable outcome. The others name possible designs."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which statement is a requirement?",
+              "back": "Authorized staff can retrieve a known test record within ten seconds\n\nThe first statement describes a measurable outcome. The others name possible designs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Problem-Solving Techniques",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "root-cause-options-and-decision-trees",
+          "title": "Root-cause reasoning and comparing options",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Brainstorming produces candidate explanations or options before evaluating them.",
+          "keyConcepts": [
+            "Brainstorming produces candidate explanations or options before evaluating them.",
+            "A 5 Whys chain and a fishbone diagram suggest causes to test.",
+            "A decision tree makes conditions and resulting actions explicit."
+          ],
+          "theory": "Cluster a delayed-report case into inputs, people, equipment, software and process. Compare the first failing step across several examples. A fishbone diagram makes it easier to list plausible causes without collapsing them into a single story. The 5 Whys technique can develop one chain, but each asserted cause needs observation or a test.\n\nAfter gathering evidence, use a decision tree to separate cases. For example, if a report never arrived, check sender logs; if it arrived and was rejected, inspect the declared format and the validation result. SWOT captures internal strengths and weaknesses and external opportunities and threats when comparing alternative responses.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [
+            {
+              "type": "ascii",
+              "title": "Controlled diagnosis",
+              "content": "Observed failure → plausible causes → one-variable test → supported cause or another hypothesis"
+            }
+          ],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Ten files are sometimes rejected. Logs show that only files supplied after a spreadsheet export change fail. What would you do next?",
+              "solution": "Compare old and new sample headers with the parser contract. Deliberately change one relevant header in a copy to test whether it reproduces the rejection."
+            }
+          ],
+          "commonMistakes": [
+            "Treating brainstorming votes as evidence about the cause."
+          ],
+          "examTips": [
+            "For each hypothesis, give one observation that would weaken it."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What does a fishbone diagram give you?",
+              "options": [
+                "Proof of the true cause",
+                "The estimated project cost",
+                "A structured list of candidate causes"
+              ],
+              "answer": 2,
+              "explanation": "It organizes hypotheses into useful categories, which can then be measured or tested."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What does a fishbone diagram give you?",
+              "back": "A structured list of candidate causes\n\nIt organizes hypotheses into useful categories, which can then be measured or tested."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Logical Reasoning and Analytical Thinking",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "deduction-induction-and-counterexamples",
+          "title": "Deduction, induction and counterexamples",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Valid deduction guarantees its conclusion if its premises are true.",
+          "keyConcepts": [
+            "Valid deduction guarantees its conclusion if its premises are true.",
+            "Induction generalizes from observations and carries uncertainty.",
+            "A single counterexample refutes a universal claim."
+          ],
+          "theory": "If a validated rule says every active card can enter a room and Nisha’s card is active, that rule implies she can enter. Whether the conclusion describes reality depends on whether the rule omits conditions such as authorized hours. Testing many cards and inferring that an access policy behaves a certain way is induction. It needs varied samples and a statement of uncertainty.\n\nWhen reasoning about implications, avoid assuming the converse. “All late files lack a confirmation” does not imply that all unconfirmed files are late. Build a small truth table or construct a counterexample to test the proposed inference. State the difference between an observation and the general rule inferred from it.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "All malformed records are rejected. A record was rejected. Does it follow that it was malformed?",
+              "solution": "No. A valid record could be rejected as a duplicate. Rejection is a consequence of malformation under the rule, but the rule does not say it is the only cause."
+            }
+          ],
+          "commonMistakes": [
+            "Inferring a general rule from a small group tested under one condition."
+          ],
+          "examTips": [
+            "Quote each premise precisely and use a counterexample if rejecting a claimed implication."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "How many valid counterexamples are needed to refute “every accepted record has field X”?",
+              "options": [
+                "One",
+                "Half the accepted records",
+                "At least ten"
+              ],
+              "answer": 0,
+              "explanation": "One accepted record without field X contradicts the universal statement."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "How many valid counterexamples are needed to refute “every accepted record has field X”?",
+              "back": "One\n\nOne accepted record without field X contradicts the universal statement."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Introduction to Ethics",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "ethical-frameworks-and-dilemmas",
+          "title": "Ethical reasoning and conflicting duties",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Ethical dilemmas involve important duties or values that pull toward different actions.",
+          "keyConcepts": [
+            "Ethical dilemmas involve important duties or values that pull toward different actions.",
+            "Utilitarian reasoning weighs consequences. Duty-based reasoning considers obligations and rights.",
+            "Virtue ethics considers what qualities such as honesty and care demand in the situation."
+          ],
+          "theory": "Imagine a team sees inconvenient negative results shortly before an assessment. Reporting all results may delay approval, but submitting a selectively favorable chart would mislead the assessor. Consider everyone affected, including users and later maintainers. Examine the likely consequences, the duty to report accurately, and how an honest and responsible engineer would handle the evidence.\n\nA reasoned decision names the facts, stakeholders, credible alternatives, principle applied and action taken. If evidence is incomplete, say what uncertainty remains and what further check could resolve it. Separate what rules allow from what is ethically justified.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A survey contains identifiable comments. The team wants to show examples in a public presentation. Compare two possible actions.",
+              "solution": "Withhold the raw comments and use permissioned anonymous summaries. This lowers privacy harm and respects participants’ expectations. If identifiable quotes are necessary, request specific permission and let participants decline."
+            }
+          ],
+          "commonMistakes": [
+            "Listing ethical frameworks without applying them to the case."
+          ],
+          "examTips": [
+            "Use the same facts and options when comparing two different frameworks."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which question is most directly duty-based?",
+              "options": [
+                "What confidentiality obligations apply to these records?",
+                "Which background color looks best?",
+                "How many rows fit on the slide?"
+              ],
+              "answer": 0,
+              "explanation": "Duty-based reasoning asks about obligations and rights such as confidentiality."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which question is most directly duty-based?",
+              "back": "What confidentiality obligations apply to these records?\n\nDuty-based reasoning asks about obligations and rights such as confidentiality."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Professional Ethics and Responsibility",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "engineering-integrity-and-team-responsibility",
+          "title": "Professional responsibility, reporting and teamwork",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Professional integrity includes truthful records and communicating limits on competence or evidence.",
+          "keyConcepts": [
+            "Professional integrity includes truthful records and communicating limits on competence or evidence.",
+            "Conflicts of interest should be disclosed and handled through the appropriate process.",
+            "Engineering teams consider who bears risks, including communities and the environment."
+          ],
+          "theory": "A teammate may ask you to sign a verification checklist for tests you did not witness. Name the verification you actually performed and record what remains. Ask the responsible reviewer to evaluate the incomplete items. Document evidence and decisions through the team’s agreed process so the next engineer can reproduce the state.\n\nResponsibility includes how a product is repaired, discarded or operated when conditions fail. A team discussion should make room for concerns from junior participants and affected users. Respect privacy and report faults with enough context and evidence for an authorized person to act.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A supplier offers a gift during evaluation of two equivalent components. What should the evaluator record or disclose?",
+              "solution": "Follow the organization’s conflict-of-interest process, disclose the offer and preserve the pre-agreed evaluation criteria. Ask the responsible person whether someone else should make the selection."
+            }
+          ],
+          "commonMistakes": [
+            "Reporting estimated or unreviewed performance as measured and verified."
+          ],
+          "examTips": [
+            "State the affected stakeholder, professional obligation and evidence supporting your action."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What is the responsible way to record a test you did not perform?",
+              "options": [
+                "Mark it passed because a teammate expects it to pass",
+                "Mark it unverified and identify the evidence still needed",
+                "Omit the test from the record"
+              ],
+              "answer": 1,
+              "explanation": "An explicit unverified status preserves the evidence trail and makes the remaining work clear."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What is the responsible way to record a test you did not perform?",
+              "back": "Mark it unverified and identify the evidence still needed\n\nAn explicit unverified status preserves the evidence trail and makes the remaining work clear."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Practical Applications and Case Studies",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "case-analysis-and-peer-review",
+          "title": "Document a practical case and revise it with feedback",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A case study separates observations, assumptions, constraints and decisions.",
+          "keyConcepts": [
+            "A case study separates observations, assumptions, constraints and decisions.",
+            "Peer review checks whether the evidence supports both the chosen method and the ethical rationale.",
+            "A follow-up plan identifies an owner, action and acceptance criterion."
+          ],
+          "theory": "Consider a classroom scheduling tool that disadvantages a group with limited Internet access. Start with a measured outcome: compare access time or completion rates for different groups without exposing personal records. Gather alternative solutions such as an offline queue, an assisted signup path and changes to release time.\n\nCreate a comparison matrix with effectiveness, cost, privacy and fairness. After choosing a trial, specify who will collect the relevant results, when feedback will be reviewed and what would make the team revise the choice. A reviewer should be able to trace a recommendation to evidence without being given unrelated private data.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Peer feedback says your proposal talks about fairness but includes no fairness metric. What changes would address the feedback?",
+              "solution": "Choose a measurable access outcome for each affected group. Record comparable trial conditions and report group-level results. Note any sample limitations and revisit the design if one group falls below the agreed threshold."
+            }
+          ],
+          "commonMistakes": [
+            "Concluding that feedback is resolved simply because the document was updated."
+          ],
+          "examTips": [
+            "Show what changed after feedback and how the assessor can verify it."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which artifact best connects feedback to a tested change?",
+              "options": [
+                "An action log with the issue, revised design and observed test outcome",
+                "A list of attendees",
+                "A revised logo"
+              ],
+              "answer": 0,
+              "explanation": "The action log records the concern and enough concrete evidence to judge whether the revision worked."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which artifact best connects feedback to a tested change?",
+              "back": "An action log with the issue, revised design and observed test outcome\n\nThe action log records the concern and enough concrete evidence to judge whether the revision worked."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

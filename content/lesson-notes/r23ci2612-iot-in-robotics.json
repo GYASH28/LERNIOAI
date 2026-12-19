@@ -1,0 +1,356 @@
+{
+  "subjectCode": "R23CI2612",
+  "subjectName": "IoT in Robotics",
+  "semester": 5,
+  "credits": 4,
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        192,
+        193,
+        194,
+        195,
+        197
+      ]
+    }
+  ],
+  "units": [
+    {
+      "number": 1,
+      "title": "Introduction to Robotics and Motors",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "robot-components-and-motor-selection",
+          "title": "Robot feedback, actuators and motor selection",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A robot combines sensing, control, a power system and physical actuation.",
+          "keyConcepts": [
+            "A robot combines sensing, control, a power system and physical actuation.",
+            "DC motors provide continuous rotation, servos can control position, and stepper motors move in commanded increments within operating limits.",
+            "Select motors for load torque, target speed, duty cycle and available current."
+          ],
+          "theory": "A robot controller reads sensors, compares observations with a desired state and drives actuators. A mobile robot may use wheel encoders to estimate motion and a distance sensor to detect an obstacle. Encoders are useful feedback because wheel speed changes with load and supply conditions. The drive command alone does not prove a wheel moved.\n\nUse the required motion to select the actuator. A geared DC motor can turn wheels; a position servo can set a light pointer angle; a stepper can position a low-speed stage in discrete increments. An open-loop stepper can lose position when load exceeds available torque. Mechanical gearing trades rotational speed for greater available torque at the load, with losses.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [
+            {
+              "type": "ascii",
+              "title": "Feedback loop",
+              "content": "Target → controller → motor driver → wheels\n                ↑                      │\n                └──── encoder ─────────┘"
+            }
+          ],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A 12-cm-diameter wheel drives a small model at 0.30 m/s in a no-slip calculation. Estimate its speed.",
+              "solution": "The circumference is π × 0.12 ≈ 0.377 m. The wheel needs 0.30 / 0.377 ≈ 0.80 rev/s, or 48 rpm. Verify available torque at that speed and choose margin for load."
+            }
+          ],
+          "commonMistakes": [
+            "Choosing by no-load speed and ignoring torque demand and current."
+          ],
+          "examTips": [
+            "Draw the feedback arrow and label the difference between commanded and measured motion."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What observation shows that a commanded wheel actually rotated?",
+              "options": [
+                "The duty cycle setting",
+                "A change in encoder counts",
+                "The robot’s network address"
+              ],
+              "answer": 1,
+              "explanation": "Encoder count changes report movement at the measured shaft. The duty cycle only expresses a drive command."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What observation shows that a commanded wheel actually rotated?",
+              "back": "A change in encoder counts\n\nEncoder count changes report movement at the measured shaft. The duty cycle only expresses a drive command."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Motor Drivers and Control Boards",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "robot-motor-driver-and-pwm",
+          "title": "Motor drivers, direction and PWM",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A controller signal tells a motor driver what to do. The driver supplies load current from a motor power source.",
+          "keyConcepts": [
+            "A controller signal tells a motor driver what to do. The driver supplies load current from a motor power source.",
+            "An H-bridge can reverse the direction of current through a DC motor.",
+            "PWM duty cycle is the fraction of each period for which the drive signal is active."
+          ],
+          "theory": "The logic board cannot generally power a motor directly from an I/O pin. An appropriate driver controls current and handles the inductive load. Select it using supply voltage, current limits and the motor’s start or stall current. A direction command selects bridge polarity. Pulse-width modulation changes the active portion of the switching period, affecting average drive. The relation between duty cycle and speed depends on load, driver mode and motor.\n\nBefore assembling a classroom design, verify the driver documentation for ground reference, direction inputs, coast/brake behavior and permitted transitions. Keep any test at low energy and prevent motion while checking wiring.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A PWM period is 2 ms and the output is active for 0.5 ms. Calculate the duty cycle and signal frequency.",
+              "solution": "Duty cycle is 0.5/2 = 25%. One period is 0.002 s, so frequency is 1/0.002 = 500 Hz. This does not imply one-quarter of no-load speed."
+            }
+          ],
+          "commonMistakes": [
+            "Connecting a motor directly to a logic pin because each uses a similar nominal voltage."
+          ],
+          "examTips": [
+            "For a block diagram, draw control and power as separate paths to the driver."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What part normally changes the direction of current through a brushed DC motor?",
+              "options": [
+                "The UART receive buffer",
+                "The H-bridge",
+                "The distance sensor"
+              ],
+              "answer": 1,
+              "explanation": "The H-bridge applies one of two polarities to the motor terminals using allowed switching states."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What part normally changes the direction of current through a brushed DC motor?",
+              "back": "The H-bridge\n\nThe H-bridge applies one of two polarities to the motor terminals using allowed switching states."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Power Supply and Batteries",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "robot-power-budget",
+          "title": "Power budgets and runtime estimates",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Voltage compatibility, peak current and battery protection are separate checks.",
+          "keyConcepts": [
+            "Voltage compatibility, peak current and battery protection are separate checks.",
+            "Watt-hours estimate stored energy. Ampere-hours alone cannot compare batteries of different voltages.",
+            "Voltage drops and motor transients can reset logic even when the battery is charged."
+          ],
+          "theory": "Sum power across the motors, control board and communications, allowing for converter losses. A battery capacity rating assumes particular test conditions; temperature, age and high current can reduce usable energy. For equal-voltage loads, current and ampere-hours can estimate an optimistic runtime. When rails differ, use power and account for conversion efficiency.\n\nUse approved battery handling and charging procedures for the chemistry. Read the actual component ratings and protect the logic and driver rails from overload and undervoltage. Do not derive a hardware current rating from the average current alone.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A nominal 7.4 V, 2 Ah battery has 80% usable energy in a simplified calculation. With 8 W average input power, estimate runtime.",
+              "solution": "Nominal energy is 7.4 × 2 = 14.8 Wh. The usable estimate is 11.84 Wh. At 8 W average input, runtime is approximately 1.48 hours. Check peak current separately."
+            }
+          ],
+          "commonMistakes": [
+            "Multiplying ampere-hours by another voltage rail to estimate the original battery energy."
+          ],
+          "examTips": [
+            "Show the input power reference, unit conversions and assumptions before giving runtime."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Why does a power source sized for the average load still need a peak-current check?",
+              "options": [
+                "Ampere-hours are measured in watts",
+                "PWM eliminates starting current",
+                "Starting motors may draw much more than their steady current"
+              ],
+              "answer": 2,
+              "explanation": "Startup and stall can create a demand beyond the supply or driver limit even if average power is modest."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Why does a power source sized for the average load still need a peak-current check?",
+              "back": "Starting motors may draw much more than their steady current\n\nStartup and stall can create a demand beyond the supply or driver limit even if average power is modest."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Communication in Robotics",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "robot-wired-and-wireless-telemetry",
+          "title": "Wired buses and wireless telemetry",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "UART sends serial bytes between endpoints that agree on framing and rate.",
+          "keyConcepts": [
+            "UART sends serial bytes between endpoints that agree on framing and rate.",
+            "I²C addresses devices on a shared bus. SPI typically selects devices using chip-select signals.",
+            "Bluetooth and Wi-Fi can carry remote messages, but transport loss and stale data need explicit handling."
+          ],
+          "theory": "Use wired links for short, predictable board connections. A common UART connection is point-to-point. I²C can connect multiple devices with unique addresses on the same bus. SPI commonly uses a clock and separate data signals plus chip select. Cable length, noise, logic levels and timing all affect reliability.\n\nA local controller can keep wheel feedback and limits on the board, while a supervisor sends setpoints or reads telemetry. Each remote command should have a sequence or age rule. Decide what the robot does if its network path goes silent, and show that state explicitly to the operator.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A bench rover receives a fresh command every 100 ms and applies a controlled stop when no fresh command arrives for 300 ms. What occurs after 400 ms of silence?",
+              "solution": "The command is stale by 300 ms, so the local controller should already have entered its defined stop state. The actual braking condition depends on the controlled-stop design."
+            }
+          ],
+          "commonMistakes": [
+            "Using the last received motion command forever if the network loses contact."
+          ],
+          "examTips": [
+            "Compare each link by range, topology, timing and what happens on an error."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which bus typically uses an address field to select one of several board-level sensor devices?",
+              "options": [
+                "I²C",
+                "A conventional point-to-point UART",
+                "PWM"
+              ],
+              "answer": 0,
+              "explanation": "I²C shares signal lines among devices and sends an address before transferring data to a selected device."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which bus typically uses an address field to select one of several board-level sensor devices?",
+              "back": "I²C\n\nI²C shares signal lines among devices and sends an address before transferring data to a selected device."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Basics of Drones",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "drone-sensors-and-controller",
+          "title": "Drone component roles and sensor observations",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A multirotor combines a frame, motors, motor controllers, a control unit and sensors.",
+          "keyConcepts": [
+            "A multirotor combines a frame, motors, motor controllers, a control unit and sensors.",
+            "A gyroscope measures angular rate. An accelerometer measures specific force.",
+            "Sensor fusion combines observations with different noise, drift and update rates."
+          ],
+          "theory": "In a multirotor block diagram the flight controller receives measurements and computes output commands sent to electronic speed controllers. Independent sensors give different evidence: a gyro responds to rotation, an accelerometer senses specific force and a barometer can estimate altitude changes from pressure. A fixed system may compare two sensors during a stationary test to see noise or drift before trusting them in motion.\n\nAerial inspection or environmental observation needs a clear purpose, permitted operating area and reliable equipment checks. Classroom analysis can use prerecorded logs or a simulator to distinguish changes in orientation from changes in position.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "During a stationary bench log, one gyro axis reports a small consistent nonzero rate. What should you investigate?",
+              "solution": "Estimate the zero-rate bias over the stable interval and repeat under comparable mounting and temperature conditions. A small offset can integrate into a large orientation error over time."
+            }
+          ],
+          "commonMistakes": [
+            "Using a gyroscope as a direct position sensor."
+          ],
+          "examTips": [
+            "Label which sensor supplies each observation. Keep the estimator and actuators in separate blocks."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which sensor directly measures angular rate about an axis?",
+              "options": [
+                "Barometer",
+                "Gyroscope",
+                "GPS position receiver"
+              ],
+              "answer": 1,
+              "explanation": "A gyro measures how quickly the platform rotates. Position and pressure sensors measure different quantities."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which sensor directly measures angular rate about an axis?",
+              "back": "Gyroscope\n\nA gyro measures how quickly the platform rotates. Position and pressure sensors measure different quantities."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "IoT-enabled Robotic Systems",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "iot-robot-monitoring-and-coordination",
+          "title": "Robot monitoring, stale data and coordination",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Telemetry reports measured state. Commands request future actions.",
+          "keyConcepts": [
+            "Telemetry reports measured state. Commands request future actions.",
+            "The local controller needs a defined fallback when monitoring or supervisory links are interrupted.",
+            "Multi-robot coordination needs identity, timestamps and a consistent policy for shared work."
+          ],
+          "theory": "An IoT-enabled robot can report battery status, pose estimates and faults to a dashboard. The dashboard should show the age of each reading so a frozen display cannot look healthy. Local control should own the immediate response to a fault. Keep log events that distinguish command accepted, action completed and action rejected.\n\nIn a classroom coordination simulation, several robots can receive jobs from a shared queue. Give each task a unique ID and a time-bounded assignment. If contact with one robot is lost, decide how to verify whether the job is safe to reassign. Cooperative systems can also distribute decisions among peers, at the cost of maintaining agreement under changing links.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A sorting simulator sends a job to Robot 2, hears nothing for two seconds, and considers sending the same job to Robot 3. How can it avoid two robots claiming it?",
+              "solution": "Use a unique job ID and an explicit lease or completion acknowledgment. The supervisor should reassign only under the defined expiry and safe-recovery rules. Repeated messages about the same job must not create new jobs."
+            }
+          ],
+          "commonMistakes": [
+            "Treating receipt of a command as proof the physical task finished."
+          ],
+          "examTips": [
+            "Include connectivity loss and a duplicate command in a case-study test plan."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What two distinct events tell an operator whether a robot has performed a requested task?",
+              "options": [
+                "Two identical battery reports",
+                "The next Wi-Fi beacon and a dashboard refresh",
+                "Command acceptance and task completion"
+              ],
+              "answer": 2,
+              "explanation": "An acceptance confirms the request was received and validated. Completion confirms the reported outcome."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What two distinct events tell an operator whether a robot has performed a requested task?",
+              "back": "Command acceptance and task completion\n\nAn acceptance confirms the request was received and validated. Completion confirms the reported outcome."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -241,7 +241,7 @@ export function LessonNotesView({
             ) : mode === 'slides' ? (
               <PresentationDeck {...shared} />
             ) : mode === 'quick' ? (
-              <QuickRevision lesson={lesson} />
+              <QuickRevision lesson={lesson} subjectCode={subject.subjectCode} />
             ) : (
               <LessonVideos studentId={studentId} example={example} reviewedVideo={reviewedVideo} key={lesson.slug} lesson={lesson} subject={subject} />
             )}
@@ -258,7 +258,7 @@ export function LessonNotesView({
   )
 }
 
-function QuickRevision({ lesson }: { lesson: Lesson }) {
+function QuickRevision({ lesson, subjectCode }: { lesson: Lesson; subjectCode: string }) {
   const quickPoints =
     lesson.cheatSheet?.length
       ? lesson.cheatSheet
@@ -269,6 +269,10 @@ function QuickRevision({ lesson }: { lesson: Lesson }) {
   return (
     <article className="space-y-5 [overflow-wrap:anywhere]">
       {!!lesson.flashcards?.length && <LessonRecall cards={lesson.flashcards} />}
+      <Link className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline"
+        href={'/revision?' + new URLSearchParams({ subject: subjectCode, lesson: lesson.slug })}>
+        Open this lesson’s flashcard deck <ChevronRight size={16} />
+      </Link>
       <section className="rounded-2xl border border-primary/20 bg-primary/5 p-5">
         <div className="mb-3 flex items-center gap-2">
           <Zap className="h-5 w-5 text-primary" />

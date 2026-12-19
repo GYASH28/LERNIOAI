@@ -5,49 +5,19 @@
 import 'server-only'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
+import noteAliases from '../../../content/curriculum/cwit-r23/supplemental/lesson-note-aliases.json'
 
 const NOTES_DIR = join(process.cwd(), 'content', 'lesson-notes')
 
 let cache: Map<string, SubjectNotes> | null = null
 
-const SUBJECT_NOTE_ALIASES: Record<
-  string,
-  { sourceCode: string; subjectName: string; semester: number; credits: number }
-> = {
-  // CIoT Semester 3 subjects whose verified unit structure matches the
-  // corresponding Computer Engineering R23 subject. Keep this explicit so
-  // curriculum differences never get hidden behind fuzzy code matching.
-  R23CI2602: {
-    sourceCode: 'R23CP2402',
-    subjectName: 'Data Structures',
-    semester: 3,
-    credits: 4,
-  },
-  R23CI6604: {
-    sourceCode: 'R23CP6404',
-    subjectName: 'Object Oriented Programming With C++',
-    semester: 3,
-    credits: 3,
-  },
-  R23CI2605: {
-    sourceCode: 'R23CP2405',
-    subjectName: 'User Interface Programming',
-    semester: 3,
-    credits: 2,
-  },
-  R23CI1602: {
-    sourceCode: 'R23CP1402',
-    subjectName: 'Animation Techniques',
-    semester: 3,
-    credits: 4,
-  },
-  R23CI4602: {
-    sourceCode: 'R23CP4402',
-    subjectName: 'Indian Constitution',
-    semester: 3,
-    credits: 1,
-  },
-}
+// These CIoT courses reuse notes for shared syllabus topics.
+const SUBJECT_NOTE_ALIASES: Readonly<Record<string, {
+  sourceCode: string
+  subjectName: string
+  semester: number
+  credits: number
+}>> = noteAliases
 
 export interface PracticeQuestion {
   question: string

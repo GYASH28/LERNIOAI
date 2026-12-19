@@ -1565,7 +1565,62 @@
     },
     {
       "number": 3,
-      "title": "Functions and Arrays",
+      "title": "Arrays and Structures",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "c-arrays-strings-and-structures",
+          "title": "Arrays, strings and structures in C",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "An array stores a fixed count of elements of one type with indices from zero to count minus one.",
+          "keyConcepts": [
+            "An array stores a fixed count of elements of one type with indices from zero to count minus one.",
+            "A C string uses a terminating zero byte within the array bounds.",
+            "A structure groups named fields that can have different types."
+          ],
+          "theory": "Keep the size of an array with the data passed to a function. For an array of five elements, index 5 is outside the valid range. A two-dimensional array such as int grid[2][3] is an array of two rows, each an array of three ints. In nested loops, use the number of rows for the outer bound and columns for the inner bound.\n\nA character array initialized with \"Hi\" needs three bytes: H, i and the terminator. With a destination char name[16], fgets(name, sizeof name, stdin) consumes at most fifteen input characters plus the terminator on a successful read. Check return and newline handling. Use a structure such as struct Reading { int hour; double value; }; for related values. A typedef can give a type a convenient alias, and an enum supplies named integer constants for recognized states.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "The first row of a 2 × 3 array contains 4, 6 and 8. Compute the total and describe the loop bound.",
+              "solution": "Initialize total to 0. Add grid[0][0], grid[0][1], and grid[0][2] as j runs from 0 while j < 3. The result is 18. The next j would be out of bounds."
+            }
+          ],
+          "commonMistakes": [
+            "Leaving no room for the string terminator or using <= in an array loop with a length bound."
+          ],
+          "examTips": [
+            "Show the declaration, number of elements and last valid index before tracing the update."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "How many bytes are needed to store the string \"red\" as a C string?",
+              "options": [
+                "Three",
+                "Two",
+                "Four"
+              ],
+              "answer": 2,
+              "explanation": "There are three letters and one terminating zero byte."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "How many bytes are needed to store the string \"red\" as a C string?",
+              "back": "Four\n\nThere are three letters and one terminating zero byte."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Functions",
       "weightage": 25,
       "lessons": [
         {
@@ -1940,6 +1995,122 @@
           "recommendedNextLessons": []
         }
       ]
+    },
+    {
+      "number": 5,
+      "title": "Pointers",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "c-pointers-and-address-passing",
+          "title": "Pointers, array traversal and caller updates",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A pointer stores an address. Use & to obtain an address and * to access the referenced object.",
+          "keyConcepts": [
+            "A pointer stores an address. Use & to obtain an address and * to access the referenced object.",
+            "C passes every argument by value. Passing a pointer copies the address, so the callee can still modify the pointed-to object.",
+            "Pointer arithmetic is defined within an array and its one-past position. Never dereference the one-past position."
+          ],
+          "theory": "A function that receives int x gets a copy and can change only its own x. A function that receives int *p can update a caller-owned int with *p, as long as p points to a valid int. Check permission to write and ensure the original object still exists. Use const for read-only access.\n\nWhen p is an int pointer into an array, p + 1 moves by one int element. A separate pointer-to-array such as int (*row)[3] has a different element type, so row + 1 moves by an entire three-int row. The array name often converts to a pointer to its first element, but that conversion does not send the length to the callee. Use pointer->field for a structure member reached through a pointer.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [
+            {
+              "type": "ascii",
+              "title": "Address passed by value",
+              "content": "caller: count = 7\n        &count ──copied──→ p in add_one\n        count ← update through *p"
+            }
+          ],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Trace void add_one(int *p) { ++*p; } when called as add_one(&count) with count initially 7.",
+              "solution": "The function receives a copy of the address of count. Dereferencing it identifies count. Prefix ++ updates that integer, so count is 8 on return."
+            }
+          ],
+          "commonMistakes": [
+            "Using an uninitialized pointer or returning an address to an automatic local variable that has gone out of scope."
+          ],
+          "examTips": [
+            "For a trace, label the pointer, the pointed-to object, its lifetime and whether it changes."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What does p + 1 point to when p points to values[0] in a valid int array?",
+              "options": [
+                "The next byte regardless of type",
+                "The address of the pointer variable itself",
+                "values[1]"
+              ],
+              "answer": 2,
+              "explanation": "Pointer arithmetic advances by elements of the pointed-to type."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What does p + 1 point to when p points to values[0] in a valid int array?",
+              "back": "values[1]\n\nPointer arithmetic advances by elements of the pointed-to type."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "File Handling",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "c-streams-and-debugging",
+          "title": "C file streams, testing and debugging",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Open a stream with the intended mode and check the returned FILE pointer.",
+          "keyConcepts": [
+            "Open a stream with the intended mode and check the returned FILE pointer.",
+            "A successful read loop is driven by the result of the read operation.",
+            "Test cases demonstrate behavior. Debugging uses evidence to locate a fault."
+          ],
+          "theory": "Use fopen to open a file and check for NULL before reading or writing. Mode \"r\" reads an existing file. Mode \"w\" can truncate an existing file, and mode \"a\" appends. A loop such as while (fgets(line, sizeof line, stream) != NULL) processes only successful reads. Check ferror after the loop to distinguish a read error from normal end of file. Close the stream and check the result when output integrity matters.\n\nFor a simple embedded application, keep hardware I/O separate from the decision function. A test can exercise a decision rule with synthetic readings before trying a sensor. If a case fails, inspect what value was received, how it was parsed, and which branch ran. Collect evidence from a minimal input before changing the logic.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A sensor log has two complete lines and ends immediately after the second newline. A loop uses while (!feof(log)) and prints the buffer even when fgets returns NULL. What needs to change?",
+              "solution": "Use the return of fgets as the loop guard. The failed third read reaches EOF and should not print an old buffer. Check ferror separately for an I/O fault."
+            }
+          ],
+          "commonMistakes": [
+            "Opening a file with \"w\" before preserving original data or confirming that truncation is intended."
+          ],
+          "examTips": [
+            "Describe opening, checking, processing, distinguishing EOF from failure, and closing, in that order."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which expression is a sound loop guard for processing lines only when fgets succeeds?",
+              "options": [
+                "!feof(stream) before the read",
+                "fgets(line, sizeof line, stream) != NULL",
+                "sizeof(line) > 0"
+              ],
+              "answer": 1,
+              "explanation": "fgets reports whether the current read supplied data. The EOF indicator becomes useful after a read attempts to pass the end."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which expression is a sound loop guard for processing lines only when fgets succeeds?",
+              "back": "fgets(line, sizeof line, stream) != NULL\n\nfgets reports whether the current read supplied data. The EOF indicator becomes useful after a read attempts to pass the end."
+            }
+          ]
+        }
+      ]
     }
   ],
   "revisionNotes": "# Programming in C — Quick Revision\n\n**Subject code:** R23CP1401  \n**Semester:** 2  \n**Credits:** 5  \n\n## Unit 1: C Basics and Program Structure (15%)\n### Structure of a C Program\nA C program consists of preprocessor directives, global declarations, and functions. Every C program must have a main() function — that's where execution begins. Understanding the structure is the first step to writing C programs.\n\n**Formulas:**\n- `Program structure: #include → global vars → functions → main()`\n- `printf format: printf(\"format string\", variables);`\n- `scanf format: scanf(\"format string\", &variables);  (note the & for address)`\n\n### Data Types, Variables, and Operators\nC has several built-in data types for storing different kinds of data: int for integers, float for decimals, char for characters, and more. Operators perform operations on variables and values — arithmetic, relational, logical, and assignment operators.\n\n**Formulas:**\n- `Size: int=4 bytes, float=4 bytes, double=8 bytes, char=1 byte`\n- `Integer division: 7/2 = 3 (not 3.5!) — both operands are int, so result is int`\n- `Modulo: 7 % 2 = 1 (remainder of 7÷2)`\n\n## Unit 2: Control Structures (20%)\n### Decision Making — if-else and switch\nControl structures allow a program to make decisions and repeat actions. The if-else statement executes different code based on a condition. The switch statement selects one of many code blocks based on a value. These are the building blocks of logic in C.\n\n**Formulas:**\n- `if: if (condition) { /* code */ }`\n- `if-else: if (condition) { /* A */ } else { /* B */ }`\n- `switch: switch (var) { case 1: ...; break; case 2: ...; break; default: ...; }`\n\n### Loops — for, while, and do-while\nLoops repeat a block of code multiple times. The 'for' loop is used when you know the number of iterations. The 'while' loop checks the condition BEFORE executing (may run 0 times). The 'do-while' loop checks AFTER executing (runs at least once). Loops are essential for processin...\n\n**Formulas:**\n- `for: for (int i = 0; i < n; i++) { /* runs n times */ }`\n- `while: while (condition) { /* runs while true */ }`\n- `do-while: do { /* runs at least once */ } while (condition);`\n\n## Unit 3: Functions and Arrays (25%)\n### Functions — Definition, Declaration, and Call\nA function is a reusable block of code that performs a specific task. Functions help organize code, avoid repetition, and make programs modular. C programs are collections of functions that call each other. The main() function is where execution starts.\n\n**Formulas:**\n- `Declaration: returnType functionName(paramType param);`\n- `Definition: returnType functionName(paramType param) { /* code */ return value; }`\n- `Call: functionName(arguments);`\n",
@@ -2117,6 +2288,26 @@
         "Use at least one code example",
         "Mention real-world use case"
       ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/COMP_R23_curriculum.pdf",
+      "pages": [
+        85,
+        86,
+        87,
+        88
+      ]
+    },
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        17,
+        18,
+        19
+      ],
+      "note": "The two course sections use the same six units."
     }
   ]
 }

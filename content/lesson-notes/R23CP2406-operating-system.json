@@ -7,7 +7,7 @@
     {
       "number": 1,
       "title": "Introduction to Operating Systems",
-      "weightage": 12,
+      "weightage": 0,
       "lessons": [
         {
           "slug": "os-introduction",
@@ -373,7 +373,14 @@
             "process-management",
             "memory-management"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Process Management and Threads",
+      "weightage": 0,
+      "lessons": [
         {
           "slug": "process-management",
           "title": "Process Management and Scheduling",
@@ -763,9 +770,125 @@
       ]
     },
     {
-      "number": 2,
+      "number": 3,
+      "title": "CPU Scheduling",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "cpu-scheduling-traces",
+          "title": "Trace FCFS and round-robin CPU scheduling",
+          "durationMin": 18,
+          "difficulty": "medium",
+          "overview": "Scheduling chooses from runnable processes. A time quantum limits how long a process normally runs in one round-robin turn.",
+          "keyConcepts": [
+            "Scheduling chooses from runnable processes. A time quantum limits how long a process normally runs in one round-robin turn.",
+            "Turnaround is completion minus arrival. Waiting is time ready but not running.",
+            "State the tie rule, arrival times and context-switch assumptions before comparing algorithms."
+          ],
+          "theory": "In first-come, first-served scheduling, a long burst can delay short processes behind it. Round robin rotates through ready processes. A running job that uses its entire quantum usually returns to the back of the queue if it remains runnable. Small quanta can improve response time but incur more switches.\n\nDraw a time line from the given arrivals and bursts. Mark any arrivals during a slice and apply the specified queue rule. Read completion times from the right endpoint of each final slice. When each process has a single CPU burst and no I/O, waiting time equals completion minus arrival minus CPU burst.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [
+            {
+              "type": "ascii",
+              "title": "Round-robin segments",
+              "content": "0  A  2  B  4 C 5  A  7 A 8"
+            }
+          ],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A, B and C arrive at zero in that order with CPU bursts 5, 2 and 1. Use a round-robin quantum of 2 and assume no switch cost.",
+              "solution": "A uses 0–2, B completes at 4, C completes at 5, then A runs 5–7 and finally 7–8. Completion times are A 8, B 4 and C 5. Waiting times are 3, 2 and 4."
+            }
+          ],
+          "commonMistakes": [
+            "Mixing response time with turnaround or ignoring the arrival of a job during a quantum."
+          ],
+          "examTips": [
+            "Put every interval on the timeline and calculate each metric from its definition."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "B arrives at t=1 and finishes at t=8. What is its turnaround time?",
+              "options": [
+                "8",
+                "7",
+                "1"
+              ],
+              "answer": 1,
+              "explanation": "Turnaround is 8 − 1 = 7 time units."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "B arrives at t=1 and finishes at t=8. What is its turnaround time?",
+              "back": "7\n\nTurnaround is 8 − 1 = 7 time units."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Synchronization and Deadlocks",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "deadlocks-and-resource-ordering",
+          "title": "Synchronization, circular waiting and recovery",
+          "durationMin": 18,
+          "difficulty": "medium",
+          "overview": "A mutex protects a critical section from concurrent access.",
+          "keyConcepts": [
+            "A mutex protects a critical section from concurrent access.",
+            "Deadlock requires mutual exclusion, hold-and-wait, no preemption and circular wait.",
+            "A consistent lock acquisition order prevents one class of circular wait."
+          ],
+          "theory": "A synchronization rule protects shared state, for example a booking table updated by two threads. If one task holds resource A and asks for B while another holds B and asks for A, a circular wait can arise. No participant can proceed without a release from another. Starvation can instead occur without a cycle when higher-priority activity repeatedly wins access.\n\nA simple prevention technique is to require A before B everywhere. In avoidance, a scheduler checks whether granting resources would leave a safe order of completion under modeled maximum demand. Detection and recovery instead look for a blocked condition, then release resources under a defined policy. A graph cycle proves a deadlock for single-instance resources under the usual assumptions, while multiple-instance cases need further analysis.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Task 1 uses locks Log then Cache. Task 2 sometimes acquires Cache then Log. How would you change the policy?",
+              "solution": "Require both tasks to take Log before Cache when they need both. A task cannot hold Cache while asking for Log, breaking this wait cycle."
+            }
+          ],
+          "commonMistakes": [
+            "Equating a slow lock holder with a deadlock without establishing who waits for what."
+          ],
+          "examTips": [
+            "Draw a wait-for graph and label the resource that each edge represents."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which change prevents the circular wait in the two-lock example?",
+              "options": [
+                "Increase log retention",
+                "Make both tasks acquire the locks in one order",
+                "Add a different screen label"
+              ],
+              "answer": 1,
+              "explanation": "A global order ensures waits follow increasing order, so they cannot form a cycle."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which change prevents the circular wait in the two-lock example?",
+              "back": "Make both tasks acquire the locks in one order\n\nA global order ensures waits follow increasing order, so they cannot form a cycle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
       "title": "Memory Management",
-      "weightage": 15,
+      "weightage": 0,
       "lessons": [
         {
           "slug": "memory-management",
@@ -1146,6 +1269,61 @@
           "recommendedNextLessons": []
         }
       ]
+    },
+    {
+      "number": 6,
+      "title": "File Management",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "file-system-allocation-and-access",
+          "title": "File metadata, access and allocation",
+          "durationMin": 18,
+          "difficulty": "medium",
+          "overview": "A directory maps names to file-system metadata or file objects.",
+          "keyConcepts": [
+            "A directory maps names to file-system metadata or file objects.",
+            "Sequential and direct access describe how a program reaches file contents.",
+            "Contiguous, linked and indexed allocation place and locate blocks differently."
+          ],
+          "theory": "File metadata may record ownership, permissions, size and timestamps. When opening by path, the operating system resolves each directory component and checks authorization. A file handle can refer to an open object even while the application performs several different reads or writes.\n\nA contiguous allocation simplifies finding successive blocks, but growing files may need more space adjacent to their current run. Linked allocation follows a block chain and can make retrieval of a distant block expensive. Indexed allocation uses a mapping to find blocks by their position. Compare them with regard to growth, direct access, metadata overhead and fragmentation.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A program often needs the 80th block of a large fixed-record file. Compare linked allocation with a block index.",
+              "solution": "A plain linked chain normally walks earlier links to find the requested block. A block index can locate it using the stored mapping, at the cost of maintaining the index."
+            }
+          ],
+          "commonMistakes": [
+            "Confusing the file’s pathname with an index of its data blocks."
+          ],
+          "examTips": [
+            "State the access pattern before comparing the allocation techniques."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which allocation mechanism stores a mapping from logical block position to disk block?",
+              "options": [
+                "Indexed allocation",
+                "A filename alone",
+                "Sequential keyboard input"
+              ],
+              "answer": 0,
+              "explanation": "An index records locations so the system can look up the desired block without following every prior data block."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which allocation mechanism stores a mapping from logical block position to disk block?",
+              "back": "Indexed allocation\n\nAn index records locations so the system can look up the desired block without following every prior data block."
+            }
+          ]
+        }
+      ]
     }
   ],
   "revisionNotes": "# Operating System — Quick Revision\n\n**Subject code:** R23CP2406  \n**Semester:** 3  \n**Credits:** 4  \n\n## Unit 1: Introduction to Operating Systems (12%)\n### Introduction to Operating Systems\nAn Operating System (OS) is system software that manages computer hardware and software resources, and provides common services for computer programs. It acts as an intermediary between users and hardware, managing CPU, memory, storage, and I/O devices. Examples include Windows, ...\n\n**Formulas:**\n- `CPU Utilization = (Busy Time / Total Time) × 100%`\n- `Throughput = Number of processes completed per unit time`\n- `Turnaround Time = Completion Time - Arrival Time`\n\n### Process Management and Scheduling\nA process is a program in execution. Process management involves creating, scheduling, suspending, and terminating processes. The OS uses scheduling algorithms to decide which process gets the CPU and for how long. Key concepts include process states, the PCB (Process Control Blo...\n\n**Formulas:**\n- `FCFS: Avg Waiting Time = (Σ Waiting Time) / n`\n- `SJF (non-preemptive): Sort by burst time, then schedule`\n- `Round Robin: Time Quantum = q; if burst > q, preempt and add to ready queue`\n\n## Unit 2: Memory Management (15%)\n### Memory Management and Paging\nMemory management is the process of controlling and coordinating computer memory, assigning portions called blocks to various running programs, and optimizing system performance. Key concepts include contiguous allocation, paging, segmentation, and virtual memory. Paging eliminat...\n\n**Formulas:**\n- `Page Number = Logical Address / Page Size`\n- `Offset = Logical Address % Page Size`\n- `Physical Address = Frame Number × Page Size + Offset`\n",
@@ -1288,6 +1466,18 @@
       "marks": 10,
       "question": "Compare any two major concepts from Operating System in tabular form.",
       "modelAnswer": "Pick the two most important concepts (see lesson notes), build a 6-row comparison table covering meaning, working, advantages, limitations, complexity, and use case."
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/COMP_R23_curriculum.pdf",
+      "pages": [
+        168,
+        169,
+        170,
+        171,
+        175
+      ]
     }
   ]
 }

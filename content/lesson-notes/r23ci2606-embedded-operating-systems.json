@@ -1,0 +1,362 @@
+{
+  "subjectCode": "R23CI2606",
+  "subjectName": "Embedded Operating Systems",
+  "semester": 4,
+  "credits": 4,
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        1,
+        153,
+        154,
+        155
+      ],
+      "note": "The index lists R23CI2606. The detailed Embedded Operating System header repeats R23CI2603, which the index assigns to Digital Techniques and Microcontroller."
+    }
+  ],
+  "units": [
+    {
+      "number": 1,
+      "title": "Introduction to Embedded Systems",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "embedded-system-architecture",
+          "title": "Embedded architecture and System on Chip",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "An embedded system combines hardware and software for a defined function inside a product.",
+          "keyConcepts": [
+            "An embedded system combines hardware and software for a defined function inside a product.",
+            "An SoC integrates processing and selected controllers on one chip. An end product can still require external memory, sensors and power circuitry.",
+            "Keep the device control loop distinct from display and logging paths."
+          ],
+          "theory": "A digital camera has several jobs with different timings. The image sensor converts light to sampled values. The image processor performs operations such as white balance and encoding, and storage keeps the resulting file. A shutter button, battery monitor and display serve different inputs and outputs. Hardware decisions follow the constraints: power, memory bandwidth, deadlines and environment.\n\nA system-on-chip (SoC) may integrate CPU cores, a camera interface, memory controller and image-processing hardware. The board still needs power regulation and any external devices. A vending controller has a different signal path: it reads a selection and a payment event, checks stock, drives a motor, and uses a delivery sensor to confirm success before recording the sale.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [
+            {
+              "type": "ascii",
+              "title": "Camera data path",
+              "content": "Image sensor → SoC image pipeline → display preview\n                                  └→ encoder → file storage"
+            }
+          ],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A camera can display a preview but fails while saving photos. What part of the flow should you isolate first?",
+              "solution": "Use a known-good storage device and check whether the encoder produces a buffer. A valid buffer followed by a write error points toward the storage interface or filesystem. A valid preview alone only verifies the preview branch."
+            }
+          ],
+          "commonMistakes": [
+            "Calling every board peripheral part of the SoC. Name components that reside off-chip."
+          ],
+          "examTips": [
+            "Draw inputs, processing, memory and outputs. Put arrows on both the preview and save paths."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which block normally confirms that a vending unit actually dispensed an item?",
+              "options": [
+                "Payment display",
+                "Delivery sensor",
+                "Storage controller"
+              ],
+              "answer": 1,
+              "explanation": "A delivery sensor observes the physical result. A motor command only requests the action."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which block normally confirms that a vending unit actually dispensed an item?",
+              "back": "Delivery sensor\n\nA delivery sensor observes the physical result. A motor command only requests the action."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Introduction to Operating Systems",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "embedded-os-services",
+          "title": "OS services, system calls and kernel layouts",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "The operating system coordinates processor time, memory, files and access to devices.",
+          "keyConcepts": [
+            "The operating system coordinates processor time, memory, files and access to devices.",
+            "A system call crosses the user–kernel boundary to request an OS service.",
+            "A microkernel keeps a small set of mechanisms in kernel mode and can put services in separate user-space processes."
+          ],
+          "theory": "A shell is a user interface that starts programs and interprets commands. When a process opens a file, the OS checks the path and permissions, then returns a handle. The shell can launch the process, but the kernel supplies the protected service.\n\nA batch system runs jobs submitted for later execution. Multiprogramming keeps multiple jobs available so a waiting job need not leave the CPU idle. Time-sharing emphasizes responsiveness among interactive users or tasks. A distributed operating system coordinates resources across multiple machines. A real-time system must satisfy specified timing constraints. These labels describe different design goals and can overlap.\n\nIn a layered design each layer calls defined interfaces below it. In a microkernel design, user-space services can communicate through kernel-provided message passing. This can isolate service failures but makes IPC cost relevant.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A shell runs a program that reads a configuration file. Trace the hand-off.",
+              "solution": "The shell launches the program. The program invokes a file-open service. The kernel checks access and returns a descriptor. The program reads bytes and parses the configuration in user space."
+            }
+          ],
+          "commonMistakes": [
+            "Treating a shell command as a system call. One command can launch a process and cause many system calls."
+          ],
+          "examTips": [
+            "When comparing OS types, state the objective and provide a workload where it matters."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which design commonly moves file services into a separate user-space process?",
+              "options": [
+                "Batch scheduling",
+                "Time sharing",
+                "Microkernel design"
+              ],
+              "answer": 2,
+              "explanation": "A microkernel can delegate file services to user space and use IPC to reach them. Batch and time sharing describe scheduling goals."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which design commonly moves file services into a separate user-space process?",
+              "back": "Microkernel design\n\nA microkernel can delegate file services to user space and use IPC to reach them. Batch and time sharing describe scheduling goals."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Process Management and Threads",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "embedded-processes-threads-ipc",
+          "title": "Task states, context switches and IPC",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A process has its own protected address space. Threads in the same process usually share it.",
+          "keyConcepts": [
+            "A process has its own protected address space. Threads in the same process usually share it.",
+            "A blocked task waits for an event. A ready task can run as soon as it receives CPU time.",
+            "Shared memory needs synchronization. Message passing transfers information through a defined channel."
+          ],
+          "theory": "The OS keeps process state and scheduling information in a process control block. A context switch saves the running execution context and restores another. The scheduling queue holds runnable tasks, while waiting queues track tasks blocked on events such as incoming data or I/O completion.\n\nShared-memory IPC lets processes operate on a common region, making buffer ownership and ordering important. Message passing can use a buffered channel so senders and receivers do not have to run at the same time. A thread keeps its own stack and registers. In a many-to-one threading model, several user threads depend on one kernel thread. A one-to-one model gives each thread its own kernel execution context. A many-to-many model multiplexes user threads across a pool of kernel threads.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [
+            {
+              "type": "ascii",
+              "title": "Runnable-task states",
+              "content": "Ready → dispatched → Running\nRunning → awaits I/O → Blocked\nBlocked → I/O complete → Ready"
+            }
+          ],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A logger waits for a serial packet while a display refresh task is ready. What happens when the packet arrives?",
+              "solution": "The logger is blocked before arrival and enters the ready queue when notified. The scheduler chooses when it runs. It is not running merely because the interrupt has made it ready."
+            }
+          ],
+          "commonMistakes": [
+            "Using ready and blocked interchangeably. Ready means that the wait is for CPU time only."
+          ],
+          "examTips": [
+            "Label each process-state arrow with its event. Use I/O completion for blocked → ready."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Two worker threads update the same counter. What prevents lost increments?",
+              "options": [
+                "A mutex or an atomic increment",
+                "A separate stack per thread",
+                "Changing the process name"
+              ],
+              "answer": 0,
+              "explanation": "Increment is generally a read–modify–write operation. Mutex protection or an atomic increment keeps competing updates from overwriting one another."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Two worker threads update the same counter. What prevents lost increments?",
+              "back": "A mutex or an atomic increment\n\nIncrement is generally a read–modify–write operation. Mutex protection or an atomic increment keeps competing updates from overwriting one another."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Embedded and RTOS Concepts",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "rtos-tasks-semaphores-and-mailboxes",
+          "title": "RTOS task deadlines, semaphores and queues",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Real-time correctness includes finishing before a deadline.",
+          "keyConcepts": [
+            "Real-time correctness includes finishing before a deadline.",
+            "Use a semaphore for bounded resources or event notification and a queue or mailbox to carry messages.",
+            "Deadlock is circular waiting with no progress. Starvation is indefinite delay while other tasks may keep running."
+          ],
+          "theory": "An RTOS scheduler often selects the highest-priority ready task. A task that polls without blocking can crowd out lower-priority work. A periodic task may sleep until its next release. The scheduler must account for interrupt work, execution time and blocking, including time spent waiting for a shared resource.\n\nA counting semaphore can represent the number of available buffers. A mailbox can pass a sample descriptor to a consumer, a queue can hold several, and a pipe carries a stream of bytes. Name the blocking behavior and the full-buffer policy. Deadlock can arise when two tasks acquire two locks in opposite order. Establish a consistent lock order to avoid that circular wait.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A sensor job needs 2 ms of work and must finish within 8 ms. A critical section can delay it by 3 ms and interrupts take up to 2 ms. Is there margin under these assumptions?",
+              "solution": "The response bound in this simplified case is 2 + 3 + 2 = 7 ms, leaving 1 ms. Any additional preemption or I/O delay must fit within that margin."
+            }
+          ],
+          "commonMistakes": [
+            "Inferring that meeting an average time proves that a hard deadline is satisfied."
+          ],
+          "examTips": [
+            "Write down worst-case execution, blocking and interruption time separately before comparing with the deadline."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Two tasks each own one lock and wait forever for the other lock. What is this?",
+              "options": [
+                "A context switch",
+                "An empty mailbox",
+                "Deadlock"
+              ],
+              "answer": 2,
+              "explanation": "The wait graph contains a cycle and neither task can proceed."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Two tasks each own one lock and wait forever for the other lock. What is this?",
+              "back": "Deadlock\n\nThe wait graph contains a cycle and neither task can proceed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Device Driver and Interrupt Service Mechanism",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "interrupt-service-and-dma",
+          "title": "Drivers, interrupt latency and DMA",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A driver controls a peripheral through a stable OS-facing interface.",
+          "keyConcepts": [
+            "A driver controls a peripheral through a stable OS-facing interface.",
+            "An interrupt service routine handles an event quickly and can defer longer processing.",
+            "DMA transfers data between eligible endpoints without a CPU instruction for every item."
+          ],
+          "theory": "A device can request service by interrupting the CPU. Interrupt latency is the delay from the event to the start of its service routine. Response time for the whole operation also includes the routine and any deferred work. A driver typically acknowledges the event, records just enough state, and signals a task or work queue. If the ISR waits for network or file I/O, it can hold up other time-sensitive work.\n\nFor a DMA receive buffer, the driver allocates a suitable buffer, configures the peripheral and transfer, then handles completion or error. Hardware and CPU need agreed buffer ownership. On noncoherent systems the driver follows platform rules for cache synchronization before reading DMA results.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A completion signal arrives 4 µs after a device raises an interrupt, and checksum validation completes 18 µs later. Identify both timings.",
+              "solution": "If 4 µs is the time to ISR entry then latency is 4 µs. Completion of validation is 22 µs after the original event, assuming no extra gap."
+            }
+          ],
+          "commonMistakes": [
+            "Calling the total time until deferred work completes interrupt latency."
+          ],
+          "examTips": [
+            "Show the ordering of request, ISR entry, acknowledgment, deferred task and completion."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Why is a slow file write normally deferred out of an interrupt service routine?",
+              "options": [
+                "It always corrupts the file",
+                "It can block and delay other interrupt work",
+                "DMA cannot transfer bytes after an interrupt"
+              ],
+              "answer": 1,
+              "explanation": "Deferring a potentially blocking write keeps the immediate service routine short and predictable."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Why is a slow file write normally deferred out of an interrupt service routine?",
+              "back": "It can block and delay other interrupt work\n\nDeferring a potentially blocking write keeps the immediate service routine short and predictable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Internet of Things",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "raspberry-pi-gpio-and-sampling",
+          "title": "Raspberry Pi GPIO, sampling and safe interfaces",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "GPIO names are software-facing identifiers and can differ from physical header positions.",
+          "keyConcepts": [
+            "GPIO names are software-facing identifiers and can differ from physical header positions.",
+            "A Raspberry Pi generally needs an ADC or a sensor module with a digital interface to read analog values.",
+            "A control output should be isolated from actuator load using an appropriate driver circuit."
+          ],
+          "theory": "A Raspberry Pi-based monitor usually has a digital sensor or an external ADC, a Python sampling loop, and an output such as an on-screen warning. Document the board model and numbering convention before writing the software. Check voltage compatibility and channel direction. Control logic can run locally if the network is unavailable.\n\nSet an explicit sampling period and record timestamps. Use a timeout or fault state if a reading is missing. To prevent noisy readings around a threshold from toggling an output repeatedly, use hysteresis: trigger at a high threshold and reset at a lower one. Treat remote reporting as a separate part of the design.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "An indicator switches on above 29 °C and clears below 27 °C. The samples are 28, 30, 28 and 26 °C. What are the states from an initially off indicator?",
+              "solution": "Off, on, on, off. The third sample lies in the gap, so it keeps the previous state."
+            }
+          ],
+          "commonMistakes": [
+            "Assuming physical pin 17 and software GPIO 17 name the same connection."
+          ],
+          "examTips": [
+            "Identify input conversion, threshold logic and output driver in distinct blocks."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What component converts a continuously varying analog sensor voltage to a digital value for the Pi?",
+              "options": [
+                "An alarm LED",
+                "An ADC",
+                "A packet timestamp"
+              ],
+              "answer": 1,
+              "explanation": "An analog-to-digital converter samples the voltage and represents it as a number."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What component converts a continuously varying analog sensor voltage to a digital value for the Pi?",
+              "back": "An ADC\n\nAn analog-to-digital converter samples the voltage and represents it as a number."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

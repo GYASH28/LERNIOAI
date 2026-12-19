@@ -1,0 +1,72 @@
+{
+  "subjectCode": "R23CI6701",
+  "subjectName": "Professional Communication",
+  "semester": 2,
+  "credits": 1,
+  "units": [
+    {
+      "number": 2,
+      "title": "Listening and Note Taking",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "active-listening-and-action-notes",
+          "title": "Active listening and meeting notes",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "Active listening includes checking understanding and surfacing ambiguity.",
+          "keyConcepts": [
+            "Active listening includes checking understanding and surfacing ambiguity.",
+            "Meeting notes distinguish decisions, open questions and assigned actions.",
+            "A useful action note identifies an owner, deliverable and due time."
+          ],
+          "theory": "Listen first for the purpose of the conversation and the decisions that follow. If a speaker says “finish the table soon,” ask which table and whether the due time is known. Paraphrase the answer and give the speaker a chance to correct it. In selective listening, identify the details relevant to the stated task, while keeping qualifications attached to their claims.\n\nConvert a long discussion into brief evidence: decision, reason, action, owner and due date. If a date is tentative, preserve that uncertainty. Accurate notes let people continue the work after the conversation.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A lab meeting agrees that Meera will check five equipment entries by Tuesday and report discrepancies. Write the action entry.",
+              "solution": "Meera — check five equipment entries by Tuesday and list any discrepancies for review. Keep the agreed date with the outcome."
+            }
+          ],
+          "commonMistakes": [
+            "Recording a proposal discussed by the group as the final decision."
+          ],
+          "examTips": [
+            "Distinguish active clarification from passive transcription, then show a concise action note."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which note contains both a deliverable and an owner?",
+              "options": [
+                "Discussed the table",
+                "A review may occur",
+                "Sahil will attach the revised table before Friday’s review"
+              ],
+              "answer": 2,
+              "explanation": "The first note records who acts and what the group expects to see."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which note contains both a deliverable and an owner?",
+              "back": "Sahil will attach the revised table before Friday’s review\n\nThe first note records who acts and what the group expects to see."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        96,
+        97
+      ]
+    }
+  ]
+}

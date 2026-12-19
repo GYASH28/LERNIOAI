@@ -1,0 +1,73 @@
+{
+  "subjectCode": "R23CI2613",
+  "subjectName": "Advanced Java Programming",
+  "semester": 5,
+  "credits": 4,
+  "units": [
+    {
+      "number": 2,
+      "title": "Java Layout Managers and Event Handling",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "swing-layout-and-action-listeners",
+          "title": "Swing layout and button event handling",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "A layout manager controls placement and sizing within a Swing container.",
+          "keyConcepts": [
+            "A layout manager controls placement and sizing within a Swing container.",
+            "An action listener can react to a button activation.",
+            "Lengthy work should run away from Swing’s event dispatch thread."
+          ],
+          "theory": "A layout manager adapts a container when text, window size or component sizes change. For example, BorderLayout can put summary text at the top and a scroll pane in the center. A button can register an ActionListener to apply an update on activation. Keep the callback short and validate input before performing the change.\n\nSwing updates normally belong on its event dispatch thread. If an operation waits on disk or a database, use an appropriate background mechanism and deliver the result back to the event thread. Freeze behavior is visible when resizing or clicking stops working during the operation.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A Swing Save button performs a slow database call in the listener and the whole form freezes. Describe the correction.",
+              "solution": "Validate the form quickly, run the slow operation in a worker, and show success or failure on the event dispatch thread when it finishes. Disable repeated submissions while a save is in progress."
+            }
+          ],
+          "commonMistakes": [
+            "Setting fixed coordinates and assuming all system fonts and text lengths will fit."
+          ],
+          "examTips": [
+            "Describe both component layout and the event path from click to visible outcome."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Why move a slow I/O operation away from the event dispatch thread?",
+              "options": [
+                "To make layout coordinates absolute",
+                "To stop fonts from changing",
+                "To keep the UI responsive to events and repainting"
+              ],
+              "answer": 2,
+              "explanation": "A busy event thread cannot process other UI events or paint updates until the long operation ends."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Why move a slow I/O operation away from the event dispatch thread?",
+              "back": "To keep the UI responsive to events and repainting\n\nA busy event thread cannot process other UI events or paint updates until the long operation ends."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        200,
+        201,
+        202
+      ]
+    }
+  ]
+}

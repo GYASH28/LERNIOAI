@@ -1,0 +1,349 @@
+{
+  "subjectCode": "R23CI1605",
+  "subjectName": "Seminar and Capstone Initiation",
+  "semester": 5,
+  "credits": 2,
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        53,
+        54,
+        55,
+        56
+      ]
+    }
+  ],
+  "units": [
+    {
+      "number": 1,
+      "title": "Orientation to Seminar and Capstone",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "seminar-and-capstone-purpose",
+          "title": "Seminar evidence and capstone deliverables",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A seminar makes a technical argument an audience can question.",
+          "keyConcepts": [
+            "A seminar makes a technical argument an audience can question.",
+            "A capstone applies engineering toward an assessed outcome.",
+            "Ethics, safety and sustainability shape what evidence can be collected and what designs are suitable."
+          ],
+          "theory": "A seminar might explain why a library should detect lost sensor readings before calculating occupancy statistics. A capstone could implement the check and evaluate it with labeled sample inputs. The seminar is judged on communication and reasoning, while the project needs a concrete design and evidence that it works. Topic selection can connect both activities without treating the seminar as a final project demo.\n\nUse a small case to make employer expectations visible. Record assumptions, respect data permissions and communicate risks in terms other roles can understand. If your project uses a sensor or a data source, explain who owns it and what happens if access is withdrawn.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A student proposes a seminar and capstone on classroom temperature. Give a deliverable for each.",
+              "solution": "For the seminar, explain where temperature samples can go missing and how flagging reduces misinterpretation. For the project, deliver a prototype that labels missing intervals and verify it on a timestamped fixture."
+            }
+          ],
+          "commonMistakes": [
+            "Promising a prototype without stating who will use it and how it will be assessed."
+          ],
+          "examTips": [
+            "Separate the seminar objective from the project outcome when describing the relationship between them."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What distinguishes an assessed capstone from a seminar talk on the same topic?",
+              "options": [
+                "It never refers to sources",
+                "It requires a designed outcome and evidence that the outcome works",
+                "It requires no discussion"
+              ],
+              "answer": 1,
+              "explanation": "A capstone applies the idea through a design or implementation and gathers evidence against objectives."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What distinguishes an assessed capstone from a seminar talk on the same topic?",
+              "back": "It requires a designed outcome and evidence that the outcome works\n\nA capstone applies the idea through a design or implementation and gathers evidence against objectives."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Seminar Topic Selection and Literature Review",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "seminar-question-and-literature-review",
+          "title": "Topic selection and a credible literature review",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "Choose a technical question with clear boundaries and enough accessible evidence.",
+          "keyConcepts": [
+            "Choose a technical question with clear boundaries and enough accessible evidence.",
+            "A literature review compares source claims and conditions.",
+            "Track where figures, diagrams and statements came from before writing the slides."
+          ],
+          "theory": "A broad topic such as “Cloud computing” gives no stopping point. A workable question is “What changes for a student project when deploying on PaaS instead of IaaS?” For each source, note the publication, evidence type, date, specific claim and boundary. Official documentation can describe a service contract, while a small experiment can characterize behavior in your setup.\n\nRead multiple sources and reconcile apparent differences rather than pasting summaries. If a graph is derived from your measurement, record the procedure and mark it as your own. If a diagram is reproduced, follow its permission terms and credit the source.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Two reported latencies differ. One measures a warm request, and the other includes startup. How should the literature review handle them?",
+              "solution": "Record the measurement boundaries and report the two quantities separately. Compare results directly only when the setup and measured interval are equivalent."
+            }
+          ],
+          "commonMistakes": [
+            "Paraphrasing a source and omitting credit because the words changed."
+          ],
+          "examTips": [
+            "Tie each key claim to a citation and mention a limitation the source itself imposes."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which note makes two technical measurements easier to compare?",
+              "options": [
+                "What each timer measures and in what environment",
+                "The color of the figures",
+                "Whether the reports use the same title words"
+              ],
+              "answer": 0,
+              "explanation": "Measurements require compatible definitions and conditions for a valid comparison."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which note makes two technical measurements easier to compare?",
+              "back": "What each timer measures and in what environment\n\nMeasurements require compatible definitions and conditions for a valid comparison."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Seminar Preparation and Presentation",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "technical-seminar-paper-and-questions",
+          "title": "Seminar paper, slides and questions",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "An abstract briefly states the question, approach and conclusion.",
+          "keyConcepts": [
+            "An abstract briefly states the question, approach and conclusion.",
+            "The paper preserves reasoning, sources and limitations. Slides support delivery.",
+            "During questions, explain what evidence you have and which claims require further work."
+          ],
+          "theory": "Build the paper from an outline with an abstract, introduction, technical discussion, conclusion and references. A slide should support one stage of the argument. Use a labeled diagram for a mechanism and reserve step-by-step logs for the appendix. Explain what a reader should observe in a demonstration before running it.\n\nRehearse your transitions and record the time spent on the main argument. Ask a classmate to challenge extrapolations. An honest answer can distinguish directly observed results from an expected result that has not been measured yet.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Your test uses four simulated nodes. Someone asks if it proves performance for fifty nodes. Give a defensible answer.",
+              "solution": "It verifies behavior in the four-node setup. A fifty-node test needs an explicit workload and topology with a comparable measurement method. The existing result provides a baseline, not a capacity estimate."
+            }
+          ],
+          "commonMistakes": [
+            "Reading the paper verbatim while displaying dense text."
+          ],
+          "examTips": [
+            "Prepare one slide or handout entry for method, result and limitation so questions can refer to evidence."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Where should a presentation cite a borrowed architecture diagram?",
+              "options": [
+                "Only in private rehearsal notes",
+                "Nowhere if recolored",
+                "Where the figure appears, with its source in the reference list"
+              ],
+              "answer": 2,
+              "explanation": "Readers should be able to trace the figure from its use to the credited source."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Where should a presentation cite a borrowed architecture diagram?",
+              "back": "Where the figure appears, with its source in the reference list\n\nReaders should be able to trace the figure from its use to the credited source."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Project Problem Identification and Feasibility",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "identify-and-scope-capstone-problem",
+          "title": "Problem definition, stakeholders and feasibility",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A problem statement describes an observed difficulty and the people it affects.",
+          "keyConcepts": [
+            "A problem statement describes an observed difficulty and the people it affects.",
+            "A measurable objective connects a proposed improvement to an evaluation.",
+            "Feasibility includes time, budget, skills, data access and operational constraints."
+          ],
+          "theory": "Interview or observe stakeholders before deciding what to build. For a lab equipment tracker, the relevant problem could be uncertain availability at shift change. A spreadsheet prototype might solve the most costly ambiguity before the team tries RFID hardware. Compare options by reliability, setup cost, supervision required and the people affected.\n\nScope can specify tracked assets, actions and context. Record who owns each test and where you need permission. A minimum feasible prototype still needs an acceptance test. Capture feedback and what it changed in the proposal.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Write one outcome for a lab tracker limited to two benches.",
+              "solution": "For the two benches, let a student find current loan status and verify that each of 15 scripted return and checkout transactions produces the expected status. Begin with anonymous sample asset records."
+            }
+          ],
+          "commonMistakes": [
+            "Starting with “use RFID” before examining how the existing checkout process fails."
+          ],
+          "examTips": [
+            "Use a problem → objective → test chain and show why the chosen scope meets it."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which statement is a measurable outcome?",
+              "options": [
+                "Use an exciting technology",
+                "Correctly reconcile a specified set of checkout and return transactions",
+                "Make the system better"
+              ],
+              "answer": 1,
+              "explanation": "The first option lets the assessor prepare cases and compare observed results with expected records."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which statement is a measurable outcome?",
+              "back": "Correctly reconcile a specified set of checkout and return transactions\n\nThe first option lets the assessor prepare cases and compare observed results with expected records."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Project Planning and Action Plan",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "capstone-schedule-roles-and-risk",
+          "title": "Scheduling, roles, dependencies and risks",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A milestone is reached when an agreed result is demonstrated.",
+          "keyConcepts": [
+            "A milestone is reached when an agreed result is demonstrated.",
+            "A dependency determines whether one task can start or finish before another.",
+            "A risk register names a trigger, impact, owner and mitigation."
+          ],
+          "theory": "Break the project into deliverables that can be reviewed. One person may implement input parsing while another creates representative test data. Integration depends on an agreed data format, so establish it before either implementation is locked. A schedule can show elapsed time and dependencies with a Gantt chart.\n\nA milestone can be “prototype imports and validates the sample set” rather than “finish week four.” Pair a person responsible for each milestone with a test or inspection. If equipment is unavailable by a date, a fixture can exercise the data path while procurement continues.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Design needs two days. Development needs three days after design, while test data needs two days after design and may run in parallel. Integration takes one day after both. What is the earliest completion?",
+              "solution": "The longest path is 2 + max(3, 2) + 1 = 6 days, given fully available people and no delays."
+            }
+          ],
+          "commonMistakes": [
+            "Adding durations of parallel activities as if everything ran sequentially."
+          ],
+          "examTips": [
+            "Annotate the timeline with predecessor links and constraints before computing milestones."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which event is a useful schedule milestone?",
+              "options": [
+                "The agreed fixture imports and the validation cases pass",
+                "Someone opens the project folder",
+                "Wednesday occurs"
+              ],
+              "answer": 0,
+              "explanation": "The agreed result can be observed and marks completion of a deliverable."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which event is a useful schedule milestone?",
+              "back": "The agreed fixture imports and the validation cases pass\n\nThe agreed result can be observed and marks completion of a deliverable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Proposal, Documentation and Review",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "capstone-proposal-and-review",
+          "title": "Proposal, project diary and review evidence",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A proposal states the problem, objectives, design approach, test plan, schedule and resources.",
+          "keyConcepts": [
+            "A proposal states the problem, objectives, design approach, test plan, schedule and resources.",
+            "A project diary records decisions and observations while they are fresh.",
+            "Review feedback should turn into tracked action or an explained decision."
+          ],
+          "theory": "Give a reviewer enough information to decide whether the project is feasible. Include stakeholders, the scope boundary, the design, expected inputs and outputs, and planned evidence. Use versioned diagrams and mention unresolved questions. Record who will evaluate each objective and with which fixture or demonstration.\n\nA diary entry can include date, observed result, decision, evidence and next action. As an example, an input validation failure should produce a small reproducible fixture and a correction. At internal review, connect issue, action and acceptance outcome. Keep material claims traceable as the scope changes.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A reviewer says the proposed tracker ignores duplicate equipment IDs. What should the next diary entry and plan contain?",
+              "solution": "Record a sample duplicate input, add a validation rule and decide how to display the error without replacing an existing item. Add an acceptance case that verifies the original record remains unchanged."
+            }
+          ],
+          "commonMistakes": [
+            "Listing a review date without recording what decision or action came from it."
+          ],
+          "examTips": [
+            "Bring proposal sections that allow the reviewer to trace each objective to an acceptance check."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What evidence best closes feedback about duplicate records?",
+              "options": [
+                "A repeatable case that produces the intended rejection and preserves the valid record",
+                "A revised title page",
+                "A note saying it is fixed"
+              ],
+              "answer": 0,
+              "explanation": "The case verifies both the immediate error and its effect on existing data."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What evidence best closes feedback about duplicate records?",
+              "back": "A repeatable case that produces the intended rejection and preserves the valid record\n\nThe case verifies both the immediate error and its effect on existing data."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

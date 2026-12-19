@@ -1,0 +1,22 @@
+import { expect, test } from '@playwright/test'
+
+test('the observatory plays once and can be skipped or replayed', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'no-preference'})
+  await page.goto('/')
+  const film = page.getByRole('dialog', { name:'Lernio opening' })
+  await expect(film).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(film).toHaveCount(0)
+  const replay = page.getByRole('button', { name:'Replay intro' })
+  await replay.click()
+  await film.getByRole('button',{name:'Skip intro'}).click()
+  await expect(replay).toBeFocused()
+  await page.reload()
+  await page.getByRole('button',{name:'Show day campus'}).click()
+  await expect(film).toHaveCount(0)
+  await replay.click()
+  await expect(film).toBeVisible()
+  await expect(film).toHaveCount(0,{timeout:8000})
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await expect(replay).toBeDisabled()
+})

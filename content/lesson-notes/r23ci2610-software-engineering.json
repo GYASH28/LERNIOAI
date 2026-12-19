@@ -1,0 +1,72 @@
+{
+  "subjectCode": "R23CI2610",
+  "subjectName": "Software Engineering",
+  "semester": 5,
+  "credits": 2,
+  "units": [
+    {
+      "number": 2,
+      "title": "Requirement Engineering",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "use-cases-and-acceptance-tests",
+          "title": "Requirements, use cases and acceptance tests",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "A functional requirement specifies behavior. A quality requirement constrains how the system performs.",
+          "keyConcepts": [
+            "A functional requirement specifies behavior. A quality requirement constrains how the system performs.",
+            "A use case describes how an actor achieves a goal under stated conditions.",
+            "An acceptance test gives inputs, steps and observable expected outputs."
+          ],
+          "theory": "For a workshop inventory app, “record a return” is a function. “A record lookup completes within two seconds for the agreed fixture” is a measurable performance requirement. The primary actor for returning equipment could be a lab assistant. Record the normal flow and exceptions for unknown asset IDs and already-returned records.\n\nA requirement should trace to evidence. Pick the cases that show each branch: valid return, unknown ID and duplicate return. Confirm the expected stored record as well as the visible message.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A user returns an item already marked Available. Write an acceptance case for the exception.",
+              "solution": "Given an Available item, submit a return for its ID. Expect a message that it has already been returned and verify the state and record count remain unchanged."
+            }
+          ],
+          "commonMistakes": [
+            "Treating a proposed screen or database table as the whole requirement."
+          ],
+          "examTips": [
+            "Name the actor, goal, precondition, normal flow and one exception."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which statement is directly testable?",
+              "options": [
+                "The app is modern",
+                "The app leaves an Available item unchanged when a duplicate return is submitted",
+                "The app is professional"
+              ],
+              "answer": 1,
+              "explanation": "The explicit initial state, action and expected outcome support a repeatable test."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which statement is directly testable?",
+              "back": "The app leaves an Available item unchanged when a duplicate return is submitted\n\nThe explicit initial state, action and expected outcome support a repeatable test."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        208,
+        209
+      ]
+    }
+  ]
+}

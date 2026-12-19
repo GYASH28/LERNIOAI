@@ -1,0 +1,72 @@
+{
+  "subjectCode": "R23CI1606",
+  "subjectName": "Industrial Management for IT Industry",
+  "semester": 6,
+  "credits": 2,
+  "units": [
+    {
+      "number": 1,
+      "title": "Management Fundamentals for IT",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "posdc-for-an-it-team",
+          "title": "Planning, organizing, staffing, directing and controlling",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "Planning defines the goal and work sequence.",
+          "keyConcepts": [
+            "Planning defines the goal and work sequence.",
+            "Organizing and staffing establish roles and resources.",
+            "Directing coordinates execution. Controlling compares results against objectives and drives correction."
+          ],
+          "theory": "An IT service team can apply POSDC to a release of a workshop booking tool. Plan a date and measurable acceptance conditions. Organize tasks around data migration, testing and support. Staff the roles with qualified people and set a fallback owner. While delivering, brief supervisors and coordinate handoffs.\n\nControl the work by monitoring results against the agreed criteria. If duplicate reservations appear in a trial, record the difference, find the affected workflow and revise the release decision. Monitoring informs action because it refers to a target set in the planning phase.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "The go-live criterion allows zero duplicate bookings. A trial reports two duplicates. Which management function compares the outcome with the criterion?",
+              "solution": "Controlling compares the two observed duplicates with the allowed zero and prompts corrective action. Planning established that criterion."
+            }
+          ],
+          "commonMistakes": [
+            "Using reporting as a substitute for corrective action when results fail the acceptance criterion."
+          ],
+          "examTips": [
+            "Use one scenario and show a different observable action for each phase."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Assigning qualified people to the support and testing roles is which POSDC function?",
+              "options": [
+                "Controlling",
+                "Directing only",
+                "Staffing"
+              ],
+              "answer": 2,
+              "explanation": "Staffing ensures that the team has the people and skills needed to perform assigned roles."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Assigning qualified people to the support and testing roles is which POSDC function?",
+              "back": "Staffing\n\nStaffing ensures that the team has the people and skills needed to perform assigned roles."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        46,
+        47
+      ]
+    }
+  ]
+}

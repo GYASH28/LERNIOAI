@@ -1,0 +1,128 @@
+{
+  "subjectCode": "R23CI1703",
+  "subjectName": "Applied Mathematics",
+  "semester": 2,
+  "credits": 2,
+  "units": [
+    {
+      "number": 1,
+      "title": "Indefinite Integration",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "integration-substitution-and-parts",
+          "title": "Substitution and integration by parts",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "An indefinite integral describes a family of antiderivatives.",
+          "keyConcepts": [
+            "An indefinite integral describes a family of antiderivatives.",
+            "Substitution can reverse the chain rule. Integration by parts reverses the product rule.",
+            "Differentiate the result as a check and include the arbitrary constant."
+          ],
+          "theory": "Use substitution when an integrand contains an inner expression and a factor proportional to its derivative. For ∫ 2x cos(x²) dx, put u = x² and du = 2x dx, giving sin(x²) + C. For a product without that pattern, separate u and dv so differentiating u simplifies it and integrating dv is possible. Then use ∫ u dv = uv − ∫ v du.\n\nFor rational expressions, first check degrees and whether algebraic decomposition or partial fractions makes the antiderivative simpler. Verify substitutions and signs by differentiation.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Calculate ∫ x eˣ dx.",
+              "solution": "Take u = x and dv = eˣ dx. Then du = dx and v = eˣ. The result is x eˣ − eˣ + C, which differentiates to x eˣ."
+            }
+          ],
+          "commonMistakes": [
+            "Forgetting the minus sign in integration by parts or dropping the constant from an indefinite answer."
+          ],
+          "examTips": [
+            "Show u, dv, du and v on separate lines before combining the terms."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which substitution reduces ∫ 2x cos(x²) dx directly to ∫ cos(u) du?",
+              "options": [
+                "u = x²",
+                "u = cos(x)",
+                "u = 2"
+              ],
+              "answer": 0,
+              "explanation": "With u = x², its differential du = 2x dx consumes the factor beside cos(x²)."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which substitution reduces ∫ 2x cos(x²) dx directly to ∫ cos(u) du?",
+              "back": "u = x²\n\nWith u = x², its differential du = 2x dx consumes the factor beside cos(x²)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Numerical Methods for Nonlinear Equations",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "bisection-and-newton-iteration",
+          "title": "Bracket a root and choose an iteration",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "Bisection halves a sign-changing interval for a continuous function.",
+          "keyConcepts": [
+            "Bisection halves a sign-changing interval for a continuous function.",
+            "Newton’s method uses the tangent update xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ).",
+            "The starting interval, derivative and stopping rule affect reliability."
+          ],
+          "theory": "For bisection, evaluate the signs at the endpoints and midpoint. Retain the half with opposite signs. When the function is continuous, that half retains at least one root. Repeat until the interval width meets the specified error tolerance, or the midpoint is an exact root.\n\nNewton’s method may converge quickly near a suitable simple root. It needs a usable derivative and starting point. If a derivative is zero or the guesses leave a plausible region, a bracketed method can be a safer next step. Report the method, iterations and final residual or interval.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "Find the first two bisection steps for f(x) = x² − 2 on [1, 2].",
+              "solution": "At 1.5, f = 0.25, so keep [1, 1.5]. The next midpoint is 1.25, where f = −0.4375, so keep [1.25, 1.5]."
+            }
+          ],
+          "commonMistakes": [
+            "Keeping the half with equal endpoint signs when applying the sign-change method."
+          ],
+          "examTips": [
+            "Use a table with both endpoints, midpoint, function sign and the retained interval."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which assumption guarantees that a sign-changing bracket contains a root?",
+              "options": [
+                "The derivative is zero everywhere",
+                "The endpoints have identical signs",
+                "The function is continuous on the interval"
+              ],
+              "answer": 2,
+              "explanation": "The intermediate value theorem ensures a continuous function passes through zero between opposite signs."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which assumption guarantees that a sign-changing bracket contains a root?",
+              "back": "The function is continuous on the interval\n\nThe intermediate value theorem ensures a continuous function passes through zero between opposite signs."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        10,
+        11,
+        12
+      ]
+    }
+  ]
+}

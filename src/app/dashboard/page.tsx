@@ -131,7 +131,7 @@ export default async function DashboardPage() {
       <div className="student-desk">
         <header className="desk-greeting">
           <div>
-            <p className="folio">{programmeCode} · Semester {semesterNumber}{userDivision && ' · Division '+userDivision}</p>
+            <p className="folio">{programmeCode} · Semester {semesterNumber}{userDivision && ' · Division '+userDivision} <Link className="inline-block ml-2 underline underline-offset-4" href="/settings#semester">Change semester</Link></p>
             <h1>{greeting}, {firstName}.</h1>
           </div>
           <div className="desk-record"><Flame size={19}/> {streak} day streak <Zap size={17}/> {xp} XP · Level {level}</div>

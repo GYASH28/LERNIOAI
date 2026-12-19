@@ -1,0 +1,72 @@
+{
+  "subjectCode": "R23CI6607",
+  "subjectName": "Software Testing tools and Automation",
+  "semester": 6,
+  "credits": 1,
+  "units": [
+    {
+      "number": 1,
+      "title": "Introduction to Software Testing",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "test-design-and-boundary-values",
+          "title": "Test cases, equivalence groups and boundary values",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "A test case defines preconditions, inputs, steps and expected results.",
+          "keyConcepts": [
+            "A test case defines preconditions, inputs, steps and expected results.",
+            "Equivalence partitions group inputs expected to behave the same way.",
+            "Boundary cases exercise the edges where off-by-one errors often occur."
+          ],
+          "theory": "Suppose a booking form accepts from one to six students inclusive. The partitions are below one, one through six, and above six. Test a representative of each group and values at either side of both boundaries. Add tests for an empty or nonnumeric entry when those can reach the form. The test should verify the resulting state as well as the visible message.\n\nAutomation can repeat stable scenarios when inputs, assumptions and expected observations are clear. A tool cannot infer the expected behavior from a button click. Set test data independently so previous runs do not change the case.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "For valid quantities 1 through 6, select four edge-adjacent cases and expected results.",
+              "solution": "Use 0 (reject), 1 (accept), 6 (accept) and 7 (reject). These test the lower and upper transitions."
+            }
+          ],
+          "commonMistakes": [
+            "Only testing midpoint values and missing the inclusive comparison at a boundary."
+          ],
+          "examTips": [
+            "Write the valid interval, boundaries, action and expected result before automating."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which pair checks both sides of the upper boundary when 6 is the greatest allowed input?",
+              "options": [
+                "6 and 7",
+                "4 and 5",
+                "7 and 8"
+              ],
+              "answer": 0,
+              "explanation": "The test pair must cross the transition. Six is allowed and seven is the first disallowed integer."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which pair checks both sides of the upper boundary when 6 is the greatest allowed input?",
+              "back": "6 and 7\n\nThe test pair must cross the transition. Six is allowed and seven is the first disallowed integer."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        65,
+        66
+      ]
+    }
+  ]
+}

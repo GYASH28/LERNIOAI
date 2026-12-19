@@ -96,7 +96,7 @@ export const updateProfileSchema = z.object({
   preferredLang: z.enum(['en', 'hi', 'mr']).optional(),
   examDate: z.string().nullable().optional(),
   dailyMins: z.number().int().min(5).max(600).optional(),
-  semesterNumber: z.number().int().min(1).max(8).optional(),
+  semesterNumber: z.number().int().min(1).max(6).optional(),
   institutionId: z.string().nullable().optional(),
   schemeId: z.string().nullable().optional(),
   avatar: z.string().url().nullable().optional(),

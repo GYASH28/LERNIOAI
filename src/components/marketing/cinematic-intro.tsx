@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { ObservatoryFilm } from './observatory-film'
 import { Moon, RotateCcw, Sun } from 'lucide-react'
 import { useMotionPolicy } from '@/components/motion/motion-provider'
 import { LANDING_INTRO_STORAGE_KEY, introDurationMs, resolveLandingIntroMode } from '@/lib/motion/landing-intro'
@@ -8,6 +9,7 @@ import { LANDING_INTRO_STORAGE_KEY, introDurationMs, resolveLandingIntroMode } f
 export function CinematicIntro() {
   const sky = useRef<HTMLDivElement>(null)
   const replayed = useRef(0)
+  const [film, setFilm] = useState<'full' | 'compact' | null>(null)
   const [day, setDay] = useState(false)
   const [replay, setReplay] = useState(0)
   const { level, lowPower, decorativeEnabled } = useMotionPolicy()
@@ -30,6 +32,15 @@ export function CinematicIntro() {
     if (mode === 'skip' || mode === 'reduced') return
     replayed.current = replay
     try { sessionStorage.setItem(LANDING_INTRO_STORAGE_KEY,'complete') } catch { /* Session storage unavailable */ }
+    if (replay || (!window.location.hash && !window.scrollY && document.activeElement === document.body)) {
+      setFilm(mode)
+    }
+  }, [decorativeEnabled, level, lowPower, replay])
+
+  useEffect(() => {
+    const scene = sky.current
+    if (film || !scene || !decorativeEnabled || level !== 'full') return
+    const mode = lowPower ? 'compact' : 'full'
     const duration = introDurationMs(mode, innerWidth)
     const animations: Animation[] = []
     const fly = (selector: string, frames: Keyframe[], delay: number, fraction: number) => {
@@ -54,10 +65,11 @@ export function CinematicIntro() {
       fly('.signal-'+i, [{scale:0,opacity:0},{scale:1.6,opacity:1,offset:.32},{scale:1,opacity:.75}], .15+i*.09,.32)
     }
     return () => animations.forEach(animation => animation.cancel())
-  }, [decorativeEnabled, level, lowPower, replay])
+  }, [decorativeEnabled, level, lowPower, film])
 
   return (
     <>
+      {film && decorativeEnabled && <ObservatoryFilm compact={film === 'compact'} onFinish={() => setFilm(null)} />}
       <div ref={sky} className="observatory-scene" aria-hidden="true">
         <div className="observatory-art"/>
         {day && <div className="day-art" />}

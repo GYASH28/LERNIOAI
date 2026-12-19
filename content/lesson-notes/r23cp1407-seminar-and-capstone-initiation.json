@@ -1,0 +1,129 @@
+{
+  "subjectCode": "R23CP1407",
+  "subjectName": "Seminar and Capstone Initiation",
+  "semester": 5,
+  "credits": 1,
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/COMP_R23_curriculum.pdf",
+      "pages": [
+        245,
+        246,
+        247
+      ],
+      "note": "The course specifies outcomes and preparation guidelines instead of numbered theory units. The two groups below organize study tasks."
+    }
+  ],
+  "units": [
+    {
+      "number": 1,
+      "title": "Seminar preparation and delivery",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "seminar-topic-evidence-and-delivery",
+          "title": "Choose, support and present a technical seminar",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "A focused technical question makes a seminar easier to research and evaluate.",
+          "keyConcepts": [
+            "A focused technical question makes a seminar easier to research and evaluate.",
+            "Link each central claim to a traceable source and label original demonstrations.",
+            "Practice the complete presentation including questions. The supplied guidelines set a maximum of twenty minutes including Q&A."
+          ],
+          "theory": "Start with a question such as “How does an index change the cost of looking up a record?” This is narrower than “Databases” and invites evidence. Read documentation for the mechanism, then design a small controlled demonstration. Separate the source's technical claim from your observations. A useful structure is problem, mechanism, example, limitations and questions.\n\nFor the demonstration, keep the same data and query while changing the indexing condition. Show what you measured and how you reproduced it. Label a local sample result as an observation with limited scope. Prepare a written handout that states sources, terms and setup. Rehearse with a classmate and address the points they could not follow.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A recorded rehearsal has 18 minutes of slides and the question period needs at least 4 minutes. How would you adjust it?",
+              "solution": "Budget at most 16 minutes for prepared delivery, preferably with buffer. Remove a repetitive slide and shorten the demo setup explanation. Keep the problem, reasoning and observed result."
+            }
+          ],
+          "commonMistakes": [
+            "Claiming a single benchmark result applies to all databases or workloads."
+          ],
+          "examTips": [
+            "Have two supported claims ready and include a limitation you can defend during questions."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "Which comparison best supports an indexing demonstration?",
+              "options": [
+                "Compare two unrelated queries in different databases",
+                "Use the same data and query with and without the index",
+                "Compare terminal themes"
+              ],
+              "answer": 1,
+              "explanation": "Keeping the data and query fixed makes the index the deliberate change."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "Which comparison best supports an indexing demonstration?",
+              "back": "Use the same data and query with and without the index\n\nKeeping the data and query fixed makes the index the deliberate change."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Project initiation",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "capstone-scope-feasibility-and-plan",
+          "title": "Problem statement, feasibility and project plan",
+          "durationMin": 20,
+          "difficulty": "medium",
+          "overview": "An objective specifies an observable result for identified users.",
+          "keyConcepts": [
+            "An objective specifies an observable result for identified users.",
+            "A scope statement describes included deliverables and explicit boundaries.",
+            "Compare alternatives for technical feasibility, resources and stakeholder needs before committing."
+          ],
+          "theory": "An initiation plan gives the implementation team a testable target. State the problem, users, current workflow and evidence that the problem occurs. Compare feasible solutions using criteria such as cost, time, maintainability and available equipment. Develop a simple design, identify dependencies and name a test for each objective.\n\nThe course guidelines distinguish the individual seminar from a small-group project initiation. Set team roles, keep a versioned proposal and ask a stakeholder to review the scope. A risk entry needs a signal and a response. “Local network may be unreliable” becomes useful when you specify how to detect it and what the team will do.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A library team proposes a checkout kiosk. Write one measurable objective and a feasible first scope.",
+              "solution": "Prototype item lookup and local checkout logging for sample data. Verify that all 20 predefined checkout cases generate the expected records on the test device. Treat complete inventory synchronization as a separate approved milestone."
+            }
+          ],
+          "commonMistakes": [
+            "Putting technologies such as a web framework in place of the real-world problem statement."
+          ],
+          "examTips": [
+            "Trace the objective to a demonstration with inputs, expected outputs and measurable acceptance."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What belongs in a feasibility comparison?",
+              "options": [
+                "Resource, time and technical constraints for each option",
+                "A list of color choices only",
+                "A completed implementation before proposing work"
+              ],
+              "answer": 0,
+              "explanation": "Feasibility asks whether the team can actually deliver each alternative under the constraints."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What belongs in a feasibility comparison?",
+              "back": "Resource, time and technical constraints for each option\n\nFeasibility asks whether the team can actually deliver each alternative under the constraints."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

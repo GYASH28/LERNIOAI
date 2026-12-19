@@ -1,0 +1,72 @@
+{
+  "subjectCode": "R23CI6606",
+  "subjectName": "AI Tools and Techniques",
+  "semester": 6,
+  "credits": 3,
+  "units": [
+    {
+      "number": 2,
+      "title": "Prompting and Language AI",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "specify-and-check-a-prompt",
+          "title": "Prompt constraints, examples and verification",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "A prompt describes an input, task, constraints and expected result.",
+          "keyConcepts": [
+            "A prompt describes an input, task, constraints and expected result.",
+            "Zero-shot tasks supply no demonstrations. Few-shot tasks include a few examples.",
+            "Check generated claims against the provided evidence before reusing the output."
+          ],
+          "theory": "Imagine asking a language model to summarize a lab handout. Provide an excerpt you are permitted to use, specify the intended audience, and ask for facts traceable to the excerpt. If particular details are missing, instruct it to label the gap. A few input–output examples can demonstrate the format or level of detail.\n\nEvaluate the output using criteria independent of the prompt, such as checking whether dates, quantities and exclusions agree with the handout. Use synthetic or approved public examples instead of uploading classmates’ private records. The exercise can be done by writing and evaluating proposed outputs on paper.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A model adds a 50-mark assessment that does not appear in the supplied excerpt. How should you revise the answer?",
+              "solution": "Remove the unsupported assessment claim and mark the marks as unspecified in the excerpt. Use the original handout to check each other number."
+            }
+          ],
+          "commonMistakes": [
+            "Treating a specific or confident response as evidence that its claims are true."
+          ],
+          "examTips": [
+            "Compare the prompt and answer using a small rubric for factual support, format and privacy."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What distinguishes a few-shot prompt from a zero-shot prompt?",
+              "options": [
+                "It includes examples of the requested input–output behavior",
+                "It always gives verified facts",
+                "It never gives constraints"
+              ],
+              "answer": 0,
+              "explanation": "Few-shot examples show the model a small number of demonstrations. Verification is a separate step."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What distinguishes a few-shot prompt from a zero-shot prompt?",
+              "back": "It includes examples of the requested input–output behavior\n\nFew-shot examples show the model a small number of demonstrations. Verification is a separate step."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        57,
+        58
+      ]
+    }
+  ]
+}

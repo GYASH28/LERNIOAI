@@ -1,0 +1,72 @@
+{
+  "subjectCode": "R23CI2701",
+  "subjectName": "Basic Science",
+  "semester": 1,
+  "credits": 5,
+  "units": [
+    {
+      "number": 1,
+      "title": "Units and Measurements",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "dimensional-checks-and-uncertainty",
+          "title": "Measurement units, dimensions and recorded precision",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "SI units state the scale used for a measurement. Dimensions describe the physical quantity in terms of base quantities.",
+          "keyConcepts": [
+            "SI units state the scale used for a measurement. Dimensions describe the physical quantity in terms of base quantities.",
+            "Adding terms requires comparable dimensions and consistent units.",
+            "A systematic offset can remain even when repeated measurements agree closely."
+          ],
+          "theory": "Speed has dimension L T⁻¹ whether reported in m/s or km/h. Convert to a common unit before combining readings. Dimensional analysis can reject a formula such as distance = speed + time, but cannot establish dimensionless constants or prove that a plausible formula is correct.\n\nCheck instrument zero and resolution before measuring. If every length reading is 2 mm high because of a zero offset, repeated measurements do not remove the bias. Report the reading with appropriate precision and state how the uncertainty was estimated.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A cart covers 1.20 m in 0.40 s. Calculate speed and give a dimensional check.",
+              "solution": "v = 1.20 / 0.40 = 3.0 m/s to two significant figures. Dividing length by time gives L T⁻¹."
+            }
+          ],
+          "commonMistakes": [
+            "Interpreting agreement between repeated measurements as proof that the instrument is calibrated."
+          ],
+          "examTips": [
+            "Write units alongside every value and show the dimension of the result."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What error remains if a scale reports every length 2 mm too high?",
+              "options": [
+                "A systematic offset",
+                "A random spread around zero",
+                "A change of physical dimension"
+              ],
+              "answer": 0,
+              "explanation": "A bias shifts measurements consistently. Taking a mean reduces some random variation, while this offset remains unless corrected."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What error remains if a scale reports every length 2 mm too high?",
+              "back": "A systematic offset\n\nA bias shifts measurements consistently. Taking a mean reduces some random variation, while this offset remains unless corrected."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        115,
+        116
+      ]
+    }
+  ]
+}

@@ -30,8 +30,8 @@ test('production login hydrates with strict CSP and shows a real credential erro
 
 test('production landing is navigable without a dark intro takeover or stale service worker', async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem('lernio-cinematic-intro-v4', 'complete')
-    sessionStorage.setItem('lernio-cinematic-intro-v4', 'complete')
+    localStorage.setItem('lernio-cinematic-intro-v5', 'complete')
+    sessionStorage.setItem('lernio-cinematic-intro-v5', 'complete')
   })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const response = await page.goto('/', { waitUntil: 'domcontentloaded' })

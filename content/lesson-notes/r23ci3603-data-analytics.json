@@ -1,0 +1,73 @@
+{
+  "subjectCode": "R23CI3603",
+  "subjectName": "Data Analytics",
+  "semester": 5,
+  "credits": 2,
+  "units": [
+    {
+      "number": 2,
+      "title": "Data Collection and Preprocessing",
+      "weightage": 0,
+      "lessons": [
+        {
+          "slug": "missing-data-and-duplicate-checks",
+          "title": "Inspect missing values, duplicates and measurement units",
+          "durationMin": 15,
+          "difficulty": "medium",
+          "overview": "A data dictionary records field meanings, types, units and missing-value conventions.",
+          "keyConcepts": [
+            "A data dictionary records field meanings, types, units and missing-value conventions.",
+            "A repeated row may be accidental, but repeated measurements can be valid.",
+            "Missing, zero and out-of-range values usually need different treatment."
+          ],
+          "theory": "Start by inspecting the schema and checking the denominator and allowed ranges. A blank temperature value may be a sensor timeout; zero could be a valid reading. Imputing zero for missing data changes averages sharply. For a plot, you can leave gaps visible and report how many records were missing.\n\nDefine an observation key, such as sensor ID and timestamp. Two identical rows with exactly that key may represent duplicate delivery. Two readings of the same value at different times can be valid. Record each preprocessing rule and the count it affected.",
+          "formulas": [],
+          "tables": [],
+          "diagrams": [],
+          "codeExamples": [],
+          "workedExamples": [
+            {
+              "title": "Worked example",
+              "problem": "A fixture holds [18, blank, 21, 21] from four distinct times. Compute the mean of valid data and report its scope.",
+              "solution": "Three observed values sum to 60. The observed mean is 20, with one of four time points missing. Do not remove either 21 solely because the values match."
+            }
+          ],
+          "commonMistakes": [
+            "Automatically replacing blank values with zero before reading the data dictionary."
+          ],
+          "examTips": [
+            "Show the cleaning rule, the affected record count and how the denominator changed."
+          ],
+          "practiceQuestions": [
+            {
+              "question": "What evidence supports treating two records as a duplicate event?",
+              "options": [
+                "Both have the same temperature",
+                "Both are in the same month",
+                "Both share the event’s defined unique identifier"
+              ],
+              "answer": 2,
+              "explanation": "The event identifier represents identity. Measurements can have the same value without representing the same event."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What evidence supports treating two records as a duplicate event?",
+              "back": "Both share the event’s defined unique identifier\n\nThe event identifier represents identity. Measurements can have the same value without representing the same event."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "localPath": "content-import/official/CIOT_R23_curriculum.pdf",
+      "pages": [
+        249,
+        250,
+        251
+      ]
+    }
+  ]
+}
