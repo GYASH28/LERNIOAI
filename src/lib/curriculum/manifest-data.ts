@@ -122,6 +122,23 @@ export function getManifestSemester(
   return { number: semesterNumber, name: 'Semester ' + semesterNumber, description: '', subjects }
 }
 
+// Analytics may refer to a course by the older name recorded in the combined guides.
+// Resolve names only inside the student's programme. Direct course codes can cross programmes.
+export function resolvePracticeCode(query: string, programmeCode: string) {
+  const target = query.trim().toUpperCase()
+  if (!target) return
+  const terms = programmeTerms()
+  if (terms.some(t => t.subjects.some(s => s.officialSubjectCode === target))) return target
+  const courses = terms.filter(t => t.programmeCode === programmeCode).flatMap(t => t.subjects)
+  const current = courses.filter(s => s.name.toUpperCase() === target)
+  if (current.length) return current.length === 1 ? current[0].officialSubjectCode : undefined
+  const aliases = loadManifests().flatMap(m => m.semesters.flatMap(t => t.subjects))
+    .filter(s => s.name.toUpperCase() === target)
+    .flatMap(s => [s.code, s.alternateCode])
+  const matches = courses.filter(s => aliases.includes(s.officialSubjectCode))
+  return matches.length === 1 ? matches[0].officialSubjectCode : undefined
+}
+
 export function getManifestSubject(
   programmeCode: string,
   semesterNumber: number,

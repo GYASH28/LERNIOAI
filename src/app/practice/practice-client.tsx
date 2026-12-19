@@ -17,12 +17,8 @@ const PRESETS = [
   { key: 'marathon', label: 'Marathon (70Q)', count: 70 },
 ]
 
-export function PracticeClient({ student, subjects }: { student: string; subjects: SubjectInfo[] }) {
+export function PracticeClient({ student, subjects, requested }: { student: string; subjects: SubjectInfo[]; requested?: string }) {
   const target = useSearchParams().get('subject')?.trim().toLowerCase()
-  // Imported student records may use older codes for the same subject.
-  const requested = subjects.find(subject =>
-    subject.code.toLowerCase() === target || subject.name.toLowerCase() === target
-  )?.code
   const [selected, setSelected] = useState<string | null>(null)
   const [questions, setQuestions] = useState<any[]>([])
   const [current, setCurrent] = useState(0)

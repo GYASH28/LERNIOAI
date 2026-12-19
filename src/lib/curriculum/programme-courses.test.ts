@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { getSubjectNotes } from './lesson-notes-loader'
-import { getManifestSubject, getManifestSubjectsForSemester } from './manifest-data'
+import { getManifestSubject, getManifestSubjectsForSemester, resolvePracticeCode } from './manifest-data'
 import { programmeTerms, studyProgramme } from './programme-courses'
 
 describe('student curriculum', () => {
@@ -8,6 +8,15 @@ describe('student curriculum', () => {
     expect(['COMP', 'DCOMP', 'CIOT', 'DCIOT'].map(studyProgramme)).toEqual(['DCOMP', 'DCOMP', 'DCIOT', 'DCIOT'])
     expect(programmeTerms()).toHaveLength(12)
     expect(new Set(programmeTerms().flatMap(t => t.subjects.map(s => s.officialSubjectCode))).size).toBe(86)
+  })
+
+  it('resolves Analytics titles without mixing programmes or guessing partial matches', () => {
+    expect(resolvePracticeCode(' Data Structures ', 'DCOMP')).toBe('R23CP2402')
+    expect(resolvePracticeCode('data structure using c', 'DCOMP')).toBe('R23CP2402')
+    expect(resolvePracticeCode('Data Structures', 'DCIOT')).toBe('R23CI2602')
+    expect(resolvePracticeCode('R23CI5602', 'DCOMP')).toBe('R23CI5602')
+    expect(resolvePracticeCode('Data', 'DCOMP')).toBeUndefined()
+    expect(resolvePracticeCode('Embedded Operating System', 'DCOMP')).toBeUndefined()
   })
 
   it.each(programmeTerms())('matches $programmeCode semester $semesterNumber across study pages', term => {

@@ -5,7 +5,7 @@ import { TopBar } from "@/components/layout/top-bar"
 import { Footer } from "@/components/layout/footer"
 import { getCurrentUser } from '@/lib/auth'
 import { db } from '@/lib/db'
-import { getManifestSubjectsForSemester } from '@/lib/curriculum/manifest-data'
+import { getManifestSubjectsForSemester, resolvePracticeCode } from '@/lib/curriculum/manifest-data'
 import { getSubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
 import { PracticeClient } from './practice-client'
 
@@ -16,12 +16,9 @@ export default async function PracticePage({ searchParams }: {
 }) {
   const { subject: rawSubject } = await searchParams
   const requested = typeof rawSubject === 'string' ? rawSubject.trim().toUpperCase() : ''
-  const requestedTerm = programmeTerms().find(term =>
-    term.subjects.some(subject => subject.officialSubjectCode === requested),
-  )
   const user = await getCurrentUser()
   if (!user) {
-    const next = requestedTerm ? '/practice?subject=' + encodeURIComponent(requested) : '/practice'
+    const next = requested && requested.length <= 160 ? '/practice?subject=' + encodeURIComponent(requested) : '/practice'
     redirect('/sign-in?callbackUrl=' + encodeURIComponent(next))
   }
 
@@ -40,6 +37,10 @@ export default async function PracticePage({ searchParams }: {
   } catch {
     // Retain the fallback when the profile cannot be read.
   }
+  const code = resolvePracticeCode(requested, programmeCode)
+  const requestedTerm = programmeTerms().find(term =>
+    term.subjects.some(subject => subject.officialSubjectCode === code),
+  )
   const browsing = requestedTerm && (requestedTerm.semesterNumber !== semesterNumber || requestedTerm.programmeCode !== programmeCode)
   // A Materials link deliberately selects that subject even if the profile
   // remains set to a different term. Only known codes can change placement.
@@ -62,7 +63,7 @@ export default async function PracticePage({ searchParams }: {
         <h1 className="text-2xl font-bold">Practice</h1>
         <p className="mt-1 text-sm text-muted-foreground">Quick practice quizzes with instant feedback. Choose a subject to start.</p>
         <div className="mt-6">
-          <PracticeClient student={user.id} subjects={subjectsWithQuizCount} />
+          <PracticeClient requested={code} student={user.id} subjects={subjectsWithQuizCount} />
         </div>
       </div>
     </main>
