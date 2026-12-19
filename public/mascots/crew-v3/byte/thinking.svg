@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img"><title>Byte · Data Structures guide · thinking</title>
+<defs><linearGradient id="coat" x1=".15" x2=".82" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#abfcf1"/><stop offset=".5" stop-color="#39a9b2"/><stop offset="1" stop-color="#125771"/></linearGradient><linearGradient id="screen" x2=".78" y2="1"><stop stop-color="#35314b"/><stop offset=".52" stop-color="#211d34"/><stop offset="1" stop-color="#352545"/></linearGradient><linearGradient id="metal" x2=".62" y2="1"><stop stop-color="#fff1bc"/><stop offset=".48" stop-color="#e4ad66"/><stop offset="1" stop-color="#b87866"/></linearGradient><radialGradient id="shade"><stop stop-color="#20273b" stop-opacity=".27"/><stop offset="1" stop-color="#20273b" stop-opacity="0"/></radialGradient></defs>
+<style>.crew{transform-origin:60px 90px}.tail{transform-origin:81px 93px}.antenna{transform-origin:60px 33px}.eyes,.mouth,.spark,.pulse,.chip{transform-box:fill-box;transform-origin:center}.motion-ponder .crew{animation:focus 1.7s ease-in-out 6}.motion-ponder .chip{animation:signal 1.7s ease-in-out 6}.motion-ponder .chip:nth-child(2){animation-delay:.13s}.motion-ponder .chip:nth-child(3){animation-delay:.26s}.byte.motion-ponder .orbit{animation:signal 1.7s ease-in-out 4}@keyframes focus{30%,68%{transform:rotate(-4deg) translateY(-2px)}}@keyframes signal{0%,100%{opacity:.72}40%{opacity:1;transform:scale(1.10)}63%{opacity:.35}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<ellipse cx="61" cy="107" rx="46" ry="9" fill="url(#shade)"/>
+<g class="byte motion-ponder"><g class="crew">
+
+        <path d="m22 53-10-5m86 23 10-7M40 97l-8 8m48-8 8 8" stroke="#184559" stroke-width="4" stroke-linecap="round"/>
+        <g class="orbit" fill="url(#metal)" stroke="#174d60" stroke-width="1.7"><circle cx="9" cy="46" r="6"/><circle cx="111" cy="63" r="6"/><circle cx="28" cy="109" r="5"/><circle cx="92" cy="109" r="5"/></g>
+        <path d="M60 24V10M48 12h24" fill="none" stroke="#174d60" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="9" r="5" fill="#e5fff4" stroke="#174d60" stroke-width="1.7"/>
+        <path d="M60 22q4 0 8 2l29 17q5 3 5 9v31q0 6-5 9l-29 16q-8 5-16 0L23 90q-5-3-5-9V50q0-6 5-9l29-17q4-2 8-2Z" fill="url(#coat)" stroke="#20343d" stroke-width="1.85" stroke-linejoin="round"/>
+
+        <path d="M24 48 60 28l36 20-36 21Z" fill="#cbfff1" opacity=".56"/>
+        <path d="M96 51v31L60 102V69Z" fill="#10465e" opacity=".62"/>
+        <path d="M24 52v29l36 21V69Z" fill="#5ed9d2" opacity=".36"/>
+        <path d="M34 56 60 41l26 15v24L60 95 34 80Z" fill="url(#screen)" stroke="#cffef2" stroke-width="1.45"/>
+        <path d="m39 56 21-12 12 7m-34 27 9 5m35-5-9 5" fill="none" stroke="#69ced4" stroke-width="1.5" opacity=".64" stroke-linecap="round"/>
+        <path d="m23 67 4 2v6l-4-2m74-6-4 2v6l4-2" fill="none" stroke="#efffdc" stroke-width="1.6" stroke-linejoin="round"/>
+        <g class="eyes"><ellipse cx="52" cy="64" rx="3.15" ry="4.45" fill="#eafff4"/><ellipse cx="52.32" cy="64.2" rx="1.32" ry="1.8" fill="#282638"/><circle cx="51.38" cy="62.55" r=".85" fill="#fffbea"/><ellipse cx="72" cy="64" rx="3.15" ry="4.45" fill="#eafff4"/><ellipse cx="72.32" cy="64.2" rx="1.32" ry="1.8" fill="#282638"/><circle cx="71.38" cy="62.55" r=".85" fill="#fffbea"/></g><path d="M59 77h4" fill="none" stroke="#eafff4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g><g fill="#abfcf1" stroke="#20343d" stroke-width="1.15"><circle class="chip" cx="106" cy="21" r="4"/><circle class="chip" cx="100" cy="28" r="2.8"/><circle class="chip" cx="95" cy="34" r="1.6"/></g></svg>

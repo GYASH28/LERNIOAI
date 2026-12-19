@@ -26,6 +26,7 @@ import {
   WandSparkles,
   Zap,
 } from 'lucide-react'
+import { Mascot } from '@/components/mascots/mascot'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -641,7 +642,8 @@ export function CodingView() {
                 <div>
                   <CardTitle className="flex items-center gap-2 text-base">
                     <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary">
-                      <WandSparkles className="h-4 w-4" />
+                      <Mascot mascot="coda" size={34} decorative fallback={<WandSparkles className="h-4 w-4" />}
+                        state={codaMode ? (codaAnswer ? 'explaining' : 'thinking') : codaError ? 'error' : 'idle'} />
                     </span>
                     Coda AI Coding Coach
                   </CardTitle>

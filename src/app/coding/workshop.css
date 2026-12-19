@@ -32,7 +32,7 @@
 .code-send button:hover { background:#ffdb8d }
 .code-console { padding:0 20px 15px; border-top:1px solid #285568 }
 .code-console header { font:600 .83rem var(--font-geist-mono); padding:15px 0 4px; gap:10px }
-.code-console span { margin-left:auto; color:#ffae83 }
+.code-console span:not([data-mascot]) { margin-left:auto; color:#ffae83 }
 .code-console span[data-success=true] { color:#97e0cc }
 .code-console pre { overflow:auto; max-height:320px; font-size:.92rem; padding:12px 0; white-space:pre-wrap; overflow-wrap:anywhere; color:white }
 @media(max-width:1120px) {

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img"><title>Nova · Data Communication guide · error</title>
+<defs><linearGradient id="coat" x1=".15" x2=".82" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#bff6d6"/><stop offset=".5" stop-color="#6fc4a8"/><stop offset="1" stop-color="#26716f"/></linearGradient><linearGradient id="screen" x2=".78" y2="1"><stop stop-color="#35314b"/><stop offset=".52" stop-color="#211d34"/><stop offset="1" stop-color="#352545"/></linearGradient><linearGradient id="metal" x2=".62" y2="1"><stop stop-color="#fff1bc"/><stop offset=".48" stop-color="#e4ad66"/><stop offset="1" stop-color="#b87866"/></linearGradient><radialGradient id="shade"><stop stop-color="#20273b" stop-opacity=".27"/><stop offset="1" stop-color="#20273b" stop-opacity="0"/></radialGradient></defs>
+
+<ellipse cx="61" cy="107" rx="46" ry="9" fill="url(#shade)"/>
+<g class="nova motion-none"><g class="crew">
+
+        <g class="orbit" fill="none" stroke-linecap="round"><path d="M16 47C8 52 4 61 5 69m14-13q-8 6-8 14m93-23q11 8 12 22m-16-13q8 6 9 14" stroke="#458e82" stroke-width="2.2"/><circle cx="9" cy="78" r="3.6" fill="#d7fcc2" stroke="#2c625f" stroke-width="1.6"/><circle cx="111" cy="78" r="3.6" fill="#d7fcc2" stroke="#2c625f" stroke-width="1.6"/></g>
+        <g class="antenna"><path d="M62 29l3-10M50 8q9 14 27 10l-1 7q-16 4-26-11Z" fill="url(#coat)" stroke="#285c59" stroke-width="1.9"/><path d="M56 9q6 7 16 6" fill="none" stroke="#dbffcd" stroke-width="1.6" stroke-linecap="round"/><circle cx="64" cy="8" r="4" fill="url(#metal)" stroke="#285c59" stroke-width="1.65"/></g>
+        <path d="M39 91q-13 5-14 12 0 8 15 3l11-9m27-6q13 5 14 12 0 8-15 3l-10-9" fill="url(#coat)" stroke="#285c59" stroke-width="2.1"/>
+        <path d="M23 67c0-22 16-41 37-41 23 0 38 19 38 41 0 24-15 34-38 34-22 0-37-10-37-34Z" fill="url(#coat)" stroke="#20343d" stroke-width="1.85" stroke-linejoin="round"/>
+
+        <path d="M25 74q14 14 35 14 26 0 36-17l-1 10q-7 19-35 19-25 0-34-16Z" fill="#23565b" opacity=".4"/>
+        <path d="M30 56q8-18 22-21 14-4 28 4" fill="none" stroke="#edffe5" stroke-width="2.3" opacity=".72" stroke-linecap="round"/>
+        <path d="M31 63c10-12 23-14 33-9s17 6 25 3v11c0 14-10 20-29 20s-29-8-29-20Z" fill="#deffdc" stroke="#529785" stroke-width="1.45"/>
+        <path d="M38 64q6-5 12-7m26 4 5 1" fill="none" stroke="#fff9db" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M43 93h7l3-3 4 5 5-7 4 5h11" fill="none" stroke="#ddfdaa" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"/>
+        <g class="eyes"><ellipse cx="50" cy="68" rx="3.15" ry="4.45" fill="#20343d"/><ellipse cx="50.32" cy="68.2" rx="1.32" ry="1.8" fill="#282638"/><circle cx="49.38" cy="66.55" r=".85" fill="#fffbea"/><ellipse cx="70" cy="68" rx="3.15" ry="4.45" fill="#20343d"/><ellipse cx="70.32" cy="68.2" rx="1.32" ry="1.8" fill="#282638"/><circle cx="69.38" cy="66.55" r=".85" fill="#fffbea"/></g><ellipse class="mouth" cx="60" cy="79" rx="3" ry="2.5" fill="#20343d"/></g></g><g fill="none" stroke="#df8054" stroke-width="2.7" stroke-linecap="round"><path d="M107 20v9"/><circle cx="107" cy="34" r=".7"/></g></svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img"><title>Byte · Data Structures guide · correct</title>
+<defs><linearGradient id="coat" x1=".15" x2=".82" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#abfcf1"/><stop offset=".5" stop-color="#39a9b2"/><stop offset="1" stop-color="#125771"/></linearGradient><linearGradient id="screen" x2=".78" y2="1"><stop stop-color="#35314b"/><stop offset=".52" stop-color="#211d34"/><stop offset="1" stop-color="#352545"/></linearGradient><linearGradient id="metal" x2=".62" y2="1"><stop stop-color="#fff1bc"/><stop offset=".48" stop-color="#e4ad66"/><stop offset="1" stop-color="#b87866"/></linearGradient><radialGradient id="shade"><stop stop-color="#20273b" stop-opacity=".27"/><stop offset="1" stop-color="#20273b" stop-opacity="0"/></radialGradient></defs>
+<style>.crew{transform-origin:60px 90px}.tail{transform-origin:81px 93px}.antenna{transform-origin:60px 33px}.eyes,.mouth,.spark,.pulse,.chip{transform-box:fill-box;transform-origin:center}.motion-hop .crew{animation:hop .68s both}.motion-hop .spark{animation:flare 1.02s both}@keyframes hop{13%{transform:scale(1.07,.92)}38%{transform:translateY(-8px) scale(.98,1.04)}68%{transform:scale(1.05,.95)}}@keyframes flare{0%{transform:scale(.6);opacity:.38}40%{transform:scale(1.24);opacity:1}100%{transform:scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<ellipse cx="61" cy="107" rx="46" ry="9" fill="url(#shade)"/>
+<g class="byte motion-hop"><g class="crew">
+
+        <path d="m22 53-10-5m86 23 10-7M40 97l-8 8m48-8 8 8" stroke="#184559" stroke-width="4" stroke-linecap="round"/>
+        <g class="orbit" fill="url(#metal)" stroke="#174d60" stroke-width="1.7"><circle cx="9" cy="46" r="6"/><circle cx="111" cy="63" r="6"/><circle cx="28" cy="109" r="5"/><circle cx="92" cy="109" r="5"/></g>
+        <path d="M60 24V10M48 12h24" fill="none" stroke="#174d60" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="9" r="5" fill="#e5fff4" stroke="#174d60" stroke-width="1.7"/>
+        <path d="M60 22q4 0 8 2l29 17q5 3 5 9v31q0 6-5 9l-29 16q-8 5-16 0L23 90q-5-3-5-9V50q0-6 5-9l29-17q4-2 8-2Z" fill="url(#coat)" stroke="#20343d" stroke-width="1.85" stroke-linejoin="round"/>
+
+        <path d="M24 48 60 28l36 20-36 21Z" fill="#cbfff1" opacity=".56"/>
+        <path d="M96 51v31L60 102V69Z" fill="#10465e" opacity=".62"/>
+        <path d="M24 52v29l36 21V69Z" fill="#5ed9d2" opacity=".36"/>
+        <path d="M34 56 60 41l26 15v24L60 95 34 80Z" fill="url(#screen)" stroke="#cffef2" stroke-width="1.45"/>
+        <path d="m39 56 21-12 12 7m-34 27 9 5m35-5-9 5" fill="none" stroke="#69ced4" stroke-width="1.5" opacity=".64" stroke-linecap="round"/>
+        <path d="m23 67 4 2v6l-4-2m74-6-4 2v6l4-2" fill="none" stroke="#efffdc" stroke-width="1.6" stroke-linejoin="round"/>
+        <g class="eyes"><path d="M47 67q3-5 6 0m14 0q3-5 6 0" fill="none" stroke="#eafff4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M55 76q5 5 10 0" fill="none" stroke="#eafff4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g><path class="spark" d="M105 21l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#d5f5b0" stroke="#20343d" stroke-width="1.2"/></svg>

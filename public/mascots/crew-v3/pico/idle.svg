@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img"><title>Pico · Microprocessors mentor · idle</title>
+<defs><linearGradient id="coat" x1=".15" x2=".82" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffc6d7"/><stop offset=".5" stop-color="#c873a4"/><stop offset="1" stop-color="#7c346c"/></linearGradient><linearGradient id="screen" x2=".78" y2="1"><stop stop-color="#35314b"/><stop offset=".52" stop-color="#211d34"/><stop offset="1" stop-color="#352545"/></linearGradient><linearGradient id="metal" x2=".62" y2="1"><stop stop-color="#fff1bc"/><stop offset=".48" stop-color="#e4ad66"/><stop offset="1" stop-color="#b87866"/></linearGradient><radialGradient id="shade"><stop stop-color="#20273b" stop-opacity=".27"/><stop offset="1" stop-color="#20273b" stop-opacity="0"/></radialGradient></defs>
+<style>.crew{transform-origin:60px 90px}.tail{transform-origin:81px 93px}.antenna{transform-origin:60px 33px}.eyes,.mouth,.spark,.pulse,.chip{transform-box:fill-box;transform-origin:center}.motion-breathe .crew{animation:breathe 3.8s ease-in-out 2}.motion-breathe .eyes{animation:blink 4.2s ease 2}@keyframes breathe{50%{transform:translateY(-2px) scale(1.023,.991)}}@keyframes blink{0%,73%,80%,100%{transform:scaleY(1)}76%{transform:scaleY(.12)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<ellipse cx="61" cy="107" rx="46" ry="9" fill="url(#shade)"/>
+<g class="pico motion-breathe"><g class="crew">
+
+        <path d="M31 94h17l-3 13H27Zm41 0h17l4 13H76Z" fill="url(#screen)" stroke="#643357" stroke-width="1.8"/>
+        <path d="m23 42-12-5m12 17H8m15 12-12 2m12 12-10 4m84-42 12-5M97 54h15M97 66l12 2M97 80l10 4" fill="none" stroke="#67384f" stroke-width="6.4" stroke-linecap="round"/>
+        <path d="m23 42-12-5m12 17H8m15 12-12 2m12 12-10 4m84-42 12-5M97 54h15M97 66l12 2M97 80l10 4" fill="none" stroke="url(#metal)" stroke-width="3.2" stroke-linecap="round"/>
+        <g class="antenna"><path d="M59 27V17m-10-5h21l-4 10H54Z" fill="url(#metal)" stroke="#643357" stroke-width="1.8"/><path d="M53 14h13" fill="none" stroke="#fff4d3" stroke-width="1.4"/></g>
+        <path d="M34 28h52q11 0 11 11v50q0 11-11 11H34q-11 0-11-11V39q0-11 11-11Z" fill="url(#coat)" stroke="#453142" stroke-width="1.85" stroke-linejoin="round"/>
+
+        <path d="M25 39q0-9 11-9h47m10 4v49c0 10-4 14-13 14H42" fill="none" stroke="#ffdcf0" opacity=".64" stroke-width="2.25" stroke-linecap="round"/>
+        <rect x="33" y="40" width="54" height="42" rx="10" fill="url(#screen)" stroke="#f2cade" stroke-width="1.4"/>
+        <path d="M37 57v-5l6-6h12m25 16v10l-5 4H65" fill="none" stroke="#cfa2cf" opacity=".65" stroke-width="1.35" stroke-linecap="round"/>
+        <path d="M43 90h35" fill="none" stroke="#581e54" stroke-width="5.3" opacity=".65" stroke-linecap="round"/>
+        <circle cx="32" cy="35" r="1.85" fill="#fff1c8"/><circle cx="88" cy="92" r="1.85" fill="#fff1c8"/>
+        <g fill="#ffe3a7"><circle class="pulse" cx="48" cy="85" r="2.3"/><circle class="pulse" cx="63" cy="85" r="2.3" style="animation-delay:.14s"/><circle class="pulse" cx="75" cy="85" r="2.3" style="animation-delay:.28s"/></g><g class="eyes"><ellipse cx="50" cy="59" rx="3.15" ry="4.45" fill="#fff2d0"/><ellipse cx="50.32" cy="59.2" rx="1.32" ry="1.8" fill="#282638"/><circle cx="49.38" cy="57.55" r=".85" fill="#fffbea"/><ellipse cx="70" cy="59" rx="3.15" ry="4.45" fill="#fff2d0"/><ellipse cx="70.32" cy="59.2" rx="1.32" ry="1.8" fill="#282638"/><circle cx="69.38" cy="57.55" r=".85" fill="#fffbea"/></g><path d="M55 69q5 5 10 0" fill="none" stroke="#fff2d0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>

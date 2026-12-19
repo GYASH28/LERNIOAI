@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img"><title>Coda · C++ &amp; coding companion · explaining</title>
+<defs><linearGradient id="coat" x1=".15" x2=".82" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffd29c"/><stop offset=".5" stop-color="#e38452"/><stop offset="1" stop-color="#9f3f34"/></linearGradient><linearGradient id="screen" x2=".78" y2="1"><stop stop-color="#35314b"/><stop offset=".52" stop-color="#211d34"/><stop offset="1" stop-color="#352545"/></linearGradient><linearGradient id="metal" x2=".62" y2="1"><stop stop-color="#fff1bc"/><stop offset=".48" stop-color="#e4ad66"/><stop offset="1" stop-color="#b87866"/></linearGradient><radialGradient id="shade"><stop stop-color="#20273b" stop-opacity=".27"/><stop offset="1" stop-color="#20273b" stop-opacity="0"/></radialGradient></defs>
+
+<ellipse cx="61" cy="107" rx="46" ry="9" fill="url(#shade)"/>
+<g class="coda motion-none"><g class="crew">
+
+        <g class="tail"><path d="M70 100c14 10 36 4 43-12 8-19-4-40-7-42-1 12-14 19-20 28-6 7-8 16-16 26Z" fill="url(#coat)" stroke="#613632" stroke-width="2.1"/><path d="M106 47c-2 11-12 17-17 26l7-3 3 5 6-2 4 3 6-2c-1-11-7-25-9-27Z" fill="#fff0ce"/><path d="M83 97q16-2 24-15" fill="none" stroke="#f9ae70" stroke-width="2.7" stroke-linecap="round"/></g>
+        <path d="M38 91q-12 6-13 12 0 5 19 4 7 0 10-8m15-5q14 0 18 9 1 6-18 4-6-1-9-8" fill="#723c37" stroke="#613632" stroke-width="1.9"/>
+        <path d="M34 67q8-20 26-21 18 0 25 20 7 14-1 27-8 11-27 11-17 0-25-12-7-13 2-25Z" fill="url(#coat)" stroke="#453142" stroke-width="1.85" stroke-linejoin="round"/>
+
+        <path d="M23 46 20 13q15-2 32 16 10-2 19 0 13-15 29-17l-4 35c5 6 5 13 2 20l3 3-7 2 1 3-7 1c-7 8-17 12-29 13-18-3-30-8-36-17l-7-2 4-5-4-3c-1-6 2-12 7-16Z" fill="url(#coat)" stroke="#613632" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M25 18q10 2 20 15l-15 8Zm70 0q-11 4-18 16l14 7Z" fill="#a54c63"/><path d="M27 21q7 3 11 8m54-7-9 9" fill="none" stroke="#ffd3a5" opacity=".66" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 58c16-12 23 10 38 10 16 0 24-21 40-12-2 13-16 21-23 25l-16 7-20-7C27 75 21 68 20 58Z" fill="#fff0d2"/>
+        <path d="M47 67q6 7 13 6 9 0 15-6-1 11-15 16-13-3-13-16Z" fill="#fff8e8"/>
+        <path d="M53 66q6-4 13 0c-1 4-4 6-7 6-2 0-5-2-6-6Z" fill="#4c2c32"/><path d="M55 66h4" stroke="#fff4dc" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M36 43q5-4 9-3m30 0q5 0 10 4" fill="none" stroke="#7f453b" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M22 66l11-1m-9 6 10-2m61-3-10-1m8 6-10-2" fill="none" stroke="#ad674c" opacity=".75" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M40 85q18 8 40-2l-4 11q-18 8-32 1Z" fill="#126d69" stroke="#305354" stroke-width="1.4"/><path d="M51 88l5 4-4 3m8-2h8" fill="none" stroke="#ddffe2" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="eyes"><ellipse cx="49" cy="52" rx="3.4" ry="4.45" fill="#fff9df"/><ellipse cx="49.32" cy="52.2" rx="2.35" ry="3.65" fill="#453142"/><circle cx="48.38" cy="50.55" r=".85" fill="#fffbea"/><ellipse cx="69" cy="52" rx="3.4" ry="4.45" fill="#fff9df"/><ellipse cx="69.32" cy="52.2" rx="2.35" ry="3.65" fill="#453142"/><circle cx="68.38" cy="50.55" r=".85" fill="#fffbea"/></g><ellipse class="mouth" cx="59" cy="73" rx="3" ry="2.5" fill="#453142"/></g></g></svg>

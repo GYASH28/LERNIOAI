@@ -26,6 +26,7 @@ import {
   Wifi,
   WifiOff,
 } from 'lucide-react'
+import { Mascot } from '@/components/mascots/mascot'
 import { useAppStore } from '@/store/app-store'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
@@ -599,7 +600,11 @@ export function TutorView() {
 
       <section className="leo-study-panel" aria-label="LEO tutor workspace">
         <header className="leo-desk-top">
-          <div className="leo-desk-mark" aria-hidden="true"><BookOpen size={20}/></div>
+          <div className="leo-desk-mark" aria-hidden="true">
+            <Mascot mascot="leo" size={32} decorative fallback={<BookOpen size={20}/>}
+              state={error ? 'error' : status === 'offline' || status === 'not_configured' ? 'offline' : busy ? 'thinking' : 'idle'}
+              animated={phase !== 'streaming'}/>
+          </div>
           <div className="leo-desk-name">
             <span className="leo-notebook-edition">Editorial Study Desk</span>
             <div><h1>LEO Study Notebook</h1><span className="leo-desk-state" data-online={status==='online'}>
@@ -841,7 +846,10 @@ function AssistantMessage({
     <div data-leo-turn className="leo-answer-row">
     <article className="leo-answer-sheet">
       <header className="leo-answer-head">
-        <span className="leo-answer-mark" aria-hidden="true"><BookOpen size={17}/></span>
+        <span className="leo-answer-mark" aria-hidden="true">
+          <Mascot mascot="leo" size={26} decorative fallback={<BookOpen size={17}/>} animated={streaming}
+            state={streaming ? (message.content ? 'explaining' : 'thinking') : message.groundingStatus === 'interrupted' ? 'try-again' : 'idle'}/>
+        </span>
         <div className="leo-answer-byline min-w-0 flex-1">
           <p className="leo-answer-label">LEO <span>· Academic Tutor{answerMode ? ` · ${answerMode}` : ''}</span></p>
         </div>

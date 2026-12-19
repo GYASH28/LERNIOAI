@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useMemo, useState, useEffect, useRef, useSyncExternalStore } from 'react'
+import { Mascot } from '@/components/mascots/mascot'
 import { codeTokens, outputMatches, readDrafts } from './code-workshop-model'
 import { Play, Terminal, ChevronDown, Copy, Maximize2, Minimize2, RotateCcw, BookOpen } from 'lucide-react'
 
@@ -712,7 +713,7 @@ export function CodePlayground({ language = 'c', initialCode, studentId }: { lan
             }}>{item.label}</button>
           ))}
         </div>
-        <div className="code-goal" key={key}>
+        <div className="code-goal" key={`goal/${key}`}>
           <p className="editor-kicker">{current ? 'Exercise ' + String(exercise + 1).padStart(2, '0') + ' / ' + current.difficulty : 'Starter / ' + languageName}</p>
           <h2>{current?.name ?? 'Hello, Lernio!'}</h2>
           {lang === "java" && <p>Use class Main without the public modifier. Wandbox names the file prog.java.</p>}
@@ -736,7 +737,7 @@ export function CodePlayground({ language = 'c', initialCode, studentId }: { lan
             } catch { setResult({exitCode:-1,output:'Fullscreen is unavailable in this browser.'}) }
           }}>{fullscreen ? <Minimize2 size={17}/> : <Maximize2 size={17}/>}</button>
         </div>
-        <div className="code-editor" key={key}>
+        <div className="code-editor" key={`editor/${key}`}>
           <div className="code-gutter" aria-hidden="true" ref={gutter}>{Array.from({ length: lineCount }, (_, i) => <div key={i}>{i + 1}</div>)}</div>
           <div className="code-editor-body">
             <pre aria-hidden="true" className="code-highlight" ref={highlight}>
@@ -770,7 +771,10 @@ export function CodePlayground({ language = 'c', initialCode, studentId }: { lan
             <button disabled={!code.trim()} onClick={runCode}><Play size={16}/>Run code</button>}
         </div>
         <section className="code-console" aria-live="polite" aria-label="Program output">
-          <header><Terminal size={16}/>Output
+          <header>
+            <Mascot mascot="coda" size={30} decorative fallback={<Terminal size={16} aria-hidden="true"/>}
+              state={running ? 'thinking' : !result ? 'idle' : result.exitCode === 0 ? (current?.expected && !outputMatches(result.output, current.expected) ? 'hinting' : 'correct') : result.exitCode < 0 ? 'rest' : 'try-again'}/>
+            Output
             {running && <span>Running…</span>}
             {result && <span data-success={result.exitCode===0}>{result.exitCode < 0 ? 'Request stopped' : 'Exit '+result.exitCode}</span>}
           </header>

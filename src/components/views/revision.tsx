@@ -303,7 +303,7 @@ export function RevisionView() {
             </div>
           ) : (
             <div className="text-center py-8">
-              <Mascot mascot="leo" state="achievement" size={64} className="mx-auto mascot-float" />
+              <Mascot mascot="leo" state="achievement" size={64} className="mx-auto" />
               <p className="text-sm font-medium mt-3">
                 <span className="text-gradient">All caught up!</span>
               </p>

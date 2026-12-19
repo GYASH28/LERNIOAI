@@ -254,7 +254,7 @@ export function PlannerView() {
           ) : (
             <Card className="card-lift">
               <CardContent className="p-8 text-center">
-                <Mascot mascot="leo" state="idle" size={56} className="mx-auto mascot-float" />
+                <Mascot mascot="leo" state="idle" size={56} className="mx-auto" />
                 <p className="text-sm text-muted-foreground mt-3">No tasks scheduled for today.</p>
                 <p className="text-xs text-muted-foreground">Add a task or auto-generate a study plan.</p>
               </CardContent>
