@@ -1,0 +1,131 @@
+/* An editorial notebook, not a second dashboard. Rules mark transitions;
+   full-length reading and the existing responsive scroll are unchanged. */
+.leo-notebook{
+  --leo-notebook-rule:color-mix(in oklch,var(--foreground) 20%,var(--background));
+  --leo-notebook-soft-rule:color-mix(in oklch,var(--foreground) 11%,var(--background));
+  --leo-notebook-tint:color-mix(in oklch,var(--primary) 4%,var(--background));
+  --leo-notebook-serif:Georgia,'Times New Roman',serif;
+  column-gap:clamp(1rem,3vw,3.25rem);
+}
+.leo-notebook .leo-history{
+  border:0;border-inline-end:1px solid var(--leo-notebook-soft-rule);border-radius:0;
+  background:var(--background);padding:0 1.1rem 0 0;gap:.9rem;
+}
+.leo-notebook .leo-history-head{align-items:start;border-bottom:1px solid var(--leo-notebook-rule);padding:.2rem 0 .65rem}
+.leo-notebook .leo-history-head h2{font-size:1.3rem;letter-spacing:-.025em;margin:0 0 .2rem}
+.leo-notebook .leo-history-head p{margin:0;font-size:.72rem;line-height:1.4;text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted-foreground)}
+.leo-notebook .leo-new-thread{
+  justify-content:flex-start;background:transparent;border:0;box-shadow:none;padding-inline:0;
+  color:var(--primary);min-height:38px;border-radius:0;font-weight:700
+}
+.leo-notebook .leo-new-thread:hover{text-decoration:underline;text-underline-offset:4px;background:none}
+.leo-search-row{display:flex;align-items:center;gap:.42rem;border-bottom:1px solid var(--leo-notebook-soft-rule);color:var(--muted-foreground)}
+.leo-notebook .leo-thread-search{background:transparent;border:0;border-radius:0;width:100%;padding:.35rem;font-size:.82rem}
+.leo-notebook .leo-thread-row{border:0;border-radius:0;border-inline-start:2px solid transparent;gap:.1rem}
+.leo-notebook .leo-thread-row[data-selected=true]{border-inline-start-color:var(--primary);background:var(--leo-notebook-tint)}
+.leo-notebook .leo-thread-link{padding:.55rem .48rem;gap:.14rem}
+.leo-notebook .leo-thread-link span{font-size:.86rem;font-weight:550}
+.leo-notebook .leo-thread-link time{font-size:.72rem;color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+.leo-notebook .leo-delete-thread{opacity:.72}
+.leo-notebook .leo-study-panel{background:var(--background);border:0;border-radius:0}
+.leo-notebook .leo-desk-top{
+  background:transparent;border-radius:0;border:0;border-bottom:1px solid var(--leo-notebook-rule);
+  width:min(100%,57rem);margin-inline:auto;padding:.2rem 0 .72rem;gap:.62rem
+}
+.leo-notebook .leo-desk-mark{
+  background:none;color:var(--primary);border:1px solid var(--leo-notebook-rule);border-radius:0;width:36px;height:36px
+}
+.leo-notebook .leo-desk-name h1{font-family:var(--leo-notebook-serif);font-weight:700;font-size:clamp(1.45rem,2.8vw,2.05rem);letter-spacing:-.045em;line-height:1.05}
+.leo-notebook .leo-desk-name p{font-size:.73rem}
+.leo-notebook .leo-desk-state{font-size:.7rem;gap:.18rem;font-weight:560}
+.leo-notebook .leo-desk-setup{
+  border:0;border-inline-start:1px solid var(--leo-notebook-soft-rule);background:transparent;border-radius:0;
+  padding-inline:.75rem;box-shadow:none;text-decoration:none;color:var(--foreground)
+}
+.leo-notebook .leo-transcript{padding:clamp(.9rem,3vw,2rem) .12rem}
+.leo-notebook .leo-thread{width:min(100%,49rem);gap:1.62rem}
+.leo-notebook .leo-student-turn{
+  justify-self:start;width:100%;max-width:100%;background:transparent;border:0;
+  border-bottom:1px solid var(--leo-notebook-soft-rule);border-radius:0;padding:.42rem 0 1.05rem
+}
+.leo-notebook .leo-student-turn>span,
+.leo-notebook .leo-answer-label{
+  color:var(--muted-foreground);font-weight:640;text-transform:none;letter-spacing:0;font-size:.75rem
+}
+.leo-notebook .leo-student-turn p{font-family:var(--leo-notebook-serif);font-size:clamp(1.22rem,2.3vw,1.74rem);line-height:1.31;font-weight:600;letter-spacing:-.02em}
+.leo-notebook .leo-answer-sheet{border:none;padding:0 0 1.05rem;min-width:0}
+.leo-notebook .leo-answer-head{border-bottom:1px solid var(--leo-notebook-soft-rule);padding-bottom:.42rem;margin-bottom:1rem}
+.leo-notebook .leo-answer-head .leo-answer-label{font-weight:800;font-size:.85rem;color:var(--foreground)}
+.leo-notebook .leo-answer-mark{
+  width:28px;height:28px;font-family:var(--leo-notebook-serif);font-size:1.14rem;font-weight:700;
+  background:none;border:1px solid var(--leo-notebook-rule);color:var(--primary);border-radius:0
+}
+.leo-notebook .leo-answer-tools{gap:.17rem}
+.leo-notebook .leo-answer-tools button{border-radius:0;background:transparent;box-shadow:none}
+.leo-notebook .leo-answer-tools button[aria-label='Read full answer']{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.leo-notebook .leo-answer-content{padding:0;min-inline-size:0}
+.leo-notebook .leo-empty-desk{max-width:39rem;padding-top:clamp(1.2rem,5vh,5rem)}
+.leo-notebook .leo-empty-desk h2{font-family:var(--leo-notebook-serif);font-size:clamp(2rem,5vw,4rem);line-height:1.03;letter-spacing:-.045em;font-weight:600}
+.leo-notebook .leo-empty-desk>p{line-height:1.6;color:var(--muted-foreground)}
+.leo-notebook .leo-start-board{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--leo-notebook-rule);margin-top:1.45rem}
+.leo-notebook .leo-start-board button{
+  border:0;border-bottom:1px solid var(--leo-notebook-soft-rule);border-radius:0;background:none;
+  font-size:.95rem;padding-inline:.18rem;min-height:48px
+}
+.leo-notebook .leo-start-board button:hover{background:var(--leo-notebook-tint);border-color:var(--leo-notebook-rule)}
+.leo-notebook .leo-start-board strong{font-size:.92rem;font-weight:580}
+.leo-notebook .leo-start-board span{font-family:var(--font-mono,monospace);font-size:.72rem;color:var(--muted-foreground)}
+.leo-notebook .leo-desk-composer{
+  border:none;border-top:1px solid var(--leo-notebook-rule);border-radius:0;
+  background:var(--background);width:min(100%,57rem);margin-inline:auto;
+  padding-inline:.15rem
+}
+.leo-notebook .leo-input-bar{
+  border:0;border-bottom:1px solid var(--leo-notebook-soft-rule);border-radius:0;background:none;
+  padding:0 .08rem .35rem
+}
+.leo-notebook .leo-input-bar:focus-within{outline:none;border-bottom-color:var(--primary)}
+.leo-notebook .leo-question-input{font-size:.99rem;padding-inline:.04rem}
+.leo-notebook .leo-send-actions button{border-radius:.32rem;font-weight:700;gap:.35rem}
+.leo-notebook :is(.leo-thread-link,.leo-start-board button,.leo-thread-search,.leo-answer-tools button):focus-visible{
+  outline:2px solid var(--primary);outline-offset:-2px
+}
+.leo-notebook :is(.leo-reply,.leo-answer-tools)+*{min-width:0}
+@media(min-width:1024px){
+ .leo-notebook{grid-template-columns:minmax(12.2rem,14rem) minmax(0,1fr)}
+}
+@media(max-width:1023px){
+ .leo-notebook .leo-history.leo-history-open{padding:1rem;background:var(--background)}
+}
+@media(max-width:640px){
+ .leo-notebook .leo-desk-top{padding-bottom:.62rem}
+ .leo-notebook .leo-desk-name h1{font-size:1.31rem}
+ .leo-notebook .leo-desk-mark{display:none}
+ .leo-notebook .leo-answer-tools{margin-inline-start:auto}
+ .leo-notebook .leo-thread{gap:1.2rem}
+}
+
+/* Figures are annotations on the page, not a stack of inset cards. */
+:is(.leo-notebook,.leo-reader-modal) :is(.leo-flow,.leo-check){
+  border:0;border-block:1px solid var(--border);border-radius:0;
+  background:transparent;padding:.9rem 0
+}
+:is(.leo-notebook,.leo-reader-modal) .leo-flow li div{
+  border:0;border-radius:0;border-inline-start:2px solid var(--primary);
+  background:transparent;padding:.12rem .65rem
+}
+:is(.leo-notebook,.leo-reader-modal) :is(.leo-flow figcaption,.leo-card-kicker){
+  letter-spacing:.025em;text-transform:none;font-size:.82rem
+}
+:is(.leo-notebook,.leo-reader-modal) .leo-check-choices{gap:0;border-top:1px solid var(--border)}
+:is(.leo-notebook,.leo-reader-modal) .leo-check-choices button{
+  border:0;border-radius:0;border-bottom:1px solid var(--border);background:transparent
+}
+:is(.leo-notebook,.leo-reader-modal) .leo-check-choices button[aria-pressed=true]{
+  border-bottom-color:var(--primary);background:color-mix(in oklch,var(--primary) 6%,var(--background))
+}
+:is(.leo-notebook,.leo-reader-modal) .leo-sources details{
+  border:0;border-bottom:1px solid var(--border);border-radius:0;background:none;padding-inline:.15rem
+}
+.leo-reader-modal [data-slot='dialog-title']{font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;letter-spacing:-.015em}
+.leo-reader-modal [data-slot='dialog-description']{font-size:.78rem}
