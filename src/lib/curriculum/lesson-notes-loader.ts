@@ -138,6 +138,7 @@ export interface Unit {
 }
 
 export interface SubjectNotes {
+  sharedFrom?: string
   subjectCode: string
   subjectName: string
   semester: number
@@ -186,6 +187,7 @@ export function getSubjectNotes(subjectCode: string): SubjectNotes | null {
   return {
     ...source,
     subjectCode,
+    sharedFrom: alias.sourceCode,
     subjectName: alias.subjectName,
     semester: alias.semester,
     credits: alias.credits,

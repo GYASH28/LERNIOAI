@@ -85,15 +85,6 @@ function ManifestSemesterView({
   const totalResources = subjects.reduce((sum, s) => sum + s.resources.length, 0)
   const totalCredits = subjects.reduce((sum, s) => sum + s.credits, 0)
   const programmeName = programmeCode === 'DCIOT' ? 'Diploma in Computer Engineering & IoT' : 'Diploma in Computer Engineering'
-  const semesterDescriptions: Record<number, string> = {
-    1: 'Foundation semester shared by Computer Engineering and Computer Engineering & IoT.',
-    2: 'Shared subjects for CP and CI, plus one CI-only electronics subject.',
-    3: 'Core programming, data structures, interfaces and CP/CI branch foundations.',
-    4: 'Operating systems, databases, networks, Python/Java and IoT architecture.',
-    5: 'Software engineering, advanced development, specialization and project initiation.',
-    6: 'Machine learning, AI, testing, management, security/cloud/data electives and capstone.',
-  }
-
   return (
     <main className="min-h-screen bg-background text-foreground">
       {/* ─── Hero ─── */}
@@ -113,12 +104,12 @@ function ManifestSemesterView({
                 Semester {semesterNumber}
               </h1>
               <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-                {programmeName} · {semesterDescriptions[semesterNumber] ?? ''}
+                {programmeName}
               </p>
             </div>
             <div className="grid grid-cols-3 gap-2 sm:gap-3 sm:min-w-[400px]">
               <Metric icon={BookOpen} label="Subjects" value={subjects.length} />
-              <Metric icon={Video} label="Videos" value={totalResources} />
+              <Metric icon={Video} label="Video links" value={totalResources} />
               <Metric icon={Target} label="Credits" value={totalCredits} />
             </div>
           </div>
@@ -154,12 +145,12 @@ function ManifestSemesterView({
                         <span className="rounded bg-blue-600/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-blue-600">{subject.programmeRestriction}</span>
                       )}
                     </div>
-                    <h3 className="mt-1 truncate text-base font-semibold tracking-normal sm:text-lg">{subject.name}</h3>
+                    <h3 className="mt-1 break-words text-base font-semibold tracking-normal sm:text-lg">{subject.name}</h3>
                     <p className="mt-1 line-clamp-1 text-sm text-muted-foreground">{subject.coverageFocus}</p>
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-center sm:min-w-[200px]">
                     <SubjectMetric label="Credits" value={subject.credits} />
-                    <SubjectMetric label="Videos" value={subject.resources.length} />
+                    <SubjectMetric label="Video links" value={subject.resources.length} />
                     <div className="flex items-center justify-center rounded-md bg-primary/10 px-2 py-2">
                       <PlayCircle className="h-4 w-4 text-primary" />
                     </div>

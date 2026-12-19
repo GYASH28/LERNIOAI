@@ -52,5 +52,35 @@
     "subjectName": "Linux Basics",
     "semester": 2,
     "credits": 4
+  },
+  "R23CI1702": {
+    "sourceCode": "R23CP1702",
+    "subjectName": "Communication Skills (English)",
+    "semester": 1,
+    "credits": 3
+  },
+  "R23CI2201": {
+    "sourceCode": "R23CP2201",
+    "subjectName": "Engineering Graphics",
+    "semester": 1,
+    "credits": 2
+  },
+  "R23CI1301": {
+    "sourceCode": "R23CP1301",
+    "subjectName": "Basic Electrical and Electronics Engineering",
+    "semester": 2,
+    "credits": 5
+  },
+  "R23CI4701": {
+    "sourceCode": "R23CP4701",
+    "subjectName": "Yoga and Meditation",
+    "semester": 1,
+    "credits": 1
+  },
+  "R23CI5602": {
+    "sourceCode": "R23CP5402",
+    "subjectName": "Capstone Project",
+    "semester": 6,
+    "credits": 2
   }
 }

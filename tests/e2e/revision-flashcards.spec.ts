@@ -37,6 +37,8 @@ test('browses, rates, edits and resumes a lesson deck on the same browser', asyn
     await deck.getByRole('combobox', { name: 'Unit', exact: true }).selectOption(unit)
   }
   await choose('4', 'R23CI1603', '1')
+  await expect(deck.getByRole('link', { name: /open lesson/i })).toHaveAttribute('href', '/materials/lesson/R23CI1603/python-runtime-and-first-program')
+  await choose('3', 'R23CP6404', '3')
   await expect(deck.getByText(/no lessons are available/i)).toBeVisible()
   await expect(deck.getByRole('button', { name: 'Create card' })).toBeDisabled()
   await choose('5', 'R23CI2609', '4')

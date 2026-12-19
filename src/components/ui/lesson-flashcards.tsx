@@ -60,7 +60,9 @@ function Deck({ studentId, subjects }: { studentId: string; subjects: DeckSubjec
     const source = subjects.find(item => item.code === params.get('subject'))
     const slug = params.get('lesson')
     const unit = source?.units.find(item => item.lessons.some(lesson => lesson.slug === slug))
-    if (source && slug && unit) {
+    if (source && !slug) {
+      deck.selection = { ...emptyDeck().selection, semester: String(source.semester), subject: source.code }
+    } else if (source && slug && unit) {
       deck.selection = { ...emptyDeck().selection, semester: String(source.semester), subject: source.code, unit: String(unit.number), lesson: slug }
     }
     return { deck, storageFailed }
@@ -98,7 +100,7 @@ function Deck({ studentId, subjects }: { studentId: string; subjects: DeckSubjec
   })
 
   function commit(update: (latest: StoredDeck) => StoredDeck) {
-    if (params.has('lesson')) {
+    if (params.has('lesson') || params.has('subject')) {
       const url = new URL(window.location.href)
       url.searchParams.delete('lesson')
       url.searchParams.delete('subject')

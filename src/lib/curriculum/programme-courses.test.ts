@@ -15,7 +15,31 @@ describe('student curriculum', () => {
     expect(courses.map(c => c.code)).toEqual(term.subjects.map(s => s.officialSubjectCode))
     for (const course of courses) {
       const notes = getSubjectNotes(course.code)
-      if (notes) expect(notes).toMatchObject({ semester: term.semesterNumber, credits: course.credits })
+      expect(notes, course.code).toMatchObject({ subjectCode: course.code, semester: term.semesterNumber, credits: course.credits })
+      expect(notes?.units.flatMap(u => u.lessons).length).toBeGreaterThan(0)
+      expect(course.totalMarks).toBe(term.subjects.find(s => s.officialSubjectCode === course.code)?.assessment.totalMarks)
+    }
+  })
+
+  it.each([
+    ['R23CI1702', 'R23CP1702'], ['R23CI2201', 'R23CP2201'], ['R23CI4701', 'R23CP4701'],
+    ['R23CI1301', 'R23CP1301'], ['R23CI5602', 'R23CP5402'],
+  ])('identifies the source of %s and offers usable practice', (code, source) => {
+    const notes = getSubjectNotes(code)!
+    expect(notes.sharedFrom).toBe(source)
+    const lessons = notes.units.flatMap(unit => unit.lessons)
+    expect(new Set(lessons.map(lesson => lesson.slug)).size).toBe(lessons.length)
+    for (const lesson of lessons) {
+      expect(lesson.workedExamples?.[0].solution).toBeTruthy()
+      expect(lesson.flashcards?.every(card => card.front && card.back)).toBe(true)
+      expect(lesson.flashcards?.length).toBeGreaterThan(0)
+      expect(lesson.practiceQuestions.length).toBeGreaterThan(0)
+      for (const question of lesson.practiceQuestions) {
+        expect(new Set(question.options).size).toBe(question.options.length)
+        expect(question.options[question.answer]).toBeTruthy()
+        expect(question.explanation).toBeTruthy()
+        expect(question.options.join(' ')).not.toContain('A core concept in')
+      }
     }
   })
 

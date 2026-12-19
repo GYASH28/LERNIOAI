@@ -85,8 +85,8 @@ function countMarked(n: SubjectNotes, key: 'interviewQuestions' | 'vivaQuestions
 }
 
 export function QuickRevisionHub({ notes }: { notes: SubjectNotes }) {
-  const [active, setActive] = useState<Tab>('revision')
   const visibleTabs = TABS.filter((t) => t.count(notes) > 0)
+  const [active, setActive] = useState<Tab>(visibleTabs[0].id)
 
   const totalFormulas = countAll(notes, 'formulas')
   const totalConcepts = countAll(notes, 'keyConcepts')
@@ -105,7 +105,7 @@ export function QuickRevisionHub({ notes }: { notes: SubjectNotes }) {
             <div>
               <h2 className="notes-hub__title">Quick Revision Hub</h2>
               <p className="notes-hub__subtitle">
-                Concise revision material — formulas, key concepts, viva &amp; interview questions, common mistakes, memory tricks, and PYQs. For the complete interactive textbook, visit the Materials section.
+                Review {notes.subjectName} by topic, then test your recall.
               </p>
             </div>
           </div>

@@ -34,6 +34,8 @@ export interface ManifestResource {
 }
 
 export interface ManifestSubject {
+  totalMarks?: number
+  verifiedOutcomes?: string[]
   code: string
   alternateCode: string | null
   name: string
@@ -108,6 +110,8 @@ export function getManifestSemester(
     const guide = guides.find(s => s.code === code || s.alternateCode === code)
     return {
       code, name: item.name, credits: item.credits, alternateCode: null,
+      totalMarks: item.assessment.totalMarks,
+      verifiedOutcomes: item.outcomes.filter(o => o.verificationStatus === 'content_verified').map(o => o.text),
       category: guide?.category ?? item.category,
       priority: guide?.priority ?? 'normal',
       description: guide?.description ?? '',

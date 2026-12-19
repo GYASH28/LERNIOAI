@@ -180,12 +180,11 @@ main .materials-section__body>section>div>span {background:var(--sun);color:var(
  .catalog-term .subject-line{grid-template-columns:1fr;gap:.35rem}
  .catalog .library-tools {grid-template-columns:minmax(0,1fr) minmax(0,1fr);top:56px}
  .catalog select[aria-label=Format] {display:block}
- .format-strip{display:none}
+ .catalog .format-strip{display:none}
+ .materials-detail .format-strip button{padding-inline:.65rem}
  .catalog-heading{margin-bottom:1rem}
  .subject-line strong{font-size:1rem}
  .lecture-grid #study-panel{padding:.8rem}
- .lecture-title>div:first-child>div:nth-child(3){display:none}
- .lecture-title>div:first-child>div:first-child{display:none}
  .lecture-title>div:first-child{padding-bottom:.5rem}
  main .materials-detail__hero{padding:1rem}
 }

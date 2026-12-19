@@ -14,12 +14,10 @@ import {
   Layers,
   GraduationCap,
   ListChecks,
-  NotebookPen,
   type LucideIcon,
 } from 'lucide-react'
 import { getCurrentUser } from '@/lib/auth'
-import { getManifestSubject, type ManifestSubject } from '@/lib/curriculum/manifest-data'
-import { enhanceSubject } from '@/lib/curriculum/enhanced-manifest'
+import { getManifestSubject } from '@/lib/curriculum/manifest-data'
 import { getSubjectNotes } from '@/lib/curriculum/lesson-notes-loader'
 import { YouTubePlayer } from '@/components/learning/youtube-player-lazy'
 import { QuickRevisionHub } from '@/components/learning/quick-revision-hub'
@@ -42,25 +40,17 @@ export default async function SubjectLearningPage({
   const manifestSubject = getManifestSubject(programmeCode, semester, subjectCode)
   if (!manifestSubject) notFound()
 
-  const subject = enhanceSubject(manifestSubject)
-  const subjectCodeResolved = programmeCode === 'DCIOT' && subject.alternateCode ? subject.alternateCode : subject.code
+  const subject = manifestSubject
+  const subjectCodeResolved = subject.code
   const semesterHref = `/learn/${programmeCode}/semester/${semesterNumber}`
-  const lessonSlug = subject.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80)
-  const lessonHref = `/learn/${programmeCode}/semester/${semesterNumber}/subject/${subjectCodeResolved}/lesson/${lessonSlug}`
-
-  // ─── V3 Notes lookup ─────────────────────────────────────────────────────
-  // If we have rich notes for this subject, use them to drive the unit map
-  // (real lesson titles + slugs) instead of the synthetic enhanced-manifest
-  // lessons. Falls back to the synthetic units if no notes exist.
   const pdfUrl = guideFor(subjectCodeResolved)
   const subjectNotes = getSubjectNotes(subjectCodeResolved)
-
+  const lessons = subjectNotes?.units.flatMap(unit => unit.lessons) ?? []
+  const firstLesson = lessons[0]
+  const lessonHref = firstLesson && `/materials/lesson/${subjectCodeResolved}/${firstLesson.slug}`
+  const totalLessons = lessons.length
   const primaryVideos = subject.resources.filter((r) => r.role === 'primary_video')
   const alternateVideos = subject.resources.filter((r) => r.role !== 'primary_video')
-  const totalLessons = subjectNotes
-    ? subjectNotes.units.reduce((sum, u) => sum + u.lessons.length, 0)
-    : subject.units.reduce((sum, u) => sum + u.lessons.length, 0)
-
   return (
     <main className="min-h-screen bg-background text-foreground">
       {/* ─── Hero ─── */}
@@ -87,34 +77,36 @@ export default async function SubjectLearningPage({
             </div>
             <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:min-w-[320px]">
               <Metric icon={BookOpen} label="Credits" value={subject.credits} />
-              <Metric icon={Layers} label="Units" value={subjectNotes?.units.length ?? subject.units.length} />
-              <Metric icon={Video} label="Videos" value={subject.resources.length} />
+              <Metric icon={Layers} label="Units" value={subjectNotes?.units.length ?? 0} />
+              <Metric icon={Video} label="Video links" value={subject.resources.length} />
             </div>
           </div>
         </div>
       </section>
 
       <div className="mx-auto max-w-6xl px-5 py-6 sm:px-6 lg:px-8 space-y-8">
+        {subjectNotes?.sharedFrom && <p className="text-sm text-muted-foreground">
+          Shared study notes from {subjectNotes.sharedFrom}. Unit order may differ from your programme.
+        </p>}
         {subjectNotes && <div className="flex flex-wrap gap-4 items-center">
-          <Link className="start-study" href={'/materials?subject='+subjectCodeResolved}>Open {totalLessons} lessons</Link>
+          <Link className="start-study" href={'/materials?subject='+subjectCodeResolved}>Open {totalLessons} {totalLessons === 1 ? 'lesson' : 'lessons'}</Link>
           <Link className="text-primary underline" href={'/practice?subject='+subjectCodeResolved}>Practise this subject</Link>
-          <a className="text-primary underline" href="#lectures">Video resources</a>
+          {subject.resources.length > 0 && <a className="text-primary underline" href="#lectures">Video resources</a>}
         </div>}
-        {/* ─── Course Outcomes ─── */}
-        <section>
+        {!!subject.verifiedOutcomes?.length && <section>
           <div className="mb-4 flex items-center gap-2">
             <GraduationCap className="h-5 w-5 text-primary" aria-hidden="true" />
             <h2 className="text-lg font-semibold">Course Outcomes</h2>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
-            {subject.outcomes.map((outcome, i) => (
+            {subject.verifiedOutcomes.map((outcome, i) => (
               <div key={i} className="flex items-start gap-2 rounded-md border border-border bg-card p-3">
                 <CheckCircle2 className="h-4 w-4 mt-0.5 text-primary shrink-0" />
                 <p className="text-sm text-muted-foreground">{outcome}</p>
               </div>
             ))}
           </div>
-        </section>
+        </section>}
 
         {/* ─── Download Notes PDF ─── */}
         {(() => {
@@ -130,7 +122,7 @@ export default async function SubjectLearningPage({
                   <p className="text-xs font-semibold uppercase tracking-wide text-primary">Study Material</p>
                   <h2 className="mt-1 text-sm font-semibold sm:text-lg">Download Notes PDF</h2>
                   <p className="mt-1 text-xs text-muted-foreground hidden sm:block sm:text-sm">
-                    Complete notes with study guide, YouTube resources, and practice questions
+                    Save the subject guide for offline reading.
                   </p>
                 </div>
                 <FileText className="h-5 w-5 shrink-0 text-primary sm:h-8 sm:w-8" aria-hidden="true" />
@@ -139,68 +131,42 @@ export default async function SubjectLearningPage({
           )
         })()}
 
-        {/* ─── Coverage Focus ─── */}
-        <section>
+        {subject.coverageFocus && <section>
           <div className="rounded-lg border border-border bg-card p-4 sm:p-5">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Coverage Focus</h2>
             <p className="mt-2 text-sm text-foreground">{subject.coverageFocus}</p>
           </div>
-        </section>
+        </section>}
 
-        {/* ─── Assessment Pattern ─── */}
-        <section>
+        {subject.totalMarks != null && <section>
           <div className="mb-4 flex items-center gap-2">
             <Target className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h2 className="text-lg font-semibold">Assessment Pattern</h2>
+            <h2 className="text-lg font-semibold">Assessment</h2>
           </div>
           <div className="rounded-lg border border-border bg-card p-4">
-            <p className="text-sm text-muted-foreground">{subject.assessmentPattern}</p>
+            <p className="text-sm text-muted-foreground">{subject.totalMarks} total marks</p>
           </div>
-        </section>
+        </section>}
 
-        {/* ─── Unit Map ─── */}
-        <section>
+        {subjectNotes && <section>
           <div className="mb-4 flex items-center gap-2">
             <Layers className="h-5 w-5 text-primary" aria-hidden="true" />
             <h2 className="text-lg font-semibold">Unit Map</h2>
             <span className="text-xs text-muted-foreground">{totalLessons} lessons</span>
           </div>
           <div className="grid gap-3">
-            {/* Use V3 notes units when available; else fall back to enhanced-manifest units */}
-            {(subjectNotes ? subjectNotes.units : subject.units).map((unit) => {
-              // Type narrow: V3 notes units have weightage + lessons with slug+title+durationMin+difficulty
-              const u = unit as {
-                number: number
-                title: string
-                weightage?: number
-                description?: string
-                lessons: Array<{ slug: string; title: string; durationMin?: number; difficulty?: string }>
-              }
-              return (
+            {subjectNotes.units.map(u => (
                 <div key={u.number} className="rounded-lg border border-border bg-card p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Unit {u.number}</p>
                       <h3 className="mt-1 text-sm font-semibold sm:text-base">{u.title}</h3>
-                      {u.description && (
-                        <p className="mt-1 text-xs text-muted-foreground">{u.description}</p>
-                      )}
                     </div>
-                    {u.weightage !== undefined && (
-                      <span className="shrink-0 rounded bg-primary/10 px-2 py-1 text-xs font-bold text-primary">
-                        {u.weightage}%
-                      </span>
-                    )}
                   </div>
                   {u.lessons.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-2">
                       {u.lessons.map((lesson) => {
-                        // If we have V3 notes, link to the specific lesson page
-                        // using the lesson's real slug. Otherwise, link to the
-                        // generic subject-level lesson page.
-                        const href = subjectNotes
-                          ? `/learn/${programmeCode}/semester/${semesterNumber}/subject/${subjectCode}/lesson/${lesson.slug}`
-                          : lessonHref
+                        const href = `/learn/${programmeCode}/semester/${semesterNumber}/subject/${subjectCode}/lesson/${lesson.slug}`
                         return (
                           <Link
                             key={lesson.slug}
@@ -217,51 +183,16 @@ export default async function SubjectLearningPage({
                     </div>
                   )}
                 </div>
-              )
-            })}
+            ))}
           </div>
-        </section>
+        </section>}
 
-        {/* ─── Quick Revision Hub (moved above videos for faster access) ─── */}
-        {(() => {
-          const notes = getSubjectNotes(subjectCodeResolved)
-          if (notes) return <QuickRevisionHub notes={notes} />
-          if (!pdfUrl) return null
-          // No V3 notes yet — show a friendly "coming soon" card with PDF link
-          return (
-            <section>
-              <div className="mb-4 flex items-center gap-2">
-                <NotebookPen className="h-5 w-5 text-primary" aria-hidden="true" />
-                <h2 className="text-lg font-semibold">Quick Revision Hub</h2>
-              </div>
-              <div className="rounded-lg border border-dashed border-border bg-card p-6 text-center">
-                <FileText className="h-10 w-10 mx-auto mb-3 text-muted-foreground" />
-                <p className="text-sm font-semibold">Download the PDF summary for this subject</p>
-                <p className="mt-1 text-xs text-muted-foreground max-w-md mx-auto">
-                  Concise revision material is available with formulas, key concepts, viva &amp; interview questions, and PYQs.
-                </p>
-                {(() => {
-                  if (!pdfUrl) return null
-                  return (
-                    <a
-                      href={pdfUrl}
-                      download
-                      className="mt-4 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
-                    >
-                      <FileText className="h-4 w-4" />
-                      Download PDF Summary
-                    </a>
-                  )
-                })()}
-              </div>
-            </section>
-          )
-        })()}
+        {subjectNotes && <QuickRevisionHub key={subject.code} notes={subjectNotes} />}
 
-        <div id="lectures" className="scroll-mt-24">
+        {subject.resources.length > 0 && <div id="lectures" className="scroll-mt-24">
           <p className="folio">Video resources</p>
-          <p className="mt-2 text-sm text-muted-foreground">External subject references. Check the Videos tab in each lesson for curriculum-reviewed matches.</p>
-        </div>
+          <p className="mt-2 text-sm text-muted-foreground">These links cover the subject. For worked examples, use the video filter in Materials.</p>
+        </div>}
         {primaryVideos.length > 0 && (
           <section>
             <div className="mb-4 flex items-center gap-2">
@@ -309,20 +240,19 @@ export default async function SubjectLearningPage({
           </section>
         )}
 
-        {/* ─── Start Lesson CTA ─── */}
-        <section>
+        {lessonHref && <section>
           <Link
             href={lessonHref}
             className="flex items-center justify-between rounded-lg border border-primary/30 bg-primary/5 p-4 sm:p-5 transition-colors hover:bg-primary/10"
           >
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wide text-primary">Ready to start?</p>
-              <h2 className="mt-1 text-base font-semibold sm:text-lg">Open Lesson: {subject.name}</h2>
-              <p className="mt-1 text-sm text-muted-foreground hidden sm:block">Watch lectures, read notes, practise, and track progress</p>
+              <h2 className="mt-1 text-base font-semibold sm:text-lg">Start with {firstLesson.title}</h2>
+              <p className="mt-1 text-sm text-muted-foreground hidden sm:block">Read the lesson, then practise with questions and flashcards.</p>
             </div>
             <PlayCircle className="h-6 w-6 shrink-0 text-primary sm:h-8 sm:w-8" aria-hidden="true" />
           </Link>
-        </section>
+        </section>}
 
         {/* ─── Study Tools ─── */}
         <section>

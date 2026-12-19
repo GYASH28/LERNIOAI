@@ -13,3 +13,10 @@ it('ignores unrelated and repeated query parameters', () => {
   const params = libraryFilters({ q: ['a', 'b'], redirect: '/other', callbackUrl: 'https://example.org' })
   expect(studyLink('/materials', params, 'read')).toBe('/materials')
 })
+
+it('updates a prefiltered adjacent lesson without duplicating the query string', () => {
+  const link = '/materials/lesson/CP/unit?mode=videos&q=old&semester=4'
+  expect(studyLink(link, libraryFilters({ semester: '4', q: 'A&B' }), 'quick'))
+    .toBe('/materials/lesson/CP/unit?mode=quick&q=A%26B&semester=4')
+  expect(studyLink(link, new URLSearchParams(), 'read')).toBe('/materials/lesson/CP/unit')
+})

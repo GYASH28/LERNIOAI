@@ -28,29 +28,29 @@ Depth flags use instructional elements and recognizable template language. Dupli
 - legacy code semester or credit differences · 67
 - legacy video references · 107
 - legacy video references without guide match · 0
-- subjects with notes · 81
-- subjects without notes · 5
+- subjects with notes · 86
+- subjects without notes · 0
 - subjects without course block · 5
 - subject note files · 72
-- syllabus unit ordinals · 403
-- manifest units with no note ordinal · 120
-- manifest units with ordinal but unmatched title · 233
+- syllabus unit ordinals · 418
+- manifest units with no note ordinal · 95
+- manifest units with ordinal but unmatched title · 190
 - manifest topics · 0
 - extracted topic signals · 1351
 - extracted topic signals without any course notes · 0
-- extracted topic signals without corresponding note ordinal · 320
-- extracted topic signals needing editorial mapping · 1004
-- distinct note lessons · 329
-- lesson placements · 389
-- lessons with depth flags · 262
-- lessons with duplicate prose · 46
-- duplicate prose groups · 21
+- extracted topic signals without corresponding note ordinal · 250
+- extracted topic signals needing editorial mapping · 1067
+- distinct note lessons · 383
+- lesson placements · 483
+- lessons with depth flags · 217
+- lessons with duplicate prose · 91
+- duplicate prose groups · 85
 - lessons without explained practice · 0
-- explained practice items · 1197
-- unique local clips · 26
-- local video lesson placements · 46
+- explained practice items · 1184
+- unique local clips · 78
+- local video lesson placements · 119
 - reviewed external video records · 0
-- lessons without mapped video · 343
+- lessons without mapped video · 364
 - external candidates · 100
 - external candidates ambiguous · 97
 - external candidates mismatched · 2
@@ -64,18 +64,18 @@ Depth flags use instructional elements and recognizable template language. Dupli
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | R23CP1701 · Basic Mathematics | 21 | 5 | 6 | 27/27 | 5 | 0 | 0 | 0 / 5 | 3 |
 | R23CP2701 · Basic Science | 28 | 9 | 6 | 31/31 | 9 | 8 | 0 | 0 / 9 | 3 |
-| R23CP1702 · Communication Skills (English) | 38 | 8 | 6 | 39/39 | 8 | 6 | 0 | 0 / 8 | 2 |
-| R23CP2201 · Engineering Graphics | 45 | 8 | 6 | 12/12 | 8 | 6 | 0 | 0 / 8 | 3 |
+| R23CP1702 · Communication Skills (English) | 38 | 9 | — | 39/39 | 0 | 0 | 0 | 0 / 9 | 2 |
+| R23CP2201 · Engineering Graphics | 45 | 9 | — | 12/12 | 0 | 0 | 0 | 0 / 9 | 3 |
 | R23CP6401 · Engineering Workshop Practice | 51 | 5 | 6 | 0/0 | 5 | 0 | 0 | 0 / 5 | 4 |
 | R23CP6402 · Fundamentals of ICT | 56 | 7 | 6 | 25/25 | 7 | 4 | 0 | 0 / 7 | 3 |
-| R23CP4701 · Yoga and Meditation | 66 | 5 | — | 0/0 | 5 | 0 | 0 | 0 / 5 | 2 |
+| R23CP4701 · Yoga and Meditation | 66 | 5 | — | 0/0 | 0 | 0 | 0 | 0 / 5 | 2 |
 
 ### DCOMP, semester 2
 
 | Subject | PDF course header page | Notes | Manifest unit ordinals with no notes | PDF topic signals without a confirmed heading | Depth flags | Duplicate prose | No explained practice | Local / missing video | Guide candidates |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | R23CP1703 · Applied Mathematics | 71 | 5 | 6 | 16/16 | 5 | 0 | 0 | 0 / 5 | 3 |
-| R23CP1301 · Basic Electrical and Electronics Engineering | 76 | 9 | 6 | 26/26 | 9 | 8 | 0 | 0 / 9 | 0 |
+| R23CP1301 · Basic Electrical and Electronics Engineering | 76 | 12 | — | 26/26 | 0 | 0 | 0 | 0 / 12 | 0 |
 | R23CP1401 · Programming in C | 85 | 8 | — | 27/28 | 5 | 0 | 0 | 5 / 3 | 3 |
 | R23CP2401 · Linux Basics | 93 | 8 | — | 29/29 | 5 | 0 | 0 | 0 / 8 | 3 |
 | R23CP6403 · Web Page Designing | 99 | 8 | 6 | 13/13 | 8 | 6 | 0 | 0 / 8 | 3 |
@@ -98,13 +98,13 @@ Depth flags use instructional elements and recognizable template language. Dupli
 
 | Subject | PDF course header page | Notes | Manifest unit ordinals with no notes | PDF topic signals without a confirmed heading | Depth flags | Duplicate prose | No explained practice | Local / missing video | Guide candidates |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R23CP2406 · Operating System | 168 | 6 | — | 18/18 | 3 | 0 | 0 | 3 / 3 | 2 |
-| R23CP2407 · Database Management System | 177 | 9 | — | 21/23 | 6 | 0 | 0 | 6 / 3 | 4 |
-| R23CP2408 · Computer Networks | 186 | 3 | 2, 3, 5, 6 | 23/23 | 3 | 0 | 0 | 3 / 0 | 3 |
-| R23CP1403 · Python Programming | 194 | 5 | 6 | 0/0 | 5 | 0 | 0 | 0 / 5 | 3 |
-| R23CP1404 · Java Programming | 202 | 5 | 6 | 14/14 | 5 | 0 | 0 | 0 / 5 | 3 |
-| R23CP6405 · Entrepreneurship Development & Marketing Management | 210 | 5 | 6 | 15/15 | 5 | 0 | 0 | 0 / 5 | 2 |
-| R23CP4403 · Ethics in Engineering Practice | 217 | 5 | — | 26/26 | 5 | 0 | 0 | 0 / 5 | 0 |
+| R23CP2406 · Operating System | 168 | 6 | — | 18/18 | 3 | 0 | 0 | 6 / 0 | 2 |
+| R23CP2407 · Database Management System | 177 | 9 | — | 21/23 | 6 | 0 | 0 | 9 / 0 | 4 |
+| R23CP2408 · Computer Networks | 186 | 11 | — | 23/23 | 3 | 8 | 0 | 7 / 4 | 3 |
+| R23CP1403 · Python Programming | 194 | 11 | — | 0/0 | 5 | 5 | 0 | 6 / 5 | 3 |
+| R23CP1404 · Java Programming | 202 | 11 | — | 11/14 | 5 | 6 | 0 | 6 / 5 | 3 |
+| R23CP6405 · Entrepreneurship Development & Marketing Management | 210 | 8 | — | 14/15 | 0 | 8 | 0 | 6 / 2 | 2 |
+| R23CP4403 · Ethics in Engineering Practice | 217 | 6 | — | 26/26 | 0 | 6 | 0 | 6 / 0 | 0 |
 
 ### DCOMP, semester 5
 
@@ -128,7 +128,7 @@ Depth flags use instructional elements and recognizable template language. Dupli
 | R23CP2411 · Machine Learning | 297 | 5 | 6 | 19/20 | 5 | 0 | 0 | 0 / 5 | 3 |
 | R23CP6406 · AI Tools and Techniques | 308 | 5 | — | 29/29 | 5 | 0 | 0 | 0 / 5 | 3 |
 | R23CP6407 · Software Testing Tools and Automation | 316 | 5 | 6 | 0/0 | 5 | 0 | 0 | 0 / 5 | 3 |
-| R23CP5402 · Capstone Project | 322 | 5 | Manifest has no units | 0/0 | 5 | 0 | 0 | 0 / 5 | 1 |
+| R23CP5402 · Capstone Project | 322 | 5 | Manifest has no units | 0/0 | 0 | 0 | 0 | 0 / 5 | 1 |
 | R23CP3404 · Network and Information Security | 328 | 5 | 6 | 5/5 | 5 | 0 | 0 | 0 / 5 | 3 |
 | R23CP3405 · Cloud Computing | 335 | 5 | 6 | 10/10 | 5 | 0 | 0 | 0 / 5 | 3 |
 | R23CP3406 · Data Analytics and Visualization Using R Programming | 341 | 5 | 6 | 32/32 | 5 | 0 | 0 | 0 / 5 | 3 |
@@ -139,18 +139,18 @@ Depth flags use instructional elements and recognizable template language. Dupli
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | R23CI1701 · Basic Mathematics | 2 | 2 | 2, 3, 4, 5 | 25/25 | 0 | 0 | 0 | 0 / 2 | 3 |
 | R23CI2701 · Basic Science | 115 | 1 | 5 | 24/24 | 0 | 0 | 0 | 0 / 1 | 3 |
-| R23CI1702 · Communication Skills (English) | Block unavailable | 0 | Manifest has no units | 0/0 | 0 | 0 | 0 | 0 / 0 | 2 |
-| R23CI2201 · Engineering Graphics | Block unavailable | 0 | Manifest has no units | 0/0 | 0 | 0 | 0 | 0 / 0 | 3 |
+| R23CI1702 · Communication Skills (English) | Block unavailable | 9 (alias R23CP1702) | Manifest has no units | 0/0 | 0 | 0 | 0 | 0 / 9 | 2 |
+| R23CI2201 · Engineering Graphics | Block unavailable | 9 (alias R23CP2201) | Manifest has no units | 0/0 | 0 | 0 | 0 | 0 / 9 | 3 |
 | R23CI6601 · Engineering Workshop Practice | 71 | 1 | 3, 5, 6 | 0/0 | 0 | 0 | 0 | 0 / 1 | 4 |
 | R23CI6602 · Fundamentals of ICT | 77 | 7 (alias R23CP6402) | 6 | 27/28 | 7 | 4 | 0 | 0 / 7 | 3 |
-| R23CI4701 · Yoga and Meditation | Block unavailable | 0 | Manifest has no units | 0/0 | 0 | 0 | 0 | 0 / 0 | 2 |
+| R23CI4701 · Yoga and Meditation | Block unavailable | 5 (alias R23CP4701) | Manifest has no units | 0/0 | 0 | 0 | 0 | 0 / 5 | 2 |
 
 ### DCIOT, semester 2
 
 | Subject | PDF course header page | Notes | Manifest unit ordinals with no notes | PDF topic signals without a confirmed heading | Depth flags | Duplicate prose | No explained practice | Local / missing video | Guide candidates |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | R23CI1703 · Applied Mathematics | 10 | 2 | 2, 3, 4, 5 | 16/16 | 0 | 0 | 0 | 0 / 2 | 3 |
-| R23CI1301 · Basic Electrical and Electronics Engineering | Block unavailable | 0 | Manifest has no units | 0/0 | 0 | 0 | 0 | 0 / 0 | 3 |
+| R23CI1301 · Basic Electrical and Electronics Engineering | Block unavailable | 12 (alias R23CP1301) | Manifest has no units | 0/0 | 0 | 0 | 0 | 0 / 12 | 3 |
 | R23CI1601 · Programming in C | 17 | 8 (alias R23CP1401) | — | 28/28 | 5 | 0 | 0 | 5 / 3 | 3 |
 | R23CI2601 · Linux Basics | 124 | 8 (alias R23CP2401) | — | 27/27 | 5 | 0 | 0 | 0 / 8 | 3 |
 | R23CI6603 · Web Page Designing | 89 | 1 | 1, 2, 3, 5, 6 | 10/11 | 0 | 0 | 0 | 0 / 1 | 3 |
@@ -173,13 +173,13 @@ Depth flags use instructional elements and recognizable template language. Dupli
 
 | Subject | PDF course header page | Notes | Manifest unit ordinals with no notes | PDF topic signals without a confirmed heading | Depth flags | Duplicate prose | No explained practice | Local / missing video | Guide candidates |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R23CI2606 · Embedded Operating System | 153 | 6 | — | 33/36 | 0 | 0 | 0 | 0 / 6 | 4 |
-| R23CI2607 · Database Management Systems | 161 | 9 (alias R23CP2407) | — | 5/9 | 6 | 0 | 0 | 6 / 3 | 4 |
-| R23CI2608 · Computer Networks And Security | 169 | 6 | — | 24/24 | 0 | 0 | 0 | 0 / 6 | 3 |
-| R23CI1603 · Python Programming | 31 | 1 | 1, 2, 4, 5, 6 | 16/17 | 0 | 0 | 0 | 0 / 1 | 3 |
-| R23CI1604 · Java Programming | 38 | 1 | 1, 2, 4, 5, 6 | 13/14 | 0 | 0 | 0 | 0 / 1 | 3 |
-| R23CI6405 · Entrepreneurship Development & Marketing Management | 108 | 1 | 1, 3, 4, 5, 6 | 17/17 | 0 | 0 | 0 | 0 / 1 | 0 |
-| R23CI4603 · Problem-Solving and Ethics | 235 | 6 | — | 35/35 | 0 | 0 | 0 | 0 / 6 | 0 |
+| R23CI2606 · Embedded Operating System | 153 | 6 | — | 33/36 | 0 | 0 | 0 | 6 / 0 | 4 |
+| R23CI2607 · Database Management Systems | 161 | 9 (alias R23CP2407) | — | 5/9 | 6 | 0 | 0 | 9 / 0 | 4 |
+| R23CI2608 · Computer Networks And Security | 169 | 14 | — | 24/24 | 0 | 8 | 0 | 6 / 8 | 3 |
+| R23CI1603 · Python Programming | 31 | 7 | — | 17/17 | 0 | 6 | 0 | 6 / 1 | 3 |
+| R23CI1604 · Java Programming | 38 | 7 | — | 10/14 | 0 | 6 | 0 | 6 / 1 | 3 |
+| R23CI6405 · Entrepreneurship Development & Marketing Management | 108 | 6 | — | 16/17 | 0 | 6 | 0 | 6 / 0 | 0 |
+| R23CI4603 · Problem-Solving and Ethics | 235 | 6 | — | 35/35 | 0 | 6 | 0 | 6 / 0 | 0 |
 
 ### DCIOT, semester 5
 
@@ -202,7 +202,7 @@ Depth flags use instructional elements and recognizable template language. Dupli
 | R23CI1606 · Industrial Management for IT Industry | 46 | 1 | 2, 3, 4, 5, 6 | 7/7 | 0 | 0 | 0 | 0 / 1 | 1 |
 | R23CI6606 · AI Tools and Techniques | 57 | 1 | Manifest has no units | 0/0 | 0 | 0 | 0 | 0 / 1 | 3 |
 | R23CI6607 · Software Testing tools and Automation | 65 | 1 | 2, 3, 4, 5, 6 | 0/0 | 0 | 0 | 0 | 0 / 1 | 3 |
-| R23CI5602 · Capstone Project | Block unavailable | 0 | Manifest has no units | 0/0 | 0 | 0 | 0 | 0 / 0 | 0 |
+| R23CI5602 · Capstone Project | Block unavailable | 5 (alias R23CP5402) | Manifest has no units | 0/0 | 0 | 0 | 0 | 0 / 5 | 0 |
 
 ## Subject follow-up
 
@@ -226,21 +226,19 @@ Depth flags use instructional elements and recognizable template language. Dupli
 
 ### R23CP1702 · Communication Skills (English)
 
-- Unit ordinals present, titles to reconcile · 1 situation; 2 Effective Communication; 3 dialogues; 4 Vocabulary Building; 5 Presentation Skills
-- PDF topic signals without a note at the source ordinal · 6.1 State importance of public (p. 40); 6.2 Characteristics of a good speech 6.2 State features of a good formal (p. 40); 6.3 Self introduction in formal (p. 40); 6.4 Introducing a guest (p. 41); 6.5 Farewell speech (p. 41); 6.6 Vote of thanks. (p. 41); 6.7 State characteristics of a good (p. 41); 6.9 Deliver a speech on a given (p. 41)
-- Depth flags · communication-process-and-types, barriers-to-communication, active-listening-skills, speaking-skills-and-pronunciation, reading-comprehension, writing-skills-paragraphs-and-essays, essential-grammar-rules, business-letters-and-emails
-- Duplicate prose · communication-process-and-types, barriers-to-communication, active-listening-skills, speaking-skills-and-pronunciation, reading-comprehension, writing-skills-paragraphs-and-essays
+- Unit ordinals present, titles to reconcile · 1 situation; 3 dialogues; 4 Vocabulary Building
+- Depth flags · —
+- Duplicate prose · —
 - No explained practice · —
-- No mapped video · communication-process-and-types, barriers-to-communication, active-listening-skills, speaking-skills-and-pronunciation, reading-comprehension, writing-skills-paragraphs-and-essays, essential-grammar-rules, business-letters-and-emails
+- No mapped video · communication-process-and-types, barriers-to-communication, active-listening-skills, reading-comprehension, writing-skills-paragraphs-and-essays, essential-grammar-rules, business-letters-and-emails, audience-and-evidence, speaking-skills-and-pronunciation
 
 ### R23CP2201 · Engineering Graphics
 
-- Unit ordinals present, titles to reconcile · 1 Draw different types of lines, dimensioning styles.(Sketch Book) 1; 2 Draw different types of Engineering Curves.(Sketchbook) 2; 3 Draw four problems on orthographic projections using first angle method of 2; 4 Draw two problems on Isometric view of simple objects having plain and 2
-- PDF topic signals without a note at the source ordinal · 6.1 Threads and thread profiles. (p. 47)
-- Depth flags · drawing-instruments-and-standards, lettering-and-dimensioning, constructions-of-polygons, engineering-curves, principles-of-projection, orthographic-projection, isometric-views, sections-of-solids
-- Duplicate prose · drawing-instruments-and-standards, lettering-and-dimensioning, constructions-of-polygons, engineering-curves, principles-of-projection, orthographic-projection
+- Unit ordinals present, titles to reconcile · 1 Draw different types of lines, dimensioning styles.(Sketch Book) 1; 2 Draw different types of Engineering Curves.(Sketchbook) 2; 3 Draw four problems on orthographic projections using first angle method of 2; 4 Draw two problems on Isometric view of simple objects having plain and 2; 6 Draw free hand Sketches of different standard components ((01Sheet) 2
+- Depth flags · —
+- Duplicate prose · —
 - No explained practice · —
-- No mapped video · drawing-instruments-and-standards, lettering-and-dimensioning, constructions-of-polygons, engineering-curves, principles-of-projection, orthographic-projection, isometric-views, sections-of-solids
+- No mapped video · drawing-instruments-and-standards, lettering-and-dimensioning, constructions-of-polygons, engineering-curves, principles-of-projection, orthographic-projection, isometric-views, sections-of-solids, thread-pitch
 
 ### R23CP6401 · Engineering Workshop Practice
 
@@ -262,7 +260,7 @@ Depth flags use instructional elements and recognizable template language. Dupli
 ### R23CP4701 · Yoga and Meditation
 
 - Unit ordinals present, titles to reconcile · 5 higher durations
-- Depth flags · yoga-history-and-philosophy, basic-yoga-postures, breathing-techniques, meditation-techniques, yoga-for-stress-relief
+- Depth flags · —
 - Duplicate prose · —
 - No explained practice · —
 - No mapped video · yoga-history-and-philosophy, basic-yoga-postures, breathing-techniques, meditation-techniques, yoga-for-stress-relief
@@ -278,11 +276,11 @@ Depth flags use instructional elements and recognizable template language. Dupli
 
 ### R23CP1301 · Basic Electrical and Electronics Engineering
 
-- Unit ordinals present, titles to reconcile · 1 Basic Electrical Fundamentals; 2 Electrical Machines; 3 Switch Unit: Differences, use of multi protective device for the given; 4 applications; 5 phase current and line current in three phase 2
-- Depth flags · ohm-s-law-and-kirchhoff-s-laws, network-theorems, ac-fundamentals, single-phase-ac-circuits, transformers, dc-machines, diodes-and-applications, transistors, logic-gates-and-boolean-algebra
-- Duplicate prose · ohm-s-law-and-kirchhoff-s-laws, network-theorems, ac-fundamentals, single-phase-ac-circuits, transformers, dc-machines, diodes-and-applications, transistors
+- Unit ordinals present, titles to reconcile · 1 Basic Electrical Fundamentals; 3 Switch Unit: Differences, use of multi protective device for the given; 4 applications; 5 phase current and line current in three phase 2; 6 Transducers : Need of transducer, quantity measurement
+- Depth flags · —
+- Duplicate prose · —
 - No explained practice · —
-- No mapped video · ohm-s-law-and-kirchhoff-s-laws, network-theorems, ac-fundamentals, single-phase-ac-circuits, transformers, dc-machines, diodes-and-applications, transistors, logic-gates-and-boolean-algebra
+- No mapped video · ohm-s-law-and-kirchhoff-s-laws, network-theorems, ac-fundamentals, single-phase-ac-circuits, balanced-three-phase, transformers, dc-machines, fault-current-models, diodes-and-applications, transistors, logic-gates-and-boolean-algebra, sensor-calibration
 
 ### R23CP1401 · Programming in C
 
@@ -391,64 +389,54 @@ Depth flags use instructional elements and recognizable template language. Dupli
 ### R23CP2406 · Operating System
 
 - Notes evidence · content-import/official/COMP_R23_curriculum.pdf pp. 168, 169, 170, 171, 175
-- Unit ordinals present, titles to reconcile · 1 Handheld Computer Operating system; 2 Implementation 2; 3 Queue Scheduling, Multilevel algorithms; 4 (Process Termination, Resource; 5 hardware. allocation; 6 n processes using scheduling 2
 - Depth flags · os-introduction, process-management, memory-management
-- Duplicate prose · —
-- No explained practice · —
-- No mapped video · cpu-scheduling-traces, deadlocks-and-resource-ordering, file-system-allocation-and-access
-
-### R23CP2407 · Database Management System
-
-- Notes evidence · content-import/official/COMP_R23_curriculum.pdf pp. 177, 178, 179, 180, 181; content-import/official/CIOT_R23_curriculum.pdf pp. 161, 162, 163, 164, 166
-- Unit ordinals present, titles to reconcile · 4 control structures; 6 (DCL) for granting and revoking control the access to data using SQL. 2
-- Depth flags · introduction-to-dbms, dbms-architecture, er-model, normalization, sql-basics, transactions-acid
-- Duplicate prose · —
-- No explained practice · —
-- No mapped video · plsql-blocks-and-exceptions, plsql-cursors-and-row-processing, plsql-procedures-functions-and-triggers
-
-### R23CP2408 · Computer Networks
-
-- Notes evidence · content-import/official/COMP_R23_curriculum.pdf pp. 186, 187, 188, 189
-- Unit ordinals present, titles to reconcile · 4 Masking
-- PDF topic signals without a note at the source ordinal · 2.1 Ethernet, IEEE Project 802- LLC, (p. 187); 2.2 Ethernet Standards (802.3) -Thick (p. 187); 2.3 Ethernet Technologies: Switched (p. 187); 2.4 Architecture, Comparison of Wired (p. 188); 2.5 Standards: IEEE 802.11, Wi-Fi, (p. 188); 3.1 Design issues of data link layer, (p. 188); 3.2 Data link layer protocols-Stop and (p. 188); 3.3 IP: IP Datagram, Version, (p. 188); 3.4 ARP: ARP Introduction, Structural (p. 188); 5.1 TCP: Role of transport layer, (p. 189); 5.2 UDP: UDP header format, (p. 189); 5.3 SMTP: Architecture, User Agent, (p. 189); 5.4 FTP: Basic Model of FTP, process. (p. 189); 5.5 DNS- Purpose, Architecture. (p. 189); 6.1 Security goals- Confidentiality, (p. 189); 6.2 Cryptography- Types of Ciphers (p. 189); 6.3 Cyber security, Threats to security- (p. 189); 6.4 Web security - Cross site scripting, (p. 189)
-- Depth flags · network-introduction, osi-model, ip-addressing
 - Duplicate prose · —
 - No explained practice · —
 - No mapped video · —
 
-### R23CP1403 · Python Programming
+### R23CP2407 · Database Management System
 
-- Unit ordinals present, titles to reconcile · 1 LLO; 2 for performing basic input and 2; 5 using a while loop. 2
-- Depth flags · introduction-to-python, lists-tuples-dicts, functions-and-oop, files-and-modules, exceptions-and-decorators
+- Notes evidence · content-import/official/COMP_R23_curriculum.pdf pp. 177, 178, 179, 180, 181; content-import/official/CIOT_R23_curriculum.pdf pp. 161, 162, 163, 164, 166
+- Depth flags · introduction-to-dbms, dbms-architecture, er-model, normalization, sql-basics, transactions-acid
 - Duplicate prose · —
 - No explained practice · —
-- No mapped video · introduction-to-python, lists-tuples-dicts, functions-and-oop, files-and-modules, exceptions-and-decorators
+- No mapped video · —
+
+### R23CP2408 · Computer Networks
+
+- Notes evidence · content-import/official/COMP_R23_curriculum.pdf pp. 186, 187, 188, 189
+- Depth flags · network-introduction, osi-model, ip-addressing
+- Duplicate prose · designing-a-network, ethernet-wlan-standards, framing-flow-and-address-resolution, subnets-and-routing-decisions, transport-mail-and-dns, ftp-control-and-data, security-controls-and-trust, defending-web-applications
+- No explained practice · —
+- No mapped video · designing-a-network, subnets-and-routing-decisions, ftp-control-and-data, defending-web-applications
+
+### R23CP1403 · Python Programming
+
+- Depth flags · introduction-to-python, functions-and-oop, lists-tuples-dicts, files-and-modules, exceptions-and-decorators
+- Duplicate prose · python-runtime-and-first-program, python-operators-and-control-flow, python-functions-modules-packages, python-collections, python-files-and-exceptions
+- No explained practice · —
+- No mapped video · introduction-to-python, functions-and-oop, lists-tuples-dicts, files-and-modules, exceptions-and-decorators
 
 ### R23CP1404 · Java Programming
 
-- Unit ordinals present, titles to reconcile · 1 OOPs, Language; 2 (all forms of if statement) 2; 3 Interfaces: Multiple Inheritance,; 4 Errors, Create
-- PDF topic signals without a note at the source ordinal · 6.2 JDBC : (p. 205)
 - Depth flags · introduction-to-java, java-oop, exceptions-in-java, collections-framework, multithreading-io
-- Duplicate prose · —
+- Duplicate prose · java-runtime-and-control-flow, java-classes-arrays-strings, java-interfaces-and-packages, java-exceptions-and-threads, java-collections-and-streams, java-awt-and-jdbc
 - No explained practice · —
 - No mapped video · introduction-to-java, java-oop, exceptions-in-java, collections-framework, multithreading-io
 
 ### R23CP6405 · Entrepreneurship Development & Marketing Management
 
-- Unit ordinals present, titles to reconcile · 2 professional Engineer and 2; 3 growth, and areas needing 2; 4 and Marketing Manager. 2; 5 entrepreneurial traits and identify improvement in entrepreneurial 2
-- Depth flags · entrepreneurship-concepts, business-plan-development, marketing-concepts-and-mix, financial-management, project-management-basics
-- Duplicate prose · —
+- Depth flags · —
+- Duplicate prose · entrepreneurship-concepts, validate-business-opportunity, business-plan-development, financial-management, marketing-concepts-and-mix, pricing-branding-and-market-entry, project-management-basics, digital-marketing-and-analytics
 - No explained practice · —
-- No mapped video · entrepreneurship-concepts, business-plan-development, marketing-concepts-and-mix, financial-management, project-management-basics
+- No mapped video · financial-management, project-management-basics
 
 ### R23CP4403 · Ethics in Engineering Practice
 
-- Unit ordinals present, titles to reconcile · 1 TRAINING (FULL EXIT INP R23CP5404; 2 + case study competence, lifelong learning,; 4 colleagues
-- PDF topic signals without a note at the source ordinal · 6.1 Employee rights; employer (p. 220); 6.3 Health, safety, teamwork, culture (p. 220); 6.4 Environmental ethics; pollution, (p. 220); 6.5 SDGs, role of engineers + (p. 220)
-- Depth flags · ethics-in-engineering, professional-codes, safety-risk-and-liability, environmental-concerns, computer-and-internet-ethics
-- Duplicate prose · —
+- Depth flags · —
+- Duplicate prose · ethics-in-engineering, professional-codes, safety-risk-and-liability, central-professional-responsibilities, computer-and-internet-ethics, environmental-concerns
 - No explained practice · —
-- No mapped video · ethics-in-engineering, professional-codes, safety-risk-and-liability, environmental-concerns, computer-and-internet-ethics
+- No mapped video · —
 
 ### R23CP2409 · Software Engineering
 
@@ -564,7 +552,7 @@ Depth flags use instructional elements and recognizable template language. Dupli
 
 ### R23CP5402 · Capstone Project
 
-- Depth flags · capstone-project-planning, project-implementation, project-testing-and-validation, project-report-writing, project-presentation-and-viva
+- Depth flags · —
 - Duplicate prose · —
 - No explained practice · —
 - No mapped video · capstone-project-planning, project-implementation, project-testing-and-validation, project-report-writing, project-presentation-and-viva
@@ -618,12 +606,18 @@ Depth flags use instructional elements and recognizable template language. Dupli
 ### R23CI1702 · Communication Skills (English)
 
 - No detailed course block found under this code in the supplied programme PDF.
-- No student-facing lesson notes for this course.
+- Depth flags · —
+- Duplicate prose · —
+- No explained practice · —
+- No mapped video · communication-process-and-types, barriers-to-communication, active-listening-skills, reading-comprehension, writing-skills-paragraphs-and-essays, essential-grammar-rules, business-letters-and-emails, audience-and-evidence, speaking-skills-and-pronunciation
 
 ### R23CI2201 · Engineering Graphics
 
 - No detailed course block found under this code in the supplied programme PDF.
-- No student-facing lesson notes for this course.
+- Depth flags · —
+- Duplicate prose · —
+- No explained practice · —
+- No mapped video · drawing-instruments-and-standards, lettering-and-dimensioning, constructions-of-polygons, engineering-curves, principles-of-projection, orthographic-projection, isometric-views, sections-of-solids, thread-pitch
 
 ### R23CI6601 · Engineering Workshop Practice
 
@@ -646,7 +640,10 @@ Depth flags use instructional elements and recognizable template language. Dupli
 ### R23CI4701 · Yoga and Meditation
 
 - No detailed course block found under this code in the supplied programme PDF.
-- No student-facing lesson notes for this course.
+- Depth flags · —
+- Duplicate prose · —
+- No explained practice · —
+- No mapped video · yoga-history-and-philosophy, basic-yoga-postures, breathing-techniques, meditation-techniques, yoga-for-stress-relief
 
 ### R23CI1703 · Applied Mathematics
 
@@ -661,7 +658,10 @@ Depth flags use instructional elements and recognizable template language. Dupli
 ### R23CI1301 · Basic Electrical and Electronics Engineering
 
 - No detailed course block found under this code in the supplied programme PDF.
-- No student-facing lesson notes for this course.
+- Depth flags · —
+- Duplicate prose · —
+- No explained practice · —
+- No mapped video · ohm-s-law-and-kirchhoff-s-laws, network-theorems, ac-fundamentals, single-phase-ac-circuits, balanced-three-phase, transformers, dc-machines, fault-current-models, diodes-and-applications, transistors, logic-gates-and-boolean-algebra, sensor-calibration
 
 ### R23CI1601 · Programming in C
 
@@ -770,46 +770,40 @@ Depth flags use instructional elements and recognizable template language. Dupli
 
 - Source conflict · CIoT curriculum p.1 assigns R23CI2606 to Embedded Operating Systems. The titled course block on p.153 repeats R23CI2603.
 - Notes evidence · content-import/official/CIOT_R23_curriculum.pdf pp. 1, 153, 154, 155
-- Unit ordinals present, titles to reconcile · 1 Logic Gates and Logic Families; 3 Decoder- 3:8, Binary to Gray Code; 4 The 8051 Microcontroller; 5 Verification of truth tables of flip-flops using ICs 7474,; 6 Addressing Modes of 8051
 - Depth flags · —
 - Duplicate prose · —
 - No explained practice · —
-- No mapped video · embedded-system-architecture, embedded-os-services, embedded-processes-threads-ipc, rtos-tasks-semaphores-and-mailboxes, interrupt-service-and-dma, raspberry-pi-gpio-and-sampling
+- No mapped video · —
 
 ### R23CI2607 · Database Management Systems
 
 - Notes evidence · content-import/official/COMP_R23_curriculum.pdf pp. 177, 178, 179, 180, 181; content-import/official/CIOT_R23_curriculum.pdf pp. 161, 162, 163, 164, 166
-- Unit ordinals present, titles to reconcile · 1 Language, Data Manipulation; 2 (DDL) for creating, altering and droping to manage database using SQL 2; 3 Structured Query Language (SQL); 4 comparisons, displaying user messages, structures; 5 Programs based on cursors; 6 (DCL) for granting and revoking to control the access to data using
 - Depth flags · introduction-to-dbms, dbms-architecture, er-model, normalization, sql-basics, transactions-acid
 - Duplicate prose · —
 - No explained practice · —
-- No mapped video · plsql-blocks-and-exceptions, plsql-cursors-and-row-processing, plsql-procedures-functions-and-triggers
+- No mapped video · —
 
 ### R23CI2608 · Computer Networks And Security
 
 - Notes evidence · content-import/official/CIOT_R23_curriculum.pdf pp. 169, 170, 171, 172, 173
-- Unit ordinals present, titles to reconcile · 1 Service; 2 Local Area Network; 5 applications
 - Depth flags · —
-- Duplicate prose · —
+- Duplicate prose · designing-a-network, ethernet-wlan-standards, framing-flow-and-address-resolution, subnets-and-routing-decisions, transport-mail-and-dns, mqtt-and-coap-for-devices, security-controls-and-trust, protecting-device-fleets
 - No explained practice · —
-- No mapped video · network-topologies-and-devices, ethernet-and-wireless-lans, stop-and-wait-arp-and-ip, subnetting-dhcp-and-route-selection, tcp-udp-mqtt-coap-dns, iot-network-security-goals
+- No mapped video · network-topologies-and-devices, ethernet-and-wireless-lans, stop-and-wait-arp-and-ip, subnetting-dhcp-and-route-selection, tcp-udp-mqtt-coap-dns, mqtt-and-coap-for-devices, iot-network-security-goals, protecting-device-fleets
 
 ### R23CI1603 · Python Programming
 
 - Notes evidence · content-import/official/CIOT_R23_curriculum.pdf pp. 31, 32, 33
-- PDF topic signals without a note at the source ordinal · 1.1 Introduction to Python (p. 32); 2.1 Conditional Statements- if, (p. 32); 2.2 Python Looping – for loop, (p. 32); 4.1 Python built-in function- in (p. 33); 4.2 User defined functions: (p. 33); 4.3 Modules: Writing modules, (p. 33); 4.4 Python (p. 33); 5.1 Object oriented Concepts: (p. 33); 5.2 Constructors (p. 33); 5.3 Polymorphism: Method (p. 33); 5.4 Data Hiding / Abstraction (p. 33); 5.5 Inheritance: Single Inheritance, (p. 33); 6.2 Read data from the (p. 33)
 - Depth flags · —
-- Duplicate prose · —
+- Duplicate prose · python-runtime-and-first-program, python-operators-and-control-flow, python-collections, python-functions-modules-packages, python-classes-inheritance, python-files-and-exceptions
 - No explained practice · —
 - No mapped video · python-lists-tuples-and-dicts
 
 ### R23CI1604 · Java Programming
 
 - Notes evidence · content-import/official/CIOT_R23_curriculum.pdf pp. 38, 39, 40
-- Unit ordinals present, titles to reconcile · 3 implement different control 2
-- PDF topic signals without a note at the source ordinal · 1.1 Java Evolution:- (p. 39); 1.2 Overview of Java Language:- (p. 39); 1.3 Constants, Variables, And Understand features of (p. 39); 1.4 Operators and expressions (p. 39); 1.5 Decision making, Branching (p. 39); 2.1 Classes , Objects and Methods (p. 39); 2.2 Arrays, Strings and Vectors:- (p. 39); 4.1 Errors (p. 40); 4.2 Multithreading : (p. 40); 5.1 Collection (p. 40); 5.2 Streams And File I/O : (p. 40); 6.2 JDBC : (p. 41)
 - Depth flags · —
-- Duplicate prose · —
+- Duplicate prose · java-runtime-and-control-flow, java-classes-arrays-strings, java-interfaces-and-packages, java-exceptions-and-threads, java-collections-and-streams, java-awt-and-jdbc
 - No explained practice · —
 - No mapped video · java-interface-and-dynamic-dispatch
 
@@ -817,20 +811,18 @@ Depth flags use instructional elements and recognizable template language. Dupli
 
 - Source conflict · CIoT curriculum index p.1 uses R23CI6605. The course heading on p.108 and the semester manifest use R23CI6405.
 - Notes evidence · content-import/official/CIOT_R23_curriculum.pdf pp. 108, 109, 110
-- PDF topic signals without a note at the source ordinal · 1.1 Introduction: Definition of (p. 109); 1.2 State characteristics and (p. 109); 1.3 Difference between (p. 109); 3.1 Discuss Government and (p. 110); 3.2 State importance of (p. 110); 3.6 State sources of capital (p. 110); 4.1 Analyze Marketing (p. 111); 4.2 Marketing Environment: (p. 111); 5.1 Set objectives and (p. 111); 5.2 Market Planning: Branding (p. 111); 5.3 International Marketing: (p. 111); 6.1 Select and elaborate (p. 111); 6.2 Web Analytics: Social Media (p. 111)
 - Depth flags · —
-- Duplicate prose · —
+- Duplicate prose · entrepreneurial-competencies, validate-business-opportunity, government-funding-and-business-plans, marketing-and-consumer-behaviour, pricing-branding-and-market-entry, digital-marketing-and-analytics
 - No explained practice · —
-- No mapped video · validate-business-opportunity
+- No mapped video · —
 
 ### R23CI4603 · Problem-Solving and Ethics
 
 - Notes evidence · content-import/official/CIOT_R23_curriculum.pdf pp. 235, 236, 237, 238, 239
-- Unit ordinals present, titles to reconcile · 1 Introduction to Problem; 2 Problem-Solving; 3 Logical Reasoning &; 6 Practical Applications &
 - Depth flags · —
-- Duplicate prose · —
+- Duplicate prose · problem-definition-and-acceptance, root-cause-options-and-decision-trees, deduction-induction-and-counterexamples, ethical-frameworks-and-dilemmas, engineering-integrity-and-team-responsibility, case-analysis-and-peer-review
 - No explained practice · —
-- No mapped video · problem-definition-and-acceptance, root-cause-options-and-decision-trees, deduction-induction-and-counterexamples, ethical-frameworks-and-dilemmas, engineering-integrity-and-team-responsibility, case-analysis-and-peer-review
+- No mapped video · —
 
 ### R23CI2610 · Software Engineering
 
@@ -942,7 +934,10 @@ Depth flags use instructional elements and recognizable template language. Dupli
 ### R23CI5602 · Capstone Project
 
 - No detailed course block found under this code in the supplied programme PDF.
-- No student-facing lesson notes for this course.
+- Depth flags · —
+- Duplicate prose · —
+- No explained practice · —
+- No mapped video · capstone-project-planning, project-implementation, project-testing-and-validation, project-report-writing, project-presentation-and-viva
 
 ## Legacy combined manifests
 

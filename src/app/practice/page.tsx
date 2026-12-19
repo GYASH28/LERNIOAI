@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { programmeTerms, studyProgramme } from '@/lib/curriculum/programme-courses'
 import { redirect } from 'next/navigation'
 import { TopBar } from "@/components/layout/top-bar"
@@ -36,7 +37,10 @@ export default async function PracticePage({ searchParams }: {
       programmeCode = studyProgramme(dbUser.departmentCode)
       semesterNumber = dbUser.semesterNumber || 3
     }
-  } catch {}
+  } catch {
+    // Retain the fallback when the profile cannot be read.
+  }
+  const browsing = requestedTerm && (requestedTerm.semesterNumber !== semesterNumber || requestedTerm.programmeCode !== programmeCode)
   // A Materials link deliberately selects that subject even if the profile
   // remains set to a different term. Only known codes can change placement.
   programmeCode = requestedTerm?.programmeCode ?? programmeCode
@@ -54,6 +58,7 @@ export default async function PracticePage({ searchParams }: {
       <main className="flex-1 page-wipe bg-background text-foreground">
       <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
         <p className="folio mb-2">Semester {semesterNumber} / Self-check</p>
+        {browsing && <p className="mb-3 text-sm">Browsing {programmeCode} · Semester {semesterNumber}. <Link className="underline" href="/practice">Back to my subjects</Link></p>}
         <h1 className="text-2xl font-bold">Practice</h1>
         <p className="mt-1 text-sm text-muted-foreground">Quick practice quizzes with instant feedback. Choose a subject to start.</p>
         <div className="mt-6">

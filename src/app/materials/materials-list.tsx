@@ -26,6 +26,7 @@ export interface MaterialLessonLink {
 }
 
 export interface MaterialSubject {
+  sharedFrom?: string
   code: string
   name: string
   semester: number
@@ -108,7 +109,7 @@ export function MaterialsList({ pdfs, currentSemester }: { pdfs: MaterialSubject
                 </span>
                 <span className="materials-detail__meta-item">
                   <BookOpen className="h-3 w-3" />
-                  {lessonCount} lessons
+                  {lessonCount} {lessonCount === 1 ? 'lesson' : 'lessons'}
                 </span>
                 {hasDetailedNotes && (
                   <span className="materials-detail__meta-item materials-detail__meta-item--interactive">
@@ -121,7 +122,10 @@ export function MaterialsList({ pdfs, currentSemester }: { pdfs: MaterialSubject
           </div>
         </div>
 
-        {!!pdfs.find(p => p.code === subject.code)?.lessons.some(item => item.video) && (
+        {subject.sharedFrom && <p className="mt-4 text-sm text-muted-foreground">
+          Shared study notes from {subject.sharedFrom}. Unit order may differ from your programme.
+        </p>}
+        {subject.lessons.some(item => item.video) && (
           <div className="format-strip w-fit my-5" role="group" aria-label="Subject formats">
             <button aria-pressed={!videosOnly} onClick={() => update('kind','')}>All lessons</button>
             <button aria-pressed={videosOnly} onClick={() => update('kind','videos')}>Video examples</button>
@@ -213,6 +217,16 @@ export function MaterialsList({ pdfs, currentSemester }: { pdfs: MaterialSubject
             </div>
           )}
 
+          {hasDetailedNotes && (
+            <Link href={'/revision?subject=' + encodeURIComponent(subject.code)} className="materials-download">
+              <div className="materials-download__icon"><Layers className="h-5 w-5" /></div>
+              <div className="min-w-0 flex-1">
+                <p className="materials-download__title">Review flashcards</p>
+                <p className="materials-download__hint">Study the {subject.code} deck</p>
+              </div>
+              <ChevronRight className="h-4 w-4 shrink-0" />
+            </Link>
+          )}
           {/* Practice Quiz */}
           <Link
             href={`/practice?subject=${encodeURIComponent(subject.code)}`}
@@ -224,7 +238,7 @@ export function MaterialsList({ pdfs, currentSemester }: { pdfs: MaterialSubject
             </div>
             <div className="min-w-0 flex-1">
               <p className="materials-download__title">Practise this subject</p>
-              <p className="materials-download__hint">Open the question bank for your semester</p>
+              <p className="materials-download__hint">Open questions for {subject.code}</p>
             </div>
             <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
           </Link>
@@ -292,7 +306,7 @@ export function MaterialsList({ pdfs, currentSemester }: { pdfs: MaterialSubject
               <Link className="subject-line" href={'/materials?'+target.toString()} prefetch={false}>
                 <span className="font-mono text-xs text-muted-foreground">{p.code}</span>
                 <strong>{p.name}</strong>
-                <span className="text-sm text-muted-foreground">{p.lessons.length ? p.lessons.length+(videosOnly ? ' videos' : ' lessons'):'Guide only'}</span>
+                <span className="text-sm text-muted-foreground">{p.lessons.length ? p.lessons.length + (videosOnly ? ' video' : ' lesson') + (p.lessons.length === 1 ? '' : 's'):'Guide only'}</span>
                 <ChevronRight size={18}/>
               </Link>
               {p.url && <a className="pdf-link" href={p.url} download aria-label={'Download '+p.name+' PDF'}><Download size={16}/> PDF</a>}

@@ -136,6 +136,7 @@ export function LessonNotesView({
             {subject.subjectName}
             <span className="text-muted-foreground">·</span>
             Lesson {currentNumber} / {lessonCount}
+            {subject.sharedFrom && <span className="text-muted-foreground">Shared notes from {subject.sharedFrom}</span>}
           </div>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
             <h1 className="max-w-3xl text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-3xl">

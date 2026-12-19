@@ -62,6 +62,7 @@ function buildMaterialsCatalog(): MaterialSubject[] {
     catalog.set(notes.subjectCode, {
       code: notes.subjectCode,
       name: notes.subjectName,
+      sharedFrom: notes.sharedFrom,
       semester: notes.semester,
       credits: notes.credits,
       ...coursePlacement(notes.subjectCode),

@@ -9,7 +9,10 @@ export function studyLink(path: string, filters: Filters, mode?: string, subject
     const value = filters.get(key)
     if (value) result.set(key, value)
   }
-  return result.size ? path + '?' + result : path
+  // Adjacent links may already carry the mode from the server render.
+  // Rebuild once with the current reader mode and filters.
+  const base = path.split('?', 1)[0]
+  return result.size ? base + '?' + result : base
 }
 
 export function libraryFilters(query: Record<string, string | string[] | undefined>) {

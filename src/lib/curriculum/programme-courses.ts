@@ -10,6 +10,8 @@ interface ProgrammeTerm {
     name: string
     category: string
     credits: number
+    assessment: { totalMarks: number }
+    outcomes: { text: string; verificationStatus: string }[]
     units: { order: number }[]
   }[]
 }
