@@ -17,7 +17,7 @@ describe('Campus crew', () => {
 
   it('ships one motion asset and one CSS-free still for each visible expression', () => {
     for (const key of keys) for (const pose of poses) {
-      const base = `public/mascots/crew-v3/${key}/${pose}`
+      const base = `public/mascots/crew-v4/${key}/${pose}`
       expect(existsSync(base + '.svg')).toBe(true)
       const still = readFileSync(base + '-still.svg', 'utf8')
       expect(still).toContain('<svg')
@@ -35,23 +35,23 @@ describe('Campus crew', () => {
 
   it('updates the pose on an actual state change and labels the image', () => {
     const { rerender } = render(<Mascot mascot="leo" state="thinking" />)
-    expect(screen.getByRole('img', { name: 'LEO mascot' })).toHaveAttribute('src', '/mascots/crew-v3/leo/thinking.svg')
+    expect(screen.getByRole('img', { name: 'LEO mascot' })).toHaveAttribute('src', '/mascots/crew-v4/leo/thinking.svg')
     rerender(<Mascot mascot="leo" state="explaining" />)
-    expect(screen.getByRole('img', { name: 'LEO mascot' })).toHaveAttribute('src', '/mascots/crew-v3/leo/explaining.svg')
+    expect(screen.getByRole('img', { name: 'LEO mascot' })).toHaveAttribute('src', '/mascots/crew-v4/leo/explaining.svg')
   })
 
   it.each([{ reducedMotion: true }, { lowPower: true }])('honors motion preference %o', (preference) => {
     usePrefs.mockReturnValue({ pref: { ...DEFAULT_THEME_PREFS, ...preference } })
     render(<Mascot mascot="coda" state="greeting" size={40} compact />)
-    expect(screen.getByRole('img')).toHaveAttribute('src', '/mascots/crew-v3/coda/greeting-still.svg')
+    expect(screen.getByRole('img')).toHaveAttribute('src', '/mascots/crew-v4/coda/greeting-still.svg')
     expect(screen.getByRole('img')).toHaveAttribute('width', '28')
   })
 
   it('supports truly still decorative avatars and quiet offline poses', () => {
     const { rerender } = render(<Mascot mascot="nova" animated={false} decorative />)
-    expect(screen.getByAltText('')).toHaveAttribute('src', '/mascots/crew-v3/nova/idle-still.svg')
+    expect(screen.getByAltText('')).toHaveAttribute('src', '/mascots/crew-v4/nova/idle-still.svg')
     rerender(<Mascot mascot="nova" state="offline" />)
-    expect(screen.getByRole('img')).toHaveAttribute('src', '/mascots/crew-v3/nova/offline-still.svg')
+    expect(screen.getByRole('img')).toHaveAttribute('src', '/mascots/crew-v4/nova/offline-still.svg')
   })
 
   it('keeps the placeholder with mascots disabled and displays nothing in exam-hidden mode', () => {

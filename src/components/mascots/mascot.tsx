@@ -29,7 +29,7 @@ export function Mascot({ mascot, state = 'idle', size = 80, className, animated 
   if (!pref.mascotsEnabled) return fallback
   const effectiveSize = compact || pref.compactMascot ? Math.round(size * .7) : size
   const still = !animated || pref.reducedMotion || pref.lowPower || state === 'offline'
-  const src = `/mascots/crew-v3/${mascot}/${state}${still ? '-still' : ''}.svg`
+  const src = `/mascots/crew-v4/${mascot}/${state}${still ? '-still' : ''}.svg`
   return (
     <span data-mascot={mascot} data-mascot-state={state} className={cn('inline-flex shrink-0 items-center justify-center', className)}>
       <Image src={src} width={effectiveSize} height={effectiveSize} unoptimized
