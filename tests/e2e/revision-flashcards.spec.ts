@@ -6,24 +6,22 @@ const password = process.env.LERNIO_TEST_PASSWORD
 const secondPassword = process.env.LERNIO_TEST_SECOND_PASSWORD ?? password
 
 async function signIn(page: Page, account: string, credential: string) {
-  const token = await (await page.request.get('/api/auth/csrf', { timeout: 90_000 })).json()
-  const result = await page.request.post('/api/auth/callback/credentials', {
-    form: { csrfToken: token.csrfToken, email: account, password: credential, callbackUrl: '/revision', json: 'true' },
-    timeout: 90_000,
-  })
-  expect(result.ok()).toBeTruthy()
-  const session = await (await page.request.get('/api/auth/session')).json()
-  expect(session.user?.email).toBe(account)
-  await page.goto('/revision', { timeout: 90_000 })
+  await page.goto('/sign-in?callbackUrl=%2Frevision')
+  await page.getByLabel('Email').fill(account)
+  await page.getByLabel('Password').fill(credential)
+  await page.getByRole('button', { name: /^sign in$/i }).click()
   await expect(page.getByRole('tab', { name: 'Flashcards' })).toBeVisible({ timeout: 60_000 })
+  expect(await page.evaluate(async () => (await (await fetch('/api/auth/session')).json()).user?.email)).toBe(account)
 }
 
 async function signOut(page: Page) {
-  const token = await (await page.request.get('/api/auth/csrf')).json()
-  const result = await page.request.post('/api/auth/signout', {
-    form: { csrfToken: token.csrfToken, json: 'true', callbackUrl: '/sign-in' },
+  const success = await page.evaluate(async () => {
+    const { csrfToken } = await (await fetch('/api/auth/csrf')).json()
+    return (await fetch('/api/auth/signout', {
+      method: 'POST', body: new URLSearchParams({ csrfToken, json: 'true', callbackUrl: '/sign-in' }),
+    })).ok
   })
-  expect(result.ok()).toBeTruthy()
+  expect(success).toBe(true)
 }
 
 test('browses, rates, edits and resumes a lesson deck on the same browser', async ({ page, isMobile }, testInfo) => {
@@ -42,7 +40,7 @@ test('browses, rates, edits and resumes a lesson deck on the same browser', asyn
   await expect(deck.getByText(/no lessons are available/i)).toBeVisible()
   await expect(deck.getByRole('button', { name: 'Create card' })).toBeDisabled()
   await choose('5', 'R23CI2609', '4')
-  expect((await page.request.get('/api/revision/deck')).headers()['cache-control']).toBe('private, no-store')
+  expect(await page.evaluate(async () => (await fetch('/api/revision/deck')).headers.get('cache-control'))).toBe('private, no-store')
   const deckLesson = deck.getByRole('link', { name: /open lesson/i })
   await expect(deckLesson).toHaveAttribute('href', '/materials/lesson/R23CI2609/iot-layered-communication')
   await expect(deck.getByRole('heading', { name: /ordered stream/i })).toBeVisible()
@@ -130,7 +128,7 @@ test('keeps personal cards private when two students use one browser', async ({ 
   await expect(deck.getByRole('heading', { name: 'Only the first student sees this card' })).toBeVisible()
 
   await signOut(page)
-  expect((await page.request.get('/api/revision/deck')).status()).toBe(401)
+  expect(await page.evaluate(async () => (await fetch('/api/revision/deck')).status)).toBe(401)
   await signIn(page, secondEmail!, secondPassword!)
   await deck.getByRole('button', { name: 'My cards' }).click()
   await expect(deck.getByText(/no personal cards/i)).toBeVisible()
@@ -149,6 +147,8 @@ test('lesson handoff selects the exact deck and deleting a personal card clears 
   const deck = page.getByRole('region', { name: 'Lesson flashcards' })
   await expect(deck.getByRole('combobox', { name: 'Lesson', exact: true })).toHaveValue('stacks')
   await expect(deck.getByRole('combobox', { name: 'Subject', exact: true })).toHaveValue('R23CP2402')
+  await expect(deck.getByRole('combobox', { name: 'Unit', exact: true })).toHaveValue('4')
+  await deck.getByRole('combobox', { name: 'Unit', exact: true }).selectOption('5')
   await deck.getByRole('combobox', { name: 'Lesson', exact: true }).selectOption('queues')
   await expect(deck.getByRole('link', { name: /Open lesson/ })).toHaveAttribute('href', '/materials/lesson/R23CP2402/queues')
   await deck.getByRole('button', { name: 'Create card' }).click()

@@ -87,7 +87,7 @@
 
 /* Keep help and timer in document flow on small study screens. */
 @media(max-width:767px) {
-  body:has(.lesson-deck) button:is([aria-label="Open LEO copilot"],[aria-label="Open focus timer"]) {
+  body:has(.lesson-deck, #semester) button:is([aria-label="Open LEO copilot"],[aria-label="Open focus timer"]) {
     position:relative!important; inset:auto!important; display:flex; margin:12px auto 20px;
   }
 }

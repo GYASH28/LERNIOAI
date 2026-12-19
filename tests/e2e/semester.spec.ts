@@ -10,10 +10,18 @@ test('students can change semester across profile, settings and study routes', a
   await page.getByRole('button', { name: /^sign in$/i }).click()
   const term = page.getByRole('combobox', { name: 'Current semester' })
   await expect(term).toHaveValue('3', { timeout: 25000 })
-  const profile = async () => (await (await page.request.get('/api/user')).json()).data
+  // Chromium sends secure session cookies to loopback. The request client does not.
+  const profile = () => page.evaluate(async () => {
+    const response = await fetch('/api/user')
+    if (!response.ok) throw Error('Profile request failed: ' + response.status)
+    return (await response.json()).data
+  })
+  const patch = (semesterNumber: number) => page.evaluate(async semesterNumber =>
+    (await fetch('/api/user', { method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ semesterNumber }) })).status, semesterNumber)
   const original = await profile()
   try {
-    expect((await page.request.patch('/api/user', { data: { semesterNumber: 7 } })).status()).toBe(400)
+    expect(await patch(7)).toBe(400)
     await term.selectOption('4')
     await page.route('**/api/user', route => route.fulfill({ status: 503, json: { ok: false } }), { times: 1 })
     const save = page.getByRole('button', { name: 'Save Profile' })
@@ -44,6 +52,6 @@ test('students can change semester across profile, settings and study routes', a
     await expect(term).toHaveValue('3')
     expect((await profile()).semesterNumber).toBe(3)
   } finally {
-    await page.request.patch('/api/user', { data: { semesterNumber: original.semesterNumber } })
+    await patch(original.semesterNumber)
   }
 })
