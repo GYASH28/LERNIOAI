@@ -68,7 +68,7 @@ export function TutorReply({content,streaming}:{content:string;streaming:boolean
     img:()=>null,
   }
   return <div className="leo-reply">
-    <ReactMarkdown components={components} remarkPlugins={[remarkGfm]}>{formatTutorMarkdown(content)}</ReactMarkdown>
+    <ReactMarkdown components={components} remarkPlugins={[remarkGfm]}>{formatTutorMarkdown(content,streaming)}</ReactMarkdown>
     {streaming?<span className="leo-stream-caret" aria-hidden="true"/>:null}
   </div>
 }

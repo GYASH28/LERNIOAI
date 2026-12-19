@@ -49,3 +49,25 @@ describe('LEO teaching cards',()=>{
     expect(result).toContain('100–220 words')
   })
 })
+
+it('recovers the exact alternate flow and quiz formats used by the live model',()=>{
+  const response=[
+    '**Concept flow**','',
+    '```','leo-flow','Sensor | reads ambient temperature','Controller | compares reading to the set point','Relay | switches HVAC power on or off','```','',
+    '**Quick check**','','What is the primary role of the relay in this system?  ',
+    '1. Measure temperature  ','2. Compare temperature to setpoint  ','3. Switch HVAC power on/off  ','',
+    'Correct answer: 3 | The relay physically controls the HVAC power based on the controller’s decision.  ','',
+    '*General knowledge – not sourced from a specific syllabus.*',
+  ].join('\n')
+  render(<TutorReply content={response} streaming={false}/>)
+  expect(screen.getByRole('figure',{name:'Concept flow'})).toHaveTextContent('Controller')
+  expect(screen.queryByText(/physically controls/i)).not.toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button',{name:/switch HVAC power/i}))
+  expect(screen.getByRole('status')).toHaveTextContent('Correct.')
+  expect(screen.getByText(/not sourced from a specific syllabus/i)).toBeInTheDocument()
+})
+
+it('preserves numbered text inside deliberate code samples',()=>{
+  const literal=['```txt','Quick check','Example output','1. A result','2. A file','3. A reply','','Answer: 2 | This is literal output.','```'].join('\n')
+  expect(formatTutorMarkdown(literal)).toBe(literal)
+})
